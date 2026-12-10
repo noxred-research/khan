@@ -12,6 +12,9 @@ import sys
 ROOT = Path(__file__).resolve().parent
 KHAN = ROOT.parent
 COMPATIBILITY = json.loads((ROOT / "pins.json").read_text())["compatibility"]
+CUDA_TOOLKIT = json.loads((ROOT / COMPATIBILITY["review_record"]).read_text())["cuda_toolkit"]
+# The exact ptxas report the pinned CUDA toolkit must give before the GPU probe may use it.
+PTXAS_REPORT = f"Cuda compilation tools, release {CUDA_TOOLKIT['release']}, V{CUDA_TOOLKIT['components']['ptxas']}"
 PIPELINE = "builtin.module(convert-math-to-llvm,convert-arith-to-llvm,convert-cf-to-llvm,convert-func-to-llvm,reconcile-unrealized-casts)"
 if PIPELINE != COMPATIBILITY["pass_pipeline"]:
     raise SystemExit("run.py pass pipeline disagrees with pins.json compatibility.pass_pipeline")
@@ -73,6 +76,8 @@ def main():
     parser.add_argument("--cxx", default="clang++")
     parser.add_argument("--rustc", default="rustc")
     parser.add_argument("--cargo", default="cargo")
+    parser.add_argument("--ptxas", default="ptxas",
+                        help="ptxas of the pinned CUDA toolkit; its toolkit directory is given to the GPU probe")
     parser.add_argument("--llvm-config-provider", type=Path,
                         default=os.environ.get("KHAN_BOOTSTRAP_LLVM_CONFIG_PROVIDER"),
                         help="explicit delegated executable for a non-ELF llvm-config adapter")
@@ -275,7 +280,24 @@ def main():
             arm["expected_stdout"] = "288\n"
         for capability, suffix in (("external-pass", "mlir"), ("irdl", "mlir"), ("gpu", "cubin")):
             destination = out / f"probe-{capability}.{suffix}"
-            observation = run(f"probe-{capability}", [rust_binary, "--probe-" + capability, destination], required=False, sdk_runtime=True)
+            argv = [rust_binary, "--probe-" + capability, destination]
+            if capability == "gpu":
+                # The probe serializes through the toolkit's own ptxas; never an unpinned default toolkit.
+                ptxas = shutil.which(args.ptxas)
+                if ptxas is None:
+                    receipt["capabilities"][capability] = {
+                        "status": "failed", "reason": f"ptxas unavailable: {args.ptxas}"}
+                    continue
+                ptxas = Path(ptxas).absolute()
+                pin_lookup(ptxas)
+                version = run("version-ptxas", [ptxas, "--version"], required=False)
+                reported = (logs / "version-ptxas.stdout").read_text(errors="replace").splitlines()
+                if version["exit_code"] != 0 or PTXAS_REPORT not in reported:
+                    receipt["capabilities"][capability] = {
+                        "status": "failed", "reason": f"ptxas {ptxas} does not report the pinned {PTXAS_REPORT!r}"}
+                    continue
+                argv.append(ptxas.resolve(strict=True).parent.parent)
+            observation = run(f"probe-{capability}", argv, required=False, sdk_runtime=True)
             observation["status"] = "passed" if observation["exit_code"] == 0 and observation["termination"] == "exited" else "failed"
             if observation["status"] == "passed":
                 observation["artifact"] = bounded_output(destination)

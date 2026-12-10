@@ -111,6 +111,10 @@ Actual C API probes cover external-pass construction, initialization, mutation,
 deliberate failure and destruction; cloning remains unexercised. IRDL accepts
 the declared i32 operation and rejects an i64 instance. `gpu-module-to-binary`
 produces a 2,728-byte native ELF cubin for `sm_80`, not assembly or PTX fallback.
+The runner gives the probe the toolkit directory of the `ptxas` it resolves (`--ptxas`, default
+`ptxas` on `PATH`) only after that `ptxas` reports the pinned CUDA 12.9 (V12.9.86) of the review
+record's `cuda_toolkit`; a missing or different `ptxas` records the GPU capability as failed and
+the probe never falls back to a host default toolkit such as `/usr/local/cuda`.
 That probe is not a sealed production Khan GPU package or hardware launch.
 
 Each runner process group has a 60-second and 4-MiB combined-output limit.
