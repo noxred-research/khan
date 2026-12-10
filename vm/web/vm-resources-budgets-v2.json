@@ -1,0 +1,64 @@
+{
+ "schema_version": 1,
+ "kind": "khan-vm-resource-budgets",
+ "supersedes": {
+  "file": "khan/vm/web/vm-resources-budgets-v1.json",
+  "sha256": "1d46f92d90897afa9728430ac2ff3bfffe19239ffc1784a240aeca0d2874186d",
+  "reason": "v1 summed PSS over the whole browser process group. The recorded run left system Firefox 160 over the PSS budget (207,738 kB); per-process rows (not recorded then) show the parent process and spare content processes own the growth, and no-Worker control runs reproduce it. v2 keeps all four v1 rows unchanged (the group-sum row is still judged and its miss stays recorded) and adds one row for the process that hosted the Workers."
+ },
+ "note": "Declared AFTER the v1 recorded run and after exploratory per-process runs of system Firefox 160 (those runs informed this attribution row; they are not hidden). The four v1 budgets are unchanged, including the 131072 kB threshold. The added row reuses the same number: no threshold was raised. A change to any threshold is a new budgets-v3 file.",
+ "scope": "common32-wasm-v1 pinned artifact, native-CPU corpus, module Workers, loopback http; process-group PSS and CPU time read from /proc around each stage; per-process rows (pid, role, PSS, CPU) at each stage",
+ "protocol": "warm-up: one Worker session runs the first corpus case and is disposed. Then the cycle stage creates one Worker session per corpus case in turn (run, every recorded refill, dispose), repeated until 60 sessions have run. Stage markers are fetched from the origin, which samples the browser process group at each marker. After the cycles the page idles 3 s. Each stage also records one row per process (pid, parent, comm, role from /proc/<pid>/cmdline, PSS, CPU). The Worker-hosting process is the content process (Chromium renderer; Gecko Web Content or Isolated Web Content) present at every stage whose CPU time in the cycle stage is at least 3 times that of the next content process; otherwise the row is unmeasured. Control runs (`--mode none`, `--mode warm-only`) take the same markers and sleeps without the sixty sessions.",
+ "budgets": [
+  {
+   "id": "vm.pss_growth_after_cycles_kb",
+   "metric": "Summed process-tree PSS (kB) after the 60 Worker cycles and a 3 s idle minus summed PSS after the warm-up",
+   "domain": "process-tree-pss",
+   "unit": "kB",
+   "statistic": "value",
+   "direction": "max",
+   "threshold": 131072,
+   "rationale": "128 MiB: well above sixty sessions' worth of the VM's declared linear-memory ceiling if every Worker leaked, so only a real leak or retained Worker heaps exceed it."
+  },
+  {
+   "id": "vm.cpu_ms_per_session",
+   "metric": "Browser process-group CPU time (utime + stime, ms) during the cycle stage divided by the 60 sessions",
+   "domain": "wall-clock",
+   "unit": "ms",
+   "statistic": "value",
+   "direction": "max",
+   "threshold": 400,
+   "rationale": "Each corpus session is bounded by the contract's fuel; 400 ms of CPU per session leaves room for Worker start and a noisy shared host while still failing a spin."
+  },
+  {
+   "id": "vm.workers_alive_after_cycles",
+   "metric": "Worker objects constructed by the page and not terminated when the cycle stage ends",
+   "domain": "worker-count",
+   "unit": "workers",
+   "statistic": "value",
+   "direction": "max",
+   "threshold": 0,
+   "rationale": "Every session is disposed; a surviving Worker is a leak."
+  },
+  {
+   "id": "vm.sessions_matching_native",
+   "metric": "Sessions (of 60) whose every observation equals the native CPU session recorded in the corpus",
+   "domain": "wall-clock",
+   "unit": "sessions",
+   "statistic": "value",
+   "direction": "min",
+   "threshold": 60,
+   "rationale": "Resource accounting is meaningless if the VM computed something else."
+  },
+  {
+   "id": "vm.host_process_pss_growth_kb",
+   "metric": "PSS (kB) of the single content process that hosted the page's Workers after the 60 Worker cycles and a 3 s idle minus its PSS after the warm-up",
+   "domain": "process-tree-pss",
+   "unit": "kB",
+   "statistic": "value",
+   "direction": "max",
+   "threshold": 131072,
+   "rationale": "Same 128 MiB as the group-sum row: if sixty disposed sessions retained their Worker heaps, the hosting process would carry it. Browser-parent, helper and spare content processes are not the session and are excluded by per-process attribution, with control runs as evidence."
+  }
+ ]
+}

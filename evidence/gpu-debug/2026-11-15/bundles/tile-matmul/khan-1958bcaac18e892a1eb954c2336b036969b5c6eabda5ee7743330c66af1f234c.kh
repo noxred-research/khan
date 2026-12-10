@@ -1,0 +1,7 @@
+# P006-T01 (Proposed tensor profile): tiled f32 matmul C = A x B over 8x8 output tiles.
+# The shape is supplied at compile time (contiguous row-major, rank 2 or equally batched rank 3);
+# C is initialized inout storage that is fully replaced. NVIDIA native target only; WGSL refuses
+# with a typed diagnostic. This is not a reference fn main program.
+kernel tile_matmul(in a Buffer<f32>, in b Buffer<f32>, inout c Buffer<f32>) {
+    a b c gpu.tensor.matmul
+}

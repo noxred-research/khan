@@ -1,0 +1,56 @@
+{
+ "description": "COOP+COEP require-corp plus Permissions-Policy cross-origin-isolated=(): a supporting engine reports not isolated.",
+ "expect": {
+  "doc.add": "42",
+  "doc.load": "ok",
+  "doc.loader_import": "ok",
+  "doc.manifest_fetch": "ok",
+  "doc.raw_compile": "ok",
+  "doc.streaming_compile": "ok",
+  "isolation.cross_origin_isolated": "false",
+  "isolation.feature_set": [
+   "simd128",
+   "mvp"
+  ],
+  "isolation.shared_array_buffer": "false",
+  "worker.add": "42",
+  "worker.load": "ok"
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+   "cross-origin-embedder-policy": "require-corp",
+   "cross-origin-opener-policy": "same-origin",
+   "permissions-policy": "cross-origin-isolated=()",
+   "x-content-type-options": "nosniff"
+  },
+  "worker": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "cross-origin-embedder-policy": "require-corp",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "isolation-permissions-policy-cross-origin-isolated-none",
+ "lint": {
+  "document": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-document"
+  },
+  "worker": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-worker"
+  }
+ },
+ "notes": "Only engines implementing the cross-origin-isolated permission policy are expected to honour it.",
+ "role": "compute-document+compute-worker",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {}
+ }
+}

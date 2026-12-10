@@ -1,0 +1,60 @@
+{
+ "client": {
+  "trusted_types": {
+   "policy": null
+  }
+ },
+ "description": "Strict policy plus require-trusted-types-for 'script' and no trusted-types directive; the page offers the scheduler no Trusted Types policy. Where the engine enforces Trusted Types, new Worker(url) with a plain URL is refused (a require-trusted-types-for violation), so both the direct Worker and loader.runInWorker fail. Engines without Trusted Types are recorded with the observed tt.supported and are not forced to match.",
+ "expect": {
+  "doc.add": "42",
+  "doc.eval": "refused:*",
+  "doc.load": "ok",
+  "doc.loader_import": "ok",
+  "doc.manifest_fetch": "ok",
+  "doc.raw_compile": "ok",
+  "doc.streaming_compile": "ok",
+  "tt.plain_worker": "refused:*",
+  "tt.policy_violation": "false",
+  "tt.sink_violation": "true",
+  "tt.supported": "true",
+  "violation.refused_has_event": "true",
+  "worker.add": "failed:*",
+  "worker.load": "refused:*",
+  "worker.route": "loader.runInWorker"
+ },
+ "expect_weakens": {},
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'",
+   "x-content-type-options": "nosniff"
+  },
+  "worker": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "tt-required-no-policy",
+ "lint": {
+  "document": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "require_trusted_types": true,
+   "role": "compute-document"
+  },
+  "worker": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-worker"
+  }
+ },
+ "required": "csp-strict-compute-document",
+ "role": "compute-document+compute-worker",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {}
+ }
+}

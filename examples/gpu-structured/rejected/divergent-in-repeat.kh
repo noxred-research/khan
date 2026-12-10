@@ -1,0 +1,8 @@
+# A bounded loop is launch-uniform, but a varying branch inside its body is not.
+# Expected: E0521 naming gpu.index.
+kernel bar(in x Buffer<u32>, inout y Buffer<u32>) {
+    repeat 3u32 {
+        gpu.index 7u32 > if { gpu.workgroup.barrier }
+    }
+    y gpu.index x gpu.index gpu.load gpu.store
+}

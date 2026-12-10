@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "kind": "khan-gpu-port-sanitizer-summary",
+  "task": "P004-T05",
+  "tool": "NVIDIA Compute Sanitizer 2025.2.1.0 (build 35969825), /usr/local/cuda/bin",
+  "device": "NVIDIA GeForce RTX 5090, compute capability 12.0, driver API version 13050",
+  "target": "khan/tests/gpu_kernel_ports.rs rtx5090_native_aot_ports_match_cpu_reference_on_ragged_sizes (CUDA_DISABLE_PTX_JIT=1, native sm_120 cubins only)",
+  "command": "compute-sanitizer --tool <tool> [--leak-check full] --target-processes application-only --error-exitcode 99 --log-file <log> <test-binary> --ignored --exact rtx5090_native_aot_ports_match_cpu_reference_on_ragged_sizes --nocapture",
+  "finalRuns": [
+    {"tool": "memcheck", "options": "--leak-check full", "log": "compute-sanitizer-memcheck-full-2026-11-14.log", "testCellsPassed": 500, "exit": 0, "summary": "LEAK SUMMARY: 0 bytes leaked in 0 allocations; ERROR SUMMARY: 0 errors"},
+    {"tool": "racecheck", "log": "compute-sanitizer-racecheck-full-2026-11-14.log", "testCellsPassed": 500, "exit": 0, "summary": "RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"},
+    {"tool": "synccheck", "log": "compute-sanitizer-synccheck-full-2026-11-14.log", "testCellsPassed": 500, "exit": 0, "summary": "ERROR SUMMARY: 0 errors"},
+    {"tool": "initcheck", "log": "compute-sanitizer-initcheck-full-2026-11-14.log", "testCellsPassed": 500, "exit": 0, "summary": "ERROR SUMMARY: 0 errors"}
+  ],
+  "limits": "The kernels use no shared memory, barriers or atomics, so racecheck and synccheck have nothing to observe; their zero results are negative receipts, not synchronization evidence. Sanitizer runs do not cover llc/ptxas children (application-only).",
+  "retainedNonFinalRuns": [
+    {"log": "passed-pre-targetfilter-memcheck-leakcheck-full-2026-11-14.log", "note": "Earlier memcheck --leak-check full with the default --target-processes all: 500 cells passed, 0 errors, 0 bytes leaked."},
+    {"log": "passed-pre-targetfilter-racecheck-full-2026-11-14.log", "note": "Earlier racecheck with the default --target-processes all: 500 cells passed, 0 hazards."},
+    {"log": "failed-memcheck-receipt-path-collision-2026-11-14.log", "note": "Harness error: all 500 cells passed with 0 sanitizer errors and 0 leaked bytes, then the test failed creating a hardware receipt because KHAN_GPU_PORTS_RECEIPT still named an existing file."},
+    {"log": "failed-synccheck-llc-ptxas-child-tool-exit1-2026-11-14.log", "note": "Failed before any GPU work: NVPTX tool failed (exit status: 1) with empty stderr at the first llc/ptxas image build, under the default --target-processes all. Unsanitized runs and later application-only runs passed. Cause not established; sanitizer injection into the child tool is only a hypothesis."},
+    {"log": "failed-initcheck-llc-ptxas-child-tool-exit1-2026-11-14.log", "note": "Same early NVPTX tool exit status 1 failure as the synccheck run above."}
+  ]
+}

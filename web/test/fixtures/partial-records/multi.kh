@@ -1,0 +1,9 @@
+record Box { data Buffer<i64>, marker i64 }
+fn make(n i64) -> Box effects [allocation trap] { 1 buffer.new n record.new Box }
+fn partial(n i64) -> i64 effects [allocation trap] { n make let p p field.take Box marker let value 7 p field.init Box marker value }
+fn twice(n i64) -> i64 effects [allocation trap] { n partial n partial + }
+fn as_i32(n i32) -> i32 effects [allocation trap] { 19 partial drop n }
+fn as_f32(n f32) -> f32 effects [allocation trap] { 19 partial drop n }
+fn as_f64(n f64) -> f64 effects [allocation trap] { 19 partial drop n }
+fn as_bool(n bool) -> bool effects [allocation trap] { 19 partial drop n }
+fn main() -> i64 effects [allocation trap host-io] { 11 partial dup println }

@@ -1,0 +1,155 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-host-world-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "note": "Local observations of the host-authority world policy and component adapter route on one Linux host over loopback HTTP. No environment here is a support-ledger qualified state; no production CDN/Cloudflare headers were served.",
+ "policy": {
+  "file": "khan/web/host-authority-world.policy.json",
+  "shipped_sha256": "3282b1a190625df7a29b9ba3a44282d18fc37c36519af413ba1ba828ed057511",
+  "packaged_sha256": "3282b1a190625df7a29b9ba3a44282d18fc37c36519af413ba1ba828ed057511",
+  "sha256sums_entry": "3282b1a190625df7a29b9ba3a44282d18fc37c36519af413ba1ba828ed057511  host-authority-world.policy.json",
+  "shipped_equals_packaged": true,
+  "header_sets": [
+   "document",
+   "plugin",
+   "worker",
+   "assets",
+   "data",
+   "granted_origin",
+   "nocors_origin"
+  ],
+  "lint": {
+   "ok": true,
+   "codes": []
+  }
+ },
+ "receipts": [
+  {
+   "file": "playwright-chromium-1254.json",
+   "profile_id": "playwright-chromium-1254",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome for Testing 158.0.8127.18",
+   "counts": {
+    "mutant-detected": 9,
+    "pass": 1
+   }
+  },
+  {
+   "file": "playwright-firefox-1572.json",
+   "profile_id": "playwright-firefox-1572",
+   "status": "observed-all-passed",
+   "engine": "Mozilla Firefox 159.0",
+   "counts": {
+    "mutant-detected": 8,
+    "mutant-unobservable": 1,
+    "pass": 1
+   }
+  },
+  {
+   "file": "playwright-webkit-2370.json",
+   "profile_id": "playwright-webkit-2370",
+   "status": "unmeasured",
+   "engine": "Playwright cache webkit-2370 (WebKitGTK MiniBrowser)"
+  },
+  {
+   "file": "system-chrome.json",
+   "profile_id": "system-chrome",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome 157.0.8103.78",
+   "counts": {
+    "mutant-detected": 9,
+    "pass": 1
+   }
+  },
+  {
+   "file": "system-edge.json",
+   "profile_id": "system-edge",
+   "status": "observed-all-passed",
+   "engine": "Microsoft Edge 157.0.4341.46",
+   "counts": {
+    "mutant-detected": 9,
+    "pass": 1
+   }
+  },
+  {
+   "file": "system-epiphany.json",
+   "profile_id": "system-epiphany",
+   "status": "observed-all-passed",
+   "engine": "Web 50.6",
+   "counts": {
+    "mutant-detected": 8,
+    "mutant-unobservable": 1,
+    "pass": 1
+   }
+  },
+  {
+   "file": "system-firefox.json",
+   "profile_id": "system-firefox",
+   "status": "observed-all-passed",
+   "engine": "Mozilla Firefox 160.0",
+   "counts": {
+    "mutant-detected": 8,
+    "mutant-unobservable": 1,
+    "pass": 1
+   }
+  }
+ ],
+ "unmeasured_gates": [
+  {
+   "id": "playwright-webkit-2370",
+   "kind": "installed-but-not-runnable",
+   "reason": "browser exited: {\"exit\":127,\"signal\":null}; missing shared libraries: libicudata.so.74, libicui18n.so.74, libicuuc.so.74, libjpeg.so.8",
+   "missing_shared_libraries": [
+    "libicudata.so.74",
+    "libicui18n.so.74",
+    "libicuuc.so.74",
+    "libjpeg.so.8"
+   ]
+  },
+  {
+   "id": "production-cdn-and-cloudflare-headers",
+   "reason": "only a loopback Node server serving the packaged policy file was exercised; no production CDN, Cloudflare Pages/Workers header rules (_headers), edge cache or HTTPS origin served this policy"
+  },
+  {
+   "id": "safari-macos",
+   "reason": "no macOS host; Safari was not run, and WebKitGTK (Epiphany) is not Safari"
+  },
+  {
+   "id": "safari-ios-and-other-ios-browsers",
+   "reason": "no iOS device or simulator was driven"
+  },
+  {
+   "id": "chrome-android",
+   "reason": "no Android device or emulator was driven"
+  },
+  {
+   "id": "windows-and-macos-hosts",
+   "reason": "only one Linux host; no Windows or macOS build of any engine was run"
+  },
+  {
+   "id": "real-permission-prompts",
+   "reason": "headless engines never show a camera/microphone/geolocation prompt; Permissions-Policy is judged through the document policy API where the engine has one, and the geolocation call result is recorded only as detail"
+  },
+  {
+   "id": "cross-origin-isolated-contexts",
+   "reason": "the policy sets COOP same-origin but no COEP, so SharedArrayBuffer/threads scheduling under this policy was not measured"
+  },
+  {
+   "id": "third-party-plugin-origins",
+   "reason": "the plugin frame is sandboxed to an opaque origin of the host server; a plugin hosted on a separate origin (the recommended deployment) was not measured, and same-origin plugin scripts are shown only as the unisolated control"
+  },
+  {
+   "id": "service-worker-controlled-pages",
+   "reason": "no service worker controlled any document; the plugin only records whether registration is refused"
+  },
+  {
+   "id": "https-secure-context-origins",
+   "reason": "every origin was plain-HTTP loopback; no HTTPS origin, HSTS or mixed-content case ran"
+  },
+  {
+   "id": "csp-reporting-endpoints",
+   "reason": "no report-uri/report-to header was served; violations were observed through the in-page securitypolicyviolation event only"
+  }
+ ]
+}

@@ -1,0 +1,1682 @@
+{
+  "acceptance": [
+    "K016-AC01",
+    "K016-AC02",
+    "K016-AC03"
+  ],
+  "device": "NVIDIA GeForce RTX 5090",
+  "kind": "khan-gpu-tuner-hardware-receipt",
+  "runs": [
+    {
+      "heuristicChoice": "tiled-16x16x8-t2x2-sync-padded",
+      "heuristicRecord": "khan-tile-schedule-decision-v1|shape=1x200x199x197|relu=false|right_transposed=false|mode=exact-f32|caps=sm_120|cp.async=true|mma.m16n8k16=true|threads<=1024|shared<=49152|sms=170|schedule=tiled-16x16x8-t2x2-sync-padded|class=portable-exact|reason=cannot-fill-device-most-workgroups|ranked=[tiled-16x16x8-t2x2-sync-padded,tiled-16x16x8-t4x2-sync-padded,tiled-16x16x8-t2x4-sync-padded,tiled-16x16x16-t2x2-sync-padded,tiled-16x16x16-t4x2-sync-padded,tiled-16x16x16-t2x4-sync-padded,tiled-16x16x32-t2x2-sync-padded,tiled-16x16x32-t4x2-sync-padded]",
+      "hostTimeCeilingRun": {
+        "ceilingSeconds": 4,
+        "stopReason": "Some(HostTime)",
+        "timedTrials": 22,
+        "totalHostSeconds": 4.108007742,
+        "trialsRecorded": 169
+      },
+      "mode": "exact-f32",
+      "shape": [
+        1,
+        200,
+        199,
+        197
+      ],
+      "trials": [
+        {
+          "compileMs": 250,
+          "hostMs": 285,
+          "outcome": "Timed(29.329µs)",
+          "schedule": "tiled-16x16x8-t2x2-sync-padded"
+        },
+        {
+          "compileMs": 263,
+          "hostMs": 297,
+          "outcome": "Timed(26.344µs)",
+          "schedule": "tiled-16x16x8-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 274,
+          "hostMs": 309,
+          "outcome": "Timed(26.555µs)",
+          "schedule": "tiled-16x16x8-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 295,
+          "hostMs": 331,
+          "outcome": "Timed(29.57µs)",
+          "schedule": "tiled-16x16x16-t2x2-sync-padded"
+        },
+        {
+          "compileMs": 288,
+          "hostMs": 323,
+          "outcome": "Timed(27.755µs)",
+          "schedule": "tiled-16x16x16-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 305,
+          "hostMs": 340,
+          "outcome": "Timed(27.25µs)",
+          "schedule": "tiled-16x16x16-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 295,
+          "hostMs": 329,
+          "outcome": "Timed(23.426µs)",
+          "schedule": "tiled-16x16x32-t2x2-sync-padded"
+        },
+        {
+          "compileMs": 335,
+          "hostMs": 372,
+          "outcome": "Timed(25.208µs)",
+          "schedule": "tiled-16x16x32-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 267,
+          "hostMs": 292,
+          "outcome": "Timed(29.259µs)",
+          "schedule": "baseline-8x8x8-w64"
+        },
+        {
+          "compileMs": 368,
+          "hostMs": 404,
+          "outcome": "Timed(24.243µs)",
+          "schedule": "tiled-16x16x32-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x8-t2x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x8-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x8-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x8-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x16-t2x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x16-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x16-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x16-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x32-t2x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x32-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x32-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x8-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x8-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x8-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x16-t2x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x16-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x16-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x16-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x32-t2x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x32-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x32-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x8-t2x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x8-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x8-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x8-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x16-t2x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x16-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x16-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x16-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x32-t2x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x32-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x32-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x8-t2x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x8-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x8-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x8-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x16-t2x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x16-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x16-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x16-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x32-t2x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x32-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x32-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x32-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x8-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x8-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x8-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x16-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x16-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x16-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x32-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x32-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x32-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x8-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x8-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x8-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x16-t2x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x16-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x16-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x16-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x32-t2x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x32-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x32-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x8-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x8-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x8-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x16-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x16-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x16-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x32-t4x2-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x32-t2x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x32-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x64x8-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x64x16-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x64x32-t4x4-sync-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x16x8-t2x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x16x8-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x16x8-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x16x16-t2x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x16x16-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x16x16-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x16x32-t2x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x16x32-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x16x32-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x8-t2x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x8-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x8-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x8-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x16-t2x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x16-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x16-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x16-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x32-t2x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x32-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x32x32-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x8-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x8-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x8-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x16-t2x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x16-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x16-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x16-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x32-t2x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x32-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-16x64x32-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x8-t2x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x8-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x8-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x8-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x16-t2x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x16-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x16-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x16-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x32-t2x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x32-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x16x32-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x8-t2x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x8-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x8-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x8-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x16-t2x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x16-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x16-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x16-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x32-t2x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x32-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x32-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x32x32-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x8-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x8-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x8-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x16-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x16-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x16-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x32-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x32-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-32x64x32-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x8-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x8-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x8-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x16-t2x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x16-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x16-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x16-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x32-t2x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x32-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x16x32-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x8-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x8-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x8-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x16-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x16-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x16-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x32-t4x2-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x32-t2x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x32x32-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x64x8-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x64x16-t4x4-cpasync2-padded"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "tiled-64x64x32-t4x4-cpasync2-padded"
+        }
+      ],
+      "tunedTrialCeiling": 10,
+      "winner": "tiled-16x16x32-t2x2-sync-padded",
+      "winnerTimeNs": 23426
+    },
+    {
+      "heuristicChoice": "mma-bf16-32x8x16-w2x1",
+      "heuristicRecord": "khan-tile-schedule-decision-v1|shape=1x200x199x197|relu=false|right_transposed=false|mode=mma-bf16-in-f32-acc|caps=sm_120|cp.async=true|mma.m16n8k16=true|threads<=1024|shared<=49152|sms=170|schedule=mma-bf16-32x8x16-w2x1|class=specialized-nvidia|reason=fills-device-low-waste-largest-tile|ranked=[mma-bf16-32x8x16-w2x1,mma-bf16-32x8x32-w2x1,mma-bf16-32x8x16-w1x1,mma-bf16-16x8x16-w1x1,mma-bf16-16x8x32-w1x1,mma-bf16-16x16x16-w1x1,mma-bf16-16x16x16-w1x2,mma-bf16-16x16x32-w1x1]",
+      "hostTimeCeilingRun": {
+        "ceilingSeconds": 4,
+        "stopReason": "Some(HostTime)",
+        "timedTrials": 21,
+        "totalHostSeconds": 4.154869455,
+        "trialsRecorded": 101
+      },
+      "mode": "mma-bf16-in-f32-acc",
+      "shape": [
+        1,
+        200,
+        199,
+        197
+      ],
+      "trials": [
+        {
+          "compileMs": 262,
+          "hostMs": 427,
+          "outcome": "Timed(23.713µs)",
+          "schedule": "mma-bf16-32x8x16-w2x1"
+        },
+        {
+          "compileMs": 311,
+          "hostMs": 350,
+          "outcome": "Timed(21.037µs)",
+          "schedule": "mma-bf16-32x8x32-w2x1"
+        },
+        {
+          "compileMs": 297,
+          "hostMs": 333,
+          "outcome": "Timed(22.868µs)",
+          "schedule": "mma-bf16-32x8x16-w1x1"
+        },
+        {
+          "compileMs": 262,
+          "hostMs": 296,
+          "outcome": "Timed(22.379µs)",
+          "schedule": "mma-bf16-16x8x16-w1x1"
+        },
+        {
+          "compileMs": 302,
+          "hostMs": 330,
+          "outcome": "Timed(22.086µs)",
+          "schedule": "mma-bf16-16x8x32-w1x1"
+        },
+        {
+          "compileMs": 267,
+          "hostMs": 303,
+          "outcome": "Timed(22.732µs)",
+          "schedule": "mma-bf16-16x16x16-w1x1"
+        },
+        {
+          "compileMs": 242,
+          "hostMs": 274,
+          "outcome": "Timed(21.518µs)",
+          "schedule": "mma-bf16-16x16x16-w1x2"
+        },
+        {
+          "compileMs": 334,
+          "hostMs": 371,
+          "outcome": "Timed(21.921µs)",
+          "schedule": "mma-bf16-16x16x32-w1x1"
+        },
+        {
+          "compileMs": 324,
+          "hostMs": 354,
+          "outcome": "Timed(20.776µs)",
+          "schedule": "mma-bf16-16x16x32-w1x2"
+        },
+        {
+          "compileMs": 332,
+          "hostMs": 370,
+          "outcome": "Timed(26.038µs)",
+          "schedule": "mma-bf16-16x32x16-w1x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-16x32x16-w1x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-16x32x16-w1x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-16x32x32-w1x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-16x32x32-w1x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-16x64x16-w1x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-16x64x16-w1x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-16x64x32-w1x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-16x128x16-w1x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x16x16-w1x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x16x16-w2x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x16x16-w1x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x16x16-w2x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x16x32-w2x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x16x32-w1x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x16x32-w2x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x32x16-w1x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x32x16-w2x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x32x16-w1x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x32x16-w2x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x32x16-w1x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x32x16-w2x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x32x32-w2x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x32x32-w1x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x32x32-w2x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x32x32-w1x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x32x32-w2x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x64x16-w2x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x64x16-w1x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x64x16-w2x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x64x16-w1x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x64x16-w2x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x64x32-w2x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x64x32-w1x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x64x32-w2x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x128x16-w2x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x128x16-w1x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x128x16-w2x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-32x128x32-w2x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x8x16-w2x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x8x16-w4x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x8x32-w4x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x16x16-w2x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x16x16-w1x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x16x16-w2x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x16x16-w4x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x16x16-w4x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x16x32-w2x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x16x32-w4x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x16x32-w4x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x32x16-w2x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x32x16-w1x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x32x16-w2x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x32x16-w4x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x32x16-w1x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x32x16-w4x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x32x16-w2x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x32x32-w2x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x32x32-w4x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x32x32-w1x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x32x32-w4x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x32x32-w2x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x64x16-w2x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x64x16-w4x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x64x16-w1x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x64x16-w4x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x64x16-w2x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x64x32-w2x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x64x32-w4x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x64x32-w1x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x64x32-w4x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x64x32-w2x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x128x16-w4x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x128x16-w2x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x128x32-w4x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-64x128x32-w2x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-128x8x16-w4x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-128x16x16-w2x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-128x16x16-w4x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-128x16x16-w4x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-128x16x32-w4x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-128x32x16-w2x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-128x32x16-w4x1"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-128x32x16-w1x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-128x32x16-w4x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-128x32x16-w2x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-128x32x32-w4x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-128x32x32-w2x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-128x64x16-w4x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-128x64x16-w2x4"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-128x64x32-w4x2"
+        },
+        {
+          "compileMs": 0,
+          "hostMs": 0,
+          "outcome": "NotAttempted(Trials)",
+          "schedule": "mma-bf16-128x64x32-w2x4"
+        }
+      ],
+      "tunedTrialCeiling": 10,
+      "winner": "mma-bf16-16x16x32-w1x2",
+      "winnerTimeNs": 20776
+    }
+  ],
+  "schemaVersion": 1,
+  "tasks": [
+    "P006-T04"
+  ],
+  "timing": "wall time per production invocation, median of 5 batches of 20 (a ranking signal for the tuner, not a benchmark claim)"
+}

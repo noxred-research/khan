@@ -1,0 +1,41 @@
+record Boxed { data Buffer<i64>, marker i64 }
+fn data_view(inout p Boxed) -> inout p.data Buffer<i64> effects [] {
+    p field.borrow Boxed data inout
+}
+fn text_view(in t Text) -> in t Text effects [] { t }
+fn main() effects [allocation trap host-io] {
+    1 buffer.new 42 record.new Boxed let p
+    p data_view let v
+    v 0 7 buffer.set
+    v 0 buffer.get println
+    v buffer.len println
+    v drop
+    p field.get Boxed marker println
+    "λA" let t
+    t text.len println
+    t 0 text.byte println
+    t text.scalars println
+    t 0 text.scalar println
+    t text.copy let copied
+    copied text.print
+    copied drop
+    t 0 2 text.slice.copy let sliced
+    sliced text.print
+    sliced drop
+    t text_view let tv
+    tv 0 2 text.slice.with { text.scalars println }
+    tv drop
+    t text.copy text.encode let b
+    b bytes.len println
+    b 0 bytes.get println
+    b bytes.copy bytes.decode let decoded
+    decoded text.print
+    decoded drop
+    b 0 2 bytes.slice.copy bytes.decode let short
+    short text.print
+    short drop
+    true println
+    1i32 println
+    1f32 println
+    1f64 println
+}

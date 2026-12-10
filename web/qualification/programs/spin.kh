@@ -1,0 +1,10 @@
+# Non-foldable loop-carried LCG: spin(400000000) takes about one second of Wasm CPU time on the local host.
+fn spin(n i64) -> i64 {
+    1 0
+    while { dup n < } {
+        swap 48271 * 11 + 2147483647 % swap
+        1 +
+    }
+    drop
+}
+fn main() { 1000 spin println }

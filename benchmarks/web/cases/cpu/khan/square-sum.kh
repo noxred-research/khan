@@ -1,0 +1,6 @@
+# Sum of i*i for i in 1..=n. The bound is a runtime argument so the optimizer cannot fold the loop.
+fn main(n i32) -> i32 {
+    0i32 1i32
+    while { dup n <= } { dup dup * rot + swap 1i32 + }
+    drop
+}

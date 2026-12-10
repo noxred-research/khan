@@ -1,0 +1,1078 @@
+{
+ "schema_version": 1,
+ "kind": "khan-vm-cpu-lifecycle-receipt",
+ "profile_id": "system-edge",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "CPU VM (common32-wasm-v1) authority, fuel and resume lifecycle in a real engine: direct sessions and real module Workers against the pinned artifact; every observation compared with the native CPU session; page CSP without network beyond the loopback origin and Worker CSP without connect-src/eval.",
+ "measured_at_utc": "2026-11-14T05:56:34.063Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "chromium",
+  "source": "system package (Microsoft Edge for Linux)",
+  "executable": "/usr/bin/microsoft-edge",
+  "version_output": "Microsoft Edge 157.0.4341.46",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+ },
+ "inputs": {
+  "module_sha256": "50e5a2d4486527a3f5e6127f4b47109b3c5de1595abea9e4f08de852d83a6a33",
+  "module_bytes": 153316,
+  "corpus_sha256": "f337c8d172c45149c4c3e5af79d5584abae741a33b3fee6cce244c604b40930f",
+  "corpus_cases": 15,
+  "page_csp": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self'",
+  "worker_csp": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'none'",
+  "harness_file_sha256": {
+   "khan/vm/web/vm-lifecycle-run.mjs": "adb49d427469f9e4146dac7515e1420f89f99f1897260cc511c96428888d2b2b",
+   "khan/vm/web/vm-lifecycle-page.mjs": "c2eab65fba95be91ac69b04a3a8b6af5c31160ecb5427648f271340a34867868",
+   "khan/vm/web/vm-lifecycle-scenarios.mjs": "f0de717760a988c2b7804509018b60b48a7a7eb6ff26485ab9e3bbac88bccb42",
+   "khan/vm/web/vm-lifecycle-probe-worker.mjs": "4345c1328ebfee7fa5432c1039b3819188d5101a67d82d2511fa6a79d6b0fcc8",
+   "khan/vm/web/loader.mjs": "e951e3e2b24ae20b16a7a730371ce54386d2d5ae5977be0d257924f4c24c7f1b",
+   "khan/vm/web/worker-host.mjs": "fb6199efcf4e692f1c3717c632c9760b18f70b94ed4ea9eaf799fc5627da75d1",
+   "khan/vm/web/worker.mjs": "fd2b6c034b83e428c0aa0f5ec08d1045ef8df1b684c54edf43934fd03c6f21c9",
+   "khan/vm/web/contract.mjs": "be100666d49411eaa8992c1e920a0213ec4cb1de65c30023ecce63e01559b9bc"
+  }
+ },
+ "flags": [
+  "--headless=new",
+  "--disable-gpu",
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--disable-extensions",
+  "--disable-sync",
+  "--disable-background-networking",
+  "--proxy-server=http://127.0.0.1:9",
+  "--proxy-bypass-list=<-loopback>;127.0.0.1",
+  "--user-data-dir=<fresh private profile>"
+ ],
+ "network_witness": {
+  "total_requests": 268,
+  "window_opened": true,
+  "window_closed": true,
+  "requests_inside_exec_window": [],
+  "probe_fetch_reached_origin": false,
+  "unexpected_requests": [],
+  "worker_script_requests": [
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs",
+   "/vm/web/vm-lifecycle-probe-worker.mjs",
+   "/vm/web/worker.mjs",
+   "/vm/web/loader.mjs",
+   "/vm/web/contract.mjs"
+  ]
+ },
+ "page": {
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+  "crossOriginIsolated": false,
+  "secureContext": true,
+  "hardwareConcurrency": 24
+ },
+ "counts": {
+  "passed": 14,
+  "failed": 0
+ },
+ "rows": [
+  {
+   "id": "module-pin-no-imports-exports",
+   "status": "passed",
+   "detail": {
+    "module_sha256": "50e5a2d4486527a3f5e6127f4b47109b3c5de1595abea9e4f08de852d83a6a33",
+    "module_bytes": 153316,
+    "imports": 0,
+    "exports": [
+     "cm_begin",
+     "cm_command",
+     "cm_commit",
+     "cm_dispose",
+     "cm_result_byte",
+     "cm_result_len",
+     "cm_version",
+     "cm_write",
+     "memory"
+    ],
+    "refused": {
+     "pin_mismatch": "module SHA-256 pin mismatch",
+     "export_rename": "unexpected export/signature: cm_versioX",
+     "import_added": "module imports forbidden",
+     "memory_ceiling": "linear memory ceiling"
+    }
+   },
+   "ms": 4.6
+  },
+  {
+   "id": "corpus-direct-equals-native-cpu",
+   "status": "passed",
+   "detail": {
+    "cases": 14,
+    "failing": [],
+    "per_case": [
+     {
+      "name": "add",
+      "dispatches": 1,
+      "statuses": [
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "wrap",
+      "dispatches": 1,
+      "statuses": [
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "signed_div",
+      "dispatches": 1,
+      "statuses": [
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "shift",
+      "dispatches": 1,
+      "statuses": [
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "rotate",
+      "dispatches": 1,
+      "statuses": [
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "boolean",
+      "dispatches": 1,
+      "statuses": [
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "div_zero",
+      "dispatches": 1,
+      "statuses": [
+       "Faulted"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "div_overflow",
+      "dispatches": 1,
+      "statuses": [
+       "Faulted"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "shift_fault",
+      "dispatches": 1,
+      "statuses": [
+       "Faulted"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "fuel",
+      "dispatches": 3,
+      "statuses": [
+       "FuelExhausted",
+       "Yielded",
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [
+       true,
+       true
+      ],
+      "frozen": true
+     },
+     {
+      "name": "control",
+      "dispatches": 1,
+      "statuses": [
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "memory_lanes",
+      "dispatches": 2,
+      "statuses": [
+       "Yielded",
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [
+       true
+      ],
+      "frozen": true
+     },
+     {
+      "name": "bounds",
+      "dispatches": 1,
+      "statuses": [
+       "Faulted"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "initial",
+      "dispatches": 1,
+      "statuses": [
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     }
+    ]
+   },
+   "ms": 20
+  },
+  {
+   "id": "corpus-worker-equals-native-cpu",
+   "status": "passed",
+   "detail": {
+    "cases": 14,
+    "failing": [],
+    "per_case": [
+     {
+      "name": "add",
+      "dispatches": 1,
+      "statuses": [
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "wrap",
+      "dispatches": 1,
+      "statuses": [
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "signed_div",
+      "dispatches": 1,
+      "statuses": [
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "shift",
+      "dispatches": 1,
+      "statuses": [
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "rotate",
+      "dispatches": 1,
+      "statuses": [
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "boolean",
+      "dispatches": 1,
+      "statuses": [
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "div_zero",
+      "dispatches": 1,
+      "statuses": [
+       "Faulted"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "div_overflow",
+      "dispatches": 1,
+      "statuses": [
+       "Faulted"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "shift_fault",
+      "dispatches": 1,
+      "statuses": [
+       "Faulted"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "fuel",
+      "dispatches": 3,
+      "statuses": [
+       "FuelExhausted",
+       "Yielded",
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [
+       true,
+       true
+      ],
+      "frozen": true
+     },
+     {
+      "name": "control",
+      "dispatches": 1,
+      "statuses": [
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "memory_lanes",
+      "dispatches": 2,
+      "statuses": [
+       "Yielded",
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [
+       true
+      ],
+      "frozen": true
+     },
+     {
+      "name": "bounds",
+      "dispatches": 1,
+      "statuses": [
+       "Faulted"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     },
+     {
+      "name": "initial",
+      "dispatches": 1,
+      "statuses": [
+       "Complete"
+      ],
+      "equal_to_native": true,
+      "manual_oracle": true,
+      "replay_refused": [],
+      "frozen": true
+     }
+    ]
+   },
+   "ms": 196.2
+  },
+  {
+   "id": "fuel-accounting-matches-quantum-and-refill-rules",
+   "status": "passed",
+   "detail": {
+    "rows": [
+     {
+      "name": "add",
+      "predicted_slots": 8,
+      "executed": 4,
+      "padding": 4,
+      "fuel_left": 0,
+      "predicted_fuel_left": 0,
+      "ok": true
+     },
+     {
+      "name": "wrap",
+      "predicted_slots": 8,
+      "executed": 4,
+      "padding": 4,
+      "fuel_left": 0,
+      "predicted_fuel_left": 0,
+      "ok": true
+     },
+     {
+      "name": "signed_div",
+      "predicted_slots": 8,
+      "executed": 4,
+      "padding": 4,
+      "fuel_left": 0,
+      "predicted_fuel_left": 0,
+      "ok": true
+     },
+     {
+      "name": "shift",
+      "predicted_slots": 8,
+      "executed": 4,
+      "padding": 4,
+      "fuel_left": 0,
+      "predicted_fuel_left": 0,
+      "ok": true
+     },
+     {
+      "name": "rotate",
+      "predicted_slots": 8,
+      "executed": 4,
+      "padding": 4,
+      "fuel_left": 0,
+      "predicted_fuel_left": 0,
+      "ok": true
+     },
+     {
+      "name": "boolean",
+      "predicted_slots": 8,
+      "executed": 4,
+      "padding": 4,
+      "fuel_left": 0,
+      "predicted_fuel_left": 0,
+      "ok": true
+     },
+     {
+      "name": "div_zero",
+      "predicted_slots": 8,
+      "executed": 3,
+      "padding": 5,
+      "fuel_left": 0,
+      "predicted_fuel_left": 0,
+      "ok": true
+     },
+     {
+      "name": "div_overflow",
+      "predicted_slots": 8,
+      "executed": 3,
+      "padding": 5,
+      "fuel_left": 0,
+      "predicted_fuel_left": 0,
+      "ok": true
+     },
+     {
+      "name": "shift_fault",
+      "predicted_slots": 8,
+      "executed": 3,
+      "padding": 5,
+      "fuel_left": 0,
+      "predicted_fuel_left": 0,
+      "ok": true
+     },
+     {
+      "name": "fuel",
+      "predicted_slots": 5,
+      "executed": 4,
+      "padding": 1,
+      "fuel_left": 1,
+      "predicted_fuel_left": 1,
+      "ok": true
+     },
+     {
+      "name": "control",
+      "predicted_slots": 8,
+      "executed": 6,
+      "padding": 2,
+      "fuel_left": 0,
+      "predicted_fuel_left": 0,
+      "ok": true
+     },
+     {
+      "name": "memory_lanes",
+      "predicted_slots": 12,
+      "executed": 12,
+      "padding": 0,
+      "fuel_left": 6,
+      "predicted_fuel_left": 6,
+      "ok": true
+     },
+     {
+      "name": "bounds",
+      "predicted_slots": 8,
+      "executed": 2,
+      "padding": 6,
+      "fuel_left": 0,
+      "predicted_fuel_left": 0,
+      "ok": true
+     },
+     {
+      "name": "initial",
+      "predicted_slots": 8,
+      "executed": 2,
+      "padding": 6,
+      "fuel_left": 0,
+      "predicted_fuel_left": 0,
+      "ok": true
+     }
+    ],
+    "worker_fuel_case_cumulative_slots": [
+     1,
+     3,
+     5
+    ]
+   },
+   "ms": 8.1
+  },
+  {
+   "id": "fuel-quantum-bounds-one-dispatch-and-parent-stays-responsive",
+   "status": "passed",
+   "detail": {
+    "fuel_declared": 4294967295,
+    "lanes": 64,
+    "quantum": 65536,
+    "executed": 4194304,
+    "status": "Yielded",
+    "dispatch_ms": 40.1,
+    "parent_timer_ticks_during_dispatch": 14
+   },
+   "ms": 49.3
+  },
+  {
+   "id": "resume-identity-direct",
+   "status": "passed",
+   "detail": {
+    "resume_before_run": "wrong/replayed continuation",
+    "second_run": "wasm_host: run order",
+    "cross_session": "wrong/replayed continuation",
+    "structured_clone_forgery": "wrong/replayed continuation",
+    "forged_empty_object": "wrong/replayed continuation",
+    "null_ticket": "wrong/replayed continuation",
+    "replay_consumed": "wrong/replayed continuation",
+    "refill_overflow": "continuation_fuel: u32 refill overflow",
+    "bad_refills": {
+     "3": "refill: u32 required",
+     "-1": "refill: u32 required",
+     "1.5": "refill: u32 required",
+     "NaN": "refill: u32 required",
+     "4294967296": "refill: u32 required",
+     "null": "refill: u32 required",
+     "object": "refill: u32 required"
+    },
+    "after_refusals_resumes": "Complete",
+    "ticket_after_complete": true,
+    "resume_after_complete": "wrong/replayed continuation",
+    "after_dispose": "session disposed",
+    "observation_after_dispose": "session disposed"
+   },
+   "ms": 3.9
+  },
+  {
+   "id": "resume-identity-worker",
+   "status": "passed",
+   "detail": {
+    "resume_before_run": "wrong/replayed continuation",
+    "second_run": "wasm_host: run order",
+    "cross_session": "wrong/replayed continuation",
+    "structured_clone_forgery": "wrong/replayed continuation",
+    "forged_empty_object": "wrong/replayed continuation",
+    "null_ticket": "wrong/replayed continuation",
+    "replay_consumed": "wrong/replayed continuation",
+    "refill_overflow": "continuation_fuel: u32 refill overflow",
+    "bad_refills": {
+     "3": "refill: u32 required",
+     "-1": "refill: u32 required",
+     "1.5": "refill: u32 required",
+     "NaN": "refill: u32 required",
+     "4294967296": "refill: u32 required",
+     "null": "refill: u32 required",
+     "object": "refill: u32 required"
+    },
+    "after_refusals_resumes": "Complete",
+    "ticket_after_complete": true,
+    "resume_after_complete": "wrong/replayed continuation",
+    "after_dispose": "Worker disposed/cancelled",
+    "observation_after_dispose": "Worker disposed/cancelled"
+   },
+   "ms": 37
+  },
+  {
+   "id": "worker-protocol-refuses-stale-replayed-out-of-order-requests",
+   "status": "passed",
+   "detail": {
+    "init_status": "Ready",
+    "stale_generation": "Worker stale/replayed/out-of-order request",
+    "out_of_order": "Worker stale/replayed/out-of-order request",
+    "run_status": "FuelExhausted",
+    "run_resumable": true,
+    "replayed_id": "Worker stale/replayed/out-of-order request",
+    "unknown_op": "Worker unknown operation",
+    "resume_status": "Yielded",
+    "disposed": true,
+    "reply_after_dispose": false
+   },
+   "ms": 164.4
+  },
+  {
+   "id": "fault-outcomes-deterministic-and-equal-native",
+   "status": "passed",
+   "detail": {
+    "rows": [
+     {
+      "name": "div_zero",
+      "repeats": 5,
+      "identical": true,
+      "equal_to_native": true,
+      "faults": [
+       1
+      ],
+      "expected_faults": [
+       1
+      ],
+      "outputs": null,
+      "no_ticket": true,
+      "ok": true
+     },
+     {
+      "name": "div_overflow",
+      "repeats": 5,
+      "identical": true,
+      "equal_to_native": true,
+      "faults": [
+       2
+      ],
+      "expected_faults": [
+       2
+      ],
+      "outputs": null,
+      "no_ticket": true,
+      "ok": true
+     },
+     {
+      "name": "shift_fault",
+      "repeats": 5,
+      "identical": true,
+      "equal_to_native": true,
+      "faults": [
+       3
+      ],
+      "expected_faults": [
+       3
+      ],
+      "outputs": null,
+      "no_ticket": true,
+      "ok": true
+     },
+     {
+      "name": "bounds",
+      "repeats": 5,
+      "identical": true,
+      "equal_to_native": true,
+      "faults": [
+       4
+      ],
+      "expected_faults": [
+       4
+      ],
+      "outputs": null,
+      "no_ticket": true,
+      "ok": true
+     }
+    ]
+   },
+   "ms": 380.9
+  },
+  {
+   "id": "worker-cancel-deadline-queue-and-teardown",
+   "status": "passed",
+   "detail": {
+    "pending_after_cancel": "Worker cancelled",
+    "parent_ticks_while_worker_dispatches": 5,
+    "resume_after_cancel": "Worker disposed/cancelled",
+    "run_after_cancel": "Worker disposed/cancelled",
+    "queue_ceiling": "Worker queue ceiling",
+    "queued_all_rejected_on_dispose": true,
+    "deadline_1ms": "Worker deadline exceeded",
+    "deadline_over_ceiling": "deadline ceiling"
+   },
+   "ms": 70
+  },
+  {
+   "id": "worker-churn-and-concurrent-isolates",
+   "status": "passed",
+   "detail": {
+    "sequential_sessions": 25,
+    "sequential_all_equal": true,
+    "concurrent_sessions": 8,
+    "concurrent_all_equal": true
+   },
+   "ms": 402.2
+  },
+  {
+   "id": "inputs-copied-before-await-and-getters-refused",
+   "status": "passed",
+   "detail": {
+    "direct_outputs_after_caller_mutation": [
+     11,
+     22
+    ],
+    "direct_surface": [
+     "dispose",
+     "observation",
+     "resume",
+     "run"
+    ],
+    "direct_getter": "launch.fuel: data property required",
+    "direct_getter_called": false,
+    "worker_outputs_after_caller_mutation": [
+     11,
+     22
+    ],
+    "worker_surface": [
+     "cancel",
+     "dispose",
+     "observation",
+     "resume",
+     "run"
+    ],
+    "worker_getter": "launch.fuel: data property required",
+    "worker_getter_called": false
+   },
+   "ms": 16.1
+  },
+  {
+   "id": "no-network-requests-while-vm-executes",
+   "status": "passed",
+   "detail": {
+    "sessions": 8,
+    "all_equal_native": true,
+    "window": "orchestrator compares loopback request log between exec-begin and exec-end"
+   },
+   "ms": 45.3
+  },
+  {
+   "id": "vm-worker-under-restrictive-csp-and-probe-shows-enforcement",
+   "status": "passed",
+   "detail": {
+    "probe": {
+     "fetch": "blocked:TypeError",
+     "eval": "blocked:EvalError",
+     "function": "blocked:EvalError",
+     "wasm": "compiled"
+    },
+    "csp_enforced_for_workers_by_this_engine": true,
+    "vm_worker_equals_native_under_csp": true
+   },
+   "ms": 15.3
+  }
+ ],
+ "failures": [],
+ "status": "observed-all-passed",
+ "csp_probe": {
+  "fetch": "blocked:TypeError",
+  "eval": "blocked:EvalError",
+  "function": "blocked:EvalError",
+  "wasm": "compiled"
+ }
+}

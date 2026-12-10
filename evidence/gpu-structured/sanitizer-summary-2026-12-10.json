@@ -1,0 +1,181 @@
+{
+ "schemaVersion": 1,
+ "kind": "khan-gpu-structured-sanitizer-summary",
+ "task": "P004-T01",
+ "device": "NVIDIA GeForce RTX 5080 (compute capability 12.0), driver version 13050 as reported by the runtime snapshot",
+ "tools": {
+  "memcheck": {
+   "log": "compute-sanitizer-memcheck-2026-12-10.log",
+   "sha256": "baf71dc27c2220de68bc62ea35d56f0e2d68870b938c341cfae14dca9af14233",
+   "summary": [
+    "LEAK SUMMARY: 0 bytes leaked in 0 allocations",
+    "ERROR SUMMARY: 0 errors"
+   ],
+   "testResult": "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 38.36s"
+  },
+  "racecheck": {
+   "log": "compute-sanitizer-racecheck-2026-12-10.log",
+   "sha256": "676d10d7295d9857502280d549de28054b371992275ccd1c712f53c5954fc350",
+   "summary": [
+    "RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+   ],
+   "testResult": "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 52.61s"
+  },
+  "synccheck": {
+   "log": "compute-sanitizer-synccheck-2026-12-10.log",
+   "sha256": "16f944638ad3590442670734aee2a8bf4e16e29b9bc42c4615be90877fa9970a",
+   "summary": [
+    "ERROR SUMMARY: 0 errors"
+   ],
+   "testResult": "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 28.73s"
+  },
+  "initcheck": {
+   "log": "compute-sanitizer-initcheck-2026-12-10.log",
+   "sha256": "01e7d49367e780341a235f1c3530bdc6f71cff59fa96105b6de0e495dbd857af",
+   "summary": [
+    "ERROR SUMMARY: 0 errors"
+   ],
+   "testResult": "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 37.62s"
+  }
+ },
+ "execution": "native AOT, CUDA_DISABLE_PTX_JIT=1, KHAN_GPU_STRUCTURED_QUICK=1 (lengths capped at 4099); memcheck with --leak-check full; --target-processes application-only",
+ "interpretation": {
+  "memcheck": "covers global accesses, workgroup-memory accesses and the checked fault path (leak check full): 0 errors",
+  "racecheck": "non-vacuous: these kernels use workgroup memory and 1 to 17 barriers per invocation; 0 hazards on the Khan kernels (see the barrier-deletion control for sensitivity)",
+  "synccheck": "non-vacuous: every barrier is reached by the whole block incl. tail invocations; 0 errors",
+  "initcheck": "0 errors; workgroup memory is read only after the statically proved initialization"
+ },
+ "barrierDeletionControl": {
+  "method": "the Khan-emitted PTX with every bar.sync line deleted, same pinned ptxas flags; one launch of length 1000; evidence/gpu-structured/racecheck-control/",
+  "output": "racecheck-control/control-output-2026-12-10.txt",
+  "sha256": "ed824415bc4b380812c58b1f3f9911be38c5debb60115b883cba798a95873dde",
+  "cells": [
+   {
+    "kernel": "reverse-64",
+    "barSyncKhan": 1,
+    "barSyncMutant": 0,
+    "khanOutHash": "6fb555eb57d6d607",
+    "khanRacecheckHazards": 0,
+    "khanSynccheckErrors": 0,
+    "mutantOutHash": "df061aab18ca3942",
+    "mutantRacecheckHazards": 1,
+    "mutantSynccheckErrors": 0,
+    "outputDiffersWhenBarriersDeleted": true
+   },
+   {
+    "kernel": "reverse-256",
+    "barSyncKhan": 1,
+    "barSyncMutant": 0,
+    "khanOutHash": "33c08e11fcbe69ec",
+    "khanRacecheckHazards": 0,
+    "khanSynccheckErrors": 0,
+    "mutantOutHash": "38a36e9fcfbac605",
+    "mutantRacecheckHazards": 1,
+    "mutantSynccheckErrors": 0,
+    "outputDiffersWhenBarriersDeleted": true
+   },
+   {
+    "kernel": "sum-64",
+    "barSyncKhan": 17,
+    "barSyncMutant": 0,
+    "khanOutHash": "b972949b7751dae3",
+    "khanRacecheckHazards": 0,
+    "khanSynccheckErrors": 0,
+    "mutantOutHash": "1e25d339cd18b7a3",
+    "mutantRacecheckHazards": 7,
+    "mutantSynccheckErrors": 0,
+    "outputDiffersWhenBarriersDeleted": true
+   },
+   {
+    "kernel": "sum-256",
+    "barSyncKhan": 17,
+    "barSyncMutant": 0,
+    "khanOutHash": "a96887f71eab7d23",
+    "khanRacecheckHazards": 0,
+    "khanSynccheckErrors": 0,
+    "mutantOutHash": "530f352b2d9b4b43",
+    "mutantRacecheckHazards": 9,
+    "mutantSynccheckErrors": 0,
+    "outputDiffersWhenBarriersDeleted": true
+   },
+   {
+    "kernel": "scan-64",
+    "barSyncKhan": 17,
+    "barSyncMutant": 0,
+    "khanOutHash": "50d8f19b5ffab761",
+    "khanRacecheckHazards": 0,
+    "khanSynccheckErrors": 0,
+    "mutantOutHash": "50d8f19b5ffab761",
+    "mutantRacecheckHazards": 6,
+    "mutantSynccheckErrors": 0,
+    "outputDiffersWhenBarriersDeleted": false
+   },
+   {
+    "kernel": "scan-256",
+    "barSyncKhan": 17,
+    "barSyncMutant": 0,
+    "khanOutHash": "57a494dc0ce6f9e2",
+    "khanRacecheckHazards": 0,
+    "khanSynccheckErrors": 0,
+    "mutantOutHash": "8887f1a012b00023",
+    "mutantRacecheckHazards": 8,
+    "mutantSynccheckErrors": 0,
+    "outputDiffersWhenBarriersDeleted": true
+   },
+   {
+    "kernel": "phases-64",
+    "barSyncKhan": 2,
+    "barSyncMutant": 0,
+    "khanOutHash": "cec6606f3cc86d53",
+    "khanRacecheckHazards": 0,
+    "khanSynccheckErrors": 0,
+    "mutantOutHash": "cec6606f3cc86d53",
+    "mutantRacecheckHazards": 1,
+    "mutantSynccheckErrors": 0,
+    "outputDiffersWhenBarriersDeleted": false
+   },
+   {
+    "kernel": "phases-256",
+    "barSyncKhan": 2,
+    "barSyncMutant": 0,
+    "khanOutHash": "b978b4e2c4883650",
+    "khanRacecheckHazards": 0,
+    "khanSynccheckErrors": 0,
+    "mutantOutHash": "6fc5d308ed432500",
+    "mutantRacecheckHazards": 1,
+    "mutantSynccheckErrors": 0,
+    "outputDiffersWhenBarriersDeleted": true
+   },
+   {
+    "kernel": "first-64",
+    "barSyncKhan": 2,
+    "barSyncMutant": 0,
+    "khanOutHash": "ddb4ea4f6b57244c",
+    "khanRacecheckHazards": 0,
+    "khanSynccheckErrors": 0,
+    "mutantOutHash": "ddb4ea4f6b57244c",
+    "mutantRacecheckHazards": 1,
+    "mutantSynccheckErrors": 0,
+    "outputDiffersWhenBarriersDeleted": false
+   },
+   {
+    "kernel": "first-256",
+    "barSyncKhan": 2,
+    "barSyncMutant": 0,
+    "khanOutHash": "90409f6fb249c59c",
+    "khanRacecheckHazards": 0,
+    "khanSynccheckErrors": 0,
+    "mutantOutHash": "90409f6fb249c59c",
+    "mutantRacecheckHazards": 1,
+    "mutantSynccheckErrors": 0,
+    "outputDiffersWhenBarriersDeleted": false
+   }
+  ],
+  "result": {
+   "khanKernelsWithHazards": 0,
+   "mutantsWithHazards": 10,
+   "mutants": 10,
+   "mutantsWithDifferentOutput": 6
+  }
+ }
+}

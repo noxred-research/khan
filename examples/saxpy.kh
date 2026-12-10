@@ -1,0 +1,10 @@
+# Experimental WGSL build input; this is not a reference fn main program.
+# Generated elementwise-wgsl-0 artifacts require a future typed browser consumer.
+# Offline shader validation does not qualify GPU execution.
+
+kernel saxpy(in x Buffer<f32>, inout y Buffer<f32>, a f32) {
+    y gpu.index
+    a x gpu.index gpu.load *
+    y gpu.index gpu.load +
+    gpu.store
+}

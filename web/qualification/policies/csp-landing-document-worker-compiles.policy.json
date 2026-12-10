@@ -1,0 +1,44 @@
+{
+ "description": "Compute-in-Worker-only: the document CSP omits wasm-unsafe-eval (landing-like) while the Worker script response carries it. The document realm refuses to compile; the Worker realm compiles and runs.",
+ "expect": {
+  "doc.load": "refused:CompileError",
+  "doc.loader_import": "ok",
+  "doc.manifest_fetch": "ok",
+  "doc.raw_compile": "refused:CompileError",
+  "worker.add": "42",
+  "worker.load": "ok",
+  "worker.route": "direct-scheduler"
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+   "x-content-type-options": "nosniff"
+  },
+  "worker": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "csp-landing-document-worker-compiles",
+ "lint": {
+  "document": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "landing"
+  },
+  "worker": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-worker"
+  }
+ },
+ "role": "compute-worker",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {}
+ }
+}

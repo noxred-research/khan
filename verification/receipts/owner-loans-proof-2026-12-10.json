@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "kind": "khan-scoped-owner-loans-proof",
+  "claim_class": "proved",
+  "qualification": "not-qualified",
+  "publication_authorized": false,
+  "macro_trust_level": 0,
+  "scope": "Heap owner and flat-loan calculus, handle tokens, returned-loan views and diamond/loop control-flow rules as mathematical models only; compiler refinement is not proved",
+  "inputs": {
+    "proofs/toolchain.json": "948572f16d898c45dc7a9527ad99c3fc1fa2daf9d8bb5e519307c4467155a0f5",
+    "proofs/OwnerLoans.lean": "981315e9a3081b298c470edeacf45fc5d5fec8e750157af338d2c526e5c8fe32",
+    "proofs/OwnerLoansConflictMutant.lean": "a6129e596c0a872b9cbaa593d04223a9c5f4672885b818d78ff53ccefb1e6d71",
+    "proofs/OwnerLoansTyped.lean": "9c206abbaf851939117baf5590db7ee982c242893daa8fe6ff9de5df9605e082",
+    "proofs/OwnerLoansTokenMutant.lean": "3ec9794c09c2857380b0a65e9b749a5e65c9c382d4e623c0f328c78d34e03bec",
+    "proofs/OwnerLoansViewMutant.lean": "ea3de6a513bb122a28b05fd8576a653e3528f040908190deedfff22140362d8f",
+    "proofs/OwnerLoansControl.lean": "63a804f608d6d94e02ffcee180daa8adf71d8ec372b4e0b5fe3879f02e937c31",
+    "proofs/OwnerLoansJoinMutant.lean": "48a5a50531e3f65384a0effb25363f6bfc95538cf7274d452f96c5990d9b10f5",
+    "proofs/OwnerLoansLoopMutant.lean": "c1cc1cadc718b62d7bd8d809a30b546b9b9f02966336ab968e1013e2ce14c9b9"
+  },
+  "checker": {
+    "path": "/data/data/buildspace/workspace/khan-offline-toolchains-2026-12-10/lean436/lean-4.36.0-linux/bin/lean",
+    "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "executable_sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+    "sdk_manifest_sha256": "d2773cd19a4baf6333fa53e989fb1960003aec4ccff46780668248e3f4194e32",
+    "verified_sdk_files": 18261,
+    "publisher_archive_sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+    "independent_signature_verified": false
+  },
+  "positive": {
+    "exit_code": 0,
+    "command": [
+      "/data/data/buildspace/workspace/khan-offline-toolchains-2026-12-10/lean436/lean-4.36.0-linux/bin/lean",
+      "--trust=0",
+      "--json",
+      "--memory=1024",
+      "-DwarningAsError=true",
+      "-o",
+      "/tmp/rf4/proof2/OwnerLoans.olean",
+      "/data/buildspace/workspace/khan-language/khan/proofs/OwnerLoans.lean"
+    ],
+    "theorems": {
+      "empty_invariant": [
+        "Quot.sound",
+        "propext"
+      ],
+      "clear_owner_preserves": [
+        "propext"
+      ],
+      "insert_owner_preserves": [
+        "propext"
+      ],
+      "insert_loan_preserves": [
+        "propext"
+      ],
+      "clear_loan_preserves": [
+        "propext"
+      ],
+      "preservation": [
+        "propext"
+      ],
+      "empty_finite": [
+        "Quot.sound",
+        "propext"
+      ],
+      "set_owner_finite": [
+        "propext"
+      ],
+      "set_loan_finite": [
+        "propext"
+      ],
+      "finite_preservation": [
+        "propext"
+      ],
+      "reach_trans": [],
+      "reachable_invariant": [
+        "Quot.sound",
+        "propext"
+      ],
+      "reachable_finite": [
+        "Quot.sound",
+        "propext"
+      ],
+      "clear_loan_reachable": [
+        "Quot.sound",
+        "propext"
+      ],
+      "loans_cleanup": [
+        "Quot.sound",
+        "propext"
+      ],
+      "owners_cleanup": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cleanup_reaches_empty": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cleanup_progress": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reachable_cleanup": [
+        "Quot.sound",
+        "propext"
+      ],
+      "unique_live_owners": [],
+      "live_owner_for_every_loan": [],
+      "exclusive_shared_separation": []
+    },
+    "olean_sha256": "694897c84f2ed19cb6cb3c089ccbe38ec42859dece4d5a0daa8c92d271739276"
+  },
+  "mutant": {
+    "exit_code": 1,
+    "command": [
+      "/data/data/buildspace/workspace/khan-offline-toolchains-2026-12-10/lean436/lean-4.36.0-linux/bin/lean",
+      "--trust=0",
+      "--json",
+      "--memory=1024",
+      "-DwarningAsError=true",
+      "/data/buildspace/workspace/khan-language/khan/proofs/OwnerLoansConflictMutant.lean"
+    ],
+    "witnesses": {
+      "before_invariant": [
+        "propext"
+      ],
+      "mutant_admits_conflict": [
+        "propext"
+      ],
+      "after_not_invariant": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "diagnostic": {
+      "caption": "",
+      "data": "unsolved goals\n\u22a2 False",
+      "endPos": {
+        "column": 27,
+        "line": 63
+      },
+      "fileName": "/data/buildspace/workspace/khan-language/khan/proofs/OwnerLoansConflictMutant.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 64,
+        "line": 60
+      },
+      "severity": "error"
+    }
+  },
+  "extensions": [
+    {
+      "name": "typed",
+      "file": "proofs/OwnerLoansTyped.lean",
+      "command": [
+        "/data/data/buildspace/workspace/khan-offline-toolchains-2026-12-10/lean436/lean-4.36.0-linux/bin/lean",
+        "--trust=0",
+        "--json",
+        "--memory=1024",
+        "-DwarningAsError=true",
+        "-o",
+        "/tmp/rf4/proof2/OwnerLoansTyped.olean",
+        "/data/buildspace/workspace/khan-language/khan/proofs/OwnerLoansTyped.lean"
+      ],
+      "theorems": {
+        "empty_invariant": [
+          "Quot.sound",
+          "propext"
+        ],
+        "clear_owner_preserves": [
+          "propext"
+        ],
+        "insert_owner_preserves": [
+          "propext"
+        ],
+        "insert_plain_loan_preserves": [
+          "propext"
+        ],
+        "clear_plain_loan_preserves": [
+          "propext"
+        ],
+        "insert_view_preserves": [
+          "propext"
+        ],
+        "end_view_preserves": [
+          "propext"
+        ],
+        "move_view_preserves": [
+          "propext"
+        ],
+        "preservation": [
+          "propext"
+        ],
+        "empty_finite": [
+          "Quot.sound",
+          "propext"
+        ],
+        "set_owner_finite": [
+          "propext"
+        ],
+        "set_view_finite": [
+          "propext"
+        ],
+        "set_loan_finite": [
+          "propext"
+        ],
+        "finite_preservation": [
+          "propext"
+        ],
+        "reach_trans": [],
+        "reachable_invariant": [
+          "Quot.sound",
+          "propext"
+        ],
+        "reachable_finite": [
+          "Quot.sound",
+          "propext"
+        ],
+        "end_view_reachable": [],
+        "views_cleanup": [
+          "propext"
+        ],
+        "plain_loans_cleanup": [
+          "propext"
+        ],
+        "owners_cleanup": [
+          "Quot.sound",
+          "propext"
+        ],
+        "cleanup_reaches_empty": [
+          "Quot.sound",
+          "propext"
+        ],
+        "cleanup_progress": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reachable_cleanup": [
+          "Quot.sound",
+          "propext"
+        ],
+        "unique_live_owners": [],
+        "live_owner_for_every_loan": [],
+        "exclusive_shared_separation": [],
+        "view_loan_agreement": [],
+        "one_occupant_per_place": []
+      },
+      "olean_sha256": "89fe9c3062f37f0294c08a930894cda51c22e438b68aac4cc2735dad1f01a571",
+      "mutants": [
+        {
+          "file": "proofs/OwnerLoansTokenMutant.lean",
+          "exit_code": 1,
+          "command": [
+            "/data/data/buildspace/workspace/khan-offline-toolchains-2026-12-10/lean436/lean-4.36.0-linux/bin/lean",
+            "--trust=0",
+            "--json",
+            "--memory=1024",
+            "-DwarningAsError=true",
+            "/data/buildspace/workspace/khan-language/khan/proofs/OwnerLoansTokenMutant.lean"
+          ],
+          "witnesses": {
+            "before_invariant": [
+              "propext"
+            ],
+            "mutant_admits_token_drop": [
+              "propext"
+            ],
+            "after_not_invariant": [
+              "propext"
+            ]
+          },
+          "diagnostic": {
+            "caption": "",
+            "data": "unsolved goals\n\u22a2 False",
+            "endPos": {
+              "column": 23,
+              "line": 75
+            },
+            "fileName": "/data/buildspace/workspace/khan-language/khan/proofs/OwnerLoansTokenMutant.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "Tactic.unsolvedGoals",
+            "pos": {
+              "column": 67,
+              "line": 73
+            },
+            "severity": "error"
+          }
+        },
+        {
+          "file": "proofs/OwnerLoansViewMutant.lean",
+          "exit_code": 1,
+          "command": [
+            "/data/data/buildspace/workspace/khan-offline-toolchains-2026-12-10/lean436/lean-4.36.0-linux/bin/lean",
+            "--trust=0",
+            "--json",
+            "--memory=1024",
+            "-DwarningAsError=true",
+            "/data/buildspace/workspace/khan-language/khan/proofs/OwnerLoansViewMutant.lean"
+          ],
+          "witnesses": {
+            "before_invariant": [
+              "propext"
+            ],
+            "mutant_admits_conflicting_view": [
+              "propext"
+            ],
+            "after_not_invariant": [
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "diagnostic": {
+            "caption": "",
+            "data": "unsolved goals\n\u22a2 False",
+            "endPos": {
+              "column": 27,
+              "line": 77
+            },
+            "fileName": "/data/buildspace/workspace/khan-language/khan/proofs/OwnerLoansViewMutant.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "Tactic.unsolvedGoals",
+            "pos": {
+              "column": 63,
+              "line": 74
+            },
+            "severity": "error"
+          }
+        }
+      ]
+    },
+    {
+      "name": "control",
+      "file": "proofs/OwnerLoansControl.lean",
+      "command": [
+        "/data/data/buildspace/workspace/khan-offline-toolchains-2026-12-10/lean436/lean-4.36.0-linux/bin/lean",
+        "--trust=0",
+        "--json",
+        "--memory=1024",
+        "-DwarningAsError=true",
+        "-o",
+        "/tmp/rf4/proof2/OwnerLoansControl.olean",
+        "/data/buildspace/workspace/khan-language/khan/proofs/OwnerLoansControl.lean"
+      ],
+      "theorems": {
+        "toBase_loans_equal": [
+          "Quot.sound",
+          "propext"
+        ],
+        "join_invariant": [
+          "Quot.sound",
+          "propext"
+        ],
+        "join_shape": [
+          "propext"
+        ],
+        "join_loans": [],
+        "join_plan_applies": [
+          "propext"
+        ],
+        "join_finite": [
+          "propext"
+        ],
+        "join_refl": [],
+        "backedge_covers": [],
+        "covers_backedge": [
+          "Quot.sound"
+        ],
+        "loop_header_fixed": [],
+        "loop_invariant_iterated": [],
+        "loop_exit_cleanup": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "olean_sha256": "f4e2c3551ebe617fbb7d1f6c38b981c0a4deb8556670627a78a740ef462def56",
+      "mutants": [
+        {
+          "file": "proofs/OwnerLoansJoinMutant.lean",
+          "exit_code": 1,
+          "command": [
+            "/data/data/buildspace/workspace/khan-offline-toolchains-2026-12-10/lean436/lean-4.36.0-linux/bin/lean",
+            "--trust=0",
+            "--json",
+            "--memory=1024",
+            "-DwarningAsError=true",
+            "/data/buildspace/workspace/khan-language/khan/proofs/OwnerLoansJoinMutant.lean"
+          ],
+          "witnesses": {
+            "a_invariant": [
+              "Quot.sound",
+              "propext"
+            ],
+            "b_invariant": [
+              "Quot.sound",
+              "propext"
+            ],
+            "mutant_admits_join": [
+              "Quot.sound",
+              "propext"
+            ],
+            "merged_not_invariant": [
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "diagnostic": {
+            "caption": "",
+            "data": "unsolved goals\ncase named0a\np : Nat\n\u22a2 False\n\ncase named1b\np : Nat\n\u22a2 False",
+            "endPos": {
+              "column": 37,
+              "line": 134
+            },
+            "fileName": "/data/buildspace/workspace/khan-language/khan/proofs/OwnerLoansJoinMutant.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "Tactic.unsolvedGoals",
+            "pos": {
+              "column": 71,
+              "line": 125
+            },
+            "severity": "error"
+          }
+        },
+        {
+          "file": "proofs/OwnerLoansLoopMutant.lean",
+          "exit_code": 1,
+          "command": [
+            "/data/data/buildspace/workspace/khan-offline-toolchains-2026-12-10/lean436/lean-4.36.0-linux/bin/lean",
+            "--trust=0",
+            "--json",
+            "--memory=1024",
+            "-DwarningAsError=true",
+            "/data/buildspace/workspace/khan-language/khan/proofs/OwnerLoansLoopMutant.lean"
+          ],
+          "witnesses": {
+            "header_invariant": [
+              "Quot.sound",
+              "propext"
+            ],
+            "replaced_invariant": [
+              "Quot.sound",
+              "propext"
+            ],
+            "mutant_accepts_replacement": [
+              "Quot.sound",
+              "propext"
+            ],
+            "replacement_differs_everywhere": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "diagnostic": {
+            "caption": "",
+            "data": "unsolved goals\np : Nat\n\u22a2 False",
+            "endPos": {
+              "column": 25,
+              "line": 59
+            },
+            "fileName": "/data/buildspace/workspace/khan-language/khan/proofs/OwnerLoansLoopMutant.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "Tactic.unsolvedGoals",
+            "pos": {
+              "column": 59,
+              "line": 57
+            },
+            "severity": "error"
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Compiler/source/runtime refinement is not proved.",
+    "Host dynamic libraries and kernel implementation remain trusted components.",
+    "Not a sandbox for arbitrary Lean code; no global toolchain changes."
+  ]
+}

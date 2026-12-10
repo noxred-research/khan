@@ -1,0 +1,1133 @@
+{
+  "schema_version": 1,
+  "kind": "khan-scalar-process-benchmark",
+  "created_at_utc": "2026-10-10T00:54:16.586446+00:00",
+  "measurement_scope": "real CLI compilation and whole-process startup+CPU-runtime+stdout capture; not device/GPU time",
+  "qualification": false,
+  "publication_authorized": false,
+  "environment": {
+    "platform": "Linux-7.2.8-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "python": "3.14.8",
+    "logical_cpu_count": 32,
+    "clock": {
+      "implementation": "clock_gettime(CLOCK_MONOTONIC)",
+      "monotonic": true,
+      "adjustable": false,
+      "resolution": 1e-09
+    }
+  },
+  "protocol": {
+    "samples": 3,
+    "warmups": 1,
+    "timeout_seconds": 5,
+    "cold_definition": "first process invocation per stage; filesystem/CPU caches not flushed",
+    "warm_definition": "new processes after warmups; OS caches may be warm, process state is not reused",
+    "case_order": [
+      "sum-squares-30000",
+      "gcd-sum-1000"
+    ],
+    "stage_order": [
+      "khan_check",
+      "khan_reference",
+      "khan_native_build",
+      "clang_c_build",
+      "khan_native_run",
+      "clang_c_run"
+    ],
+    "native_flags": [
+      "--experimental-llvm"
+    ],
+    "c_flags": [
+      "-O2",
+      "-std=c11"
+    ],
+    "denominator_policy": "all frozen cases times all six stages; failures never disappear",
+    "comparison_policy": "raw descriptive baselines only; no speedup or outperformance claim"
+  },
+  "tools": {
+    "khan": {
+      "invoked_path": "/buildspace/workspace/khan-language/khan/target/debug/khan",
+      "resolved_path": "/buildspace/workspace/khan-language/khan/target/debug/khan",
+      "sha256": "b5d07028691cb60185e211d4761cecb7d629b09991b7132a915609abe2a847e8",
+      "version_stdout": "khan 0.1.0 (local experimental)\n",
+      "version_stderr": ""
+    },
+    "clang": {
+      "invoked_path": "/usr/bin/clang",
+      "resolved_path": "/usr/bin/clang-22",
+      "sha256": "4ea85504401d9f5c05109d6cb05778b241aa8d56fde1da2e5bc7ba46cffd44f5",
+      "version_stdout": "clang version 22.1.8 (Fedora 22.1.8-4.fc44)\nTarget: x86_64-redhat-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin\nConfiguration file: /etc/clang/x86_64-redhat-linux-gnu-clang.cfg\n",
+      "version_stderr": ""
+    },
+    "rustc": {
+      "invoked_path": "/home/me/.cargo/bin/rustc",
+      "resolved_path": "/home/me/.cargo/bin/rustup",
+      "sha256": "20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c",
+      "version_stdout": "rustc 1.97.1 (8bab26f4f 2026-07-14)\n",
+      "version_stderr": "",
+      "compiler_component": {
+        "resolved_path": "/home/me/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu/bin/rustc",
+        "sha256": "d3a664c970a9fd8361b64194861bebc1ae37b9054e5ee3400dc1c9e691797eea",
+        "sysroot": "/home/me/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu"
+      }
+    },
+    "python": {
+      "invoked_path": "/usr/bin/python3.14",
+      "resolved_path": "/usr/bin/python3.14",
+      "sha256": "df5a95e6119c051c43ab78993af48f8a53c54a25a475dacd1428c322251eb8b0",
+      "version_stdout": "Python 3.14.8\n",
+      "version_stderr": ""
+    }
+  },
+  "harness": {
+    "path": "/buildspace/workspace/khan-language/khan/tools/benchmark.py",
+    "sha256": "3fe3f26ed1411869302cf325dea1556fff976b55b7d95c8642efece55e815f1d"
+  },
+  "corpus": {
+    "schema_version": 1,
+    "path": "/buildspace/workspace/khan-language/khan/benchmarks/corpus.json",
+    "sha256": "73ab92fa012a4ad2d1df7c66651caa34faad36fda82d2f1e59da7ce5c697ba6e",
+    "case_ids": [
+      "sum-squares-30000",
+      "gcd-sum-1000"
+    ],
+    "numeric_contract": "signed i64; every chosen intermediate fits, so C has no signed-overflow UB",
+    "cases": [
+      {
+        "id": "sum-squares-30000",
+        "khan_source": "cases/sum-squares.kh",
+        "baseline_source": "cases/sum-squares.c",
+        "expected_stdout": "9000450005000\n",
+        "expected_check_stdout": "checked 1 functions\n",
+        "oracle": {
+          "kind": "sum_squares",
+          "n": 30000
+        },
+        "description": "Sum i*i for inclusive integers 1..30000; results fit signed i64.",
+        "independent_oracle_verified": true,
+        "inputs": {
+          "khan_source": {
+            "path": "/buildspace/workspace/khan-language/khan/benchmarks/cases/sum-squares.kh",
+            "sha256": "3b82b09e0552dc4a424dfcc87a927c43927ef13df5b6047ec3acf26999a5347e",
+            "source_utf8": "# Fixed scalar integer workload; no GPU or language-qualification claim.\nfn main() {\n    0 1\n    while { dup 30000 <= } {\n        dup dup * rot + swap 1 +\n    }\n    drop println\n}\n"
+          },
+          "baseline_source": {
+            "path": "/buildspace/workspace/khan-language/khan/benchmarks/cases/sum-squares.c",
+            "sha256": "dcb5bbc7b63d6578cb0501a456397a09e5497fcd915b2cdd581eb831fc89a4fc",
+            "source_utf8": "/* Independently written equivalent loop; all values fit in int64_t. */\n#include <inttypes.h>\n#include <stdint.h>\n#include <stdio.h>\nint main(void) {\n    int64_t sum = 0;\n    for (int64_t i = 1; i <= 30000; ++i) sum += i * i;\n    return printf(\"%\" PRId64 \"\\n\", sum) < 0 ? 1 : 0;\n}\n"
+          }
+        }
+      },
+      {
+        "id": "gcd-sum-1000",
+        "khan_source": "cases/gcd-sum.kh",
+        "baseline_source": "cases/gcd-sum.c",
+        "expected_stdout": "3816\n",
+        "expected_check_stdout": "checked 2 functions\n",
+        "oracle": {
+          "kind": "gcd_sum",
+          "n": 1000,
+          "modulus": 12345
+        },
+        "description": "Sum Euclidean gcd(i,12345) for inclusive integers 1..1000.",
+        "independent_oracle_verified": true,
+        "inputs": {
+          "khan_source": {
+            "path": "/buildspace/workspace/khan-language/khan/benchmarks/cases/gcd-sum.kh",
+            "sha256": "97563f616d9797bae0ef85a2d6333f8f41924927e2784642375fbaeae3e33d0c",
+            "source_utf8": "# Euclidean algorithm with data-dependent inner iteration.\nfn gcd(a i64, b i64) -> i64 {\n    a b\n    while { dup 0 != } { swap over % }\n    drop\n}\nfn main() {\n    0 1\n    while { dup 1000 <= } {\n        dup 12345 gcd rot + swap 1 +\n    }\n    drop println\n}\n"
+          },
+          "baseline_source": {
+            "path": "/buildspace/workspace/khan-language/khan/benchmarks/cases/gcd-sum.c",
+            "sha256": "7bda48217aaad3497d3e6d6478ea7ac013f9fadcce51850796a7220a6eecdd9c",
+            "source_utf8": "/* Independently written Euclidean algorithm and the same fixed input set. */\n#include <inttypes.h>\n#include <stdint.h>\n#include <stdio.h>\nstatic int64_t gcd(int64_t a, int64_t b) {\n    while (b != 0) { int64_t remainder = a % b; a = b; b = remainder; }\n    return a;\n}\nint main(void) {\n    int64_t sum = 0;\n    for (int64_t i = 1; i <= 1000; ++i) sum += gcd(i, 12345);\n    return printf(\"%\" PRId64 \"\\n\", sum) < 0 ? 1 : 0;\n}\n"
+          }
+        }
+      }
+    ]
+  },
+  "results": [
+    {
+      "status": "measured",
+      "command": [
+        "/buildspace/workspace/khan-language/khan/target/debug/khan",
+        "check",
+        "/buildspace/workspace/khan-language/khan/benchmarks/cases/sum-squares.kh"
+      ],
+      "observations": [
+        {
+          "phase": "cold_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 736092,
+          "returncode": 0,
+          "stdout_sha256": "1d71c69dfa75cecf0772ad9b6b848eb848e3613b6cf742dd307d13d15c86be36",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warmup",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 627198,
+          "returncode": 0,
+          "stdout_sha256": "1d71c69dfa75cecf0772ad9b6b848eb848e3613b6cf742dd307d13d15c86be36",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 587242,
+          "returncode": 0,
+          "stdout_sha256": "1d71c69dfa75cecf0772ad9b6b848eb848e3613b6cf742dd307d13d15c86be36",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 1,
+          "accepted": true,
+          "elapsed_ns": 543832,
+          "returncode": 0,
+          "stdout_sha256": "1d71c69dfa75cecf0772ad9b6b848eb848e3613b6cf742dd307d13d15c86be36",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 2,
+          "accepted": true,
+          "elapsed_ns": 487877,
+          "returncode": 0,
+          "stdout_sha256": "1d71c69dfa75cecf0772ad9b6b848eb848e3613b6cf742dd307d13d15c86be36",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "cold_process_ns": 736092,
+      "warm_process": {
+        "raw_ns": [
+          587242,
+          543832,
+          487877
+        ],
+        "count": 3,
+        "median_ns": 543832,
+        "p95_ns": 587242,
+        "minimum_ns": 487877,
+        "maximum_ns": 587242,
+        "percentile_method": "nearest rank; descriptive only at this sample size"
+      },
+      "excluded_from_statistics": false,
+      "case_id": "sum-squares-30000",
+      "stage": "khan_check",
+      "command_template": [
+        "/buildspace/workspace/khan-language/khan/target/debug/khan",
+        "check",
+        "/buildspace/workspace/khan-language/khan/benchmarks/cases/sum-squares.kh"
+      ]
+    },
+    {
+      "status": "measured",
+      "command": [
+        "/buildspace/workspace/khan-language/khan/target/debug/khan",
+        "run",
+        "/buildspace/workspace/khan-language/khan/benchmarks/cases/sum-squares.kh",
+        "--steps",
+        "2000000"
+      ],
+      "observations": [
+        {
+          "phase": "cold_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 32941261,
+          "returncode": 0,
+          "stdout_sha256": "a2f8b4c637f0a47474d9b272326732b9c956d8ce85dacc128028309181d93283",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warmup",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 33644622,
+          "returncode": 0,
+          "stdout_sha256": "a2f8b4c637f0a47474d9b272326732b9c956d8ce85dacc128028309181d93283",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 33545787,
+          "returncode": 0,
+          "stdout_sha256": "a2f8b4c637f0a47474d9b272326732b9c956d8ce85dacc128028309181d93283",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 1,
+          "accepted": true,
+          "elapsed_ns": 34436950,
+          "returncode": 0,
+          "stdout_sha256": "a2f8b4c637f0a47474d9b272326732b9c956d8ce85dacc128028309181d93283",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 2,
+          "accepted": true,
+          "elapsed_ns": 34355657,
+          "returncode": 0,
+          "stdout_sha256": "a2f8b4c637f0a47474d9b272326732b9c956d8ce85dacc128028309181d93283",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "cold_process_ns": 32941261,
+      "warm_process": {
+        "raw_ns": [
+          33545787,
+          34436950,
+          34355657
+        ],
+        "count": 3,
+        "median_ns": 34355657,
+        "p95_ns": 34436950,
+        "minimum_ns": 33545787,
+        "maximum_ns": 34436950,
+        "percentile_method": "nearest rank; descriptive only at this sample size"
+      },
+      "excluded_from_statistics": false,
+      "case_id": "sum-squares-30000",
+      "stage": "khan_reference",
+      "command_template": [
+        "/buildspace/workspace/khan-language/khan/target/debug/khan",
+        "run",
+        "/buildspace/workspace/khan-language/khan/benchmarks/cases/sum-squares.kh",
+        "--steps",
+        "2000000"
+      ]
+    },
+    {
+      "status": "measured",
+      "command": [
+        "/buildspace/workspace/khan-language/khan/target/debug/khan",
+        "build",
+        "/buildspace/workspace/khan-language/khan/benchmarks/cases/sum-squares.kh",
+        "--experimental-llvm",
+        "-o",
+        "/tmp/khan-bench-_qklt2wi/sum-squares-30000.khan"
+      ],
+      "observations": [
+        {
+          "phase": "cold_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 218981040,
+          "returncode": 0,
+          "stdout_sha256": "b88376b156bf69f41544e1a5a5da31945ef7318d2d5535dcd76eafffa3082a18",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "4d325766762b38eac97f243b5d4d159c28b700c9882ff2a47fb665ae82a1fde7"
+        },
+        {
+          "phase": "warmup",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 221784584,
+          "returncode": 0,
+          "stdout_sha256": "b88376b156bf69f41544e1a5a5da31945ef7318d2d5535dcd76eafffa3082a18",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "62ef26669a55d792f41fc8c12da41258c2d9660094cd3cc887265d468e7c89fe"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 232228227,
+          "returncode": 0,
+          "stdout_sha256": "b88376b156bf69f41544e1a5a5da31945ef7318d2d5535dcd76eafffa3082a18",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "323c8068561387b0ad61d9e60bcd6039baf72653838beee9c20c63964c53cef3"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 1,
+          "accepted": true,
+          "elapsed_ns": 237354654,
+          "returncode": 0,
+          "stdout_sha256": "b88376b156bf69f41544e1a5a5da31945ef7318d2d5535dcd76eafffa3082a18",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "49635e960655871acbb7006655b8e3d40888853d962c1409486e7f259ade182e"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 2,
+          "accepted": true,
+          "elapsed_ns": 225245033,
+          "returncode": 0,
+          "stdout_sha256": "b88376b156bf69f41544e1a5a5da31945ef7318d2d5535dcd76eafffa3082a18",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "0cb96f4b0bc426ef5778e7eb8b8ae72ba2b70e0529fd31a6f6789d0fc9763f7e"
+        }
+      ],
+      "cold_process_ns": 218981040,
+      "warm_process": {
+        "raw_ns": [
+          232228227,
+          237354654,
+          225245033
+        ],
+        "count": 3,
+        "median_ns": 232228227,
+        "p95_ns": 237354654,
+        "minimum_ns": 225245033,
+        "maximum_ns": 237354654,
+        "percentile_method": "nearest rank; descriptive only at this sample size"
+      },
+      "excluded_from_statistics": false,
+      "case_id": "sum-squares-30000",
+      "stage": "khan_native_build",
+      "command_template": [
+        "/buildspace/workspace/khan-language/khan/target/debug/khan",
+        "build",
+        "/buildspace/workspace/khan-language/khan/benchmarks/cases/sum-squares.kh",
+        "--experimental-llvm",
+        "-o",
+        "${WORK_DIR}/sum-squares-30000.khan"
+      ]
+    },
+    {
+      "status": "measured",
+      "command": [
+        "/usr/bin/clang",
+        "-O2",
+        "-std=c11",
+        "/buildspace/workspace/khan-language/khan/benchmarks/cases/sum-squares.c",
+        "-o",
+        "/tmp/khan-bench-_qklt2wi/sum-squares-30000.c"
+      ],
+      "observations": [
+        {
+          "phase": "cold_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 32471669,
+          "returncode": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "4923b8273fa39b34e8e0559f3fd6caecb637e8b3de8f0dcfe1aeb8aacbacbeaa"
+        },
+        {
+          "phase": "warmup",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 30370654,
+          "returncode": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "4923b8273fa39b34e8e0559f3fd6caecb637e8b3de8f0dcfe1aeb8aacbacbeaa"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 31265013,
+          "returncode": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "4923b8273fa39b34e8e0559f3fd6caecb637e8b3de8f0dcfe1aeb8aacbacbeaa"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 1,
+          "accepted": true,
+          "elapsed_ns": 32161447,
+          "returncode": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "4923b8273fa39b34e8e0559f3fd6caecb637e8b3de8f0dcfe1aeb8aacbacbeaa"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 2,
+          "accepted": true,
+          "elapsed_ns": 33473080,
+          "returncode": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "4923b8273fa39b34e8e0559f3fd6caecb637e8b3de8f0dcfe1aeb8aacbacbeaa"
+        }
+      ],
+      "cold_process_ns": 32471669,
+      "warm_process": {
+        "raw_ns": [
+          31265013,
+          32161447,
+          33473080
+        ],
+        "count": 3,
+        "median_ns": 32161447,
+        "p95_ns": 33473080,
+        "minimum_ns": 31265013,
+        "maximum_ns": 33473080,
+        "percentile_method": "nearest rank; descriptive only at this sample size"
+      },
+      "excluded_from_statistics": false,
+      "case_id": "sum-squares-30000",
+      "stage": "clang_c_build",
+      "command_template": [
+        "/usr/bin/clang",
+        "-O2",
+        "-std=c11",
+        "/buildspace/workspace/khan-language/khan/benchmarks/cases/sum-squares.c",
+        "-o",
+        "${WORK_DIR}/sum-squares-30000.c"
+      ]
+    },
+    {
+      "status": "measured",
+      "command": [
+        "/tmp/khan-bench-_qklt2wi/sum-squares-30000.khan"
+      ],
+      "observations": [
+        {
+          "phase": "cold_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 468580,
+          "returncode": 0,
+          "stdout_sha256": "a2f8b4c637f0a47474d9b272326732b9c956d8ce85dacc128028309181d93283",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warmup",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 575280,
+          "returncode": 0,
+          "stdout_sha256": "a2f8b4c637f0a47474d9b272326732b9c956d8ce85dacc128028309181d93283",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 545134,
+          "returncode": 0,
+          "stdout_sha256": "a2f8b4c637f0a47474d9b272326732b9c956d8ce85dacc128028309181d93283",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 1,
+          "accepted": true,
+          "elapsed_ns": 1594194,
+          "returncode": 0,
+          "stdout_sha256": "a2f8b4c637f0a47474d9b272326732b9c956d8ce85dacc128028309181d93283",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 2,
+          "accepted": true,
+          "elapsed_ns": 490922,
+          "returncode": 0,
+          "stdout_sha256": "a2f8b4c637f0a47474d9b272326732b9c956d8ce85dacc128028309181d93283",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "cold_process_ns": 468580,
+      "warm_process": {
+        "raw_ns": [
+          545134,
+          1594194,
+          490922
+        ],
+        "count": 3,
+        "median_ns": 545134,
+        "p95_ns": 1594194,
+        "minimum_ns": 490922,
+        "maximum_ns": 1594194,
+        "percentile_method": "nearest rank; descriptive only at this sample size"
+      },
+      "excluded_from_statistics": false,
+      "case_id": "sum-squares-30000",
+      "stage": "khan_native_run",
+      "command_template": [
+        "${WORK_DIR}/sum-squares-30000.khan"
+      ]
+    },
+    {
+      "status": "measured",
+      "command": [
+        "/tmp/khan-bench-_qklt2wi/sum-squares-30000.c"
+      ],
+      "observations": [
+        {
+          "phase": "cold_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 416311,
+          "returncode": 0,
+          "stdout_sha256": "a2f8b4c637f0a47474d9b272326732b9c956d8ce85dacc128028309181d93283",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warmup",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 318047,
+          "returncode": 0,
+          "stdout_sha256": "a2f8b4c637f0a47474d9b272326732b9c956d8ce85dacc128028309181d93283",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 277821,
+          "returncode": 0,
+          "stdout_sha256": "a2f8b4c637f0a47474d9b272326732b9c956d8ce85dacc128028309181d93283",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 1,
+          "accepted": true,
+          "elapsed_ns": 252224,
+          "returncode": 0,
+          "stdout_sha256": "a2f8b4c637f0a47474d9b272326732b9c956d8ce85dacc128028309181d93283",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 2,
+          "accepted": true,
+          "elapsed_ns": 204725,
+          "returncode": 0,
+          "stdout_sha256": "a2f8b4c637f0a47474d9b272326732b9c956d8ce85dacc128028309181d93283",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "cold_process_ns": 416311,
+      "warm_process": {
+        "raw_ns": [
+          277821,
+          252224,
+          204725
+        ],
+        "count": 3,
+        "median_ns": 252224,
+        "p95_ns": 277821,
+        "minimum_ns": 204725,
+        "maximum_ns": 277821,
+        "percentile_method": "nearest rank; descriptive only at this sample size"
+      },
+      "excluded_from_statistics": false,
+      "case_id": "sum-squares-30000",
+      "stage": "clang_c_run",
+      "command_template": [
+        "${WORK_DIR}/sum-squares-30000.c"
+      ]
+    },
+    {
+      "status": "measured",
+      "command": [
+        "/buildspace/workspace/khan-language/khan/target/debug/khan",
+        "check",
+        "/buildspace/workspace/khan-language/khan/benchmarks/cases/gcd-sum.kh"
+      ],
+      "observations": [
+        {
+          "phase": "cold_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 1216345,
+          "returncode": 0,
+          "stdout_sha256": "2a1d67281856e409de8d57644d64984bb23edb7223ecb63db87b5e653ff9c8b3",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warmup",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 795765,
+          "returncode": 0,
+          "stdout_sha256": "2a1d67281856e409de8d57644d64984bb23edb7223ecb63db87b5e653ff9c8b3",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 847492,
+          "returncode": 0,
+          "stdout_sha256": "2a1d67281856e409de8d57644d64984bb23edb7223ecb63db87b5e653ff9c8b3",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 1,
+          "accepted": true,
+          "elapsed_ns": 642868,
+          "returncode": 0,
+          "stdout_sha256": "2a1d67281856e409de8d57644d64984bb23edb7223ecb63db87b5e653ff9c8b3",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 2,
+          "accepted": true,
+          "elapsed_ns": 589387,
+          "returncode": 0,
+          "stdout_sha256": "2a1d67281856e409de8d57644d64984bb23edb7223ecb63db87b5e653ff9c8b3",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "cold_process_ns": 1216345,
+      "warm_process": {
+        "raw_ns": [
+          847492,
+          642868,
+          589387
+        ],
+        "count": 3,
+        "median_ns": 642868,
+        "p95_ns": 847492,
+        "minimum_ns": 589387,
+        "maximum_ns": 847492,
+        "percentile_method": "nearest rank; descriptive only at this sample size"
+      },
+      "excluded_from_statistics": false,
+      "case_id": "gcd-sum-1000",
+      "stage": "khan_check",
+      "command_template": [
+        "/buildspace/workspace/khan-language/khan/target/debug/khan",
+        "check",
+        "/buildspace/workspace/khan-language/khan/benchmarks/cases/gcd-sum.kh"
+      ]
+    },
+    {
+      "status": "measured",
+      "command": [
+        "/buildspace/workspace/khan-language/khan/target/debug/khan",
+        "run",
+        "/buildspace/workspace/khan-language/khan/benchmarks/cases/gcd-sum.kh",
+        "--steps",
+        "2000000"
+      ],
+      "observations": [
+        {
+          "phase": "cold_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 12330466,
+          "returncode": 0,
+          "stdout_sha256": "ec2d80c616562e885e5b4176deeb07275574083c3e837a8f0b69ea5606aa8e28",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warmup",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 12176045,
+          "returncode": 0,
+          "stdout_sha256": "ec2d80c616562e885e5b4176deeb07275574083c3e837a8f0b69ea5606aa8e28",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 12151960,
+          "returncode": 0,
+          "stdout_sha256": "ec2d80c616562e885e5b4176deeb07275574083c3e837a8f0b69ea5606aa8e28",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 1,
+          "accepted": true,
+          "elapsed_ns": 12347107,
+          "returncode": 0,
+          "stdout_sha256": "ec2d80c616562e885e5b4176deeb07275574083c3e837a8f0b69ea5606aa8e28",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 2,
+          "accepted": true,
+          "elapsed_ns": 11706674,
+          "returncode": 0,
+          "stdout_sha256": "ec2d80c616562e885e5b4176deeb07275574083c3e837a8f0b69ea5606aa8e28",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "cold_process_ns": 12330466,
+      "warm_process": {
+        "raw_ns": [
+          12151960,
+          12347107,
+          11706674
+        ],
+        "count": 3,
+        "median_ns": 12151960,
+        "p95_ns": 12347107,
+        "minimum_ns": 11706674,
+        "maximum_ns": 12347107,
+        "percentile_method": "nearest rank; descriptive only at this sample size"
+      },
+      "excluded_from_statistics": false,
+      "case_id": "gcd-sum-1000",
+      "stage": "khan_reference",
+      "command_template": [
+        "/buildspace/workspace/khan-language/khan/target/debug/khan",
+        "run",
+        "/buildspace/workspace/khan-language/khan/benchmarks/cases/gcd-sum.kh",
+        "--steps",
+        "2000000"
+      ]
+    },
+    {
+      "status": "measured",
+      "command": [
+        "/buildspace/workspace/khan-language/khan/target/debug/khan",
+        "build",
+        "/buildspace/workspace/khan-language/khan/benchmarks/cases/gcd-sum.kh",
+        "--experimental-llvm",
+        "-o",
+        "/tmp/khan-bench-_qklt2wi/gcd-sum-1000.khan"
+      ],
+      "observations": [
+        {
+          "phase": "cold_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 232347440,
+          "returncode": 0,
+          "stdout_sha256": "03c0d26c3cc7a02f23f6604231648bb1c32b7a94e34e392b57b72767e493a174",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "5d25fa455958b5764d7d1b4bd4b46490931e79f3759080c04b15ef2c9c43a793"
+        },
+        {
+          "phase": "warmup",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 224221140,
+          "returncode": 0,
+          "stdout_sha256": "03c0d26c3cc7a02f23f6604231648bb1c32b7a94e34e392b57b72767e493a174",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "ffcc56c30cb6a12970e7cc57b8939c9379103acfe6ac0ede81cc6468da908a39"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 228711242,
+          "returncode": 0,
+          "stdout_sha256": "03c0d26c3cc7a02f23f6604231648bb1c32b7a94e34e392b57b72767e493a174",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "882bb63215587915e8cbfb637f82412b5ff0839163e3b1156b0430eef7e1b0b4"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 1,
+          "accepted": true,
+          "elapsed_ns": 224095805,
+          "returncode": 0,
+          "stdout_sha256": "03c0d26c3cc7a02f23f6604231648bb1c32b7a94e34e392b57b72767e493a174",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "d7fcd8d414006fd37a39ebb673f557238fb25706d1b956acdeac98a52fb36e53"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 2,
+          "accepted": true,
+          "elapsed_ns": 221234091,
+          "returncode": 0,
+          "stdout_sha256": "03c0d26c3cc7a02f23f6604231648bb1c32b7a94e34e392b57b72767e493a174",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "8ab5dbf8b70b18529f1ef3c9df913eadd4adf5248a0f0e553a96b5b8c4d24879"
+        }
+      ],
+      "cold_process_ns": 232347440,
+      "warm_process": {
+        "raw_ns": [
+          228711242,
+          224095805,
+          221234091
+        ],
+        "count": 3,
+        "median_ns": 224095805,
+        "p95_ns": 228711242,
+        "minimum_ns": 221234091,
+        "maximum_ns": 228711242,
+        "percentile_method": "nearest rank; descriptive only at this sample size"
+      },
+      "excluded_from_statistics": false,
+      "case_id": "gcd-sum-1000",
+      "stage": "khan_native_build",
+      "command_template": [
+        "/buildspace/workspace/khan-language/khan/target/debug/khan",
+        "build",
+        "/buildspace/workspace/khan-language/khan/benchmarks/cases/gcd-sum.kh",
+        "--experimental-llvm",
+        "-o",
+        "${WORK_DIR}/gcd-sum-1000.khan"
+      ]
+    },
+    {
+      "status": "measured",
+      "command": [
+        "/usr/bin/clang",
+        "-O2",
+        "-std=c11",
+        "/buildspace/workspace/khan-language/khan/benchmarks/cases/gcd-sum.c",
+        "-o",
+        "/tmp/khan-bench-_qklt2wi/gcd-sum-1000.c"
+      ],
+      "observations": [
+        {
+          "phase": "cold_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 30721162,
+          "returncode": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "b979077e49ed02765ba44a6593c191e2730afc065962a7eb470f21b83e93667a"
+        },
+        {
+          "phase": "warmup",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 30277709,
+          "returncode": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "b979077e49ed02765ba44a6593c191e2730afc065962a7eb470f21b83e93667a"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 29455956,
+          "returncode": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "b979077e49ed02765ba44a6593c191e2730afc065962a7eb470f21b83e93667a"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 1,
+          "accepted": true,
+          "elapsed_ns": 30872226,
+          "returncode": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "b979077e49ed02765ba44a6593c191e2730afc065962a7eb470f21b83e93667a"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 2,
+          "accepted": true,
+          "elapsed_ns": 25674004,
+          "returncode": 0,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "built_artifact_sha256": "b979077e49ed02765ba44a6593c191e2730afc065962a7eb470f21b83e93667a"
+        }
+      ],
+      "cold_process_ns": 30721162,
+      "warm_process": {
+        "raw_ns": [
+          29455956,
+          30872226,
+          25674004
+        ],
+        "count": 3,
+        "median_ns": 29455956,
+        "p95_ns": 30872226,
+        "minimum_ns": 25674004,
+        "maximum_ns": 30872226,
+        "percentile_method": "nearest rank; descriptive only at this sample size"
+      },
+      "excluded_from_statistics": false,
+      "case_id": "gcd-sum-1000",
+      "stage": "clang_c_build",
+      "command_template": [
+        "/usr/bin/clang",
+        "-O2",
+        "-std=c11",
+        "/buildspace/workspace/khan-language/khan/benchmarks/cases/gcd-sum.c",
+        "-o",
+        "${WORK_DIR}/gcd-sum-1000.c"
+      ]
+    },
+    {
+      "status": "measured",
+      "command": [
+        "/tmp/khan-bench-_qklt2wi/gcd-sum-1000.khan"
+      ],
+      "observations": [
+        {
+          "phase": "cold_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 435558,
+          "returncode": 0,
+          "stdout_sha256": "ec2d80c616562e885e5b4176deeb07275574083c3e837a8f0b69ea5606aa8e28",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warmup",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 462428,
+          "returncode": 0,
+          "stdout_sha256": "ec2d80c616562e885e5b4176deeb07275574083c3e837a8f0b69ea5606aa8e28",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 391284,
+          "returncode": 0,
+          "stdout_sha256": "ec2d80c616562e885e5b4176deeb07275574083c3e837a8f0b69ea5606aa8e28",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 1,
+          "accepted": true,
+          "elapsed_ns": 434916,
+          "returncode": 0,
+          "stdout_sha256": "ec2d80c616562e885e5b4176deeb07275574083c3e837a8f0b69ea5606aa8e28",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 2,
+          "accepted": true,
+          "elapsed_ns": 448622,
+          "returncode": 0,
+          "stdout_sha256": "ec2d80c616562e885e5b4176deeb07275574083c3e837a8f0b69ea5606aa8e28",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "cold_process_ns": 435558,
+      "warm_process": {
+        "raw_ns": [
+          391284,
+          434916,
+          448622
+        ],
+        "count": 3,
+        "median_ns": 434916,
+        "p95_ns": 448622,
+        "minimum_ns": 391284,
+        "maximum_ns": 448622,
+        "percentile_method": "nearest rank; descriptive only at this sample size"
+      },
+      "excluded_from_statistics": false,
+      "case_id": "gcd-sum-1000",
+      "stage": "khan_native_run",
+      "command_template": [
+        "${WORK_DIR}/gcd-sum-1000.khan"
+      ]
+    },
+    {
+      "status": "measured",
+      "command": [
+        "/tmp/khan-bench-_qklt2wi/gcd-sum-1000.c"
+      ],
+      "observations": [
+        {
+          "phase": "cold_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 279715,
+          "returncode": 0,
+          "stdout_sha256": "ec2d80c616562e885e5b4176deeb07275574083c3e837a8f0b69ea5606aa8e28",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warmup",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 277300,
+          "returncode": 0,
+          "stdout_sha256": "ec2d80c616562e885e5b4176deeb07275574083c3e837a8f0b69ea5606aa8e28",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 0,
+          "accepted": true,
+          "elapsed_ns": 220123,
+          "returncode": 0,
+          "stdout_sha256": "ec2d80c616562e885e5b4176deeb07275574083c3e837a8f0b69ea5606aa8e28",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 1,
+          "accepted": true,
+          "elapsed_ns": 212810,
+          "returncode": 0,
+          "stdout_sha256": "ec2d80c616562e885e5b4176deeb07275574083c3e837a8f0b69ea5606aa8e28",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "phase": "warm_process",
+          "ordinal": 2,
+          "accepted": true,
+          "elapsed_ns": 228349,
+          "returncode": 0,
+          "stdout_sha256": "ec2d80c616562e885e5b4176deeb07275574083c3e837a8f0b69ea5606aa8e28",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "cold_process_ns": 279715,
+      "warm_process": {
+        "raw_ns": [
+          220123,
+          212810,
+          228349
+        ],
+        "count": 3,
+        "median_ns": 220123,
+        "p95_ns": 228349,
+        "minimum_ns": 212810,
+        "maximum_ns": 228349,
+        "percentile_method": "nearest rank; descriptive only at this sample size"
+      },
+      "excluded_from_statistics": false,
+      "case_id": "gcd-sum-1000",
+      "stage": "clang_c_run",
+      "command_template": [
+        "${WORK_DIR}/gcd-sum-1000.c"
+      ]
+    }
+  ],
+  "failures": [],
+  "exclusions": [],
+  "identity_changes": [],
+  "denominator": {
+    "cases": 2,
+    "stages_per_case": 6,
+    "total_case_stages": 12,
+    "measured_case_stages": 12,
+    "failed_case_stages": 0
+  },
+  "status": "measured",
+  "limitations": [
+    "No affinity, frequency, governor or OS-cache control; process capture overhead included.",
+    "Small descriptive sample set; p95 is not a stable tail-latency estimate.",
+    "Fixed inputs are visible to optimizers; constant folding is permitted and can remove loops.",
+    "C baseline has the same algorithm/input/output and no overflowing chosen intermediates; it is not the full Khan safety contract.",
+    "Native is the explicit experimental LLVM path, not the planned MLIR or GPU implementation.",
+    "Dynamic libraries, microcode, kernel and transitive toolchain binaries are not fully hashed; no hermetic-build claim.",
+    "Compiler binary build profile is caller-selected and must be held fixed for before/after comparisons.",
+    "Recorded command templates replace temporary build paths; source texts and digests are embedded for reproduction."
+  ]
+}

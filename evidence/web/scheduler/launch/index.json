@@ -1,0 +1,136 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-launch-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "variants": [
+  {
+   "id": "isolated",
+   "description": "COOP same-origin + COEP require-corp; worker-src self: every mode can run"
+  },
+  {
+   "id": "non-isolated",
+   "description": "no COOP/COEP; worker-src self: shared memory is unavailable, message passing runs"
+  },
+  {
+   "id": "isolated-worker-src-none",
+   "description": "isolated, but worker-src 'none': Worker creation is denied by CSP; only single-thread can run"
+  },
+  {
+   "id": "non-isolated-worker-src-none",
+   "description": "not isolated and worker-src 'none': two fallbacks in a row, ending in single-thread"
+  },
+  {
+   "id": "isolated-worker-constructor-fails",
+   "description": "isolated and CSP-clean, but the Worker constructor is made to throw in the page (induced creation failure)"
+  },
+  {
+   "id": "isolated-no-worker-src",
+   "description": "worker-src and child-src absent: script-src 'self' governs Worker scripts, so Workers are allowed"
+  },
+  {
+   "id": "isolated-child-src-none",
+   "description": "worker-src absent, child-src 'none' precedes script-src in the fallback chain: Workers are denied"
+  },
+  {
+   "id": "isolated-worker-src-blob-only",
+   "description": "worker-src blob: only: a same-origin URL Worker script is denied"
+  },
+  {
+   "id": "isolated-worker-src-explicit-origin",
+   "description": "worker-src names the page origin explicitly (no self keyword): allowed"
+  }
+ ],
+ "receipts": [
+  {
+   "file": "system-chrome.json",
+   "profile_id": "system-chrome",
+   "status": "observed-all-passed",
+   "counts": {
+    "variants": 9,
+    "pass": 9,
+    "observed-divergence": 0,
+    "fail": 0,
+    "no-report": 0
+   }
+  },
+  {
+   "file": "system-edge.json",
+   "profile_id": "system-edge",
+   "status": "observed-all-passed",
+   "counts": {
+    "variants": 9,
+    "pass": 9,
+    "observed-divergence": 0,
+    "fail": 0,
+    "no-report": 0
+   }
+  },
+  {
+   "file": "system-epiphany.json",
+   "profile_id": "system-epiphany",
+   "status": "unmeasured",
+   "reason": "no remote-control protocol is wired for WebKit in this runner"
+  },
+  {
+   "file": "system-firefox.json",
+   "profile_id": "system-firefox",
+   "status": "observed-all-passed",
+   "counts": {
+    "variants": 9,
+    "pass": 9,
+    "observed-divergence": 0,
+    "fail": 0,
+    "no-report": 0
+   }
+  },
+  {
+   "file": "playwright-chromium-1254.json",
+   "profile_id": "playwright-chromium-1254",
+   "status": "observed-all-passed",
+   "counts": {
+    "variants": 9,
+    "pass": 9,
+    "observed-divergence": 0,
+    "fail": 0,
+    "no-report": 0
+   }
+  },
+  {
+   "file": "playwright-firefox-1572.json",
+   "profile_id": "playwright-firefox-1572",
+   "status": "observed-all-passed",
+   "counts": {
+    "variants": 9,
+    "pass": 9,
+    "observed-divergence": 0,
+    "fail": 0,
+    "no-report": 0
+   }
+  },
+  {
+   "file": "playwright-webkit-2370.json",
+   "profile_id": "playwright-webkit-2370",
+   "status": "unmeasured",
+   "reason": "no remote-control protocol is wired for WebKit in this runner"
+  }
+ ],
+ "unmeasured_gates": [
+  {
+   "id": "webkit-engines",
+   "reason": "No remote-control protocol is wired for WebKitGTK/Epiphany in this runner."
+  },
+  {
+   "id": "trusted-types-and-nonce-policies",
+   "reason": "Trusted Types, nonce and report-only CSP variants are exercised by the policy suite, not by this launch record."
+  },
+  {
+   "id": "gpu-backend-in-the-record",
+   "reason": "The tasks package is CPU-only, so the execution plan here is the cpu-only row; GPU rows are covered by test/execution-plan.test.mjs on the fake device and by the WebGPU runtime receipts."
+  },
+  {
+   "id": "production-cdn-headers",
+   "reason": "Headers came from a loopback Node server; no CDN or HTTPS origin was involved."
+  }
+ ]
+}

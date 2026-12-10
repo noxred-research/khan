@@ -1,0 +1,46 @@
+{
+ "description": "worker-src 'none': Worker creation is blocked; the document-realm direct call still works (fallback).",
+ "expect": {
+  "doc.add": "42",
+  "doc.load": "ok",
+  "doc.loader_import": "ok",
+  "doc.manifest_fetch": "ok",
+  "doc.raw_compile": "ok",
+  "doc.streaming_compile": "ok",
+  "violation.refused_has_event": "true",
+  "worker.add": "failed:*",
+  "worker.load": "refused:*"
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+   "x-content-type-options": "nosniff"
+  },
+  "worker": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "csp-worker-src-none",
+ "lint": {
+  "document": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-document"
+  },
+  "worker": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-worker"
+  }
+ },
+ "role": "compute-document",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {}
+ }
+}

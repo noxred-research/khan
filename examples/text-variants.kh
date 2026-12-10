@@ -1,0 +1,20 @@
+record Empty {}
+record Payload {text Text,bytes Bytes,buffer Buffer<i64>,n i64}
+enum Choice {Owned Payload,Number i64,Empty Empty}
+
+fn make() -> Choice effects [allocation trap] {
+    "İ😀" b"\0\xff" 2 buffer.new 42 record.new Payload
+    enum.new Choice Owned
+}
+
+fn consume(take value Choice) -> i64 effects [trap] {
+    value enum.match Choice {
+        Owned {let p p field.with Payload text in {text.len} drop p field.get Payload n p drop}
+        Number {}
+        Empty {drop 0}
+    }
+}
+
+fn main() effects [allocation trap host-io] {
+    make consume println
+}

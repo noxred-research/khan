@@ -1,0 +1,480 @@
+{
+ "schema_version": 1,
+ "kind": "khan-environment-profile-bundle",
+ "profile": {
+  "id": "x86_64-linux-glibc-native-cpu",
+  "class": "native-cpu",
+  "support_state": "experimental",
+  "description": "x86-64 Linux (Fedora 44, glibc) native CPU: source CLI, reference runner and LLVM-native AOT"
+ },
+ "bundle_binary": {
+  "schema_version": 1,
+  "kind": "khan-clean-checkout-binary",
+  "commit": "ad66df1596c544f2b326810cff378d8c627309b2",
+  "source_date_epoch": 1796899624,
+  "source": "git archive <commit>, locked crates vendored offline, cargo build --release --locked --offline --bin khan --bin khan-macro-worker",
+  "khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce",
+  "khan_bytes": 35316968,
+  "khan_macro_worker_sha256": "4eea070cfa3c163fe7b5ea8b561891a03be0d84d2f5684a5bceff7857f69258f",
+  "khan_path": "/var/tmp/khan-pb/a/target/release/khan",
+  "tools": {
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+  },
+  "reproduction": {
+   "second_build_path_length_differs": true,
+   "second_build_differs_in": {
+    "TZ": [
+     "UTC",
+     "Asia/Tokyo"
+    ],
+    "LANG": [
+     "C",
+     "en_US.UTF-8"
+    ],
+    "USER": [
+     "builder-a",
+     "builder-bundle-b"
+    ],
+    "CARGO_BUILD_JOBS": [
+     "8",
+     "3"
+    ]
+   },
+   "second_build_in_user_namespace_as_uid": 0,
+   "identical_bytes": {
+    "khan": true,
+    "khan-macro-worker": true
+   },
+   "second_build_khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce"
+  }
+ },
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "rows": [
+  {
+   "id": "abi.c-abi-and-imports",
+   "dimension": "abi",
+   "title": "C ABI exports, aggregates and imports (clang-compiled C fixtures)",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 31,
+    "passed": 31,
+    "failed": 0,
+    "skipped": 0,
+    "targets": 3
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/cargo-tests.json",
+     "sha256": "f28394d7ab39215126b20252a117db41072f494d6c160aa2facbd9e3169c4c50"
+    },
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/cargo-tests.log.gz",
+     "sha256": "afaa78e5f5df990d2e175d39af467e98558d1409501d31b9bf3f9b6c14d58b43"
+    }
+   ],
+   "identity": {
+    "tool": {
+     "source_commit": "ad66df1596c544f2b326810cff378d8c627309b2",
+     "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+     "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+     "clang": "clang version 23.1.7"
+    },
+    "artifact": {
+     "c_abi": "3c4a7696a0aed903d476eb3b3f0a7f59e189e4731be718f645d379dafaf58be4",
+     "c_abi_aggregates": "cadb735a0f93f3fceadfd3ce193c0ab5e2b13fa3ec5db968a6468175b6fa5e05",
+     "c_imports": "fb5a5b35bcfa873f7d36073d828f02adfad60f1c9f6cc865586c8a3280b5df27"
+    }
+   },
+   "binding": "clean-checkout-source",
+   "binding_note": "test executables built by `cargo test` (debug profile) from the same `git archive` commit; the release binary is not the code under these tests",
+   "environment_class": "host-native",
+   "scope": "Rust integration targets: c_abi, c_abi_aggregates, c_imports"
+  },
+  {
+   "id": "runtime.conformance-production-fixtures",
+   "dimension": "runtime",
+   "title": "Production CLI conformance corpus (fixtures.json)",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 102,
+    "passed": 102,
+    "failed": 0,
+    "skipped": 27,
+    "pending": 0,
+    "not_applicable": 27
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/conformance-fixtures.json.gz",
+     "sha256": "be774ec3998a4cc5f5937ec1b3a378d63ee560468bf51f25bbdbed99f9127931"
+    }
+   ],
+   "identity": {
+    "artifact": {
+     "corpus_sha256": "c49e4ddf4b1d8a7e95c45b167758c0ba4892c6d1c2f833168461842cccc2d89a",
+     "khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce"
+    },
+    "tool": {
+     "harness_sha256": "ad0baf73ed52910d651a1d73f702c8ae0c1d58da75c6afa78267edc60ae5bed7",
+     "clang": "1acc517a15d83ee355866a6e49172d7295f42615d408290cd701a1a489adb684",
+     "rustc": "20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c",
+     "node": "8d6c23efd53826dd23137d83c44b504c0909357067947bfc3245513ad42027c6",
+     "wasm_host_sources": {
+      "/var/tmp/khan-pb/a/src/khan/web/wasm-runtime.mjs": "95e52c4a6a7f0191303bb18d40948fef4d86106df4e4dc0f2482d166b12e7952",
+      "/var/tmp/khan-pb/a/src/khan/web/partial-descriptor.mjs": "4ce3a479c06d97647627bd0d94510726c07b3c7b82c4855e36b8a6bcc8d0d81f",
+      "/var/tmp/khan-pb/a/src/khan/web/partial-buffer-runtime.mjs": "482f8a7dba8979a811e6d986f18e79c0ca1ba42ded46df6af6857ee5b452c49a",
+      "/var/tmp/khan-pb/a/src/khan/web/buffer-runtime.mjs": "c3c0f9ccafd03570f84067804d900b9f20ea737cc06daf6357c7ec285e175d57",
+      "/var/tmp/khan-pb/a/src/khan/web/owner-namespace.mjs": "ef90df67d7003be2665b010842492ae1c2750314a985811a848e59cad265d66d",
+      "/var/tmp/khan-pb/a/src/khan/web/partial-layout-contract.mjs": "4316594b8ac292361a244cce2ae8ece307614a0dad4f411e1826d363c16d5752",
+      "/var/tmp/khan-pb/a/src/khan/web/format-scalars.mjs": "f1d14ce7fae65003715de888502a74b5773f4260ad84d683b1a2038a9730cc85",
+      "/var/tmp/khan-pb/a/src/khan/web/wasm-binary.mjs": "903a1628ffce150c5b11ad18f9d6b9f94474902597413361cc0aa73d04a06c1e",
+      "/var/tmp/khan-pb/a/src/khan/web/octet-json.mjs": "3ecb5788815fb723b7133af4ff8a8da2a3136e3cfb4e441d2133df718e370445",
+      "/var/tmp/khan-pb/a/src/khan/web/octet-buffer-runtime.mjs": "30065db3fcad748983fb9beccf23985ced8b3d50650d94885d6214afb645c51a",
+      "/var/tmp/khan-pb/a/src/khan/web/returned-record-storage.mjs": "3be2450350a82c63366afbf56daa1affd905391050064e9f20449b21e7fef54e",
+      "/var/tmp/khan-pb/a/src/khan/web/lexical-contract.mjs": "23a63520b2c985c3403a419d92289ae0d8da98239381ad14e4e4eb1660070457",
+      "/var/tmp/khan-pb/a/src/khan/web/octet-descriptor.mjs": "5c12a598e36191b66c6bbf74e0ddf350d570aa4e944f6005a25e778f262d9b58",
+      "/var/tmp/khan-pb/a/src/khan/web/octet-layout-contract.mjs": "f463aae0a750f03a07a2798ac16d4c7d21d44a84ed632e96abb9a4e3c886fc64",
+      "/var/tmp/khan-pb/a/src/khan/web/lexical-buffer-runtime.mjs": "7eb22c5f745f871d2c1270ef6992120f0741fd4c733bd77ce14e76400c5ec287",
+      "/var/tmp/khan-pb/a/src/khan/web/returned-contract.mjs": "298419c33883f5484d6c7eba5076e7d955682804aff6ebc2091864027f756326",
+      "/var/tmp/khan-pb/a/src/khan/web/returned-buffer-runtime.mjs": "487bfede39e780b298fd60ca24217aba815d788506ebe37a3717a2c67d569643",
+      "/var/tmp/khan-pb/a/src/khan/web/wasm-shared-contract.mjs": "a8f1b2b5dcecbc411bd791e9a43054b3883ac064a8a6a2bc4daeadfcafce15b5"
+     }
+    }
+   },
+   "binding": "bundle-binary",
+   "binding_note": null,
+   "environment_class": "host-native",
+   "scope": "production CLI cells in environments check, reference, native; pending cells are not passes"
+  },
+  {
+   "id": "runtime.conformance-native-views",
+   "dimension": "runtime",
+   "title": "Native lexical-view conformance corpus",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 75,
+    "passed": 75,
+    "failed": 0,
+    "skipped": 0,
+    "pending": 0,
+    "not_applicable": 0
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/conformance-native-views-v1.json.gz",
+     "sha256": "328c3674d30f6ec8f4e7e641f9ccfd29fcb311cbe89947c890ac444f911a8d9d"
+    }
+   ],
+   "identity": {
+    "artifact": {
+     "corpus_sha256": "54d481d55c1c32031e262323e6c0a43acdf783dd00964b2b1ec330a3e9c03288",
+     "khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce"
+    },
+    "tool": {
+     "harness_sha256": "ad0baf73ed52910d651a1d73f702c8ae0c1d58da75c6afa78267edc60ae5bed7",
+     "clang": "1acc517a15d83ee355866a6e49172d7295f42615d408290cd701a1a489adb684",
+     "rustc": "20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c",
+     "node": "8d6c23efd53826dd23137d83c44b504c0909357067947bfc3245513ad42027c6",
+     "wasm_host_sources": {
+      "/var/tmp/khan-pb/a/src/khan/web/wasm-runtime.mjs": "95e52c4a6a7f0191303bb18d40948fef4d86106df4e4dc0f2482d166b12e7952",
+      "/var/tmp/khan-pb/a/src/khan/web/partial-descriptor.mjs": "4ce3a479c06d97647627bd0d94510726c07b3c7b82c4855e36b8a6bcc8d0d81f",
+      "/var/tmp/khan-pb/a/src/khan/web/partial-buffer-runtime.mjs": "482f8a7dba8979a811e6d986f18e79c0ca1ba42ded46df6af6857ee5b452c49a",
+      "/var/tmp/khan-pb/a/src/khan/web/buffer-runtime.mjs": "c3c0f9ccafd03570f84067804d900b9f20ea737cc06daf6357c7ec285e175d57",
+      "/var/tmp/khan-pb/a/src/khan/web/owner-namespace.mjs": "ef90df67d7003be2665b010842492ae1c2750314a985811a848e59cad265d66d",
+      "/var/tmp/khan-pb/a/src/khan/web/partial-layout-contract.mjs": "4316594b8ac292361a244cce2ae8ece307614a0dad4f411e1826d363c16d5752",
+      "/var/tmp/khan-pb/a/src/khan/web/format-scalars.mjs": "f1d14ce7fae65003715de888502a74b5773f4260ad84d683b1a2038a9730cc85",
+      "/var/tmp/khan-pb/a/src/khan/web/wasm-binary.mjs": "903a1628ffce150c5b11ad18f9d6b9f94474902597413361cc0aa73d04a06c1e",
+      "/var/tmp/khan-pb/a/src/khan/web/octet-json.mjs": "3ecb5788815fb723b7133af4ff8a8da2a3136e3cfb4e441d2133df718e370445",
+      "/var/tmp/khan-pb/a/src/khan/web/octet-buffer-runtime.mjs": "30065db3fcad748983fb9beccf23985ced8b3d50650d94885d6214afb645c51a",
+      "/var/tmp/khan-pb/a/src/khan/web/returned-record-storage.mjs": "3be2450350a82c63366afbf56daa1affd905391050064e9f20449b21e7fef54e",
+      "/var/tmp/khan-pb/a/src/khan/web/lexical-contract.mjs": "23a63520b2c985c3403a419d92289ae0d8da98239381ad14e4e4eb1660070457",
+      "/var/tmp/khan-pb/a/src/khan/web/octet-descriptor.mjs": "5c12a598e36191b66c6bbf74e0ddf350d570aa4e944f6005a25e778f262d9b58",
+      "/var/tmp/khan-pb/a/src/khan/web/octet-layout-contract.mjs": "f463aae0a750f03a07a2798ac16d4c7d21d44a84ed632e96abb9a4e3c886fc64",
+      "/var/tmp/khan-pb/a/src/khan/web/lexical-buffer-runtime.mjs": "7eb22c5f745f871d2c1270ef6992120f0741fd4c733bd77ce14e76400c5ec287",
+      "/var/tmp/khan-pb/a/src/khan/web/returned-contract.mjs": "298419c33883f5484d6c7eba5076e7d955682804aff6ebc2091864027f756326",
+      "/var/tmp/khan-pb/a/src/khan/web/returned-buffer-runtime.mjs": "487bfede39e780b298fd60ca24217aba815d788506ebe37a3717a2c67d569643",
+      "/var/tmp/khan-pb/a/src/khan/web/wasm-shared-contract.mjs": "a8f1b2b5dcecbc411bd791e9a43054b3883ac064a8a6a2bc4daeadfcafce15b5"
+     }
+    }
+   },
+   "binding": "bundle-binary",
+   "binding_note": null,
+   "environment_class": "host-native",
+   "scope": "production CLI cells in environments check, reference, native; pending cells are not passes"
+  },
+  {
+   "id": "runtime.conformance-lexical-wasm-native-cells",
+   "dimension": "runtime",
+   "title": "Lexical-octets corpus (check, reference, native cells)",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 75,
+    "passed": 75,
+    "failed": 0,
+    "skipped": 0,
+    "pending": 0,
+    "not_applicable": 0
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/conformance-lexical-wasm-v1.json.gz",
+     "sha256": "652d493634a1b59558a89c50044d9a7acc54fbd8d28f91f1497f8f7f29454ee9"
+    }
+   ],
+   "identity": {
+    "artifact": {
+     "corpus_sha256": "22180b694f8fcbab67fbc2fd90c0918419d35f14d68e9aca3b72b09dd4dc9409",
+     "khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce"
+    },
+    "tool": {
+     "harness_sha256": "ad0baf73ed52910d651a1d73f702c8ae0c1d58da75c6afa78267edc60ae5bed7",
+     "clang": "1acc517a15d83ee355866a6e49172d7295f42615d408290cd701a1a489adb684",
+     "rustc": "20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c",
+     "node": "8d6c23efd53826dd23137d83c44b504c0909357067947bfc3245513ad42027c6",
+     "wasm_host_sources": {
+      "/var/tmp/khan-pb/a/src/khan/web/wasm-runtime.mjs": "95e52c4a6a7f0191303bb18d40948fef4d86106df4e4dc0f2482d166b12e7952",
+      "/var/tmp/khan-pb/a/src/khan/web/partial-descriptor.mjs": "4ce3a479c06d97647627bd0d94510726c07b3c7b82c4855e36b8a6bcc8d0d81f",
+      "/var/tmp/khan-pb/a/src/khan/web/partial-buffer-runtime.mjs": "482f8a7dba8979a811e6d986f18e79c0ca1ba42ded46df6af6857ee5b452c49a",
+      "/var/tmp/khan-pb/a/src/khan/web/buffer-runtime.mjs": "c3c0f9ccafd03570f84067804d900b9f20ea737cc06daf6357c7ec285e175d57",
+      "/var/tmp/khan-pb/a/src/khan/web/owner-namespace.mjs": "ef90df67d7003be2665b010842492ae1c2750314a985811a848e59cad265d66d",
+      "/var/tmp/khan-pb/a/src/khan/web/partial-layout-contract.mjs": "4316594b8ac292361a244cce2ae8ece307614a0dad4f411e1826d363c16d5752",
+      "/var/tmp/khan-pb/a/src/khan/web/format-scalars.mjs": "f1d14ce7fae65003715de888502a74b5773f4260ad84d683b1a2038a9730cc85",
+      "/var/tmp/khan-pb/a/src/khan/web/wasm-binary.mjs": "903a1628ffce150c5b11ad18f9d6b9f94474902597413361cc0aa73d04a06c1e",
+      "/var/tmp/khan-pb/a/src/khan/web/octet-json.mjs": "3ecb5788815fb723b7133af4ff8a8da2a3136e3cfb4e441d2133df718e370445",
+      "/var/tmp/khan-pb/a/src/khan/web/octet-buffer-runtime.mjs": "30065db3fcad748983fb9beccf23985ced8b3d50650d94885d6214afb645c51a",
+      "/var/tmp/khan-pb/a/src/khan/web/returned-record-storage.mjs": "3be2450350a82c63366afbf56daa1affd905391050064e9f20449b21e7fef54e",
+      "/var/tmp/khan-pb/a/src/khan/web/lexical-contract.mjs": "23a63520b2c985c3403a419d92289ae0d8da98239381ad14e4e4eb1660070457",
+      "/var/tmp/khan-pb/a/src/khan/web/octet-descriptor.mjs": "5c12a598e36191b66c6bbf74e0ddf350d570aa4e944f6005a25e778f262d9b58",
+      "/var/tmp/khan-pb/a/src/khan/web/octet-layout-contract.mjs": "f463aae0a750f03a07a2798ac16d4c7d21d44a84ed632e96abb9a4e3c886fc64",
+      "/var/tmp/khan-pb/a/src/khan/web/lexical-buffer-runtime.mjs": "7eb22c5f745f871d2c1270ef6992120f0741fd4c733bd77ce14e76400c5ec287",
+      "/var/tmp/khan-pb/a/src/khan/web/returned-contract.mjs": "298419c33883f5484d6c7eba5076e7d955682804aff6ebc2091864027f756326",
+      "/var/tmp/khan-pb/a/src/khan/web/returned-buffer-runtime.mjs": "487bfede39e780b298fd60ca24217aba815d788506ebe37a3717a2c67d569643",
+      "/var/tmp/khan-pb/a/src/khan/web/wasm-shared-contract.mjs": "a8f1b2b5dcecbc411bd791e9a43054b3883ac064a8a6a2bc4daeadfcafce15b5"
+     }
+    }
+   },
+   "binding": "bundle-binary",
+   "binding_note": null,
+   "environment_class": "host-native",
+   "scope": "production CLI cells in environments check, reference, native; pending cells are not passes"
+  },
+  {
+   "id": "runtime.wasm-spec-numeric-differential",
+   "dimension": "runtime",
+   "title": "Wasm spec-testsuite numeric differential (reference and LLVM-native routes)",
+   "status": "observed-recorded",
+   "counts": {
+    "executed": 14276,
+    "passed": 13006,
+    "failed": 0,
+    "skipped": 0,
+    "diverged": 86,
+    "class_only": 1184
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/numeric-conformance/wasm-spec-bundle/wasm-spec-numeric-observations.json.gz",
+     "sha256": "86dfa828ffbb93ff54174932ca45587677fc6c89d7af98b958cef90854c04b3a"
+    }
+   ],
+   "identity": {
+    "artifact": {
+     "khan_sha256": "e04b7e9833c578c51afafc090a9ab729cf48ba1df3eb93b5b1c364c82485d819",
+     "pinned_testsuite_commit": "92a3d806c7d70f5b63f125e6155b8d76304509f1"
+    },
+    "tool": {
+     "harness_sha256": "235ff44553a164bbd01ac62515e8a011c15b5ce01a913f3ee79ec43be64b33df"
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "recorded compiler/CLI digest e04b7e9833c578c5\u2026 differs from the bundle binary de17ee52d7e4b970\u2026; not re-run on the bundle binary",
+   "environment_class": "host-native",
+   "scope": "single-operation numeric exports only; `diverged` rows are documented places where Khan traps and Wasm defines a value; NaN-result rows are class-only and never pass"
+  },
+  {
+   "id": "safety.traps-ownership-atomics",
+   "dimension": "safety",
+   "title": "Trap, ownership, dead-resource, atomic and task-runtime suites",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 128,
+    "passed": 128,
+    "failed": 0,
+    "skipped": 0,
+    "targets": 9
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/cargo-tests.json",
+     "sha256": "f28394d7ab39215126b20252a117db41072f494d6c160aa2facbd9e3169c4c50"
+    },
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/cargo-tests.log.gz",
+     "sha256": "afaa78e5f5df990d2e175d39af467e98558d1409501d31b9bf3f9b6c14d58b43"
+    }
+   ],
+   "identity": {
+    "tool": {
+     "source_commit": "ad66df1596c544f2b326810cff378d8c627309b2",
+     "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+     "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+     "clang": "clang version 23.1.7"
+    },
+    "artifact": {
+     "cpu_atomic": "fc51d8bb622fca3485b4973c9cfaba758085cd41de43570641ea748dd58b010b",
+     "dead_resources": "99a51d75fb943aa359fe7d3e41f4aab253c4e7838256f9ab3f4857fff35fcc40",
+     "ownership": "607f5659f00e753a510d97d4c13d79daf66dc1a8fcdbc0311d1393779d8efcd5",
+     "owning_ownership": "0c9e5bb777e8cff60f6bc0a93fed64fdce2edf8a8f2948bf15175348594a7c6d",
+     "partial_ownership": "6b3f1c459061064a43cd1351b432094221112a881f2c2aaeab50eb35e0194279",
+     "task_runtime": "e6d06078a6b7f361b02f0e4863b5bdb7aca2c5ab00e730c60d8d1717506e4f9e",
+     "trap_backend": "130855a9d45a46202936e1402c5fe50dbad9616a5af45943f64bf1d62fd6db1e",
+     "trap_effects": "95bef875415f9c677955d344174b88a1bb4ab11708233c9fb04a442a92c366a3",
+     "trap_runtime": "d98130c04badba7a98b5004f259be95fd52f4aa9609ecb491ec4883693e8408b"
+    }
+   },
+   "binding": "clean-checkout-source",
+   "binding_note": "test executables built by `cargo test` (debug profile) from the same `git archive` commit; the release binary is not the code under these tests",
+   "environment_class": "host-native",
+   "scope": "Rust integration targets: trap_runtime, trap_backend, trap_effects, ownership, owning_ownership, partial_ownership, dead_resources, cpu_atomic, task_runtime"
+  },
+  {
+   "id": "performance.cpu-ports-attempt-1",
+   "dimension": "performance",
+   "title": "CPU competitor-port extension, attempt-1 (variance gate failed on a loaded host)",
+   "status": "observed-failures",
+   "counts": {
+    "executed": 1080,
+    "passed": 1,
+    "failed": 26,
+    "skipped": 9,
+    "ports_passing": 9,
+    "ports_total": 14
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "benchmarks/cpu-ports/receipts-2026-11-14/report.json",
+     "sha256": "91a76ccd6fb51a2d60441cc4a314366f22978c5e133dd87591db087c0843b342"
+    }
+   ],
+   "identity": {
+    "artifact": {
+     "compiler_snapshot_sha256": "412d8c5ea4df3cecb07e60761583b98f64b2569df9f787c2877c6dfdedf68c29"
+    },
+    "tool": {
+     "protocol": {
+      "path": "khan/benchmarks/cpu-ports/receipts-2026-11-14/protocol.json",
+      "sha256": "1c47d91639c56a9130c255494b055d91f9a9a3edaefa95abd4de493456bdadbc"
+     }
+    },
+    "environment": {
+     "start_1_5_15_minutes": [
+      22.689453125,
+      22.78466796875,
+      22.78662109375
+     ],
+     "end_1_5_15_minutes": [
+      21.20263671875,
+      26.24365234375,
+      25.2373046875
+     ],
+     "logical_cpus": 32,
+     "note": "recorded, never used to filter samples; load from other processes inflates variance and fails the CV gate"
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "recorded compiler/CLI digest 412d8c5ea4df3cec\u2026 differs from the bundle binary de17ee52d7e4b970\u2026; not re-run on the bundle binary",
+   "environment_class": "host-native",
+   "scope": "whole-process measurements; no group passed the preregistered variance gate on this host; no performance claim is admitted"
+  },
+  {
+   "id": "performance.cpu-ports-attempt-2",
+   "dimension": "performance",
+   "title": "CPU competitor-port extension, attempt-2 (variance gate failed on a loaded host)",
+   "status": "observed-failures",
+   "counts": {
+    "executed": 1080,
+    "passed": 0,
+    "failed": 27,
+    "skipped": 9,
+    "ports_passing": 9,
+    "ports_total": 14
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "benchmarks/cpu-ports/receipts-2026-11-14/attempt-2-batched/report.json",
+     "sha256": "27275b87e7636701e087780ad2bb87a8fa1c24cb2f0b750400e64932f727715e"
+    }
+   ],
+   "identity": {
+    "artifact": {
+     "compiler_snapshot_sha256": "412d8c5ea4df3cecb07e60761583b98f64b2569df9f787c2877c6dfdedf68c29"
+    },
+    "tool": {
+     "protocol": {
+      "path": "khan/benchmarks/cpu-ports/receipts-2026-11-14/attempt-2-batched/protocol.json",
+      "sha256": "66729f5f1723879d6ac760be3d845ca08ece0251ce8574fa0a83e1c3dafb2f09"
+     }
+    },
+    "environment": {
+     "start_1_5_15_minutes": [
+      50.7568359375,
+      33.7080078125,
+      27.88037109375
+     ],
+     "end_1_5_15_minutes": [
+      39.9453125,
+      40.80029296875,
+      37.75390625
+     ],
+     "logical_cpus": 32,
+     "note": "recorded, never used to filter samples; load from other processes inflates variance and fails the CV gate"
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "recorded compiler/CLI digest 412d8c5ea4df3cec\u2026 differs from the bundle binary de17ee52d7e4b970\u2026; not re-run on the bundle binary",
+   "environment_class": "host-native",
+   "scope": "whole-process measurements; no group passed the preregistered variance gate on this host; no performance claim is admitted"
+  }
+ ],
+ "summary": {
+  "abi": {
+   "rows": 1,
+   "statuses": {
+    "observed-passed": 1
+   },
+   "bound_to_bundle_binary": 1
+  },
+  "runtime": {
+   "rows": 4,
+   "statuses": {
+    "observed-passed": 3,
+    "observed-recorded": 1
+   },
+   "bound_to_bundle_binary": 3
+  },
+  "safety": {
+   "rows": 1,
+   "statuses": {
+    "observed-passed": 1
+   },
+   "bound_to_bundle_binary": 1
+  },
+  "performance": {
+   "rows": 2,
+   "statuses": {
+    "observed-failures": 2
+   },
+   "bound_to_bundle_binary": 0
+  }
+ }
+}

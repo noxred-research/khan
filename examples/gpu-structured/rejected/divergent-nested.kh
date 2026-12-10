@@ -1,0 +1,12 @@
+# An outer launch-uniform branch does not rescue a barrier in the else arm of an inner
+# varying branch. Expected: E0521 naming gpu.local.index and the inner `if`.
+kernel bar(in x Buffer<u32>, inout y Buffer<u32>, outer bool) {
+    outer if {
+        gpu.local.index 0u32 == if {
+            y gpu.index 0u32 gpu.store
+        } else {
+            gpu.workgroup.barrier
+        }
+    }
+    y gpu.index x gpu.index gpu.load gpu.store
+}

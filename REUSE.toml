@@ -1,0 +1,78 @@
+version = 1
+
+[[annotations]]
+path = ["benchmarks/**", "bootstrap/**", "browser-compiler/**", "ci/**", "conformance/**", "dependencies/**", "docs/**", "editors/**", "evidence/**", "examples/**", "proofs/**", "quickjs/**", "runtime/**", "src/**", "tests/**", "tools/**", "vm/**", "web/**", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "hip-abi-inputs.json", "README.md", "DEPENDENCIES.md"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Noxred Security Research"
+SPDX-License-Identifier = "Apache-2.0 WITH LLVM-exception"
+
+# Documentation prose is CC-BY-4.0; code samples and specification examples inside it stay under the code license.
+[[annotations]]
+path = ["docs/**", "*/**/*.md", "README.md", "DEPENDENCIES.md"]
+precedence = "override"
+SPDX-FileCopyrightText = "Noxred Security Research"
+SPDX-License-Identifier = "CC-BY-4.0 AND Apache-2.0 WITH LLVM-exception"
+
+# Vendored QuickJS source archive and its license text (source: khan/quickjs/manifest.json).
+[[annotations]]
+path = ["quickjs/quickjs-2025-09-13.tar.xz", "quickjs/LICENSE.quickjs"]
+precedence = "override"
+SPDX-FileCopyrightText = ["Copyright (c) 2017-2021 Fabrice Bellard", "Copyright (c) 2017-2021 Charlie Gordon"]
+SPDX-License-Identifier = "MIT"
+
+# Contribution and security policy prose. CODE_OF_CONDUCT.md (Contributor Covenant 2.1, adapted) is deliberately
+# unannotated: its upstream license was not verified, so no license is asserted for it here.
+[[annotations]]
+path = ["CONTRIBUTING.md", "SECURITY.md"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Noxred Security Research"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Repository metadata, CI and security configuration.
+[[annotations]]
+path = [".gitignore", ".gitleaks.toml", "Makefile", "deny.toml", ".github/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Noxred Security Research"
+SPDX-License-Identifier = "Apache-2.0 WITH LLVM-exception"
+
+[[annotations]]
+path = ["CHANGELOG.md", "THIRD_PARTY_NOTICES.md"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Noxred Security Research"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Recorded verification and release-rehearsal data, and the JSON schemas of this project.
+[[annotations]]
+path = ["release/**", "verification/**", "schemas/v1/**", "schemas/local-v2/**", "schemas/acp/pin-v1.25.0.json"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Noxred Security Research"
+SPDX-License-Identifier = "Apache-2.0 WITH LLVM-exception"
+
+# Snapshot of the Agent Client Protocol JSON schema (see schemas/acp/pin-v1.25.0.json for the source URL and digests).
+[[annotations]]
+path = ["schemas/acp/schema-v1.25.0.json", "schemas/acp/meta-v1.25.0.json"]
+precedence = "override"
+SPDX-FileCopyrightText = "Agent Client Protocol contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Contributor Covenant 2.1 text, adapted. The covenant text is CC BY 4.0 (https://www.contributor-covenant.org).
+[[annotations]]
+path = ["CODE_OF_CONDUCT.md"]
+precedence = "override"
+SPDX-FileCopyrightText = ["Contributor Covenant authors", "Noxred Security Research"]
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Verbatim third-party license and notice texts, stored content-addressed by tools/release_legal.py. Each text stays
+# under the terms it states; this repository asserts no license over it.
+[[annotations]]
+path = ["dependencies/licenses/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "The respective licensors named in each text"
+SPDX-License-Identifier = "LicenseRef-Third-Party-Notice"
+
+# Test fixture that carries its own MIT notice (AMD HIP header excerpt).
+[[annotations]]
+path = ["tests/fixtures/hip_driver.c"]
+precedence = "override"
+SPDX-FileCopyrightText = ["Copyright (c) 2015 - 2023 Advanced Micro Devices, Inc.", "Noxred Security Research"]
+SPDX-License-Identifier = "MIT"

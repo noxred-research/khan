@@ -1,0 +1,1908 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-budget-receipt",
+ "profile_id": "system-epiphany",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "declared local budgets (execution-ticket style, authored by this lane, not product-approved release budgets) for the add-app web-dist on one local engine: compressed payload, start/compile latency, memory/workers, UI responsiveness, hidden-tab behaviour and offline start; no real-user metrics, GPU, mobile, throttling or other hosts",
+ "measured_at_utc": "2026-12-10T09:46:40.483Z",
+ "label": "shared-host-noisy",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.7-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "xvfb (headed)",
+  "nproc": 32,
+  "loadavg_before": [
+   15.62,
+   16.5,
+   19.13
+  ],
+  "loadavg_after": [
+   13.17,
+   15.23,
+   18.35
+  ]
+ },
+ "engine": {
+  "family": "webkit",
+  "source": "system package (GNOME Web on the system WebKitGTK)",
+  "executable": "/usr/bin/epiphany",
+  "version_output": "Web 50.6",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15"
+ },
+ "inputs": {
+  "budgets_file": "khan/web/qualification/budgets-v1.json",
+  "budgets_sha256": "0945dccf78eb49bf0f343eac14370f84ffbdef7b91bf29e279a98005694fd939",
+  "compiler_sha256": "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1",
+  "dists": {
+   "a": {
+    "manifest_sha256": "9dedf5c11fe30bf51dcc1d835e9edde9c4b0221a6eac7c94166938f29f06c277",
+    "build_id": "0c97e522e045a9063215cfb930a5965ca45c699ab4c47affd9f0b58613737a0a",
+    "files": 28,
+    "source_sha256": "8759078671a35dd782a950d16700910e3287aadbe50bbca9e98e40ec8cd666f5"
+   },
+   "spin": {
+    "manifest_sha256": "ed189ed80a9b365a74378571489bdca66c3d52a89284054f7a21fc829b185311",
+    "build_id": "a76bf936f37c74bb415e9568edb1225876bd1d39206ca3120af2b2bcbdc17ece",
+    "files": 28,
+    "source_sha256": "bfdfe0bcdfd4308471b1690d7d8298ac1f15112a82b55309ca8891a64e94c4ab"
+   }
+  }
+ },
+ "passes": {
+  "plain": {
+   "status": "measured",
+   "flags": [],
+   "cross_origin_isolated": false,
+   "shared_array_buffer": false,
+   "timer_resolution": {
+    "min_nonzero_delta_ms": 1,
+    "observations": 195
+   },
+   "selected_feature_set": "simd128",
+   "cold_launches": {
+    "requested": 6,
+    "succeeded": 6,
+    "failures": []
+   },
+   "first_view": {
+    "encodings": [
+     "gzip"
+    ],
+    "main_realm": {
+     "requests": 26,
+     "identity_bytes": 362505,
+     "sent_bytes": 108161
+    },
+    "worker": {
+     "requests": 20,
+     "identity_bytes": 269170,
+     "sent_bytes": 81056
+    },
+    "total": {
+     "requests": 46,
+     "identity_bytes": 631675,
+     "sent_bytes": 189217
+    }
+   },
+   "first_view_by_feature_set": {
+    "simd128": {
+     "launches": 6,
+     "main_realm": {
+      "requests": 26,
+      "identity_bytes": 362505,
+      "sent_bytes": 108161
+     },
+     "worker": {
+      "requests": 20,
+      "identity_bytes": 269170,
+      "sent_bytes": 81056
+     },
+     "total": {
+      "requests": 46,
+      "identity_bytes": 631675,
+      "sent_bytes": 189217
+     },
+     "encodings": [
+      "gzip"
+     ],
+     "per_request": [
+      {
+       "path": "a/js/loader.68e0ad60cedb.mjs",
+       "encoding": "gzip",
+       "identity": 6577,
+       "sent": 2536
+      },
+      {
+       "path": "a/js/web-manifest.663f273e5f80.mjs",
+       "encoding": "gzip",
+       "identity": 38263,
+       "sent": 11067
+      },
+      {
+       "path": "a/js/wasm-features.0dfecfc66386.mjs",
+       "encoding": "gzip",
+       "identity": 19988,
+       "sent": 6008
+      },
+      {
+       "path": "a/js/worker-runtime.1421f12da288.mjs",
+       "encoding": "gzip",
+       "identity": 41140,
+       "sent": 11541
+      },
+      {
+       "path": "a/js/kernel-package.14dcd4962bfe.mjs",
+       "encoding": "gzip",
+       "identity": 15791,
+       "sent": 5026
+      },
+      {
+       "path": "a/js/wasm-opcodes.e1476bb74766.json",
+       "encoding": "gzip",
+       "identity": 3645,
+       "sent": 966
+      },
+      {
+       "path": "a/js/wasm-runtime.28f0b63c49bf.mjs",
+       "encoding": "gzip",
+       "identity": 22213,
+       "sent": 6655
+      },
+      {
+       "path": "a/js/returned-buffer-runtime.af0a170843b8.mjs",
+       "encoding": "gzip",
+       "identity": 15640,
+       "sent": 4763
+      },
+      {
+       "path": "a/js/returned-contract.bc96a1ec9526.mjs",
+       "encoding": "gzip",
+       "identity": 2083,
+       "sent": 866
+      },
+      {
+       "path": "a/js/lexical-buffer-runtime.0a7e5719f30c.mjs",
+       "encoding": "gzip",
+       "identity": 7041,
+       "sent": 2593
+      },
+      {
+       "path": "a/js/lexical-contract.9381381af6ac.mjs",
+       "encoding": "gzip",
+       "identity": 7904,
+       "sent": 2912
+      },
+      {
+       "path": "a/js/octet-buffer-runtime.5088eeb4e18e.mjs",
+       "encoding": "gzip",
+       "identity": 42019,
+       "sent": 12411
+      },
+      {
+       "path": "a/js/octet-descriptor.b77c16681c62.mjs",
+       "encoding": "gzip",
+       "identity": 3183,
+       "sent": 1402
+      },
+      {
+       "path": "a/js/wasm-binary.c25e7f526041.mjs",
+       "encoding": "gzip",
+       "identity": 56507,
+       "sent": 12837
+      },
+      {
+       "path": "a/js/buffer-runtime.1f805f92a477.mjs",
+       "encoding": "gzip",
+       "identity": 8311,
+       "sent": 2697
+      },
+      {
+       "path": "a/js/format-scalars.f1d14ce7fae6.mjs",
+       "encoding": "gzip",
+       "identity": 3414,
+       "sent": 1241
+      },
+      {
+       "path": "a/js/partial-buffer-runtime.760f2b3fe381.mjs",
+       "encoding": "gzip",
+       "identity": 28603,
+       "sent": 9260
+      },
+      {
+       "path": "a/js/partial-descriptor.a846c8938693.mjs",
+       "encoding": "gzip",
+       "identity": 3095,
+       "sent": 1364
+      },
+      {
+       "path": "a/js/owner-namespace.ef90df67d700.mjs",
+       "encoding": "gzip",
+       "identity": 1297,
+       "sent": 621
+      },
+      {
+       "path": "a/js/returned-record-storage.3be2450350a8.mjs",
+       "encoding": "gzip",
+       "identity": 8022,
+       "sent": 2654
+      },
+      {
+       "path": "a/js/octet-layout-contract.f463aae0a750.mjs",
+       "encoding": "gzip",
+       "identity": 1250,
+       "sent": 708
+      },
+      {
+       "path": "a/js/wasm-shared-contract.50bd541d0218.mjs",
+       "encoding": "gzip",
+       "identity": 9148,
+       "sent": 3160
+      },
+      {
+       "path": "a/js/octet-json.3ecb5788815f.mjs",
+       "encoding": "gzip",
+       "identity": 1567,
+       "sent": 719
+      },
+      {
+       "path": "a/js/partial-layout-contract.4316594b8ac2.mjs",
+       "encoding": "gzip",
+       "identity": 972,
+       "sent": 552
+      },
+      {
+       "path": "a/khan.web.json",
+       "encoding": "gzip",
+       "identity": 14001,
+       "sent": 3103
+      },
+      {
+       "path": "a/wasm/add-a.simd128.5c092fe0dc5b.wasm",
+       "encoding": "gzip",
+       "identity": 831,
+       "sent": 499
+      },
+      {
+       "path": "a/workers/scalar-worker.838c51222e0c.mjs",
+       "encoding": "gzip",
+       "identity": 5761,
+       "sent": 2100
+      },
+      {
+       "path": "a/js/wasm-runtime.28f0b63c49bf.mjs",
+       "encoding": "gzip",
+       "identity": 22213,
+       "sent": 6655
+      },
+      {
+       "path": "a/js/worker-runtime.1421f12da288.mjs",
+       "encoding": "gzip",
+       "identity": 41140,
+       "sent": 11541
+      },
+      {
+       "path": "a/js/returned-buffer-runtime.af0a170843b8.mjs",
+       "encoding": "gzip",
+       "identity": 15640,
+       "sent": 4763
+      },
+      {
+       "path": "a/js/returned-contract.bc96a1ec9526.mjs",
+       "encoding": "gzip",
+       "identity": 2083,
+       "sent": 866
+      },
+      {
+       "path": "a/js/lexical-buffer-runtime.0a7e5719f30c.mjs",
+       "encoding": "gzip",
+       "identity": 7041,
+       "sent": 2593
+      },
+      {
+       "path": "a/js/lexical-contract.9381381af6ac.mjs",
+       "encoding": "gzip",
+       "identity": 7904,
+       "sent": 2912
+      },
+      {
+       "path": "a/js/octet-buffer-runtime.5088eeb4e18e.mjs",
+       "encoding": "gzip",
+       "identity": 42019,
+       "sent": 12411
+      },
+      {
+       "path": "a/js/octet-descriptor.b77c16681c62.mjs",
+       "encoding": "gzip",
+       "identity": 3183,
+       "sent": 1402
+      },
+      {
+       "path": "a/js/wasm-binary.c25e7f526041.mjs",
+       "encoding": "gzip",
+       "identity": 56507,
+       "sent": 12837
+      },
+      {
+       "path": "a/js/buffer-runtime.1f805f92a477.mjs",
+       "encoding": "gzip",
+       "identity": 8311,
+       "sent": 2697
+      },
+      {
+       "path": "a/js/format-scalars.f1d14ce7fae6.mjs",
+       "encoding": "gzip",
+       "identity": 3414,
+       "sent": 1241
+      },
+      {
+       "path": "a/js/partial-buffer-runtime.760f2b3fe381.mjs",
+       "encoding": "gzip",
+       "identity": 28603,
+       "sent": 9260
+      },
+      {
+       "path": "a/js/partial-descriptor.a846c8938693.mjs",
+       "encoding": "gzip",
+       "identity": 3095,
+       "sent": 1364
+      },
+      {
+       "path": "a/js/owner-namespace.ef90df67d700.mjs",
+       "encoding": "gzip",
+       "identity": 1297,
+       "sent": 621
+      },
+      {
+       "path": "a/js/octet-layout-contract.f463aae0a750.mjs",
+       "encoding": "gzip",
+       "identity": 1250,
+       "sent": 708
+      },
+      {
+       "path": "a/js/returned-record-storage.3be2450350a8.mjs",
+       "encoding": "gzip",
+       "identity": 8022,
+       "sent": 2654
+      },
+      {
+       "path": "a/js/wasm-shared-contract.50bd541d0218.mjs",
+       "encoding": "gzip",
+       "identity": 9148,
+       "sent": 3160
+      },
+      {
+       "path": "a/js/octet-json.3ecb5788815f.mjs",
+       "encoding": "gzip",
+       "identity": 1567,
+       "sent": 719
+      },
+      {
+       "path": "a/js/partial-layout-contract.4316594b8ac2.mjs",
+       "encoding": "gzip",
+       "identity": 972,
+       "sent": 552
+      }
+     ]
+    },
+    "mvp": {
+     "launches": 1,
+     "main_realm": {
+      "requests": 26,
+      "identity_bytes": 362473,
+      "sent_bytes": 108143
+     },
+     "worker": {
+      "requests": 20,
+      "identity_bytes": 269170,
+      "sent_bytes": 81056
+     },
+     "total": {
+      "requests": 46,
+      "identity_bytes": 631643,
+      "sent_bytes": 189199
+     },
+     "encodings": [
+      "gzip"
+     ],
+     "per_request": [
+      {
+       "path": "a/js/loader.68e0ad60cedb.mjs",
+       "encoding": "gzip",
+       "identity": 6577,
+       "sent": 2536
+      },
+      {
+       "path": "a/js/web-manifest.663f273e5f80.mjs",
+       "encoding": "gzip",
+       "identity": 38263,
+       "sent": 11067
+      },
+      {
+       "path": "a/js/wasm-features.0dfecfc66386.mjs",
+       "encoding": "gzip",
+       "identity": 19988,
+       "sent": 6008
+      },
+      {
+       "path": "a/js/worker-runtime.1421f12da288.mjs",
+       "encoding": "gzip",
+       "identity": 41140,
+       "sent": 11541
+      },
+      {
+       "path": "a/js/kernel-package.14dcd4962bfe.mjs",
+       "encoding": "gzip",
+       "identity": 15791,
+       "sent": 5026
+      },
+      {
+       "path": "a/js/wasm-opcodes.e1476bb74766.json",
+       "encoding": "gzip",
+       "identity": 3645,
+       "sent": 966
+      },
+      {
+       "path": "a/js/wasm-runtime.28f0b63c49bf.mjs",
+       "encoding": "gzip",
+       "identity": 22213,
+       "sent": 6655
+      },
+      {
+       "path": "a/js/returned-buffer-runtime.af0a170843b8.mjs",
+       "encoding": "gzip",
+       "identity": 15640,
+       "sent": 4763
+      },
+      {
+       "path": "a/js/returned-contract.bc96a1ec9526.mjs",
+       "encoding": "gzip",
+       "identity": 2083,
+       "sent": 866
+      },
+      {
+       "path": "a/js/lexical-buffer-runtime.0a7e5719f30c.mjs",
+       "encoding": "gzip",
+       "identity": 7041,
+       "sent": 2593
+      },
+      {
+       "path": "a/js/lexical-contract.9381381af6ac.mjs",
+       "encoding": "gzip",
+       "identity": 7904,
+       "sent": 2912
+      },
+      {
+       "path": "a/js/octet-buffer-runtime.5088eeb4e18e.mjs",
+       "encoding": "gzip",
+       "identity": 42019,
+       "sent": 12411
+      },
+      {
+       "path": "a/js/octet-descriptor.b77c16681c62.mjs",
+       "encoding": "gzip",
+       "identity": 3183,
+       "sent": 1402
+      },
+      {
+       "path": "a/js/wasm-binary.c25e7f526041.mjs",
+       "encoding": "gzip",
+       "identity": 56507,
+       "sent": 12837
+      },
+      {
+       "path": "a/js/buffer-runtime.1f805f92a477.mjs",
+       "encoding": "gzip",
+       "identity": 8311,
+       "sent": 2697
+      },
+      {
+       "path": "a/js/format-scalars.f1d14ce7fae6.mjs",
+       "encoding": "gzip",
+       "identity": 3414,
+       "sent": 1241
+      },
+      {
+       "path": "a/js/partial-buffer-runtime.760f2b3fe381.mjs",
+       "encoding": "gzip",
+       "identity": 28603,
+       "sent": 9260
+      },
+      {
+       "path": "a/js/partial-descriptor.a846c8938693.mjs",
+       "encoding": "gzip",
+       "identity": 3095,
+       "sent": 1364
+      },
+      {
+       "path": "a/js/owner-namespace.ef90df67d700.mjs",
+       "encoding": "gzip",
+       "identity": 1297,
+       "sent": 621
+      },
+      {
+       "path": "a/js/returned-record-storage.3be2450350a8.mjs",
+       "encoding": "gzip",
+       "identity": 8022,
+       "sent": 2654
+      },
+      {
+       "path": "a/js/octet-layout-contract.f463aae0a750.mjs",
+       "encoding": "gzip",
+       "identity": 1250,
+       "sent": 708
+      },
+      {
+       "path": "a/js/wasm-shared-contract.50bd541d0218.mjs",
+       "encoding": "gzip",
+       "identity": 9148,
+       "sent": 3160
+      },
+      {
+       "path": "a/js/octet-json.3ecb5788815f.mjs",
+       "encoding": "gzip",
+       "identity": 1567,
+       "sent": 719
+      },
+      {
+       "path": "a/js/partial-layout-contract.4316594b8ac2.mjs",
+       "encoding": "gzip",
+       "identity": 972,
+       "sent": 552
+      },
+      {
+       "path": "a/khan.web.json",
+       "encoding": "gzip",
+       "identity": 14001,
+       "sent": 3103
+      },
+      {
+       "path": "a/wasm/add-a.mvp.de55bd2cc308.wasm",
+       "encoding": "gzip",
+       "identity": 799,
+       "sent": 481
+      },
+      {
+       "path": "a/workers/scalar-worker.838c51222e0c.mjs",
+       "encoding": "gzip",
+       "identity": 5761,
+       "sent": 2100
+      },
+      {
+       "path": "a/js/wasm-runtime.28f0b63c49bf.mjs",
+       "encoding": "gzip",
+       "identity": 22213,
+       "sent": 6655
+      },
+      {
+       "path": "a/js/worker-runtime.1421f12da288.mjs",
+       "encoding": "gzip",
+       "identity": 41140,
+       "sent": 11541
+      },
+      {
+       "path": "a/js/returned-buffer-runtime.af0a170843b8.mjs",
+       "encoding": "gzip",
+       "identity": 15640,
+       "sent": 4763
+      },
+      {
+       "path": "a/js/returned-contract.bc96a1ec9526.mjs",
+       "encoding": "gzip",
+       "identity": 2083,
+       "sent": 866
+      },
+      {
+       "path": "a/js/lexical-buffer-runtime.0a7e5719f30c.mjs",
+       "encoding": "gzip",
+       "identity": 7041,
+       "sent": 2593
+      },
+      {
+       "path": "a/js/lexical-contract.9381381af6ac.mjs",
+       "encoding": "gzip",
+       "identity": 7904,
+       "sent": 2912
+      },
+      {
+       "path": "a/js/octet-buffer-runtime.5088eeb4e18e.mjs",
+       "encoding": "gzip",
+       "identity": 42019,
+       "sent": 12411
+      },
+      {
+       "path": "a/js/octet-descriptor.b77c16681c62.mjs",
+       "encoding": "gzip",
+       "identity": 3183,
+       "sent": 1402
+      },
+      {
+       "path": "a/js/wasm-binary.c25e7f526041.mjs",
+       "encoding": "gzip",
+       "identity": 56507,
+       "sent": 12837
+      },
+      {
+       "path": "a/js/buffer-runtime.1f805f92a477.mjs",
+       "encoding": "gzip",
+       "identity": 8311,
+       "sent": 2697
+      },
+      {
+       "path": "a/js/format-scalars.f1d14ce7fae6.mjs",
+       "encoding": "gzip",
+       "identity": 3414,
+       "sent": 1241
+      },
+      {
+       "path": "a/js/partial-buffer-runtime.760f2b3fe381.mjs",
+       "encoding": "gzip",
+       "identity": 28603,
+       "sent": 9260
+      },
+      {
+       "path": "a/js/partial-descriptor.a846c8938693.mjs",
+       "encoding": "gzip",
+       "identity": 3095,
+       "sent": 1364
+      },
+      {
+       "path": "a/js/owner-namespace.ef90df67d700.mjs",
+       "encoding": "gzip",
+       "identity": 1297,
+       "sent": 621
+      },
+      {
+       "path": "a/js/returned-record-storage.3be2450350a8.mjs",
+       "encoding": "gzip",
+       "identity": 8022,
+       "sent": 2654
+      },
+      {
+       "path": "a/js/octet-layout-contract.f463aae0a750.mjs",
+       "encoding": "gzip",
+       "identity": 1250,
+       "sent": 708
+      },
+      {
+       "path": "a/js/wasm-shared-contract.50bd541d0218.mjs",
+       "encoding": "gzip",
+       "identity": 9148,
+       "sent": 3160
+      },
+      {
+       "path": "a/js/octet-json.3ecb5788815f.mjs",
+       "encoding": "gzip",
+       "identity": 1567,
+       "sent": 719
+      },
+      {
+       "path": "a/js/partial-layout-contract.4316594b8ac2.mjs",
+       "encoding": "gzip",
+       "identity": 972,
+       "sent": 552
+      }
+     ]
+    }
+   },
+   "all_files": {
+    "files": 29,
+    "identity_bytes": 370049,
+    "gzip9_bytes": 111310,
+    "brotli11_bytes": 97736
+   },
+   "process_tree_pss": {
+    "before-page-load": {
+     "pss_kb": 449763,
+     "processes": 8,
+     "unreadable": 0,
+     "excluded_helpers": 2,
+     "by_comm": {
+      "WebKitNetworkPr": 1,
+      "WebKitWebProces": 1,
+      "bwrap": 4,
+      "epiphany": 1,
+      "xdg-dbus-proxy": 1
+     }
+    },
+    "page-ready": {
+     "pss_kb": 490162,
+     "processes": 8,
+     "unreadable": 0,
+     "excluded_helpers": 2,
+     "by_comm": {
+      "WebKitNetworkPr": 1,
+      "WebKitWebProces": 1,
+      "bwrap": 4,
+      "epiphany": 1,
+      "xdg-dbus-proxy": 1
+     }
+    },
+    "after-load": {
+     "pss_kb": 359526,
+     "processes": 8,
+     "unreadable": 0,
+     "excluded_helpers": 2,
+     "by_comm": {
+      "WebKitNetworkPr": 1,
+      "WebKitWebProces": 1,
+      "bwrap": 4,
+      "epiphany": 1,
+      "xdg-dbus-proxy": 1
+     }
+    },
+    "after-work": {
+     "pss_kb": 438455,
+     "processes": 8,
+     "unreadable": 0,
+     "excluded_helpers": 2,
+     "by_comm": {
+      "WebKitNetworkPr": 1,
+      "WebKitWebProces": 1,
+      "bwrap": 4,
+      "epiphany": 1,
+      "xdg-dbus-proxy": 1
+     }
+    }
+   },
+   "process_tree_pss_growth_during_work": {
+    "domain": "process-tree-pss",
+    "from_stage": "page-ready",
+    "to_stage": "after-work",
+    "from_kb": 490162,
+    "to_kb": 438455,
+    "delta_kb": -51707,
+    "processes_from": 8,
+    "processes_to": 8
+   },
+   "rows": [
+    {
+     "id": "payload.first_view_br_bytes",
+     "metric": "First-view response-body bytes the loopback server sent with Content-Encoding br (q11) for the add app: manifest + selected feature module + loader ES-module graph + the Worker file and the modules the Worker realm fetches again. Worst case over the cold launches of a pass; an engine that did not negotiate br is unmeasured, not compared.",
+     "domain": "wire-bytes",
+     "unit": "bytes",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 200000,
+     "observed": null,
+     "n": 0,
+     "verdict": "unmeasured",
+     "reason": "engine negotiated gzip instead of br"
+    },
+    {
+     "id": "payload.first_view_requests",
+     "metric": "Number of HTTP requests (all 200) between loader import and the end of one Worker job, per cold launch, worst case",
+     "domain": "request-count",
+     "unit": "requests",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 60,
+     "observed": 46,
+     "n": 6,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "payload.all_files_br_bytes",
+     "metric": "Sum of the brotli q11 sizes of every file in the add dist directory (khan.web.json plus the 27 listed files); computed statically from the dist, not observed by a browser",
+     "domain": "wire-bytes",
+     "unit": "bytes",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 120000,
+     "observed": 97736,
+     "n": 29,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "start.fresh_browser_ms",
+     "metric": "Loader module-graph import + loadWebPackage (fetch + verify + compile + instantiate) in the first document of a freshly launched browser, no-store HTTP; statistic max over the cold launches (the number of launches is recorded; it is small because each is a browser process start)",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 500,
+     "observed": 43,
+     "n": 6,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "start.fresh_document_ms",
+     "metric": "Same measurement in 30 fresh same-origin iframe documents inside an already running browser (own realm and module map, no-store HTTP); nearest-rank p95",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 250,
+     "observed": 37,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "start.warm_load_ms",
+     "metric": "loadWebPackage end to end (fetch manifest + selected module, verify size/SHA-256 and byte-level feature inspection, compile, instantiate) repeated 30 times in the same document after the first load; nearest-rank p95",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 50,
+     "observed": 8,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "compile.mvp.warm_ms",
+     "metric": "WebAssembly.compile(bytes) of the mvp module, 30 warm samples (the first compile is kept separately in the samples); nearest-rank p95. The engine timer resolution is recorded in the receipt and a sample under it reads as 0 or one tick",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 5,
+     "observed": 1,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "instantiate.mvp.warm_ms",
+     "metric": "WebAssembly.instantiate(module, imports) of the mvp module including imported/created linear memory, 30 warm samples; nearest-rank p95",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 5,
+     "observed": 3,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "compile.simd128.warm_ms",
+     "metric": "WebAssembly.compile(bytes) of the simd128 module, 30 warm samples (the first compile is kept separately in the samples); nearest-rank p95. The engine timer resolution is recorded in the receipt and a sample under it reads as 0 or one tick",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 5,
+     "observed": 1,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "instantiate.simd128.warm_ms",
+     "metric": "WebAssembly.instantiate(module, imports) of the simd128 module including imported/created linear memory, 30 warm samples; nearest-rank p95",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 5,
+     "observed": 2,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "compile.threads.warm_ms",
+     "metric": "WebAssembly.compile(bytes) of the threads module, 30 warm samples (the first compile is kept separately in the samples); nearest-rank p95. The engine timer resolution is recorded in the receipt and a sample under it reads as 0 or one tick",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 5,
+     "observed": 1,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "instantiate.threads.warm_ms",
+     "metric": "WebAssembly.instantiate(module, imports) of the threads module including imported/created linear memory, 30 warm samples; nearest-rank p95",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 5,
+     "observed": 1,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "memory.wasm_declared_max_bytes",
+     "metric": "Largest declared linear-memory maximum across the three modules (defined or imported memory; an undeclared maximum counts as the 4 GiB wasm32 ceiling), from a byte-level read of the memory/import sections",
+     "domain": "wasm-linear-memory",
+     "unit": "bytes",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 16777216,
+     "observed": 16777216,
+     "n": 3,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "memory.wasm_observed_bytes",
+     "metric": "Largest linear-memory byteLength observed right after instantiating any of the three modules (Memory.buffer.byteLength)",
+     "domain": "wasm-linear-memory",
+     "unit": "bytes",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 16777216,
+     "observed": 2097152,
+     "n": 3,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "memory.js_heap_used_after_work_bytes",
+     "metric": "performance.memory.usedJSHeapSize after loads, Worker jobs and spin runs; JS heap of the document only, not Wasm memory, not process memory; Chromium only and quantised by the engine",
+     "domain": "js-heap",
+     "unit": "bytes",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 33554432,
+     "observed": null,
+     "n": 0,
+     "verdict": "unmeasured",
+     "reason": "performance.memory is not implemented by this engine (js-heap domain is Chromium-only)"
+    },
+    {
+     "id": "memory.ua_specific_bytes",
+     "metric": "performance.measureUserAgentSpecificMemory().bytes (page + its Workers as the UA attributes them); needs a cross-origin isolated document, so only the isolated pass can measure it",
+     "domain": "ua-specific-memory",
+     "unit": "bytes",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 67108864,
+     "observed": null,
+     "n": 0,
+     "verdict": "unmeasured",
+     "reason": "performance.measureUserAgentSpecificMemory is not implemented by this engine"
+    },
+    {
+     "id": "memory.process_tree_pss_delta_kb",
+     "metric": "Growth of summed proportional set size (Pss from /proc/<pid>/smaps_rollup, every process of the browser process group, Xvfb helpers excluded) between the moment the document is first requested and the end of all work; the first sample is taken while the renderer for the page may not exist yet, so this includes renderer process creation. Sampled by the Node runner, a different domain from JS heap and Wasm memory",
+     "domain": "process-tree-pss",
+     "unit": "kB",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 262144,
+     "observed": null,
+     "n": 0,
+     "verdict": "unmeasured",
+     "reason": "summed process-tree PSS fell from 449763 kB (8 processes, sampled at the document request) to 438455 kB (8 processes, after the work): process start-up transients and exits dominate, so no growth is observable with this sampling"
+    },
+    {
+     "id": "workers.max_live",
+     "metric": "Maximum number of concurrently live dedicated Workers created by runInWorker (Worker constructor instrumented in the page), over all jobs in the pass",
+     "domain": "worker-count",
+     "unit": "workers",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 1,
+     "observed": 1,
+     "n": 33,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "workers.first_message_p95_ms",
+     "metric": "Worker construct to its first message (the scalar Worker posts only its result, so this equals start + instantiate + run of add), 30 jobs; nearest-rank p95",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 100,
+     "observed": 26,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "workers.end_to_end_p95_ms",
+     "metric": "runInWorker end to end (scheduler create, Worker spawn, job, terminate) for add(40,2), 30 jobs; nearest-rank p95",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 150,
+     "observed": 26,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "ui.loading_max_gap_ms",
+     "metric": "Largest gap between two consecutive 4 ms setInterval ticks of the main thread while 30 loadWebPackage calls run (includes a 250 ms settle before and 150 ms after the work; ticker restarts at the work start)",
+     "domain": "main-thread-gap",
+     "unit": "ms",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 50,
+     "observed": 9,
+     "n": 37,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "ui.worker_spin_max_gap_ms",
+     "metric": "Largest main-thread tick gap while spin(400000000) (~1.1 s of Wasm CPU) runs through runInWorker; max over 3 runs",
+     "domain": "main-thread-gap",
+     "unit": "ms",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 50,
+     "observed": 11,
+     "n": 3,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "ui.main_spin_control_blocking_ms",
+     "metric": "CONTROL: largest main-thread tick gap while the same spin runs on the MAIN thread; min over 3 runs. Direction is min: the metric must be able to fail, so the main-thread route is required to be observed blocking",
+     "domain": "main-thread-gap",
+     "unit": "ms",
+     "statistic": "min",
+     "direction": "min",
+     "threshold": 500,
+     "observed": 1145,
+     "n": 3,
+     "verdict": "within-budget"
+    }
+   ]
+  },
+  "isolated": {
+   "status": "measured",
+   "flags": [],
+   "cross_origin_isolated": true,
+   "shared_array_buffer": false,
+   "timer_resolution": {
+    "min_nonzero_delta_ms": 0.01999999999999602,
+    "observations": 200
+   },
+   "selected_feature_set": "simd128",
+   "cold_launches": {
+    "requested": 6,
+    "succeeded": 6,
+    "failures": []
+   },
+   "first_view": {
+    "encodings": [
+     "gzip"
+    ],
+    "main_realm": {
+     "requests": 26,
+     "identity_bytes": 362505,
+     "sent_bytes": 108161
+    },
+    "worker": {
+     "requests": 20,
+     "identity_bytes": 269170,
+     "sent_bytes": 81056
+    },
+    "total": {
+     "requests": 46,
+     "identity_bytes": 631675,
+     "sent_bytes": 189217
+    }
+   },
+   "first_view_by_feature_set": {
+    "simd128": {
+     "launches": 6,
+     "main_realm": {
+      "requests": 26,
+      "identity_bytes": 362505,
+      "sent_bytes": 108161
+     },
+     "worker": {
+      "requests": 20,
+      "identity_bytes": 269170,
+      "sent_bytes": 81056
+     },
+     "total": {
+      "requests": 46,
+      "identity_bytes": 631675,
+      "sent_bytes": 189217
+     },
+     "encodings": [
+      "gzip"
+     ],
+     "per_request": [
+      {
+       "path": "a/js/loader.68e0ad60cedb.mjs",
+       "encoding": "gzip",
+       "identity": 6577,
+       "sent": 2536
+      },
+      {
+       "path": "a/js/web-manifest.663f273e5f80.mjs",
+       "encoding": "gzip",
+       "identity": 38263,
+       "sent": 11067
+      },
+      {
+       "path": "a/js/wasm-features.0dfecfc66386.mjs",
+       "encoding": "gzip",
+       "identity": 19988,
+       "sent": 6008
+      },
+      {
+       "path": "a/js/worker-runtime.1421f12da288.mjs",
+       "encoding": "gzip",
+       "identity": 41140,
+       "sent": 11541
+      },
+      {
+       "path": "a/js/kernel-package.14dcd4962bfe.mjs",
+       "encoding": "gzip",
+       "identity": 15791,
+       "sent": 5026
+      },
+      {
+       "path": "a/js/wasm-opcodes.e1476bb74766.json",
+       "encoding": "gzip",
+       "identity": 3645,
+       "sent": 966
+      },
+      {
+       "path": "a/js/wasm-runtime.28f0b63c49bf.mjs",
+       "encoding": "gzip",
+       "identity": 22213,
+       "sent": 6655
+      },
+      {
+       "path": "a/js/returned-buffer-runtime.af0a170843b8.mjs",
+       "encoding": "gzip",
+       "identity": 15640,
+       "sent": 4763
+      },
+      {
+       "path": "a/js/returned-contract.bc96a1ec9526.mjs",
+       "encoding": "gzip",
+       "identity": 2083,
+       "sent": 866
+      },
+      {
+       "path": "a/js/lexical-buffer-runtime.0a7e5719f30c.mjs",
+       "encoding": "gzip",
+       "identity": 7041,
+       "sent": 2593
+      },
+      {
+       "path": "a/js/lexical-contract.9381381af6ac.mjs",
+       "encoding": "gzip",
+       "identity": 7904,
+       "sent": 2912
+      },
+      {
+       "path": "a/js/octet-buffer-runtime.5088eeb4e18e.mjs",
+       "encoding": "gzip",
+       "identity": 42019,
+       "sent": 12411
+      },
+      {
+       "path": "a/js/octet-descriptor.b77c16681c62.mjs",
+       "encoding": "gzip",
+       "identity": 3183,
+       "sent": 1402
+      },
+      {
+       "path": "a/js/wasm-binary.c25e7f526041.mjs",
+       "encoding": "gzip",
+       "identity": 56507,
+       "sent": 12837
+      },
+      {
+       "path": "a/js/buffer-runtime.1f805f92a477.mjs",
+       "encoding": "gzip",
+       "identity": 8311,
+       "sent": 2697
+      },
+      {
+       "path": "a/js/format-scalars.f1d14ce7fae6.mjs",
+       "encoding": "gzip",
+       "identity": 3414,
+       "sent": 1241
+      },
+      {
+       "path": "a/js/partial-buffer-runtime.760f2b3fe381.mjs",
+       "encoding": "gzip",
+       "identity": 28603,
+       "sent": 9260
+      },
+      {
+       "path": "a/js/partial-descriptor.a846c8938693.mjs",
+       "encoding": "gzip",
+       "identity": 3095,
+       "sent": 1364
+      },
+      {
+       "path": "a/js/owner-namespace.ef90df67d700.mjs",
+       "encoding": "gzip",
+       "identity": 1297,
+       "sent": 621
+      },
+      {
+       "path": "a/js/returned-record-storage.3be2450350a8.mjs",
+       "encoding": "gzip",
+       "identity": 8022,
+       "sent": 2654
+      },
+      {
+       "path": "a/js/octet-layout-contract.f463aae0a750.mjs",
+       "encoding": "gzip",
+       "identity": 1250,
+       "sent": 708
+      },
+      {
+       "path": "a/js/wasm-shared-contract.50bd541d0218.mjs",
+       "encoding": "gzip",
+       "identity": 9148,
+       "sent": 3160
+      },
+      {
+       "path": "a/js/octet-json.3ecb5788815f.mjs",
+       "encoding": "gzip",
+       "identity": 1567,
+       "sent": 719
+      },
+      {
+       "path": "a/js/partial-layout-contract.4316594b8ac2.mjs",
+       "encoding": "gzip",
+       "identity": 972,
+       "sent": 552
+      },
+      {
+       "path": "a/khan.web.json",
+       "encoding": "gzip",
+       "identity": 14001,
+       "sent": 3103
+      },
+      {
+       "path": "a/wasm/add-a.simd128.5c092fe0dc5b.wasm",
+       "encoding": "gzip",
+       "identity": 831,
+       "sent": 499
+      },
+      {
+       "path": "a/workers/scalar-worker.838c51222e0c.mjs",
+       "encoding": "gzip",
+       "identity": 5761,
+       "sent": 2100
+      },
+      {
+       "path": "a/js/wasm-runtime.28f0b63c49bf.mjs",
+       "encoding": "gzip",
+       "identity": 22213,
+       "sent": 6655
+      },
+      {
+       "path": "a/js/worker-runtime.1421f12da288.mjs",
+       "encoding": "gzip",
+       "identity": 41140,
+       "sent": 11541
+      },
+      {
+       "path": "a/js/returned-buffer-runtime.af0a170843b8.mjs",
+       "encoding": "gzip",
+       "identity": 15640,
+       "sent": 4763
+      },
+      {
+       "path": "a/js/returned-contract.bc96a1ec9526.mjs",
+       "encoding": "gzip",
+       "identity": 2083,
+       "sent": 866
+      },
+      {
+       "path": "a/js/lexical-buffer-runtime.0a7e5719f30c.mjs",
+       "encoding": "gzip",
+       "identity": 7041,
+       "sent": 2593
+      },
+      {
+       "path": "a/js/lexical-contract.9381381af6ac.mjs",
+       "encoding": "gzip",
+       "identity": 7904,
+       "sent": 2912
+      },
+      {
+       "path": "a/js/octet-buffer-runtime.5088eeb4e18e.mjs",
+       "encoding": "gzip",
+       "identity": 42019,
+       "sent": 12411
+      },
+      {
+       "path": "a/js/octet-descriptor.b77c16681c62.mjs",
+       "encoding": "gzip",
+       "identity": 3183,
+       "sent": 1402
+      },
+      {
+       "path": "a/js/wasm-binary.c25e7f526041.mjs",
+       "encoding": "gzip",
+       "identity": 56507,
+       "sent": 12837
+      },
+      {
+       "path": "a/js/buffer-runtime.1f805f92a477.mjs",
+       "encoding": "gzip",
+       "identity": 8311,
+       "sent": 2697
+      },
+      {
+       "path": "a/js/format-scalars.f1d14ce7fae6.mjs",
+       "encoding": "gzip",
+       "identity": 3414,
+       "sent": 1241
+      },
+      {
+       "path": "a/js/partial-buffer-runtime.760f2b3fe381.mjs",
+       "encoding": "gzip",
+       "identity": 28603,
+       "sent": 9260
+      },
+      {
+       "path": "a/js/partial-descriptor.a846c8938693.mjs",
+       "encoding": "gzip",
+       "identity": 3095,
+       "sent": 1364
+      },
+      {
+       "path": "a/js/owner-namespace.ef90df67d700.mjs",
+       "encoding": "gzip",
+       "identity": 1297,
+       "sent": 621
+      },
+      {
+       "path": "a/js/returned-record-storage.3be2450350a8.mjs",
+       "encoding": "gzip",
+       "identity": 8022,
+       "sent": 2654
+      },
+      {
+       "path": "a/js/octet-layout-contract.f463aae0a750.mjs",
+       "encoding": "gzip",
+       "identity": 1250,
+       "sent": 708
+      },
+      {
+       "path": "a/js/wasm-shared-contract.50bd541d0218.mjs",
+       "encoding": "gzip",
+       "identity": 9148,
+       "sent": 3160
+      },
+      {
+       "path": "a/js/octet-json.3ecb5788815f.mjs",
+       "encoding": "gzip",
+       "identity": 1567,
+       "sent": 719
+      },
+      {
+       "path": "a/js/partial-layout-contract.4316594b8ac2.mjs",
+       "encoding": "gzip",
+       "identity": 972,
+       "sent": 552
+      }
+     ]
+    }
+   },
+   "all_files": {
+    "files": 29,
+    "identity_bytes": 370049,
+    "gzip9_bytes": 111310,
+    "brotli11_bytes": 97736
+   },
+   "process_tree_pss": {
+    "before-page-load": {
+     "pss_kb": 477677,
+     "processes": 14,
+     "unreadable": 0,
+     "excluded_helpers": 2,
+     "by_comm": {
+      "WebKitNetworkPr": 1,
+      "WebKitWebProces": 2,
+      "bwrap": 8,
+      "epiphany": 1,
+      "xdg-dbus-proxy": 2
+     }
+    },
+    "page-ready": {
+     "pss_kb": 493786,
+     "processes": 14,
+     "unreadable": 0,
+     "excluded_helpers": 2,
+     "by_comm": {
+      "WebKitNetworkPr": 1,
+      "WebKitWebProces": 2,
+      "bwrap": 8,
+      "epiphany": 1,
+      "xdg-dbus-proxy": 2
+     }
+    },
+    "after-load": {
+     "pss_kb": 413996,
+     "processes": 14,
+     "unreadable": 0,
+     "excluded_helpers": 2,
+     "by_comm": {
+      "WebKitNetworkPr": 1,
+      "WebKitWebProces": 2,
+      "bwrap": 8,
+      "epiphany": 1,
+      "xdg-dbus-proxy": 2
+     }
+    },
+    "after-work": {
+     "pss_kb": 487386,
+     "processes": 14,
+     "unreadable": 0,
+     "excluded_helpers": 2,
+     "by_comm": {
+      "WebKitNetworkPr": 1,
+      "WebKitWebProces": 2,
+      "bwrap": 8,
+      "epiphany": 1,
+      "xdg-dbus-proxy": 2
+     }
+    }
+   },
+   "process_tree_pss_growth_during_work": {
+    "domain": "process-tree-pss",
+    "from_stage": "page-ready",
+    "to_stage": "after-work",
+    "from_kb": 493786,
+    "to_kb": 487386,
+    "delta_kb": -6400,
+    "processes_from": 14,
+    "processes_to": 14
+   },
+   "rows": [
+    {
+     "id": "payload.first_view_br_bytes",
+     "metric": "First-view response-body bytes the loopback server sent with Content-Encoding br (q11) for the add app: manifest + selected feature module + loader ES-module graph + the Worker file and the modules the Worker realm fetches again. Worst case over the cold launches of a pass; an engine that did not negotiate br is unmeasured, not compared.",
+     "domain": "wire-bytes",
+     "unit": "bytes",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 200000,
+     "observed": null,
+     "n": 0,
+     "verdict": "unmeasured",
+     "reason": "engine negotiated gzip instead of br"
+    },
+    {
+     "id": "payload.first_view_requests",
+     "metric": "Number of HTTP requests (all 200) between loader import and the end of one Worker job, per cold launch, worst case",
+     "domain": "request-count",
+     "unit": "requests",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 60,
+     "observed": 46,
+     "n": 6,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "payload.all_files_br_bytes",
+     "metric": "Sum of the brotli q11 sizes of every file in the add dist directory (khan.web.json plus the 27 listed files); computed statically from the dist, not observed by a browser",
+     "domain": "wire-bytes",
+     "unit": "bytes",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 120000,
+     "observed": 97736,
+     "n": 29,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "start.fresh_browser_ms",
+     "metric": "Loader module-graph import + loadWebPackage (fetch + verify + compile + instantiate) in the first document of a freshly launched browser, no-store HTTP; statistic max over the cold launches (the number of launches is recorded; it is small because each is a browser process start)",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 500,
+     "observed": 31.700000000000003,
+     "n": 6,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "start.fresh_document_ms",
+     "metric": "Same measurement in 30 fresh same-origin iframe documents inside an already running browser (own realm and module map, no-store HTTP); nearest-rank p95",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 250,
+     "observed": 31.25999999999999,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "start.warm_load_ms",
+     "metric": "loadWebPackage end to end (fetch manifest + selected module, verify size/SHA-256 and byte-level feature inspection, compile, instantiate) repeated 30 times in the same document after the first load; nearest-rank p95",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 50,
+     "observed": 7.780000000000001,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "compile.mvp.warm_ms",
+     "metric": "WebAssembly.compile(bytes) of the mvp module, 30 warm samples (the first compile is kept separately in the samples); nearest-rank p95. The engine timer resolution is recorded in the receipt and a sample under it reads as 0 or one tick",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 5,
+     "observed": 0.07999999999992724,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "instantiate.mvp.warm_ms",
+     "metric": "WebAssembly.instantiate(module, imports) of the mvp module including imported/created linear memory, 30 warm samples; nearest-rank p95",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 5,
+     "observed": 1.4399999999995998,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "compile.simd128.warm_ms",
+     "metric": "WebAssembly.compile(bytes) of the simd128 module, 30 warm samples (the first compile is kept separately in the samples); nearest-rank p95. The engine timer resolution is recorded in the receipt and a sample under it reads as 0 or one tick",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 5,
+     "observed": 0.05999999999994543,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "instantiate.simd128.warm_ms",
+     "metric": "WebAssembly.instantiate(module, imports) of the simd128 module including imported/created linear memory, 30 warm samples; nearest-rank p95",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 5,
+     "observed": 1.1199999999998909,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "compile.threads.warm_ms",
+     "metric": "WebAssembly.compile(bytes) of the threads module, 30 warm samples (the first compile is kept separately in the samples); nearest-rank p95. The engine timer resolution is recorded in the receipt and a sample under it reads as 0 or one tick",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 5,
+     "observed": 0.13999999999987267,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "instantiate.threads.warm_ms",
+     "metric": "WebAssembly.instantiate(module, imports) of the threads module including imported/created linear memory, 30 warm samples; nearest-rank p95",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 5,
+     "observed": 0.900000000000091,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "memory.wasm_declared_max_bytes",
+     "metric": "Largest declared linear-memory maximum across the three modules (defined or imported memory; an undeclared maximum counts as the 4 GiB wasm32 ceiling), from a byte-level read of the memory/import sections",
+     "domain": "wasm-linear-memory",
+     "unit": "bytes",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 16777216,
+     "observed": 16777216,
+     "n": 3,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "memory.wasm_observed_bytes",
+     "metric": "Largest linear-memory byteLength observed right after instantiating any of the three modules (Memory.buffer.byteLength)",
+     "domain": "wasm-linear-memory",
+     "unit": "bytes",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 16777216,
+     "observed": 2097152,
+     "n": 3,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "memory.js_heap_used_after_work_bytes",
+     "metric": "performance.memory.usedJSHeapSize after loads, Worker jobs and spin runs; JS heap of the document only, not Wasm memory, not process memory; Chromium only and quantised by the engine",
+     "domain": "js-heap",
+     "unit": "bytes",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 33554432,
+     "observed": null,
+     "n": 0,
+     "verdict": "unmeasured",
+     "reason": "performance.memory is not implemented by this engine (js-heap domain is Chromium-only)"
+    },
+    {
+     "id": "memory.ua_specific_bytes",
+     "metric": "performance.measureUserAgentSpecificMemory().bytes (page + its Workers as the UA attributes them); needs a cross-origin isolated document, so only the isolated pass can measure it",
+     "domain": "ua-specific-memory",
+     "unit": "bytes",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 67108864,
+     "observed": null,
+     "n": 0,
+     "verdict": "unmeasured",
+     "reason": "performance.measureUserAgentSpecificMemory is not implemented by this engine"
+    },
+    {
+     "id": "memory.process_tree_pss_delta_kb",
+     "metric": "Growth of summed proportional set size (Pss from /proc/<pid>/smaps_rollup, every process of the browser process group, Xvfb helpers excluded) between the moment the document is first requested and the end of all work; the first sample is taken while the renderer for the page may not exist yet, so this includes renderer process creation. Sampled by the Node runner, a different domain from JS heap and Wasm memory",
+     "domain": "process-tree-pss",
+     "unit": "kB",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 262144,
+     "observed": 9709,
+     "n": 1,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "workers.max_live",
+     "metric": "Maximum number of concurrently live dedicated Workers created by runInWorker (Worker constructor instrumented in the page), over all jobs in the pass",
+     "domain": "worker-count",
+     "unit": "workers",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 1,
+     "observed": 1,
+     "n": 33,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "workers.first_message_p95_ms",
+     "metric": "Worker construct to its first message (the scalar Worker posts only its result, so this equals start + instantiate + run of add), 30 jobs; nearest-rank p95",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 100,
+     "observed": 24.859999999999673,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "workers.end_to_end_p95_ms",
+     "metric": "runInWorker end to end (scheduler create, Worker spawn, job, terminate) for add(40,2), 30 jobs; nearest-rank p95",
+     "domain": "wall-clock",
+     "unit": "ms",
+     "statistic": "p95",
+     "direction": "max",
+     "threshold": 150,
+     "observed": 25.100000000000364,
+     "n": 30,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "ui.loading_max_gap_ms",
+     "metric": "Largest gap between two consecutive 4 ms setInterval ticks of the main thread while 30 loadWebPackage calls run (includes a 250 ms settle before and 150 ms after the work; ticker restarts at the work start)",
+     "domain": "main-thread-gap",
+     "unit": "ms",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 50,
+     "observed": 10.420000000000073,
+     "n": 39,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "ui.worker_spin_max_gap_ms",
+     "metric": "Largest main-thread tick gap while spin(400000000) (~1.1 s of Wasm CPU) runs through runInWorker; max over 3 runs",
+     "domain": "main-thread-gap",
+     "unit": "ms",
+     "statistic": "max",
+     "direction": "max",
+     "threshold": 50,
+     "observed": 8.43999999999869,
+     "n": 3,
+     "verdict": "within-budget"
+    },
+    {
+     "id": "ui.main_spin_control_blocking_ms",
+     "metric": "CONTROL: largest main-thread tick gap while the same spin runs on the MAIN thread; min over 3 runs. Direction is min: the metric must be able to fail, so the main-thread route is required to be observed blocking",
+     "domain": "main-thread-gap",
+     "unit": "ms",
+     "statistic": "min",
+     "direction": "min",
+     "threshold": 500,
+     "observed": 1135.7000000000007,
+     "n": 3,
+     "verdict": "within-budget"
+    }
+   ]
+  }
+ },
+ "hidden_tab": {
+  "status": "unmeasured",
+  "reason": "no page-visibility automation driver for the webkit family on this host (WebKitGTK exposes no CDP/BiDi endpoint here); WebKit hidden-tab is an unmeasured gate",
+  "rows": [
+   {
+    "id": "hidden.worker_job_completed",
+    "metric": "Worker-run spin completes with the correct value in every run while the tab reports document.visibilityState hidden (1 = all completed, 0 = a job failed or differed); unmeasured unless the tab was confirmed hidden for the whole phase",
+    "domain": "visibility",
+    "unit": "boolean",
+    "statistic": "max",
+    "direction": "min",
+    "threshold": 1,
+    "observed": null,
+    "n": 0,
+    "verdict": "unmeasured",
+    "reason": "no page-visibility automation driver for the webkit family on this host (WebKitGTK exposes no CDP/BiDi endpoint here); WebKit hidden-tab is an unmeasured gate"
+   },
+   {
+    "id": "hidden.worker_spin_slowdown_ratio",
+    "metric": "Median Worker spin completion time hidden / median visible, 3 runs each, same tab",
+    "domain": "wall-clock",
+    "unit": "ratio",
+    "statistic": "max",
+    "direction": "max",
+    "threshold": 2,
+    "observed": null,
+    "n": 0,
+    "verdict": "unmeasured",
+    "reason": "no page-visibility automation driver for the webkit family on this host (WebKitGTK exposes no CDP/BiDi endpoint here); WebKit hidden-tab is an unmeasured gate"
+   },
+   {
+    "id": "hidden.load_ms",
+    "metric": "loadWebPackage completion time while the tab is hidden, 10 loads; nearest-rank p95",
+    "domain": "wall-clock",
+    "unit": "ms",
+    "statistic": "p95",
+    "direction": "max",
+    "threshold": 1000,
+    "observed": null,
+    "n": 0,
+    "verdict": "unmeasured",
+    "reason": "no page-visibility automation driver for the webkit family on this host (WebKitGTK exposes no CDP/BiDi endpoint here); WebKit hidden-tab is an unmeasured gate"
+   }
+  ]
+ },
+ "offline": {
+  "status": "measured",
+  "offline_release_manifest_sha256": "7d536a210c0d0b47feeda8b3ade9a381f4e5e9dd031b590a8e8234166f5be0fe",
+  "release_id": "r-0c97e522e045",
+  "build_id": "0c97e522e045a9063215cfb930a5965ca45c699ab4c47affd9f0b58613737a0a",
+  "adapter": "khan/web/web-dist-offline.mjs",
+  "timer_resolution": {
+   "min_nonzero_delta_ms": 1,
+   "observations": 196
+  },
+  "release": {
+   "id": "r-0c97e522e045",
+   "assets": 31,
+   "manifest_bytes": 5455,
+   "asset_bytes": 375184
+  },
+  "online_start_ms": {
+   "n": 15,
+   "min": 36,
+   "p50": 45,
+   "p95": 64,
+   "max": 64,
+   "estimator": "nearest-rank"
+  },
+  "offline_start_ms": {
+   "n": 15,
+   "min": 116,
+   "p50": 125,
+   "p95": 140,
+   "max": 140,
+   "estimator": "nearest-rank"
+  },
+  "staging": {
+   "first_register_ms": 42,
+   "stage": {
+    "n": 5,
+    "min": 53,
+    "p50": 65,
+    "p95": 73,
+    "max": 73,
+    "estimator": "nearest-rank"
+   }
+  },
+  "staged_transfer": [
+   {
+    "requests": 31,
+    "bytes": 375184
+   },
+   {
+    "requests": 31,
+    "bytes": 375184
+   },
+   {
+    "requests": 31,
+    "bytes": 375184
+   },
+   {
+    "requests": 31,
+    "bytes": 375184
+   },
+   {
+    "requests": 31,
+    "bytes": 375184
+   }
+  ],
+  "network_requests_to_release_urls_while_offline": 0,
+  "sw_controlled": true,
+  "rows": [
+   {
+    "id": "offline.staged_bytes",
+    "metric": "Response-body bytes the server sent while one explicit stage() ran: every release asset, identity-encoded (the offline cache verifies exact byte sizes/digests), worst case over 5 stagings",
+    "domain": "wire-bytes",
+    "unit": "bytes",
+    "statistic": "max",
+    "direction": "max",
+    "threshold": 300000,
+    "observed": 375184,
+    "n": 5,
+    "verdict": "over-budget"
+   },
+   {
+    "id": "offline.stage_ms",
+    "metric": "stage() latency in the service worker (fetch, verify size+digest, put, complete-marker verification, state write), 5 stagings from a clean cache; nearest-rank p95",
+    "domain": "wall-clock",
+    "unit": "ms",
+    "statistic": "p95",
+    "direction": "max",
+    "threshold": 2000,
+    "observed": 73,
+    "n": 5,
+    "verdict": "within-budget"
+   },
+   {
+    "id": "offline.start_p95_ms",
+    "metric": "Start latency of the release entry page loaded from the service worker CacheStorage with the server refusing every release URL: iframe src to the boot module reporting add(40,2)=42; 15 starts; nearest-rank p95",
+    "domain": "wall-clock",
+    "unit": "ms",
+    "statistic": "p95",
+    "direction": "max",
+    "threshold": 500,
+    "observed": 140,
+    "n": 15,
+    "verdict": "within-budget"
+   },
+   {
+    "id": "offline.network_requests",
+    "metric": "Requests for release URLs that reached the server during the offline starts (the server refuses them with 503); must be 0 for a genuinely offline start",
+    "domain": "request-count",
+    "unit": "requests",
+    "statistic": "max",
+    "direction": "max",
+    "threshold": 0,
+    "observed": 0,
+    "n": 15,
+    "verdict": "within-budget"
+   },
+   {
+    "id": "offline.executed",
+    "metric": "All offline starts executed add(40,2) to 42 through the release page (1 = yes)",
+    "domain": "visibility",
+    "unit": "boolean",
+    "statistic": "max",
+    "direction": "min",
+    "threshold": 1,
+    "observed": 1,
+    "n": 15,
+    "verdict": "within-budget"
+   }
+  ]
+ },
+ "status": "measured",
+ "note": "results are local observations on one shared, noisy host (label shared-host-noisy); no throttling, no real-user metrics"
+}

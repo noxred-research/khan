@@ -1,0 +1,114 @@
+{
+  "name": "ci",
+  "on": {
+    "pull_request": {},
+    "push": {
+      "branches": [
+        "main"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "correctness": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 90,
+      "steps": [
+        {
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Rust 1.100.1",
+          "uses": "dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31",
+          "with": {
+            "toolchain": "1.100.1",
+            "components": "rustfmt, clippy"
+          }
+        },
+        {
+          "uses": "Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0"
+        },
+        {
+          "name": "Python",
+          "uses": "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+          "with": {
+            "python-version": "3.14.11"
+          }
+        },
+        {
+          "name": "Node",
+          "uses": "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+          "with": {
+            "node-version": "26.15.0"
+          }
+        },
+        {
+          "name": "Public-tree hygiene",
+          "run": "python3 tools/public_hygiene.py\npython3 tools/test_public_hygiene.py"
+        },
+        {
+          "name": "Release workflow policy scan",
+          "run": "python3 tools/release_policy.py ."
+        },
+        {
+          "name": "Evidence gates: profile bundles, feasibility dossier, scorecard (digests, schema and rules; regeneration needs the pinned toolchains and stays local)",
+          "run": "python3 tools/profile_bundle.py validate --bundles evidence/profiles/bundles-v1\npython3 tools/test_profile_bundle.py\npython3 tools/feasibility_dossier.py\npython3 tools/test_feasibility_dossier.py\npython3 tools/scorecard.py\npython3 tools/test_scorecard.py"
+        },
+        {
+          "name": "Format check (every Rust crate)",
+          "run": "cargo fmt --manifest-path Cargo.toml -- --check\ncargo fmt --manifest-path vm/Cargo.toml -- --check\ncargo fmt --manifest-path browser-compiler/Cargo.toml -- --check\ncargo fmt --manifest-path bootstrap/rust-capi/Cargo.toml -- --check\nrustfmt --edition 2024 --check runtime/native.rs runtime/shared_kernel.rs"
+        },
+        {
+          "name": "Clippy, warnings denied (crates that build without an external toolchain; bootstrap/rust-capi needs the LLVM SDK and runs in make bootstrap)",
+          "run": "cargo clippy --locked --all-targets -- -D warnings\ncargo clippy --locked --manifest-path vm/Cargo.toml --all-targets --no-default-features -- -D warnings\ncargo clippy --locked --manifest-path vm/Cargo.toml --all-targets --features source,mutations -- -D warnings\ncargo clippy --locked --manifest-path browser-compiler/Cargo.toml --all-targets -- -D warnings"
+        },
+        {
+          "name": "Build",
+          "run": "cargo build --locked"
+        },
+        {
+          "name": "Type-check every target (tests, examples, benches)",
+          "run": "cargo check --locked --all-targets"
+        },
+        {
+          "name": "Rust unit tests (no external toolchain, GPU or browser; skip list in ci/hosted-skip.json)",
+          "run": "python3 tools/hosted_ci_tests.py\npython3 tools/hosted_ci_tests.py --check"
+        },
+        {
+          "name": "Rust frontend and language-server suites",
+          "run": "cargo test --locked --no-fail-fast --test grammar_coverage --test foundation_corpus --test frontend --test diagnostics --test evaluator --test generics_frontend --test data_module_parser --test const_eval --test type_context --test protocol --test lsp --test lsp_formatting --test lsp_profiles --test effects --test rule_fixture_index"
+        },
+        {
+          "name": "Python tooling tests",
+          "run": "python3 verification/check_rule_fixtures.py\npython3 -m unittest discover -s verification -p 'test_*.py'\npython3 tools/test_benchmark.py\npython3 tools/test_ci.py\npython3 tools/test_source_inventory.py\npython3 tools/test_hosted_ci.py\npython3 tools/test_rust_inventory.py"
+        }
+      ]
+    },
+    "qualification-report": {
+      "name": "required",
+      "needs": [
+        "correctness"
+      ],
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 10,
+      "steps": [
+        {
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Qualification report (not evaluated)",
+          "run": "python3 tools/ci.py report"
+        }
+      ]
+    }
+  }
+}

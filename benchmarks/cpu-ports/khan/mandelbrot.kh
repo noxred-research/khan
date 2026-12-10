@@ -1,0 +1,31 @@
+# Mandelbrot escape-iteration total over a square grid of exactly representable f64 points, c = (px / 128 - 2, py / 128 - 1.25).
+# Each point iterates z = z^2 + c while |z|^2 <= 4 for a bounded iteration count.
+fn iterations(cx f64, cy f64) -> i64 {
+    0.0 0.0 0
+    while {
+        let k let y let x
+        x y k
+        k 150 < x x * y y * + 4.0 <= and
+    } {
+        let k let y let x
+        x x * y y * - cx +
+        2.0 x * y * cy +
+        k 1 +
+    }
+    let k drop drop k
+}
+fn main() {
+    0 0
+    while { dup 320 < } {
+        let py
+        0
+        while { dup 320 < } {
+            let px
+            px f64.cast 128.0 / 2.0 - py f64.cast 128.0 / 1.25 - iterations +
+            px 1 +
+        }
+        drop
+        py 1 +
+    }
+    drop println
+}

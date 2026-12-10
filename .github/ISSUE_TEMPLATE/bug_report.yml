@@ -1,0 +1,82 @@
+name: Bug report
+description: Something does not work as documented
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Khan is experimental: check
+        [implementation status](https://github.com/noxred-research/khan/blob/main/docs/implementation-status.md)
+        first, because a feature may be documented as not implemented.
+
+        **Do not report security vulnerabilities here.** Use private vulnerability reporting, see
+        [SECURITY.md](https://github.com/noxred-research/khan/blob/main/SECURITY.md). Do not paste credentials,
+        tokens, personal data or private source code.
+  - type: input
+    id: version
+    attributes:
+      label: Khan version or commit
+      description: Output of `khan --version`, or the commit you built.
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Parser, grammar or formatter
+        - Checker or ownership verifier
+        - KIR or optimizer
+        - Native backend (CPU AOT, C ABI)
+        - WebAssembly backend or web runtime
+        - GPU backend (WGSL, CUDA, HIP)
+        - VM or browser compiler
+        - Language server or editor adapters
+        - Macros or packages
+        - Tooling (tools/, CI, evidence)
+        - Specification or documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see? Include the full diagnostic or error message.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The smallest Khan source and the exact command line. Remove anything private.
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS and architecture, Rust version (`rustc --version`), LLVM/MLIR, Node and browser versions if the report involves them, GPU and driver if it involves a GPU.
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the documentation and existing issues.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true
+        - label: I removed credentials, tokens and private code from everything I pasted.
+          required: true

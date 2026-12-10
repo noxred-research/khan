@@ -1,0 +1,13 @@
+# Proposed structured-workgroup-0: signed i32 workgroup memory, signed comparison, select and
+# wrapping i32 multiplication. y = max(own, mirrored) * -3 (wrapping) over each workgroup tile;
+# tail invocations hold the inactive-load fill (0).
+kernel tile_signed_max(in x Buffer<i32>, inout y Buffer<i32>) {
+    workgroup tile i32
+    tile gpu.local.index x gpu.index gpu.load gpu.workgroup.store
+    gpu.workgroup.barrier
+    tile gpu.local.index gpu.workgroup.load let own
+    tile gpu.workgroup.size 1u32 gpu.sub.wrap gpu.local.index gpu.sub.wrap gpu.workgroup.load let other
+    y gpu.index
+    own other own other < select -3i32 gpu.mul.wrap
+    gpu.store
+}

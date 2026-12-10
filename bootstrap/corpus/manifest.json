@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "kind": "khan-bootstrap-upgrade-corpus",
+  "oracle": "expected_stdout/expected_exit/diagnostic are independent hand-derived expectations from docs/spec/scalar-semantics.md and docs/spec/resources.md, cross-checked against the reference evaluator by the suite when --khan is given; they are never generated from a toolchain under test.",
+  "execution": "each program is a zero-input `fn main`; native exit code is process status; a trap exits 1 with `<code>: <message>` on stderr after any earlier output",
+  "cases": [
+    {
+      "id": "example-square",
+      "source": "examples/square.kh",
+      "source_sha256": "5e5c3028179dd86da3dbe6c264e2fd2e1c03aa969c3dd1287c8840bf12427d65",
+      "category": "example",
+      "expected_stdout": "288\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "example-loop",
+      "source": "examples/loop.kh",
+      "source_sha256": "d28db6e35270c4132d4ec6f94937073c3e9b7dba5f7d9d37f2ee4f75354293ab",
+      "category": "example",
+      "expected_stdout": "42\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "example-buffers",
+      "source": "examples/buffers.kh",
+      "source_sha256": "c0327764176520d5bf0753b3cc429ab78dd7f4961e2b99cf89eb7d0b5b84f41d",
+      "category": "resource",
+      "expected_stdout": "10\n4\n4\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "int64-wrap",
+      "source": "bootstrap/corpus/int64-wrap.kh",
+      "source_sha256": "7ab52ad5f2263fc19060fe4ee7cc9c1309240f8df2f69b94e775f60ad385044a",
+      "category": "scalar-edge",
+      "expected_stdout": "-9223372036854775808\n9223372036854775807\n-2\n-9223372036854775808\n-9223372036854775808\n-9223372036854775807\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "int32-wrap",
+      "source": "bootstrap/corpus/int32-wrap.kh",
+      "source_sha256": "4cf1a95c0ea2c5a5b0137d2be5cc56d50d03c5e174d066af523d23a0f4600ef3",
+      "category": "scalar-edge",
+      "expected_stdout": "-2147483648\n2147483647\n0\n-2\n-2147483648\n2147483648\n-1\n3000\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "division",
+      "source": "bootstrap/corpus/division.kh",
+      "source_sha256": "abe624a108da18b45db5f8f73a1816ac4137dd9e35227888a0dfe277041ca944",
+      "category": "scalar-edge",
+      "expected_stdout": "-3\n-1\n-3\n1\n3\n-1\n-3\n-1\n-9223372036854775808\n0\n-2147483648\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "shifts-bitwise",
+      "source": "bootstrap/corpus/shifts-bitwise.kh",
+      "source_sha256": "eeb7af61b17d622f40b898001d15d4ba51eb096678f3fdcd2ba247c094331dfd",
+      "category": "scalar-edge",
+      "expected_stdout": "-2147483648\n-4\n-9223372036854775808\n-1\n1\n-2\n8\n14\n6\n-6\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "bool-logic",
+      "source": "bootstrap/corpus/bool-logic.kh",
+      "source_sha256": "fabba83e5dd6ce2a6d41bfc70081ad8c8965b9e4db4531e3eebc3d8f683621f2",
+      "category": "scalar-edge",
+      "expected_stdout": "true\nfalse\nfalse\ntrue\nfalse\ntrue\ntrue\ntrue\ntrue\ntrue\ntrue\nfalse\nfalse\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "float-edges",
+      "source": "bootstrap/corpus/float-edges.kh",
+      "source_sha256": "e18b7811b2d5614c8aea1782abe738946fd58e23d1dfa4bb8959e1672135889d",
+      "category": "float-edge",
+      "expected_stdout": "0.30000000000000004\ninf\n-inf\nNaN\nfalse\ntrue\nfalse\nfalse\n-0\ntrue\n0.3\n16777216\n0.3333333333333333\n0.33333334\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "float-to-int",
+      "source": "bootstrap/corpus/float-to-int.kh",
+      "source_sha256": "a95d667ef84b2f2cc7fac98f06983d25c99d038780c7d81dc909a94a1c34997b",
+      "category": "float-edge",
+      "expected_stdout": "2\n-2\n1\n0\n2147483647\n-2147483648\n9007199254740992\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "int-to-float",
+      "source": "bootstrap/corpus/int-to-float.kh",
+      "source_sha256": "6b90bbfa4a6380f0505b0550d1d4dcee5685d01171149098a4b1e856408e9802",
+      "category": "float-edge",
+      "expected_stdout": "16777216\n16777216\n9007199254740992\n1.5\n-1\n2.5\n0.10000000149011612\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "control-flow",
+      "source": "bootstrap/corpus/control-flow.kh",
+      "source_sha256": "8a392c6541ee297a4707d5673f9ec3be04f6ebb07eed0473df40215c55342fb0",
+      "category": "cfg",
+      "expected_stdout": "111\n0\n8\n5050\n-1\n0\n1\n2\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "calls-multi-result",
+      "source": "bootstrap/corpus/calls-multi-result.kh",
+      "source_sha256": "43a5f4c7e1102578293dd4cb3d82f4515fdd48aa3d908e3f231a2662b1a83bb6",
+      "category": "cfg",
+      "expected_stdout": "-1\n-3\n2\n3\n610\ntrue\nfalse\ntrue\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "buffer-roundtrip",
+      "source": "bootstrap/corpus/buffer-roundtrip.kh",
+      "source_sha256": "668d5fafe18ecbeea8a662eee2b5d15d879986627e8c5969349cc031893af16d",
+      "category": "resource",
+      "expected_stdout": "332833500\n1000\n",
+      "expected_exit": 0
+    },
+    {
+      "id": "trap-div-zero",
+      "source": "bootstrap/corpus/trap-div-zero.kh",
+      "source_sha256": "1e0aa33da79807f03ef88d258469d3e79d13642115acecece96ee4256363ffde",
+      "category": "runtime-trap",
+      "expected_stdout": "1\n",
+      "expected_exit": 1,
+      "diagnostic_code": "R001",
+      "diagnostic_message": "division or remainder by zero"
+    },
+    {
+      "id": "trap-rem-zero",
+      "source": "bootstrap/corpus/trap-rem-zero.kh",
+      "source_sha256": "3932033f726bc2e7e1934df59a2a3d169d4753cf65b1088eaec5e329635d698c",
+      "category": "runtime-trap",
+      "expected_stdout": "1\n",
+      "expected_exit": 1,
+      "diagnostic_code": "R001",
+      "diagnostic_message": "division or remainder by zero"
+    },
+    {
+      "id": "trap-min-div",
+      "source": "bootstrap/corpus/trap-min-div.kh",
+      "source_sha256": "ec755bda8e062500ca6e6de3501d0a2ce015b55658f1f7b824ecb5fd13eed9bf",
+      "category": "runtime-trap",
+      "expected_stdout": "1\n",
+      "expected_exit": 1,
+      "diagnostic_code": "R002",
+      "diagnostic_message": "signed division or remainder overflow"
+    },
+    {
+      "id": "trap-min-rem",
+      "source": "bootstrap/corpus/trap-min-rem.kh",
+      "source_sha256": "6864aefc90b98b8155b4d2ec1fd2a9129cf007529a4746cf115ec0cfee4ab2d0",
+      "category": "runtime-trap",
+      "expected_stdout": "1\n",
+      "expected_exit": 1,
+      "diagnostic_code": "R002",
+      "diagnostic_message": "signed division or remainder overflow"
+    },
+    {
+      "id": "trap-shift-count",
+      "source": "bootstrap/corpus/trap-shift-count.kh",
+      "source_sha256": "9d16d85328e828b7a150c4630614f9869c458ed0f53421326ffe2ac2c1a196b4",
+      "category": "runtime-trap",
+      "expected_stdout": "1\n",
+      "expected_exit": 1,
+      "diagnostic_code": "R003",
+      "diagnostic_message": "shift count outside operand width"
+    },
+    {
+      "id": "trap-shift-negative",
+      "source": "bootstrap/corpus/trap-shift-negative.kh",
+      "source_sha256": "abda49067320ee65098faca82626ac1ec16783298a73fb12df5711fe92d0a2b4",
+      "category": "runtime-trap",
+      "expected_stdout": "1\n",
+      "expected_exit": 1,
+      "diagnostic_code": "R003",
+      "diagnostic_message": "shift count outside operand width"
+    },
+    {
+      "id": "trap-i32-narrow",
+      "source": "bootstrap/corpus/trap-i32-narrow.kh",
+      "source_sha256": "92ec69237e34401fa8f403901afd80682a94be653a927547f3b99b74a8b29804",
+      "category": "runtime-trap",
+      "expected_stdout": "1\n",
+      "expected_exit": 1,
+      "diagnostic_code": "R004",
+      "diagnostic_message": "numeric conversion outside target range"
+    },
+    {
+      "id": "trap-nan-cast",
+      "source": "bootstrap/corpus/trap-nan-cast.kh",
+      "source_sha256": "e510e27eba5b99951cea5537c04c5c103c9f65ab12cec2890e565fdbf4bf9bae",
+      "category": "runtime-trap",
+      "expected_stdout": "1\n",
+      "expected_exit": 1,
+      "diagnostic_code": "R004",
+      "diagnostic_message": "numeric conversion outside target range"
+    },
+    {
+      "id": "trap-float-range",
+      "source": "bootstrap/corpus/trap-float-range.kh",
+      "source_sha256": "facf77827dbfae6ff8fab05bf283cba9644a50b0cfb3fac81e69a9cfa481ef89",
+      "category": "runtime-trap",
+      "expected_stdout": "1\n",
+      "expected_exit": 1,
+      "diagnostic_code": "R004",
+      "diagnostic_message": "numeric conversion outside target range"
+    },
+    {
+      "id": "trap-buffer-bounds",
+      "source": "bootstrap/corpus/trap-buffer-bounds.kh",
+      "source_sha256": "bb1faa008e0e421a231f0da5d6073e3ddf577c90a42b4a91751df5c26fd8cb25",
+      "category": "runtime-trap",
+      "expected_stdout": "1\n",
+      "expected_exit": 1,
+      "diagnostic_code": "R005",
+      "diagnostic_message": "buffer index out of bounds"
+    }
+  ]
+}

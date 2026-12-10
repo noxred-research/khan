@@ -1,0 +1,1308 @@
+{
+ "schema": "khan-source-qualification-corpus-v1",
+ "profile": "legacy-common32-source-v1",
+ "description": "Run oracles are independent JavaScript (source-qualification-lib.mjs). Rejection codes and the 31/32-term register boundary were observed from the shipped compiler artifact on this tree and are regression pins, not an independent specification.",
+ "runs": [
+  {
+   "id": "affine",
+   "source": "fn main(x i32)->i32{x 3i32 * 7i32 +}",
+   "oracle": "affine",
+   "cases": [
+    {
+     "args": [
+      10
+     ]
+    },
+    {
+     "args": [
+      0
+     ]
+    },
+    {
+     "args": [
+      -1
+     ]
+    },
+    {
+     "args": [
+      2147483647
+     ]
+    },
+    {
+     "args": [
+      -2147483648
+     ]
+    },
+    {
+     "args": [
+      1431655766
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subtract",
+   "source": "fn main(a i32, b i32)->i32{a b -}",
+   "oracle": "subtract",
+   "cases": [
+    {
+     "args": [
+      5,
+      9
+     ]
+    },
+    {
+     "args": [
+      9,
+      5
+     ]
+    },
+    {
+     "args": [
+      0,
+      -2147483648
+     ]
+    },
+    {
+     "args": [
+      -2147483648,
+      1
+     ]
+    },
+    {
+     "args": [
+      2147483647,
+      -1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "divide",
+   "source": "fn main(a i32, b i32)->i32{a b /}",
+   "oracle": "divide",
+   "cases": [
+    {
+     "args": [
+      17,
+      5
+     ]
+    },
+    {
+     "args": [
+      -17,
+      5
+     ]
+    },
+    {
+     "args": [
+      17,
+      -5
+     ]
+    },
+    {
+     "args": [
+      -17,
+      -5
+     ]
+    },
+    {
+     "args": [
+      0,
+      7
+     ]
+    },
+    {
+     "args": [
+      7,
+      0
+     ]
+    },
+    {
+     "args": [
+      -2147483648,
+      -1
+     ]
+    },
+    {
+     "args": [
+      -2147483648,
+      1
+     ]
+    },
+    {
+     "args": [
+      -2147483648,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "remainder",
+   "source": "fn main(a i32, b i32)->i32{a b %}",
+   "oracle": "remainder",
+   "cases": [
+    {
+     "args": [
+      17,
+      5
+     ]
+    },
+    {
+     "args": [
+      -17,
+      5
+     ]
+    },
+    {
+     "args": [
+      17,
+      -5
+     ]
+    },
+    {
+     "args": [
+      -17,
+      -5
+     ]
+    },
+    {
+     "args": [
+      0,
+      7
+     ]
+    },
+    {
+     "args": [
+      7,
+      0
+     ]
+    },
+    {
+     "args": [
+      -2147483648,
+      -1
+     ]
+    },
+    {
+     "args": [
+      -2147483648,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bit-and",
+   "source": "fn main(a i32, b i32)->i32{a b &}",
+   "oracle": "bitand",
+   "cases": [
+    {
+     "args": [
+      12,
+      10
+     ]
+    },
+    {
+     "args": [
+      -1,
+      -2147483648
+     ]
+    },
+    {
+     "args": [
+      0,
+      2147483647
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bit-or",
+   "source": "fn main(a i32, b i32)->i32{a b |}",
+   "oracle": "bitor",
+   "cases": [
+    {
+     "args": [
+      12,
+      10
+     ]
+    },
+    {
+     "args": [
+      -1,
+      -2147483648
+     ]
+    },
+    {
+     "args": [
+      0,
+      2147483647
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bit-xor",
+   "source": "fn main(a i32, b i32)->i32{a b ^}",
+   "oracle": "bitxor",
+   "cases": [
+    {
+     "args": [
+      12,
+      10
+     ]
+    },
+    {
+     "args": [
+      -1,
+      -2147483648
+     ]
+    },
+    {
+     "args": [
+      2147483647,
+      2147483647
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shift-left",
+   "source": "fn main(a i32, b i32)->i32{a b <<}",
+   "oracle": "shiftLeft",
+   "cases": [
+    {
+     "args": [
+      12,
+      0
+     ]
+    },
+    {
+     "args": [
+      1,
+      31
+     ]
+    },
+    {
+     "args": [
+      -1,
+      4
+     ]
+    },
+    {
+     "args": [
+      1,
+      32
+     ]
+    },
+    {
+     "args": [
+      1,
+      -1
+     ]
+    },
+    {
+     "args": [
+      1,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shift-right-arithmetic",
+   "source": "fn main(a i32, b i32)->i32{a b >>}",
+   "oracle": "shiftRight",
+   "cases": [
+    {
+     "args": [
+      48,
+      2
+     ]
+    },
+    {
+     "args": [
+      -48,
+      2
+     ]
+    },
+    {
+     "args": [
+      -2147483648,
+      31
+     ]
+    },
+    {
+     "args": [
+      2147483647,
+      0
+     ]
+    },
+    {
+     "args": [
+      1,
+      32
+     ]
+    },
+    {
+     "args": [
+      -7,
+      -1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "less",
+   "source": "fn main(a i32, b i32)->bool{a b <}",
+   "oracle": "less",
+   "cases": [
+    {
+     "args": [
+      3,
+      4
+     ]
+    },
+    {
+     "args": [
+      4,
+      3
+     ]
+    },
+    {
+     "args": [
+      3,
+      3
+     ]
+    },
+    {
+     "args": [
+      -1,
+      1
+     ]
+    },
+    {
+     "args": [
+      1,
+      -1
+     ]
+    },
+    {
+     "args": [
+      -2147483648,
+      2147483647
+     ]
+    },
+    {
+     "args": [
+      2147483647,
+      -2147483648
+     ]
+    },
+    {
+     "args": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "less-equal",
+   "source": "fn main(a i32, b i32)->bool{a b <=}",
+   "oracle": "lessEqual",
+   "cases": [
+    {
+     "args": [
+      3,
+      4
+     ]
+    },
+    {
+     "args": [
+      4,
+      3
+     ]
+    },
+    {
+     "args": [
+      3,
+      3
+     ]
+    },
+    {
+     "args": [
+      -1,
+      1
+     ]
+    },
+    {
+     "args": [
+      1,
+      -1
+     ]
+    },
+    {
+     "args": [
+      -2147483648,
+      2147483647
+     ]
+    },
+    {
+     "args": [
+      2147483647,
+      -2147483648
+     ]
+    },
+    {
+     "args": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "equal",
+   "source": "fn main(a i32, b i32)->bool{a b ==}",
+   "oracle": "equal",
+   "cases": [
+    {
+     "args": [
+      3,
+      4
+     ]
+    },
+    {
+     "args": [
+      4,
+      3
+     ]
+    },
+    {
+     "args": [
+      3,
+      3
+     ]
+    },
+    {
+     "args": [
+      -1,
+      1
+     ]
+    },
+    {
+     "args": [
+      1,
+      -1
+     ]
+    },
+    {
+     "args": [
+      -2147483648,
+      2147483647
+     ]
+    },
+    {
+     "args": [
+      2147483647,
+      -2147483648
+     ]
+    },
+    {
+     "args": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "not-equal",
+   "source": "fn main(a i32, b i32)->bool{a b !=}",
+   "oracle": "notEqual",
+   "cases": [
+    {
+     "args": [
+      3,
+      4
+     ]
+    },
+    {
+     "args": [
+      4,
+      3
+     ]
+    },
+    {
+     "args": [
+      3,
+      3
+     ]
+    },
+    {
+     "args": [
+      -1,
+      1
+     ]
+    },
+    {
+     "args": [
+      1,
+      -1
+     ]
+    },
+    {
+     "args": [
+      -2147483648,
+      2147483647
+     ]
+    },
+    {
+     "args": [
+      2147483647,
+      -2147483648
+     ]
+    },
+    {
+     "args": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "greater",
+   "source": "fn main(a i32, b i32)->bool{a b >}",
+   "oracle": "greater",
+   "cases": [
+    {
+     "args": [
+      3,
+      4
+     ]
+    },
+    {
+     "args": [
+      4,
+      3
+     ]
+    },
+    {
+     "args": [
+      3,
+      3
+     ]
+    },
+    {
+     "args": [
+      -1,
+      1
+     ]
+    },
+    {
+     "args": [
+      1,
+      -1
+     ]
+    },
+    {
+     "args": [
+      -2147483648,
+      2147483647
+     ]
+    },
+    {
+     "args": [
+      2147483647,
+      -2147483648
+     ]
+    },
+    {
+     "args": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "greater-equal",
+   "source": "fn main(a i32, b i32)->bool{a b >=}",
+   "oracle": "greaterEqual",
+   "cases": [
+    {
+     "args": [
+      3,
+      4
+     ]
+    },
+    {
+     "args": [
+      4,
+      3
+     ]
+    },
+    {
+     "args": [
+      3,
+      3
+     ]
+    },
+    {
+     "args": [
+      -1,
+      1
+     ]
+    },
+    {
+     "args": [
+      1,
+      -1
+     ]
+    },
+    {
+     "args": [
+      -2147483648,
+      2147483647
+     ]
+    },
+    {
+     "args": [
+      2147483647,
+      -2147483648
+     ]
+    },
+    {
+     "args": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bool-and",
+   "source": "fn main(a bool, b bool)->bool{a b and}",
+   "oracle": "boolAnd",
+   "cases": [
+    {
+     "args": [
+      0,
+      0
+     ]
+    },
+    {
+     "args": [
+      0,
+      1
+     ]
+    },
+    {
+     "args": [
+      1,
+      0
+     ]
+    },
+    {
+     "args": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bool-or",
+   "source": "fn main(a bool, b bool)->bool{a b or}",
+   "oracle": "boolOr",
+   "cases": [
+    {
+     "args": [
+      0,
+      0
+     ]
+    },
+    {
+     "args": [
+      0,
+      1
+     ]
+    },
+    {
+     "args": [
+      1,
+      0
+     ]
+    },
+    {
+     "args": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bool-not-equal",
+   "source": "fn main(a bool, b bool)->bool{a b !=}",
+   "oracle": "boolNotEqual",
+   "cases": [
+    {
+     "args": [
+      0,
+      0
+     ]
+    },
+    {
+     "args": [
+      0,
+      1
+     ]
+    },
+    {
+     "args": [
+      1,
+      0
+     ]
+    },
+    {
+     "args": [
+      1,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bool-not",
+   "source": "fn main(a bool)->bool{a not}",
+   "oracle": "boolNot",
+   "cases": [
+    {
+     "args": [
+      0
+     ]
+    },
+    {
+     "args": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flag-select",
+   "source": "fn main(flag bool)->i32{flag if {19i32}else {-4i32}}",
+   "oracle": "flagSelect",
+   "cases": [
+    {
+     "args": [
+      0
+     ]
+    },
+    {
+     "args": [
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "id": "absolute-branch",
+   "source": "fn main(a i32)->i32{a 0i32 < if {0i32 a -}else{a}}",
+   "oracle": "absoluteOrKeep",
+   "cases": [
+    {
+     "args": [
+      -12
+     ]
+    },
+    {
+     "args": [
+      12
+     ]
+    },
+    {
+     "args": [
+      0
+     ]
+    },
+    {
+     "args": [
+      -2147483648
+     ]
+    },
+    {
+     "args": [
+      2147483647
+     ]
+    }
+   ]
+  },
+  {
+   "id": "minimum-branch",
+   "source": "fn main(a i32, b i32)->i32{a b < if {a}else{b}}",
+   "oracle": "minimum",
+   "cases": [
+    {
+     "args": [
+      3,
+      9
+     ]
+    },
+    {
+     "args": [
+      9,
+      3
+     ]
+    },
+    {
+     "args": [
+      -5,
+      5
+     ]
+    },
+    {
+     "args": [
+      -2147483648,
+      2147483647
+     ]
+    },
+    {
+     "args": [
+      4,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "id": "count-to-parameter",
+   "source": "fn main(n i32)->i32{0i32 while {dup n <}{1i32 +}}",
+   "oracle": "countTo",
+   "cases": [
+    {
+     "args": [
+      9
+     ]
+    },
+    {
+     "args": [
+      0
+     ]
+    },
+    {
+     "args": [
+      -3
+     ]
+    },
+    {
+     "args": [
+      100
+     ]
+    }
+   ]
+  },
+  {
+   "id": "count-to-literal-8",
+   "source": "fn main()->i32{0i32 while {dup 8i32 <}{1i32 +}}",
+   "oracle": "constant",
+   "oracleParameters": {
+    "value": 8
+   },
+   "cases": [
+    {
+     "args": []
+    }
+   ]
+  },
+  {
+   "id": "stack-swap",
+   "source": "fn main(a i32, b i32)->i32{a b swap -}",
+   "oracle": "reverseSubtract",
+   "cases": [
+    {
+     "args": [
+      5,
+      9
+     ]
+    },
+    {
+     "args": [
+      -2147483648,
+      2147483647
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stack-dup-square",
+   "source": "fn main(a i32)->i32{a dup *}",
+   "oracle": "square",
+   "cases": [
+    {
+     "args": [
+      12
+     ]
+    },
+    {
+     "args": [
+      -12
+     ]
+    },
+    {
+     "args": [
+      46341
+     ]
+    },
+    {
+     "args": [
+      -2147483648
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stack-over",
+   "source": "fn main(a i32, b i32)->i32{a b over + +}",
+   "oracle": "overSum",
+   "cases": [
+    {
+     "args": [
+      1,
+      2
+     ]
+    },
+    {
+     "args": [
+      2147483647,
+      2147483647
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stack-drop",
+   "source": "fn main(a i32, b i32)->i32{a b drop}",
+   "oracle": "dropTop",
+   "cases": [
+    {
+     "args": [
+      7,
+      8
+     ]
+    }
+   ]
+  },
+  {
+   "id": "literal-min",
+   "source": "fn main()->i32{-2147483648i32}",
+   "oracle": "constant",
+   "oracleParameters": {
+    "value": -2147483648
+   },
+   "cases": [
+    {
+     "args": []
+    }
+   ]
+  },
+  {
+   "id": "literal-max",
+   "source": "fn main()->i32{2147483647i32}",
+   "oracle": "constant",
+   "oracleParameters": {
+    "value": 2147483647
+   },
+   "cases": [
+    {
+     "args": []
+    }
+   ]
+  },
+  {
+   "id": "literal-bool-true",
+   "source": "fn main()->bool{true}",
+   "oracle": "constant",
+   "oracleParameters": {
+    "value": 1
+   },
+   "cases": [
+    {
+     "args": []
+    }
+   ]
+  },
+  {
+   "id": "chain-add-31",
+   "build": {
+    "kind": "chain-add",
+    "n": 31
+   },
+   "oracle": "constant",
+   "oracleParameters": {
+    "value": 32
+   },
+   "cases": [
+    {
+     "args": []
+    }
+   ]
+  },
+  {
+   "id": "loop-100000-resume",
+   "source": "fn main()->i32{0i32 while {dup 100000i32 <}{1i32 +}}",
+   "oracle": "constant",
+   "oracleParameters": {
+    "value": 100000
+   },
+   "fuel": 100000,
+   "quantum": 4096,
+   "refill": 100000,
+   "minResumes": 8,
+   "cases": [
+    {
+     "args": []
+    }
+   ]
+  },
+  {
+   "id": "loop-9-single-step-fuel",
+   "source": "fn main(n i32)->i32{0i32 while {dup n <}{1i32 +}}",
+   "oracle": "countTo",
+   "fuel": 1,
+   "quantum": 1,
+   "refill": 8,
+   "minResumes": 4,
+   "cases": [
+    {
+     "args": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "source-65536-bytes",
+   "build": {
+    "kind": "pad-to",
+    "base": "fn main()->i32{1i32 2i32 +}",
+    "bytes": 65536
+   },
+   "oracle": "constant",
+   "oracleParameters": {
+    "value": 3
+   },
+   "cases": [
+    {
+     "args": []
+    }
+   ]
+  }
+ ],
+ "rejections": [
+  {
+   "id": "float-result",
+   "source": "fn main()->f32{2f32}",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "unsupported_source"
+   }
+  },
+  {
+   "id": "float-parameter",
+   "source": "fn main(x f32)->i32{1i32}",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "unsupported_source"
+   }
+  },
+  {
+   "id": "i64-result",
+   "source": "fn main()->i64{2i64}",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "unsupported_source"
+   }
+  },
+  {
+   "id": "unsigned-type",
+   "source": "fn main()->u32{2u32}",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "E0103"
+   }
+  },
+  {
+   "id": "call-to-helper",
+   "source": "fn helper()->i32{2i32} fn main()->i32{helper}",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "unsupported_source"
+   }
+  },
+  {
+   "id": "absent-entry",
+   "source": "fn main()->i32{1i32}",
+   "entry": "absent",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "unsupported_source"
+   }
+  },
+  {
+   "id": "empty-source",
+   "source": "",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "unsupported_source"
+   }
+  },
+  {
+   "id": "unknown-word",
+   "source": "fn main()->i32{1i32 frobnicate}",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "E0203"
+   }
+  },
+  {
+   "id": "stack-underflow",
+   "source": "fn main()->i32{+}",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "E0204"
+   }
+  },
+  {
+   "id": "type-mismatch",
+   "source": "fn main()->i32{1i32 true +}",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "E0205"
+   }
+  },
+  {
+   "id": "extra-stack-item",
+   "source": "fn main()->i32{1i32 2i32}",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "E0206"
+   }
+  },
+  {
+   "id": "unterminated-body",
+   "source": "fn main()->i32{",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "E0100"
+   }
+  },
+  {
+   "id": "trailing-garbage",
+   "source": "fn main()->i32{1i32} garbage",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "E0100"
+   }
+  },
+  {
+   "id": "duplicate-main",
+   "source": "fn main()->i32{1i32} fn main()->i32{2i32}",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "E0201"
+   }
+  },
+  {
+   "id": "literal-out-of-range",
+   "source": "fn main()->i32{2147483648i32}",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "E0105"
+   }
+  },
+  {
+   "id": "nesting-depth-40",
+   "build": {
+    "kind": "nest-if",
+    "depth": 40
+   },
+   "expect": {
+    "kind": "diagnostic",
+    "code": "E0104"
+   }
+  },
+  {
+   "id": "token-limit-5000-adds",
+   "build": {
+    "kind": "chain-add",
+    "n": 5000
+   },
+   "expect": {
+    "kind": "diagnostic",
+    "code": "E0003"
+   }
+  },
+  {
+   "id": "register-bound-32-adds",
+   "build": {
+    "kind": "chain-add",
+    "n": 32
+   },
+   "expect": {
+    "kind": "diagnostic",
+    "code": "declaration_limits"
+   }
+  },
+  {
+   "id": "text-literal",
+   "source": "fn main()->i32{\"hi\" text.len}",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "TX001"
+   }
+  },
+  {
+   "id": "effects-clause",
+   "source": "fn main()->i32 effects [trap] {1i32}",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "I903"
+   }
+  },
+  {
+   "id": "buffer-operation",
+   "source": "fn main()->i32{2i32 buffer.new buffer.len}",
+   "expect": {
+    "kind": "diagnostic",
+    "code": "E0205"
+   }
+  },
+  {
+   "id": "source-65537-bytes",
+   "build": {
+    "kind": "spaces",
+    "bytes": 65537
+   },
+   "expect": {
+    "kind": "refused",
+    "pattern": "bounded string required"
+   }
+  },
+  {
+   "id": "lone-surrogate",
+   "build": {
+    "kind": "lone-surrogate"
+   },
+   "expect": {
+    "kind": "refused",
+    "pattern": "invalid UTF-16"
+   }
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://khanlang.com/schemas/v1/khan-detached-signature.json",
+  "title": "khan-detached-signature",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "khan-detached-signature"
+    },
+    "algorithm": {
+      "const": "Ed25519"
+    },
+    "key_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "release",
+        "owner",
+        "publication"
+      ]
+    },
+    "payload_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "signature_base64": {
+      "type": "string",
+      "format": "ed25519-signature"
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "algorithm",
+    "key_id",
+    "role",
+    "payload_sha256",
+    "signature_base64"
+  ],
+  "additionalProperties": false
+}

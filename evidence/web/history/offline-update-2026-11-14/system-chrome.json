@@ -1,0 +1,1846 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-offline-update-receipt",
+ "profile_id": "system-chrome",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "offline start from a coherent cached release, update to a new build_id, rollback, mixed-version refusal at the offline and loader layers, corrupt/partial/Access-protected/stalled updates, bounded retention/eviction/busy and stale service-worker control, driven through the existing OfflineReleaseCache and service worker over real production web-dists on one local engine; loopback http only; no quota, OS-level tab, storage-pressure, HTTPS or production-origin measurement",
+ "measured_at_utc": "2026-11-14T01:41:59.800Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "chromium",
+  "source": "system package",
+  "executable": "/usr/bin/google-chrome",
+  "version_output": "Google Chrome 157.0.8103.78",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
+ },
+ "inputs": {
+  "compiler_sha256": "cdbc67f12f89b69914b8a1a1838c7d1223c7cf1f62f1ff5e6ce3265629834472",
+  "dists": {
+   "a": {
+    "name": "a",
+    "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b",
+    "manifest_sha256": "7655cd1b568a6a66211a23fcba67defbd5836c042791e031da9c436b53eaf9e3",
+    "source_sha256": "8759078671a35dd782a950d16700910e3287aadbe50bbca9e98e40ec8cd666f5"
+   },
+   "b": {
+    "name": "b",
+    "build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca",
+    "manifest_sha256": "c51927194ff47d50855b0689a144dfec26e63b35eab270d65c6da9b96dfaf056",
+    "source_sha256": "c1a9102de65a4ad73974f0dbd672ff662b25701631ad26baa1fd884de0bfd1da"
+   },
+   "c": {
+    "name": "c",
+    "build_id": "6dafce1aac75dfc954dc822b81fe5b20b46668ebcaf79d76e9cc7663912f49b9",
+    "manifest_sha256": "0eddedccc8b5b5b157c0f4ea50bc858e9089a4e993d86ba7a43080168c21439d",
+    "source_sha256": "d463a1c4a4879e574ff9ef6b94f94437d3189b8a45da1a2c0e365f5968cfc1ae"
+   }
+  },
+  "releases": {
+   "A": {
+    "release_id": "r-9df2dceced66",
+    "claimed_build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b",
+    "offline_manifest_sha256": "9f87dfad6bfa5636c60fa99fb3f2f1065095f298f4724693d22a2292a1ca22ff",
+    "assets": 30,
+    "bytes": 278526
+   },
+   "B": {
+    "release_id": "r-decdec6bb286",
+    "claimed_build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca",
+    "offline_manifest_sha256": "a428ea136c44e36719bc7b4cb67e564e44569ea09b39154a09f35a38629ba1d0",
+    "assets": 30,
+    "bytes": 278526
+   },
+   "C": {
+    "release_id": "r-6dafce1aac75",
+    "claimed_build_id": "6dafce1aac75dfc954dc822b81fe5b20b46668ebcaf79d76e9cc7663912f49b9",
+    "offline_manifest_sha256": "5bf5d8d5ca57ea8e1490265233b1887c014476ea654e7cd2d9bcdd7c8c622ff3",
+    "assets": 30,
+    "bytes": 278526
+   },
+   "MIX_WRONG_PATH": {
+    "release_id": "mix-wasmbytesunderbasepaths-decdec6bb286",
+    "claimed_build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca",
+    "offline_manifest_sha256": "42b025053608796fea7c261a37a52d4bef814c1428283f0f0c8a307f8954f2f9",
+    "assets": 30,
+    "bytes": 278578
+   },
+   "MIX_FORGED": {
+    "release_id": "mix-prefixforgeddigest-decdec6bb286",
+    "claimed_build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca",
+    "offline_manifest_sha256": "369eb31fac5a15faf0a8e2c508469f7b9e48bd989e8f06db57fe9c6a66837cf9",
+    "assets": 30,
+    "bytes": 278568
+   },
+   "MIX_SELFC": {
+    "release_id": "mix-selfconsistentrewrite-decdec6bb286",
+    "claimed_build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca",
+    "offline_manifest_sha256": "bc9bf0aca7d772f4df39566a753f7a888a50d1dcbe6915163a1c3575c1cad35c",
+    "assets": 30,
+    "bytes": 278573
+   },
+   "MIX_FOREIGN": {
+    "release_id": "mix-manifestoverforeignfiles-decdec6bb286",
+    "claimed_build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca",
+    "offline_manifest_sha256": "2b68726a002274205dc4cd708cc920e68638832b4e507636952d8d2ebf555149",
+    "assets": 30,
+    "bytes": 278580
+   }
+  },
+  "required_scenarios": [
+   "register-and-stage-release-a",
+   "offline-reload-release-a-zero-release-requests",
+   "update-to-release-b-with-open-a-document",
+   "rollback-to-release-a",
+   "mixed-version-refused-at-offline-layer",
+   "two-documents-spanning-update-coherent",
+   "corrupt-and-partial-updates-keep-active-release",
+   "bounded-retention-eviction-and-busy",
+   "private-or-access-approval-refuses-registration",
+   "service-worker-script-update-keeps-stale-control-coherent",
+   "wasm-bytes-under-base-paths-refused-at-offline-staging",
+   "mixed-version-refused-at-loader-layer"
+  ]
+ },
+ "passes": {
+  "headless": {
+   "flags": [
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-sync",
+    "--disable-background-networking",
+    "--proxy-server=http://127.0.0.1:9",
+    "--proxy-bypass-list=<-loopback>;127.0.0.1",
+    "--user-data-dir=<private profile>"
+   ],
+   "status": "observed-all-passed",
+   "cross_origin_isolated": false,
+   "secure_context": true,
+   "service_worker": {
+    "scope": "/offline/",
+    "script": "/offline/offline-service-worker.mjs",
+    "state": "activated",
+    "module_worker_registered": true,
+    "page_controlled": true
+   },
+   "unregistered_at_end": true,
+   "counts": {
+    "passed": 12,
+    "failed": 0,
+    "cells": 12,
+    "checks": 115,
+    "checks_passed": 115,
+    "checks_failed": 0
+   },
+   "scenarios": [
+    {
+     "id": "register-and-stage-release-a",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "active release after staging",
+       "ok": true,
+       "observed": "r-9df2dceced66",
+       "expected": "r-9df2dceced66"
+      },
+      {
+       "name": "retained releases",
+       "ok": true,
+       "observed": [
+        "r-9df2dceced66"
+       ],
+       "expected": [
+        "r-9df2dceced66"
+       ]
+      },
+      {
+       "name": "entrypoint",
+       "ok": true,
+       "observed": "/offline/releases/r-9df2dceced66/index.3d2603b2af84.html",
+       "expected": "/offline/releases/r-9df2dceced66/index.3d2603b2af84.html"
+      },
+      {
+       "name": "staging fetched each declared asset exactly once and nothing else",
+       "ok": true,
+       "observed": {
+        "served": 30,
+        "refused": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "served": 30,
+        "refused": 0,
+        "undeclared": 0
+       }
+      },
+      {
+       "name": "release A entry in an iframe: boot reported success with the expected value",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "ok": true,
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "release A entry in an iframe: document shows the result and its build_id",
+       "ok": true,
+       "observed": {
+        "result_text": "42",
+        "release_dataset": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "result_text": "42",
+        "release_dataset": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "release A entry in an iframe: the loader fetched only khan.web.json and one listed Wasm module",
+       "ok": true,
+       "observed": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       },
+       "expected": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       }
+      },
+      {
+       "name": "iframe document is controlled by the service worker",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "loading A after staging: server saw zero release requests",
+       "ok": true,
+       "observed": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       }
+      }
+     ],
+     "service_worker": {
+      "scope": "/offline/",
+      "script": "/offline/offline-service-worker.mjs",
+      "state": "activated",
+      "module_worker_registered": true,
+      "page_controlled": true
+     },
+     "release_id": "r-9df2dceced66",
+     "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b",
+     "assets": 30,
+     "requested": [
+      "/offline/releases/r-9df2dceced66/dist/khan.web.json",
+      "/offline/releases/r-9df2dceced66/dist/wasm/add-a.simd128.5c092fe0dc5b.wasm"
+     ],
+     "duration_ms": 120
+    },
+    {
+     "id": "offline-reload-release-a-zero-release-requests",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "control: staging B while the network is cut fails",
+       "ok": true,
+       "observed": "OFFLINE_RESPONSE",
+       "expected": "OFFLINE_RESPONSE"
+      },
+      {
+       "name": "control: the server refused exactly that one request",
+       "ok": true,
+       "observed": {
+        "served": 0,
+        "refused": 1
+       },
+       "expected": {
+        "served": 0,
+        "refused": 1
+       }
+      },
+      {
+       "name": "control: failed staging left A active",
+       "ok": true,
+       "observed": "r-9df2dceced66",
+       "expected": "r-9df2dceced66"
+      },
+      {
+       "name": "A entry reloaded offline: boot reported success with the expected value",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "ok": true,
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "A entry reloaded offline: document shows the result and its build_id",
+       "ok": true,
+       "observed": {
+        "result_text": "42",
+        "release_dataset": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "result_text": "42",
+        "release_dataset": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "A entry reloaded offline: the loader fetched only khan.web.json and one listed Wasm module",
+       "ok": true,
+       "observed": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       },
+       "expected": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       }
+      },
+      {
+       "name": "a lazy loadWebPackage on A base offline succeeds",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "ok": true,
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "offline reload and lazy load of A: server saw zero release requests",
+       "ok": true,
+       "observed": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       }
+      }
+     ],
+     "server_delta_offline_load": {
+      "total": 0,
+      "served": 0,
+      "refused": 0,
+      "faulted": 0,
+      "undeclared": 0
+     },
+     "control_refused_message": "redirect, opaque, authentication or failed response denied",
+     "duration_ms": 84
+    },
+    {
+     "id": "update-to-release-b-with-open-a-document",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "active release after update",
+       "ok": true,
+       "observed": "r-decdec6bb286",
+       "expected": "r-decdec6bb286"
+      },
+      {
+       "name": "retained releases (new first)",
+       "ok": true,
+       "observed": [
+        "r-decdec6bb286",
+        "r-9df2dceced66"
+       ],
+       "expected": [
+        "r-decdec6bb286",
+        "r-9df2dceced66"
+       ]
+      },
+      {
+       "name": "staging B fetched each declared B asset exactly once and nothing for A",
+       "ok": true,
+       "observed": {
+        "served": 30,
+        "a_requests": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "served": 30,
+        "a_requests": 0,
+        "undeclared": 0
+       }
+      },
+      {
+       "name": "B entry offline: boot reported success with the expected value",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "value": "43",
+        "build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca"
+       },
+       "expected": {
+        "ok": true,
+        "value": "43",
+        "build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca"
+       }
+      },
+      {
+       "name": "B entry offline: document shows the result and its build_id",
+       "ok": true,
+       "observed": {
+        "result_text": "43",
+        "release_dataset": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca"
+       },
+       "expected": {
+        "result_text": "43",
+        "release_dataset": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca"
+       }
+      },
+      {
+       "name": "B entry offline: the loader fetched only khan.web.json and one listed Wasm module",
+       "ok": true,
+       "observed": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       },
+       "expected": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       }
+      },
+      {
+       "name": "still-open A document keeps its result and build_id",
+       "ok": true,
+       "observed": {
+        "result_text": "42",
+        "release_dataset": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "result_text": "42",
+        "release_dataset": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "fresh lazy loadWebPackage on A base from the old A document succeeds offline (A retained)",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "ok": true,
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "B entry load and A lazy load: server saw zero release requests",
+       "ok": true,
+       "observed": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       }
+      }
+     ],
+     "release_id": "r-decdec6bb286",
+     "build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca",
+     "assets": 30,
+     "status_after": {
+      "active": "r-decdec6bb286",
+      "releases": [
+       {
+        "release_id": "r-decdec6bb286",
+        "digest": "a428ea136c44e36719bc7b4cb67e564e44569ea09b39154a09f35a38629ba1d0"
+       },
+       {
+        "release_id": "r-9df2dceced66",
+        "digest": "9f87dfad6bfa5636c60fa99fb3f2f1065095f298f4724693d22a2292a1ca22ff"
+       }
+      ],
+      "entrypoint": "/offline/releases/r-decdec6bb286/index.ed1e7e97743e.html"
+     },
+     "duration_ms": 131
+    },
+    {
+     "id": "rollback-to-release-a",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "active release after rollback",
+       "ok": true,
+       "observed": "r-9df2dceced66",
+       "expected": "r-9df2dceced66"
+      },
+      {
+       "name": "retained releases (rolled-back first, B retained)",
+       "ok": true,
+       "observed": [
+        "r-9df2dceced66",
+        "r-decdec6bb286"
+       ],
+       "expected": [
+        "r-9df2dceced66",
+        "r-decdec6bb286"
+       ]
+      },
+      {
+       "name": "entrypoint",
+       "ok": true,
+       "observed": "/offline/releases/r-9df2dceced66/index.3d2603b2af84.html",
+       "expected": "/offline/releases/r-9df2dceced66/index.3d2603b2af84.html"
+      },
+      {
+       "name": "A entry offline after rollback: boot reported success with the expected value",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "ok": true,
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "A entry offline after rollback: document shows the result and its build_id",
+       "ok": true,
+       "observed": {
+        "result_text": "42",
+        "release_dataset": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "result_text": "42",
+        "release_dataset": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "A entry offline after rollback: the loader fetched only khan.web.json and one listed Wasm module",
+       "ok": true,
+       "observed": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       },
+       "expected": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       }
+      },
+      {
+       "name": "B entry still loads offline (retained): boot reported success with the expected value",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "value": "43",
+        "build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca"
+       },
+       "expected": {
+        "ok": true,
+        "value": "43",
+        "build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca"
+       }
+      },
+      {
+       "name": "B entry still loads offline (retained): document shows the result and its build_id",
+       "ok": true,
+       "observed": {
+        "result_text": "43",
+        "release_dataset": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca"
+       },
+       "expected": {
+        "result_text": "43",
+        "release_dataset": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca"
+       }
+      },
+      {
+       "name": "B entry still loads offline (retained): the loader fetched only khan.web.json and one listed Wasm module",
+       "ok": true,
+       "observed": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       },
+       "expected": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       }
+      },
+      {
+       "name": "rollback, A reload and B reload: server saw zero release requests",
+       "ok": true,
+       "observed": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       }
+      }
+     ],
+     "status_after": {
+      "active": "r-9df2dceced66",
+      "releases": [
+       {
+        "release_id": "r-9df2dceced66",
+        "digest": "9f87dfad6bfa5636c60fa99fb3f2f1065095f298f4724693d22a2292a1ca22ff"
+       },
+       {
+        "release_id": "r-decdec6bb286",
+        "digest": "a428ea136c44e36719bc7b4cb67e564e44569ea09b39154a09f35a38629ba1d0"
+       }
+      ],
+      "entrypoint": "/offline/releases/r-9df2dceced66/index.3d2603b2af84.html"
+     },
+     "duration_ms": 250
+    },
+    {
+     "id": "mixed-version-refused-at-offline-layer",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "control: A client fetches A wasm",
+       "ok": true,
+       "observed": 200,
+       "expected": 200
+      },
+      {
+       "name": "control: B client fetches B wasm",
+       "ok": true,
+       "observed": 200,
+       "expected": 200
+      },
+      {
+       "name": "A client fetching a B wasm asset",
+       "ok": true,
+       "observed": {
+        "status": 503,
+        "code": "OFFLINE_MIXED"
+       },
+       "expected": {
+        "status": 503,
+        "code": "OFFLINE_MIXED"
+       }
+      },
+      {
+       "name": "B client fetching an A wasm asset",
+       "ok": true,
+       "observed": {
+        "status": 503,
+        "code": "OFFLINE_MIXED"
+       },
+       "expected": {
+        "status": 503,
+        "code": "OFFLINE_MIXED"
+       }
+      },
+      {
+       "name": "A client fetching an unlisted path of A",
+       "ok": true,
+       "observed": {
+        "status": 503,
+        "code": "OFFLINE_REQUEST"
+       },
+       "expected": {
+        "status": 503,
+        "code": "OFFLINE_REQUEST"
+       }
+      },
+      {
+       "name": "A client fetching an asset of a release that is not retained",
+       "ok": true,
+       "observed": {
+        "status": 503,
+        "code": "OFFLINE_INCOMPLETE"
+       },
+       "expected": {
+        "status": 503,
+        "code": "OFFLINE_INCOMPLETE"
+       }
+      },
+      {
+       "name": "A client fetching an undeclared dependency outside the release",
+       "ok": true,
+       "observed": {
+        "status": 503,
+        "code": "OFFLINE_REQUEST"
+       },
+       "expected": {
+        "status": 503,
+        "code": "OFFLINE_REQUEST"
+       }
+      },
+      {
+       "name": "offline-layer mixed requests: server saw zero release requests",
+       "ok": true,
+       "observed": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       }
+      }
+     ],
+     "duration_ms": 16
+    },
+    {
+     "id": "two-documents-spanning-update-coherent",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "both documents are open, on different releases, controlled by the same worker",
+       "ok": true,
+       "observed": {
+        "a": true,
+        "b": true,
+        "a_url": "/offline/releases/r-9df2dceced66/index.3d2603b2af84.html",
+        "b_url": "/offline/releases/r-decdec6bb286/index.ed1e7e97743e.html"
+       },
+       "expected": {
+        "a": true,
+        "b": true,
+        "a_url": "/offline/releases/r-9df2dceced66/index.3d2603b2af84.html",
+        "b_url": "/offline/releases/r-decdec6bb286/index.ed1e7e97743e.html"
+       }
+      },
+      {
+       "name": "round 0: A document loads only A",
+       "ok": true,
+       "observed": {
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "round 0: B document loads only B",
+       "ok": true,
+       "observed": {
+        "value": "43",
+        "build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca"
+       },
+       "expected": {
+        "value": "43",
+        "build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca"
+       }
+      },
+      {
+       "name": "round 1: A document loads only A",
+       "ok": true,
+       "observed": {
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "round 1: B document loads only B",
+       "ok": true,
+       "observed": {
+        "value": "43",
+        "build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca"
+       },
+       "expected": {
+        "value": "43",
+        "build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca"
+       }
+      },
+      {
+       "name": "A document loading B base is refused by the loader (HTTP 503 from the offline layer)",
+       "ok": true,
+       "observed": {
+        "ok": false,
+        "code": "V011"
+       },
+       "expected": {
+        "ok": false,
+        "code": "V011"
+       }
+      },
+      {
+       "name": "B document loading A base is refused by the loader (HTTP 503 from the offline layer)",
+       "ok": true,
+       "observed": {
+        "ok": false,
+        "code": "V011"
+       },
+       "expected": {
+        "ok": false,
+        "code": "V011"
+       }
+      },
+      {
+       "name": "interleaved loads: server saw zero release requests",
+       "ok": true,
+       "observed": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       }
+      }
+     ],
+     "loader_refusal_messages": {
+      "a_loads_b": "V011: /offline/releases/r-decdec6bb286/dist/khan.web.json responded 503",
+      "b_loads_a": "V011: /offline/releases/r-9df2dceced66/dist/khan.web.json responded 503"
+     },
+     "duration_ms": 65
+    },
+    {
+     "id": "corrupt-and-partial-updates-keep-active-release",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "corrupt: staging C fails with the expected code",
+       "ok": true,
+       "observed": "OFFLINE_DIGEST",
+       "expected": "OFFLINE_DIGEST"
+      },
+      {
+       "name": "corrupt: the server injected the fault",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "corrupt: active release and retained list unchanged",
+       "ok": true,
+       "observed": {
+        "active": "r-9df2dceced66",
+        "retained": [
+         "r-9df2dceced66",
+         "r-decdec6bb286"
+        ]
+       },
+       "expected": {
+        "active": "r-9df2dceced66",
+        "retained": [
+         "r-9df2dceced66",
+         "r-decdec6bb286"
+        ]
+       }
+      },
+      {
+       "name": "corrupt: no partial staging cache remains",
+       "ok": true,
+       "observed": [
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:9f87dfad6bfa5636c60fa99fb3f2f1065095f298f4724693d22a2292a1ca22ff",
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:a428ea136c44e36719bc7b4cb67e564e44569ea09b39154a09f35a38629ba1d0",
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:state"
+       ],
+       "expected": [
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:9f87dfad6bfa5636c60fa99fb3f2f1065095f298f4724693d22a2292a1ca22ff",
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:a428ea136c44e36719bc7b4cb67e564e44569ea09b39154a09f35a38629ba1d0",
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:state"
+       ]
+      },
+      {
+       "name": "missing: staging C fails with the expected code",
+       "ok": true,
+       "observed": "OFFLINE_RESPONSE",
+       "expected": "OFFLINE_RESPONSE"
+      },
+      {
+       "name": "missing: the server injected the fault",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "missing: active release and retained list unchanged",
+       "ok": true,
+       "observed": {
+        "active": "r-9df2dceced66",
+        "retained": [
+         "r-9df2dceced66",
+         "r-decdec6bb286"
+        ]
+       },
+       "expected": {
+        "active": "r-9df2dceced66",
+        "retained": [
+         "r-9df2dceced66",
+         "r-decdec6bb286"
+        ]
+       }
+      },
+      {
+       "name": "missing: no partial staging cache remains",
+       "ok": true,
+       "observed": [
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:9f87dfad6bfa5636c60fa99fb3f2f1065095f298f4724693d22a2292a1ca22ff",
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:a428ea136c44e36719bc7b4cb67e564e44569ea09b39154a09f35a38629ba1d0",
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:state"
+       ],
+       "expected": [
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:9f87dfad6bfa5636c60fa99fb3f2f1065095f298f4724693d22a2292a1ca22ff",
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:a428ea136c44e36719bc7b4cb67e564e44569ea09b39154a09f35a38629ba1d0",
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:state"
+       ]
+      },
+      {
+       "name": "access: staging C fails with the expected code",
+       "ok": true,
+       "observed": "OFFLINE_POLICY",
+       "expected": "OFFLINE_POLICY"
+      },
+      {
+       "name": "access: the server injected the fault",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "access: active release and retained list unchanged",
+       "ok": true,
+       "observed": {
+        "active": "r-9df2dceced66",
+        "retained": [
+         "r-9df2dceced66",
+         "r-decdec6bb286"
+        ]
+       },
+       "expected": {
+        "active": "r-9df2dceced66",
+        "retained": [
+         "r-9df2dceced66",
+         "r-decdec6bb286"
+        ]
+       }
+      },
+      {
+       "name": "access: no partial staging cache remains",
+       "ok": true,
+       "observed": [
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:9f87dfad6bfa5636c60fa99fb3f2f1065095f298f4724693d22a2292a1ca22ff",
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:a428ea136c44e36719bc7b4cb67e564e44569ea09b39154a09f35a38629ba1d0",
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:state"
+       ],
+       "expected": [
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:9f87dfad6bfa5636c60fa99fb3f2f1065095f298f4724693d22a2292a1ca22ff",
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:a428ea136c44e36719bc7b4cb67e564e44569ea09b39154a09f35a38629ba1d0",
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:state"
+       ]
+      },
+      {
+       "name": "stall: staging C fails with the expected code",
+       "ok": true,
+       "observed": "OFFLINE_TIMEOUT",
+       "expected": "OFFLINE_TIMEOUT"
+      },
+      {
+       "name": "stall: the server injected the fault",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "stall: active release and retained list unchanged",
+       "ok": true,
+       "observed": {
+        "active": "r-9df2dceced66",
+        "retained": [
+         "r-9df2dceced66",
+         "r-decdec6bb286"
+        ]
+       },
+       "expected": {
+        "active": "r-9df2dceced66",
+        "retained": [
+         "r-9df2dceced66",
+         "r-decdec6bb286"
+        ]
+       }
+      },
+      {
+       "name": "stall: no partial staging cache remains",
+       "ok": true,
+       "observed": [
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:9f87dfad6bfa5636c60fa99fb3f2f1065095f298f4724693d22a2292a1ca22ff",
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:a428ea136c44e36719bc7b4cb67e564e44569ea09b39154a09f35a38629ba1d0",
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:state"
+       ],
+       "expected": [
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:9f87dfad6bfa5636c60fa99fb3f2f1065095f298f4724693d22a2292a1ca22ff",
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:a428ea136c44e36719bc7b4cb67e564e44569ea09b39154a09f35a38629ba1d0",
+        "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:state"
+       ]
+      },
+      {
+       "name": "A entry still loads offline after the failed updates: boot reported success with the expected value",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "ok": true,
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "A entry still loads offline after the failed updates: document shows the result and its build_id",
+       "ok": true,
+       "observed": {
+        "result_text": "42",
+        "release_dataset": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "result_text": "42",
+        "release_dataset": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "A entry still loads offline after the failed updates: the loader fetched only khan.web.json and one listed Wasm module",
+       "ok": true,
+       "observed": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       },
+       "expected": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       }
+      },
+      {
+       "name": "A reload after failed updates: server saw zero release requests",
+       "ok": true,
+       "observed": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       }
+      }
+     ],
+     "failures": {
+      "corrupt": {
+       "code": "OFFLINE_DIGEST",
+       "message": "asset digest mismatch",
+       "duration_ms": 25,
+       "server_delta": {
+        "total": 26,
+        "served": 25,
+        "refused": 0,
+        "faulted": 1,
+        "undeclared": 0
+       }
+      },
+      "missing": {
+       "code": "OFFLINE_RESPONSE",
+       "message": "redirect, opaque, authentication or failed response denied",
+       "duration_ms": 23,
+       "server_delta": {
+        "total": 26,
+        "served": 25,
+        "refused": 0,
+        "faulted": 1,
+        "undeclared": 0
+       }
+      },
+      "access": {
+       "code": "OFFLINE_POLICY",
+       "message": "Access or authentication response denied",
+       "duration_ms": 25,
+       "server_delta": {
+        "total": 26,
+        "served": 25,
+        "refused": 0,
+        "faulted": 1,
+        "undeclared": 0
+       }
+      },
+      "stall": {
+       "code": "OFFLINE_TIMEOUT",
+       "message": "offline fetch/body deadline exceeded; no retry was made",
+       "duration_ms": 15036,
+       "server_delta": {
+        "total": 26,
+        "served": 25,
+        "refused": 0,
+        "faulted": 1,
+        "undeclared": 0
+       }
+      }
+     },
+     "duration_ms": 15217
+    },
+    {
+     "id": "bounded-retention-eviction-and-busy",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "precondition: A active, B retained, retention bound 2",
+       "ok": true,
+       "observed": {
+        "active": "r-9df2dceced66",
+        "retained": [
+         "r-9df2dceced66",
+         "r-decdec6bb286"
+        ],
+        "max": 2
+       },
+       "expected": {
+        "active": "r-9df2dceced66",
+        "retained": [
+         "r-9df2dceced66",
+         "r-decdec6bb286"
+        ],
+        "max": 2
+       }
+      },
+      {
+       "name": "an iframe on B (the release that would be evicted) is open: boot reported success with the expected value",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "value": "43",
+        "build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca"
+       },
+       "expected": {
+        "ok": true,
+        "value": "43",
+        "build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca"
+       }
+      },
+      {
+       "name": "an iframe on B (the release that would be evicted) is open: document shows the result and its build_id",
+       "ok": true,
+       "observed": {
+        "result_text": "43",
+        "release_dataset": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca"
+       },
+       "expected": {
+        "result_text": "43",
+        "release_dataset": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca"
+       }
+      },
+      {
+       "name": "an iframe on B (the release that would be evicted) is open: the loader fetched only khan.web.json and one listed Wasm module",
+       "ok": true,
+       "observed": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       },
+       "expected": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       }
+      },
+      {
+       "name": "staging C is blocked by the open B document",
+       "ok": true,
+       "observed": "OFFLINE_BUSY",
+       "expected": "OFFLINE_BUSY"
+      },
+      {
+       "name": "blocked update changed nothing and left no staging cache",
+       "ok": true,
+       "observed": {
+        "active": "r-9df2dceced66",
+        "retained": [
+         "r-9df2dceced66",
+         "r-decdec6bb286"
+        ],
+        "caches": 3
+       },
+       "expected": {
+        "active": "r-9df2dceced66",
+        "retained": [
+         "r-9df2dceced66",
+         "r-decdec6bb286"
+        ],
+        "caches": 3
+       }
+      },
+      {
+       "name": "staging C after B closed: C active, oldest (B) evicted",
+       "ok": true,
+       "observed": {
+        "active": "r-6dafce1aac75",
+        "retained": [
+         "r-6dafce1aac75",
+         "r-9df2dceced66"
+        ]
+       },
+       "expected": {
+        "active": "r-6dafce1aac75",
+        "retained": [
+         "r-6dafce1aac75",
+         "r-9df2dceced66"
+        ]
+       }
+      },
+      {
+       "name": "CacheStorage holds the state entry plus exactly the two retained releases",
+       "ok": true,
+       "observed": 3,
+       "expected": 3
+      },
+      {
+       "name": "rollback to the evicted release is denied",
+       "ok": true,
+       "observed": "OFFLINE_INCOMPLETE",
+       "expected": "OFFLINE_INCOMPLETE"
+      },
+      {
+       "name": "a B asset request after eviction answers OFFLINE_INCOMPLETE",
+       "ok": true,
+       "observed": {
+        "status": 503,
+        "code": "OFFLINE_INCOMPLETE"
+       },
+       "expected": {
+        "status": 503,
+        "code": "OFFLINE_INCOMPLETE"
+       }
+      },
+      {
+       "name": "navigating to the evicted B entry shows OFFLINE_INCOMPLETE and boots nothing",
+       "ok": true,
+       "observed": {
+        "boot": false,
+        "text": "OFFLINE_INCOMPLETE"
+       },
+       "expected": {
+        "boot": false,
+        "text": "OFFLINE_INCOMPLETE"
+       }
+      },
+      {
+       "name": "rollback to A (retained) succeeds",
+       "ok": true,
+       "observed": {
+        "active": "r-9df2dceced66",
+        "retained": [
+         "r-9df2dceced66",
+         "r-6dafce1aac75"
+        ]
+       },
+       "expected": {
+        "active": "r-9df2dceced66",
+        "retained": [
+         "r-9df2dceced66",
+         "r-6dafce1aac75"
+        ]
+       }
+      },
+      {
+       "name": "A entry offline after eviction and rollback: boot reported success with the expected value",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "ok": true,
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "A entry offline after eviction and rollback: document shows the result and its build_id",
+       "ok": true,
+       "observed": {
+        "result_text": "42",
+        "release_dataset": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "result_text": "42",
+        "release_dataset": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "A entry offline after eviction and rollback: the loader fetched only khan.web.json and one listed Wasm module",
+       "ok": true,
+       "observed": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       },
+       "expected": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       }
+      },
+      {
+       "name": "eviction-era offline requests: server saw zero release requests",
+       "ok": true,
+       "observed": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       }
+      }
+     ],
+     "stage_attempts_after_close": 1,
+     "duration_ms": 4089
+    },
+    {
+     "id": "private-or-access-approval-refuses-registration",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "control: the public approval registers (idempotently, same scope)",
+       "ok": true,
+       "observed": "none",
+       "expected": "none"
+      },
+      {
+       "name": "private audience + confidential: registration refused",
+       "ok": true,
+       "observed": "OFFLINE_POLICY",
+       "expected": "OFFLINE_POLICY"
+      },
+      {
+       "name": "Access-protected: registration refused",
+       "ok": true,
+       "observed": "OFFLINE_POLICY",
+       "expected": "OFFLINE_POLICY"
+      },
+      {
+       "name": "offline distribution not approved: registration refused",
+       "ok": true,
+       "observed": "OFFLINE_POLICY",
+       "expected": "OFFLINE_POLICY"
+      },
+      {
+       "name": "manifest digest changed: registration refused",
+       "ok": true,
+       "observed": "OFFLINE_DIGEST",
+       "expected": "OFFLINE_DIGEST"
+      },
+      {
+       "name": "refusals did not touch worker registrations",
+       "ok": true,
+       "observed": 1,
+       "expected": 1
+      },
+      {
+       "name": "policy refusals: server saw zero release requests",
+       "ok": true,
+       "observed": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       }
+      }
+     ],
+     "registrations_before": 1,
+     "duration_ms": 7
+    },
+    {
+     "id": "service-worker-script-update-keeps-stale-control-coherent",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "registration.update() fetched a changed worker script without error",
+       "ok": true,
+       "observed": "none",
+       "expected": "none"
+      },
+      {
+       "name": "new worker waits (no skipWaiting takeover) while the old one stays active",
+       "ok": true,
+       "observed": {
+        "waiting": "installed",
+        "active": "activated"
+       },
+       "expected": {
+        "waiting": "installed",
+        "active": "activated"
+       }
+      },
+      {
+       "name": "the page and the open document stay controlled by the old worker",
+       "ok": true,
+       "observed": {
+        "page": "/offline/offline-service-worker.mjs",
+        "doc": true
+       },
+       "expected": {
+        "page": "/offline/offline-service-worker.mjs",
+        "doc": true
+       }
+      },
+      {
+       "name": "A entry offline under the stale control: boot reported success with the expected value",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "ok": true,
+        "value": "42",
+        "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "A entry offline under the stale control: document shows the result and its build_id",
+       "ok": true,
+       "observed": {
+        "result_text": "42",
+        "release_dataset": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       },
+       "expected": {
+        "result_text": "42",
+        "release_dataset": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+       }
+      },
+      {
+       "name": "A entry offline under the stale control: the loader fetched only khan.web.json and one listed Wasm module",
+       "ok": true,
+       "observed": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       },
+       "expected": {
+        "count": 2,
+        "manifest": true,
+        "wasm": true
+       }
+      },
+      {
+       "name": "offline commands still reach the old worker",
+       "ok": true,
+       "observed": "r-9df2dceced66",
+       "expected": "r-9df2dceced66"
+      },
+      {
+       "name": "offline load under stale control: server saw zero release requests",
+       "ok": true,
+       "observed": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       }
+      }
+     ],
+     "active_before": {
+      "script": "/offline/offline-service-worker.mjs",
+      "state": "activated"
+     },
+     "duration_ms": 298
+    },
+    {
+     "id": "wasm-bytes-under-base-paths-refused-at-offline-staging",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "staging a release whose Wasm path does not carry the digest of its bytes is refused before any request",
+       "ok": true,
+       "observed": "OFFLINE_SCHEMA",
+       "expected": "OFFLINE_SCHEMA"
+      },
+      {
+       "name": "refused hybrid staging: server saw zero release requests",
+       "ok": true,
+       "observed": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       }
+      },
+      {
+       "name": "state and caches unchanged",
+       "ok": true,
+       "observed": {
+        "active": "r-9df2dceced66",
+        "retained": [
+         "r-9df2dceced66",
+         "r-6dafce1aac75"
+        ],
+        "caches": [
+         "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:5bf5d8d5ca57ea8e1490265233b1887c014476ea654e7cd2d9bcdd7c8c622ff3",
+         "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:9f87dfad6bfa5636c60fa99fb3f2f1065095f298f4724693d22a2292a1ca22ff",
+         "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:state"
+        ]
+       },
+       "expected": {
+        "active": "r-9df2dceced66",
+        "retained": [
+         "r-9df2dceced66",
+         "r-6dafce1aac75"
+        ],
+        "caches": [
+         "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:5bf5d8d5ca57ea8e1490265233b1887c014476ea654e7cd2d9bcdd7c8c622ff3",
+         "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:9f87dfad6bfa5636c60fa99fb3f2f1065095f298f4724693d22a2292a1ca22ff",
+         "khan-offline-v1:http://127.0.0.1:40395/offline/:khan-offline-update:state"
+        ]
+       }
+      }
+     ],
+     "message": "asset path must contain its content hash",
+     "duration_ms": 13
+    },
+    {
+     "id": "mixed-version-refused-at-loader-layer",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "forged-digest hybrid is admitted by the offline layer",
+       "ok": true,
+       "observed": {
+        "active": "mix-prefixforgeddigest-decdec6bb286"
+       },
+       "expected": {
+        "active": "mix-prefixforgeddigest-decdec6bb286"
+       }
+      },
+      {
+       "name": "forged-digest hybrid: loader refuses with V004 and the entry point never runs",
+       "ok": true,
+       "observed": {
+        "ok": false,
+        "executed": false,
+        "code": "V004",
+        "result_text": "refused",
+        "release_dataset": null
+       },
+       "expected": {
+        "ok": false,
+        "executed": false,
+        "code": "V004",
+        "result_text": "refused",
+        "release_dataset": null
+       }
+      },
+      {
+       "name": "forged-digest hybrid load: server saw zero release requests",
+       "ok": true,
+       "observed": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       }
+      },
+      {
+       "name": "self-consistent rewrite: whole-dist verification refuses with V010",
+       "ok": true,
+       "observed": {
+        "ok": false,
+        "executed": false,
+        "verify_admitted": false,
+        "code": "V010"
+       },
+       "expected": {
+        "ok": false,
+        "executed": false,
+        "verify_admitted": false,
+        "code": "V010"
+       }
+      },
+      {
+       "name": "self-consistent rewrite: the entry point never ran",
+       "ok": true,
+       "observed": {
+        "result_text": "refused",
+        "release_dataset": null
+       },
+       "expected": {
+        "result_text": "refused",
+        "release_dataset": null
+       }
+      },
+      {
+       "name": "self-consistent rewrite load: server saw zero release requests",
+       "ok": true,
+       "observed": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       }
+      },
+      {
+       "name": "manifest-over-foreign-files: loader refuses with V011 and the entry point never runs",
+       "ok": true,
+       "observed": {
+        "ok": false,
+        "executed": false,
+        "code": "V011"
+       },
+       "expected": {
+        "ok": false,
+        "executed": false,
+        "code": "V011"
+       }
+      },
+      {
+       "name": "the offline layer answered each B Wasm path missing from the release with OFFLINE_REQUEST",
+       "ok": true,
+       "observed": [
+        "OFFLINE_REQUEST",
+        "OFFLINE_REQUEST",
+        "OFFLINE_REQUEST"
+       ],
+       "expected": [
+        "OFFLINE_REQUEST",
+        "OFFLINE_REQUEST",
+        "OFFLINE_REQUEST"
+       ]
+      },
+      {
+       "name": "manifest-over-foreign-files load: server saw zero release requests",
+       "ok": true,
+       "observed": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       }
+      }
+     ],
+     "forged": {
+      "release_id": "mix-prefixforgeddigest-decdec6bb286",
+      "claimed_build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca",
+      "message": "V004: asset wasm/add-a.simd128.5c092fe0dc5b.wasm does not match its manifest digest"
+     },
+     "self_consistent": {
+      "release_id": "mix-selfconsistentrewrite-decdec6bb286",
+      "loader_alone": {
+       "admitted": true,
+       "build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca",
+       "feature_set": "simd128"
+      },
+      "verify": {
+       "admitted": false,
+       "error": {
+        "code": "V010",
+        "name": "WebManifestError",
+        "message": "V010: build_id does not match the listed files (a mixed or edited release)"
+       }
+      }
+     },
+     "foreign": {
+      "release_id": "mix-manifestoverforeignfiles-decdec6bb286",
+      "message": "V011: /offline/releases/mix-manifestoverforeignfiles-decdec6bb286/dist/wasm/add-b.simd128.bd5cb1e3fd15.wasm responded 503"
+     },
+     "duration_ms": 1583
+    }
+   ],
+   "failures": [],
+   "server_requests": {
+    "release_requests_total": 315,
+    "served": 310,
+    "refused_by_network_cut": 1,
+    "faulted": 4,
+    "undeclared": 0,
+    "by_release": {
+     "r-9df2dceced66": {
+      "served": 30,
+      "refused": 0,
+      "faulted": 0,
+      "undeclared": 0
+     },
+     "r-decdec6bb286": {
+      "served": 30,
+      "refused": 1,
+      "faulted": 0,
+      "undeclared": 0
+     },
+     "r-6dafce1aac75": {
+      "served": 160,
+      "refused": 0,
+      "faulted": 4,
+      "undeclared": 0
+     },
+     "mix-prefixforgeddigest-decdec6bb286": {
+      "served": 30,
+      "refused": 0,
+      "faulted": 0,
+      "undeclared": 0
+     },
+     "mix-selfconsistentrewrite-decdec6bb286": {
+      "served": 30,
+      "refused": 0,
+      "faulted": 0,
+      "undeclared": 0
+     },
+     "mix-manifestoverforeignfiles-decdec6bb286": {
+      "served": 30,
+      "refused": 0,
+      "faulted": 0,
+      "undeclared": 0
+     }
+    },
+    "non_release_requests": {
+     "GET /favicon.ico": 1,
+     "GET /offline/": 3,
+     "GET /offline/control.mjs": 1,
+     "GET /offline/offline-cache.mjs": 8,
+     "GET /offline/offline-client.mjs": 1,
+     "GET /offline/offline-service-worker.mjs": 7,
+     "GET /offline/plan": 1,
+     "POST /report": 1
+    }
+   },
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
+  }
+ },
+ "status": "observed-all-passed"
+}

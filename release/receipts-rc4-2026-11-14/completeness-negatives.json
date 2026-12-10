@@ -1,0 +1,162 @@
+{
+ "all_as_expected": true,
+ "commit": "15d7a9680041",
+ "kind": "khan-release-completeness-receipt",
+ "release_id": "khan-0.1.0-rc4-15d7a96",
+ "schema_version": 1,
+ "scope": "real invocations of khan/tools/release.py verify and release_legal.py against the rc4 store and one-byte mutations of copies of it; no qualification, no publication",
+ "steps": [
+  {
+   "as_expected": true,
+   "exit": 0,
+   "expect_exit": 0,
+   "report": {
+    "complete": true,
+    "completeness_checked": true,
+    "error": null,
+    "failures": [],
+    "ok": true,
+    "publication_authorized": false,
+    "qualification": false
+   },
+   "step": "rc4 verify (default: signature, bytes and completeness)"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_exit": 1,
+   "report": {
+    "complete": false,
+    "completeness_checked": true,
+    "error": null,
+    "failures": [
+     "completeness: releases/khan-0.1.0-rc3-5e3b55d/meta/license-bundle.json is missing",
+     "completeness: docs example report is not a khan-doc-example-run schema 2 report (older reports never recorded declared modes)"
+    ],
+    "ok": false,
+    "publication_authorized": false,
+    "qualification": false
+   },
+   "step": "rc3 verify (default): earlier candidate is signed and byte-correct but incomplete"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "expect_exit": 0,
+   "report": {
+    "complete": null,
+    "completeness_checked": false,
+    "error": null,
+    "failures": [],
+    "ok": true,
+    "publication_authorized": false,
+    "qualification": false
+   },
+   "step": "rc3 verify --bytes-only (existing byte/signature flow retained)"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_exit": 1,
+   "report": {
+    "complete": null,
+    "completeness_checked": true,
+    "error": null,
+    "failures": [
+     "third-party notices: digest mismatch"
+    ],
+    "ok": false,
+    "publication_authorized": false,
+    "qualification": false
+   },
+   "step": "rc4 with one byte flipped in third-party notices is refused"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_exit": 1,
+   "report": {
+    "complete": false,
+    "completeness_checked": true,
+    "error": null,
+    "failures": [
+     "completeness: the docs example report differs from the manifest digest"
+    ],
+    "ok": false,
+    "publication_authorized": false,
+    "qualification": false
+   },
+   "step": "rc4 with one byte flipped in docs example report is refused"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_exit": 1,
+   "report": {
+    "complete": false,
+    "completeness_checked": true,
+    "error": null,
+    "failures": [
+     "completeness: pkg:cargo/serde_json@1.0.151: SBOM license differs from the bundle",
+     "completeness: SBOM does not name this license bundle's digest"
+    ],
+    "ok": false,
+    "publication_authorized": false,
+    "qualification": false
+   },
+   "step": "rc4 with one byte flipped in license bundle is refused"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_exit": 1,
+   "report": {
+    "complete": null,
+    "completeness_checked": true,
+    "error": null,
+    "failures": [
+     "sbom_ref of khan: digest mismatch",
+     "sbom_ref of khan-macro-worker: digest mismatch",
+     "sbom_ref of khan-source-15d7a9680041.tar.gz: digest mismatch"
+    ],
+    "ok": false,
+    "publication_authorized": false,
+    "qualification": false
+   },
+   "step": "rc4 with one byte flipped in SBOM is refused"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_exit": 1,
+   "report": {
+    "complete": null,
+    "completeness_checked": null,
+    "error": "invalid signature",
+    "failures": null,
+    "ok": false,
+    "publication_authorized": null,
+    "qualification": null
+   },
+   "step": "rc4 under a trust store without the signing key is refused"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "report": {
+    "ok": true,
+    "problems": []
+   },
+   "step": "release_legal.py check --commit 15d7a96"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "report": {
+    "ok": true,
+    "problems": []
+   },
+   "step": "release_legal.py validate-sbom on the rc4 SBOM"
+  }
+ ]
+}

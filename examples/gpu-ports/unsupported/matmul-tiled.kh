@@ -1,0 +1,4 @@
+# Unsupported gate: tiled matmul needs shared tiles, barriers and loops.
+kernel matmul(in a Buffer<f32>, in b Buffer<f32>, inout c Buffer<f32>) {
+    gpu.tile.load gpu.workgroup.barrier gpu.tile.mma
+}

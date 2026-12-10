@@ -1,0 +1,1577 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-lifecycle-receipt",
+ "profile_id": "system-firefox",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "offline-cache quota denial, concurrent tabs, eviction and corruption (P011-T05) and page lifecycle, queues, memory pressure and teardown (P011-T06) of real production web-dists, one Linux host, synthetic loopback http",
+ "measured_at_utc": "2026-11-14T05:07:50.520Z",
+ "inputs": {
+  "compiler_sha256": "50efba2ccfd04f3b36ada1118095a6b6a31ed27e1cb7770975574d7546ce577e",
+  "dists": {
+   "A": {
+    "release_id": "r-f929ddc8dce8",
+    "offline_manifest_sha256": "e922b185c364714b73f0ba6f5f7b087389b33edc85174c60f2eb0b74b06ab993"
+   },
+   "B": {
+    "release_id": "r-6959d2736a62",
+    "offline_manifest_sha256": "653c0c9a18d8e480894fc688d74862c93e8ad28aab67411b3adc56b8cd50bdfa"
+   },
+   "C": {
+    "release_id": "r-4d6309a1595f",
+    "offline_manifest_sha256": "5084ca1218ca119952ef492f0ab5e6db8580b893e57a64a1039b5d9dbef86c40"
+   }
+  }
+ },
+ "status": "observed-with-failures",
+ "engine": {
+  "family": "gecko",
+  "source": "system package",
+  "executable": "/usr/bin/firefox",
+  "version_output": "Mozilla Firefox 160.0",
+  "product": "firefox 160.0"
+ },
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "passes": {
+  "quota": {
+   "flags": [
+    "--no-remote",
+    "--profile",
+    "<private profile>",
+    "--remote-debugging-port=34715"
+   ],
+   "scenarios": [
+    {
+     "id": "quota-denial-preserves-prior-release",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "service worker registers",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "release A stages within the quota",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "active": "r-f929ddc8dce8"
+       },
+       "expected": {
+        "ok": true,
+        "active": "r-f929ddc8dce8"
+       }
+      },
+      {
+       "name": "A document boots with the expected result",
+       "ok": true,
+       "observed": {
+        "booted": true,
+        "value": "42"
+       },
+       "expected": {
+        "booted": true,
+        "value": "42"
+       }
+      },
+      {
+       "name": "staging B is refused (no release published)",
+       "ok": true,
+       "observed": false,
+       "expected": false
+      },
+      {
+       "name": "the prior release stays active and the only retained release",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "active": "r-f929ddc8dce8",
+        "retained": [
+         "r-f929ddc8dce8"
+        ]
+       },
+       "expected": {
+        "ok": true,
+        "active": "r-f929ddc8dce8",
+        "retained": [
+         "r-f929ddc8dce8"
+        ]
+       }
+      },
+      {
+       "name": "no cache is referenced by state except the prior release (any orphan cache is recorded, never served)",
+       "ok": true,
+       "observed": {
+        "referenced_caches": 2,
+        "orphan_caches": "recorded"
+       },
+       "expected": {
+        "referenced_caches": 2,
+        "orphan_caches": "recorded"
+       }
+      },
+      {
+       "name": "A reloads and lazily loads while offline after the denied update",
+       "ok": true,
+       "observed": {
+        "booted": true,
+        "value": "42",
+        "lazy": "42"
+       },
+       "expected": {
+        "booted": true,
+        "value": "42",
+        "lazy": "42"
+       }
+      },
+      {
+       "name": "offline reload made zero release requests",
+       "ok": true,
+       "observed": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       }
+      },
+      {
+       "name": "the denied stage did request B bytes from the network (the denial was a storage failure, not a network one)",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "no Access/authentication header in any cache",
+       "ok": true,
+       "observed": 0,
+       "expected": 0
+      },
+      {
+       "name": "a retry while the quota is unchanged is refused again and leaves A active",
+       "ok": true,
+       "observed": {
+        "retry_ok": false,
+        "active": "r-f929ddc8dce8"
+       },
+       "expected": {
+        "retry_ok": false,
+        "active": "r-f929ddc8dce8"
+       }
+      }
+     ],
+     "mechanism": "Firefox preference dom.quotaManager.temporaryStorage.fixedLimit=900 (KB) set at launch",
+     "quota": {
+      "usage_bytes": 831201,
+      "quota_bytes": 921600
+     },
+     "denial": {
+      "name": "OfflineCacheError",
+      "code": "OFFLINE_FAILURE",
+      "message": "",
+      "cleanup_errors": [
+       {
+        "code": "NS_ERROR_FILE_NO_DEVICE_SPACE",
+        "message": ""
+       }
+      ]
+     },
+     "status_after_denial": {
+      "active": "r-f929ddc8dce8",
+      "releases": [
+       {
+        "release_id": "r-f929ddc8dce8",
+        "digest": "e922b185c364714b73f0ba6f5f7b087389b33edc85174c60f2eb0b74b06ab993"
+       }
+      ],
+      "entrypoint": "/offline/releases/r-f929ddc8dce8/index.5752d9693cba.html"
+     },
+     "caches_after_denial": [
+      {
+       "name": "state",
+       "entries": 1
+      },
+      {
+       "name": "e922b185c364714b",
+       "entries": 32
+      },
+      {
+       "name": "653c0c9a18d8e480",
+       "entries": 26
+      }
+     ],
+     "recovery": {
+      "quota_restored": false,
+      "retry_while_still_over_quota_ok": false
+     },
+     "duration_ms": 460
+    }
+   ]
+  },
+  "tabs": {
+   "flags": [
+    "--no-remote",
+    "--profile",
+    "<private profile>",
+    "--remote-debugging-port=46413"
+   ],
+   "scenarios": [
+    {
+     "id": "two-real-tabs-share-one-worker-and-release-state",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "tab 1 is hidden while tab 2 is in front",
+       "ok": true,
+       "observed": "hidden",
+       "expected": "hidden"
+      },
+      {
+       "name": "tab 1 registers the worker and stages A",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "tab 2 registers the same scope and sees the same active release",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "active": "r-f929ddc8dce8"
+       },
+       "expected": {
+        "ok": true,
+        "active": "r-f929ddc8dce8"
+       }
+      },
+      {
+       "name": "tab 1 holds a controlled A document",
+       "ok": true,
+       "observed": {
+        "booted": true,
+        "value": "42",
+        "controlled": true
+       },
+       "expected": {
+        "booted": true,
+        "value": "42",
+        "controlled": true
+       }
+      }
+     ],
+     "tab1_visibility": "hidden",
+     "tab2": {
+      "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0",
+      "secure_context": true,
+      "service_worker_api": true,
+      "cache_storage_api": true,
+      "storage_estimate_api": true,
+      "visibility": "visible"
+     },
+     "duration_ms": 373
+    },
+    {
+     "id": "interrupted-corrupt-missing-and-access-updates-preserve-the-prior-release",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "corrupt: the update is refused",
+       "ok": true,
+       "observed": false,
+       "expected": false
+      },
+      {
+       "name": "corrupt: the server delivered the fault",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "corrupt: A stays active and the only retained release",
+       "ok": true,
+       "observed": {
+        "active": "r-f929ddc8dce8",
+        "retained": [
+         "r-f929ddc8dce8"
+        ]
+       },
+       "expected": {
+        "active": "r-f929ddc8dce8",
+        "retained": [
+         "r-f929ddc8dce8"
+        ]
+       }
+      },
+      {
+       "name": "corrupt: no cache exists for the failed release",
+       "ok": true,
+       "observed": false,
+       "expected": false
+      },
+      {
+       "name": "corrupt: no Access/authentication header was cached",
+       "ok": true,
+       "observed": 0,
+       "expected": 0
+      },
+      {
+       "name": "missing: the update is refused",
+       "ok": true,
+       "observed": false,
+       "expected": false
+      },
+      {
+       "name": "missing: the server delivered the fault",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "missing: A stays active and the only retained release",
+       "ok": true,
+       "observed": {
+        "active": "r-f929ddc8dce8",
+        "retained": [
+         "r-f929ddc8dce8"
+        ]
+       },
+       "expected": {
+        "active": "r-f929ddc8dce8",
+        "retained": [
+         "r-f929ddc8dce8"
+        ]
+       }
+      },
+      {
+       "name": "missing: no cache exists for the failed release",
+       "ok": true,
+       "observed": false,
+       "expected": false
+      },
+      {
+       "name": "missing: no Access/authentication header was cached",
+       "ok": true,
+       "observed": 0,
+       "expected": 0
+      },
+      {
+       "name": "access: the update is refused",
+       "ok": true,
+       "observed": false,
+       "expected": false
+      },
+      {
+       "name": "access: the server delivered the fault",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "access: A stays active and the only retained release",
+       "ok": true,
+       "observed": {
+        "active": "r-f929ddc8dce8",
+        "retained": [
+         "r-f929ddc8dce8"
+        ]
+       },
+       "expected": {
+        "active": "r-f929ddc8dce8",
+        "retained": [
+         "r-f929ddc8dce8"
+        ]
+       }
+      },
+      {
+       "name": "access: no cache exists for the failed release",
+       "ok": true,
+       "observed": false,
+       "expected": false
+      },
+      {
+       "name": "access: no Access/authentication header was cached",
+       "ok": true,
+       "observed": 0,
+       "expected": 0
+      },
+      {
+       "name": "stall: the update is refused",
+       "ok": true,
+       "observed": false,
+       "expected": false
+      },
+      {
+       "name": "stall: the server delivered the fault",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "stall: A stays active and the only retained release",
+       "ok": true,
+       "observed": {
+        "active": "r-f929ddc8dce8",
+        "retained": [
+         "r-f929ddc8dce8"
+        ]
+       },
+       "expected": {
+        "active": "r-f929ddc8dce8",
+        "retained": [
+         "r-f929ddc8dce8"
+        ]
+       }
+      },
+      {
+       "name": "stall: no cache exists for the failed release",
+       "ok": true,
+       "observed": false,
+       "expected": false
+      },
+      {
+       "name": "stall: no Access/authentication header was cached",
+       "ok": true,
+       "observed": 0,
+       "expected": 0
+      }
+     ],
+     "outcomes": {
+      "corrupt": {
+       "error": {
+        "name": "OfflineCacheError",
+        "code": "OFFLINE_DIGEST",
+        "message": "asset digest mismatch"
+       },
+       "faulted_requests": 1,
+       "caches": [
+        "e922b185c364",
+        "state"
+       ]
+      },
+      "missing": {
+       "error": {
+        "name": "OfflineCacheError",
+        "code": "OFFLINE_RESPONSE",
+        "message": "redirect, opaque, authentication or failed response denied"
+       },
+       "faulted_requests": 1,
+       "caches": [
+        "e922b185c364",
+        "state"
+       ]
+      },
+      "access": {
+       "error": {
+        "name": "OfflineCacheError",
+        "code": "OFFLINE_POLICY",
+        "message": "Access or authentication response denied"
+       },
+       "faulted_requests": 1,
+       "caches": [
+        "e922b185c364",
+        "state"
+       ]
+      },
+      "stall": {
+       "error": {
+        "name": "OfflineCacheError",
+        "code": "OFFLINE_TIMEOUT",
+        "message": "offline fetch/body deadline exceeded; no retry was made",
+        "cleanup_errors": [
+         {
+          "code": "OFFLINE_TIMEOUT",
+          "message": "offline fetch/body deadline exceeded; no retry was made"
+         }
+        ]
+       },
+       "faulted_requests": 1,
+       "caches": [
+        "e922b185c364",
+        "state"
+       ]
+      }
+     },
+     "duration_ms": 15341
+    },
+    {
+     "id": "access-protected-approval-never-registers-and-nothing-private-is-cached",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "registration with an Access-protected approval is refused",
+       "ok": true,
+       "observed": false,
+       "expected": false
+      },
+      {
+       "name": "the refusal happens before any registration is added",
+       "ok": true,
+       "observed": 1,
+       "expected": 1
+      },
+      {
+       "name": "no cache of the protected namespace exists",
+       "ok": true,
+       "observed": false,
+       "expected": false
+      },
+      {
+       "name": "no cached response carries cf-access-*, set-cookie or authenticate headers",
+       "ok": true,
+       "observed": 0,
+       "expected": 0
+      }
+     ],
+     "error": {
+      "name": "OfflineCacheError",
+      "code": "OFFLINE_POLICY",
+      "message": "public offline deployment approval required; private or Access-protected deployment denied"
+     },
+     "duration_ms": 24
+    },
+    {
+     "id": "update-from-tab-2-keeps-the-open-document-of-tab-1-coherent",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "tab 2 stages B; B becomes active and A is retained",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "active": "r-6959d2736a62",
+        "retained": [
+         "r-6959d2736a62",
+         "r-f929ddc8dce8"
+        ]
+       },
+       "expected": {
+        "ok": true,
+        "active": "r-6959d2736a62",
+        "retained": [
+         "r-6959d2736a62",
+         "r-f929ddc8dce8"
+        ]
+       }
+      },
+      {
+       "name": "tab 1 still shows its A result and build, and an A lazy load still returns A (not B)",
+       "ok": true,
+       "observed": {
+        "dom": "42",
+        "release": "f929ddc8dce8f9234cec3700cf1478f9ef0f53030cd5181fc0c12aee9cb165d1",
+        "lazy": "42",
+        "lazy_build": "f929ddc8dce8f9234cec3700cf1478f9ef0f53030cd5181fc0c12aee9cb165d1"
+       },
+       "expected": {
+        "dom": "42",
+        "release": "f929ddc8dce8f9234cec3700cf1478f9ef0f53030cd5181fc0c12aee9cb165d1",
+        "lazy": "42",
+        "lazy_build": "f929ddc8dce8f9234cec3700cf1478f9ef0f53030cd5181fc0c12aee9cb165d1"
+       }
+      },
+      {
+       "name": "tab 1 also opens B while offline",
+       "ok": true,
+       "observed": {
+        "booted": true,
+        "value": "43"
+       },
+       "expected": {
+        "booted": true,
+        "value": "43"
+       }
+      },
+      {
+       "name": "all of it made zero release requests",
+       "ok": true,
+       "observed": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       },
+       "expected": {
+        "total": 0,
+        "served": 0,
+        "refused": 0,
+        "faulted": 0,
+        "undeclared": 0
+       }
+      }
+     ],
+     "duration_ms": 919
+    },
+    {
+     "id": "concurrent-updates-from-two-tabs-are-serialized-and-a-live-document-blocks-eviction",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "both tabs are refused while tab 1 still holds an A document the retention limit would evict",
+       "ok": true,
+       "observed": [
+        false,
+        false
+       ],
+       "expected": [
+        false,
+        false
+       ]
+      },
+      {
+       "name": "state is unchanged by the refused race",
+       "ok": true,
+       "observed": {
+        "active": "r-6959d2736a62",
+        "retained": [
+         "r-6959d2736a62",
+         "r-f929ddc8dce8"
+        ]
+       },
+       "expected": {
+        "active": "r-6959d2736a62",
+        "retained": [
+         "r-6959d2736a62",
+         "r-f929ddc8dce8"
+        ]
+       }
+      },
+      {
+       "name": "the refused update left no cache for C",
+       "ok": true,
+       "observed": false,
+       "expected": false
+      },
+      {
+       "name": "after tab 1 closes its A document both simultaneous stages end with the same published state",
+       "ok": true,
+       "observed": {
+        "oks": [
+         true,
+         true
+        ],
+        "same": true
+       },
+       "expected": {
+        "oks": [
+         true,
+         true
+        ],
+        "same": true
+       }
+      },
+      {
+       "name": "C is active; B retained; A reclaimed",
+       "ok": true,
+       "observed": {
+        "active": "r-4d6309a1595f",
+        "retained": [
+         "r-4d6309a1595f",
+         "r-6959d2736a62"
+        ]
+       },
+       "expected": {
+        "active": "r-4d6309a1595f",
+        "retained": [
+         "r-4d6309a1595f",
+         "r-6959d2736a62"
+        ]
+       }
+      },
+      {
+       "name": "the caches are exactly state, C and B",
+       "ok": true,
+       "observed": [
+        "5084ca1218ca",
+        "653c0c9a18d8",
+        "state"
+       ],
+       "expected": [
+        "5084ca1218ca",
+        "653c0c9a18d8",
+        "state"
+       ]
+      },
+      {
+       "name": "a lazy load of the reclaimed release A from a live B document fails closed instead of mixing versions",
+       "ok": true,
+       "observed": false,
+       "expected": false
+      },
+      {
+       "name": "and made no network request",
+       "ok": true,
+       "observed": 0,
+       "expected": 0
+      }
+     ],
+     "busy_errors": [
+      {
+       "name": "OfflineCacheError",
+       "code": "OFFLINE_BUSY",
+       "message": "retention limit reached by an existing client; close that release before updating"
+      },
+      {
+       "name": "OfflineCacheError",
+       "code": "OFFLINE_BUSY",
+       "message": "retention limit reached by an existing client; close that release before updating"
+      }
+     ],
+     "lazy_error": {
+      "code": "V011",
+      "name": "WebManifestError",
+      "message": "V011: /offline/releases/r-f929ddc8dce8/dist/khan.web.json responded 503"
+     },
+     "simultaneous_outcomes": [
+      true,
+      true
+     ],
+     "duration_ms": 1854
+    },
+    {
+     "id": "cross-instance-publication-races-never-publish-an-incomplete-or-mixed-state",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "Web Locks are available to the racing tabs",
+       "ok": true,
+       "observed": [
+        "object",
+        "object"
+       ],
+       "expected": [
+        "object",
+        "object"
+       ]
+      },
+      {
+       "name": "the two racing tabs are not controlled by the worker",
+       "ok": true,
+       "observed": [
+        true,
+        true
+       ],
+       "expected": [
+        true,
+        true
+       ]
+      },
+      {
+       "name": "round 0: both tabs' updates were published (serialized by Web Locks), none was lost",
+       "ok": true,
+       "observed": {
+        "oks": [
+         true,
+         true
+        ],
+        "retained_both": true
+       },
+       "expected": {
+        "oks": [
+         true,
+         true
+        ],
+        "retained_both": true
+       }
+      },
+      {
+       "name": "round 0: both tabs read the same published state",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 0: the active release passes a full byte rehash",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 0: every cache of the namespace is state or a retained release (no orphan)",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 1: both tabs' updates were published (serialized by Web Locks), none was lost",
+       "ok": true,
+       "observed": {
+        "oks": [
+         true,
+         true
+        ],
+        "retained_both": true
+       },
+       "expected": {
+        "oks": [
+         true,
+         true
+        ],
+        "retained_both": true
+       }
+      },
+      {
+       "name": "round 1: both tabs read the same published state",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 1: the active release passes a full byte rehash",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 1: every cache of the namespace is state or a retained release (no orphan)",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 2: both tabs' updates were published (serialized by Web Locks), none was lost",
+       "ok": true,
+       "observed": {
+        "oks": [
+         true,
+         true
+        ],
+        "retained_both": true
+       },
+       "expected": {
+        "oks": [
+         true,
+         true
+        ],
+        "retained_both": true
+       }
+      },
+      {
+       "name": "round 2: both tabs read the same published state",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 2: the active release passes a full byte rehash",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 2: every cache of the namespace is state or a retained release (no orphan)",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 3: both tabs' updates were published (serialized by Web Locks), none was lost",
+       "ok": true,
+       "observed": {
+        "oks": [
+         true,
+         true
+        ],
+        "retained_both": true
+       },
+       "expected": {
+        "oks": [
+         true,
+         true
+        ],
+        "retained_both": true
+       }
+      },
+      {
+       "name": "round 3: both tabs read the same published state",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 3: the active release passes a full byte rehash",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 3: every cache of the namespace is state or a retained release (no orphan)",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 4: both tabs' updates were published (serialized by Web Locks), none was lost",
+       "ok": true,
+       "observed": {
+        "oks": [
+         true,
+         true
+        ],
+        "retained_both": true
+       },
+       "expected": {
+        "oks": [
+         true,
+         true
+        ],
+        "retained_both": true
+       }
+      },
+      {
+       "name": "round 4: both tabs read the same published state",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 4: the active release passes a full byte rehash",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 4: every cache of the namespace is state or a retained release (no orphan)",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 5: both tabs' updates were published (serialized by Web Locks), none was lost",
+       "ok": true,
+       "observed": {
+        "oks": [
+         true,
+         true
+        ],
+        "retained_both": true
+       },
+       "expected": {
+        "oks": [
+         true,
+         true
+        ],
+        "retained_both": true
+       }
+      },
+      {
+       "name": "round 5: both tabs read the same published state",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 5: the active release passes a full byte rehash",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "round 5: every cache of the namespace is state or a retained release (no orphan)",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      }
+     ],
+     "rounds": [
+      {
+       "round": 0,
+       "outcomes": [
+        "published",
+        "published"
+       ],
+       "active": "r-6959d2736a62",
+       "retained": [
+        "r-6959d2736a62",
+        "r-4d6309a1595f"
+       ],
+       "caches": 3
+      },
+      {
+       "round": 1,
+       "outcomes": [
+        "published",
+        "published"
+       ],
+       "active": "r-4d6309a1595f",
+       "retained": [
+        "r-4d6309a1595f",
+        "r-6959d2736a62"
+       ],
+       "caches": 3
+      },
+      {
+       "round": 2,
+       "outcomes": [
+        "published",
+        "published"
+       ],
+       "active": "r-6959d2736a62",
+       "retained": [
+        "r-6959d2736a62",
+        "r-4d6309a1595f"
+       ],
+       "caches": 3
+      },
+      {
+       "round": 3,
+       "outcomes": [
+        "published",
+        "published"
+       ],
+       "active": "r-4d6309a1595f",
+       "retained": [
+        "r-4d6309a1595f",
+        "r-6959d2736a62"
+       ],
+       "caches": 3
+      },
+      {
+       "round": 4,
+       "outcomes": [
+        "published",
+        "published"
+       ],
+       "active": "r-4d6309a1595f",
+       "retained": [
+        "r-4d6309a1595f",
+        "r-6959d2736a62"
+       ],
+       "caches": 3
+      },
+      {
+       "round": 5,
+       "outcomes": [
+        "published",
+        "published"
+       ],
+       "active": "r-4d6309a1595f",
+       "retained": [
+        "r-4d6309a1595f",
+        "r-6959d2736a62"
+       ],
+       "caches": 3
+      }
+     ],
+     "duration_ms": 6097
+    },
+    {
+     "id": "eviction-and-corruption-of-cached-bytes-fail-closed-and-recover",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "after a partial eviction the active release does not boot (no stale or mixed success)",
+       "ok": true,
+       "observed": {
+        "booted": false,
+        "value": null
+       },
+       "expected": {
+        "booted": false,
+        "value": null
+       }
+      },
+      {
+       "name": "and the worker reports it as incomplete rather than active",
+       "ok": true,
+       "observed": {
+        "ok": false,
+        "code": "OFFLINE_INCOMPLETE"
+       },
+       "expected": {
+        "ok": false,
+        "code": "OFFLINE_INCOMPLETE"
+       }
+      },
+      {
+       "name": "B, a different retained release, still boots from the same cache storage",
+       "ok": true,
+       "observed": "43",
+       "expected": "43"
+      },
+      {
+       "name": "a cached byte flipped in B is never executed",
+       "ok": true,
+       "observed": {
+        "booted": false,
+        "value": null
+       },
+       "expected": {
+        "booted": false,
+        "value": null
+       }
+      },
+      {
+       "name": "rollback to the corrupted release is refused by the full rehash",
+       "ok": true,
+       "observed": {
+        "ok": false,
+        "code": "OFFLINE_DIGEST"
+       },
+       "expected": {
+        "ok": false,
+        "code": "OFFLINE_DIGEST"
+       }
+      },
+      {
+       "name": "none of this touched the network",
+       "ok": true,
+       "observed": 0,
+       "expected": 0
+      },
+      {
+       "name": "re-staging the damaged active release from the network repairs it",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "active": "r-4d6309a1595f"
+       },
+       "expected": {
+        "ok": true,
+        "active": "r-4d6309a1595f"
+       }
+      },
+      {
+       "name": "the repaired release boots offline",
+       "ok": true,
+       "observed": {
+        "booted": true,
+        "value": "44"
+       },
+       "expected": {
+        "booted": true,
+        "value": "44"
+       }
+      },
+      {
+       "name": "after the whole CacheStorage is evicted the worker reports no release (fails closed)",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "active": null
+       },
+       "expected": {
+        "ok": true,
+        "active": null
+       }
+      },
+      {
+       "name": "an offline navigation to the evicted release does not boot",
+       "ok": true,
+       "observed": {
+        "booted": false
+       },
+       "expected": {
+        "booted": false
+       }
+      },
+      {
+       "name": "staging again from the network after total eviction succeeds",
+       "ok": true,
+       "observed": {
+        "ok": true,
+        "active": "r-4d6309a1595f",
+        "retained": [
+         "r-4d6309a1595f"
+        ]
+       },
+       "expected": {
+        "ok": true,
+        "active": "r-4d6309a1595f",
+        "retained": [
+         "r-4d6309a1595f"
+        ]
+       }
+      }
+     ],
+     "partial_eviction_refusal": "OFFLINE_INCOMPLETE: complete release is missing an asset\n",
+     "whole_eviction_mechanism": "caches.delete of every cache from a tab (page-initiated, not a browser reclaim)",
+     "duration_ms": 12179
+    }
+   ],
+   "server_totals": {
+    "net": "up",
+    "total": 697,
+    "served": 693,
+    "refused": 0,
+    "faulted": 4,
+    "undeclared": 0,
+    "other_requests": {
+     "GET /direct/": 2,
+     "GET /favicon.ico": 1,
+     "GET /offline/": 4,
+     "GET /offline/control.mjs": 4,
+     "GET /offline/offline-cache.mjs": 15,
+     "GET /offline/offline-client.mjs": 4,
+     "GET /offline/offline-service-worker.mjs": 11,
+     "GET /offline/plan": 4
+    },
+    "by_release": {
+     "r-f929ddc8dce8": {
+      "served": 31,
+      "refused": 0,
+      "faulted": 0,
+      "undeclared": 0
+     },
+     "r-6959d2736a62": {
+      "served": 321,
+      "refused": 0,
+      "faulted": 4,
+      "undeclared": 0
+     },
+     "r-4d6309a1595f": {
+      "served": 341,
+      "refused": 0,
+      "faulted": 0,
+      "undeclared": 0
+     }
+    }
+   },
+   "final_forbidden_headers": 0
+  },
+  "lifecycle": {
+   "flags": [
+    "--no-remote",
+    "--profile",
+    "<private profile>",
+    "--remote-debugging-port=38089"
+   ],
+   "scenarios": [
+    {
+     "id": "sustained-queue-is-bounded-ordered-and-fully-released",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "exactly maxWorkers + maxQueue submissions are admitted and the rest are refused at admission",
+       "ok": true,
+       "observed": {
+        "accepted": 10,
+        "rejected": 30,
+        "messages": [
+         "Worker queue is full"
+        ]
+       },
+       "expected": {
+        "accepted": 10,
+        "rejected": 30,
+        "messages": [
+         "Worker queue is full"
+        ]
+       }
+      },
+      {
+       "name": "the scheduler was saturated at the moment of refusal",
+       "ok": true,
+       "observed": {
+        "active": 2,
+        "queued": 8
+       },
+       "expected": {
+        "active": 2,
+        "queued": 8
+       }
+      },
+      {
+       "name": "every admitted job completed successfully with one agreed value",
+       "ok": true,
+       "observed": {
+        "statuses": {
+         "success": 10
+        },
+        "distinct_values": 1
+       },
+       "expected": {
+        "statuses": {
+         "success": 10
+        },
+        "distinct_values": 1
+       }
+      },
+      {
+       "name": "the queue drains to empty and disposal reaches disposed",
+       "ok": true,
+       "observed": {
+        "after": [
+         0,
+         0
+        ],
+        "disposed": "disposed"
+       },
+       "expected": {
+        "after": [
+         0,
+         0
+        ],
+        "disposed": "disposed"
+       }
+      },
+      {
+       "name": "no Worker is left alive",
+       "ok": true,
+       "observed": 0,
+       "expected": 0
+      }
+     ],
+     "max_live_workers": 2,
+     "workers_created": 11,
+     "duration_ms": 886
+    },
+    {
+     "id": "teardown-leaves-no-stale-success-and-refuses-new-work",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "dispose with a running and queued jobs terminates all four",
+       "ok": true,
+       "observed": {
+        "terminated": 4
+       },
+       "expected": {
+        "terminated": 4
+       }
+      },
+      {
+       "name": "no job settled as success, before or after disposal",
+       "ok": true,
+       "observed": false,
+       "expected": false
+      },
+      {
+       "name": "the scheduler refuses new work once disposed",
+       "ok": true,
+       "observed": "Worker scheduler is disposed",
+       "expected": "Worker scheduler is disposed"
+      },
+      {
+       "name": "no Worker is left alive after disposal",
+       "ok": true,
+       "observed": 0,
+       "expected": 0
+      }
+     ],
+     "before": {
+      "state": "ready",
+      "active": 1,
+      "queued": 3,
+      "maxWorkers": 1,
+      "maxQueue": 8
+     },
+     "after": {
+      "state": "disposed",
+      "active": 0,
+      "queued": 0,
+      "maxWorkers": 1,
+      "maxQueue": 8
+     },
+     "duration_ms": 1722
+    },
+    {
+     "id": "document-removed-mid-job-never-delivers-a-late-success",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "the child document started its job",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "the server never saw a completion from the torn-down document",
+       "ok": true,
+       "observed": false,
+       "expected": false
+      },
+      {
+       "name": "the parent document is intact and its Workers are untouched",
+       "ok": true,
+       "observed": 0,
+       "expected": 0
+      }
+     ],
+     "waited_ms": 10000,
+     "duration_ms": 10712
+    },
+    {
+     "id": "document-navigated-mid-job-never-delivers-a-late-success",
+     "status": "failed",
+     "checks": [
+      {
+       "name": "the child document started its job",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "the server never saw a completion from the torn-down document",
+       "ok": false,
+       "observed": true,
+       "expected": false
+      },
+      {
+       "name": "the parent document is intact and its Workers are untouched",
+       "ok": true,
+       "observed": 0,
+       "expected": 0
+      }
+     ],
+     "waited_ms": 10000,
+     "duration_ms": 10449
+    },
+    {
+     "id": "hidden-tab-sustained-queue-completes",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "the page reported hidden while the queue ran",
+       "ok": true,
+       "observed": "hidden",
+       "expected": "hidden"
+      },
+      {
+       "name": "all 10 jobs succeeded while hidden",
+       "ok": true,
+       "observed": {
+        "success": 10
+       },
+       "expected": {
+        "success": 10
+       }
+      },
+      {
+       "name": "Workers released",
+       "ok": true,
+       "observed": 0,
+       "expected": 0
+      }
+     ],
+     "duration_ms": 1613
+    },
+    {
+     "id": "frozen-page-resumes-without-loss-and-timeouts-are-wall-clock",
+     "status": "unmeasured",
+     "checks": [],
+     "reason": "WebDriver BiDi exposes no page-freeze command and Firefox has no documented way to freeze a tab from an external driver; page freezing was not exercised in this engine"
+    },
+    {
+     "id": "memory-pressure-notification-leaves-jobs-and-packages-correct",
+     "status": "unmeasured",
+     "checks": [],
+     "reason": "Firefox exposes no pressure-simulation command over WebDriver BiDi (the in-browser memory-pressure notification is internal to about:memory/Marionette); not exercised"
+    },
+    {
+     "id": "long-session-cleanup-recovers-resource-counts",
+     "status": "passed",
+     "checks": [
+      {
+       "name": "150 scheduler lifecycles with 3 jobs each, plus 150 package loads, all succeeded",
+       "ok": true,
+       "observed": 150,
+       "expected": 150
+      },
+      {
+       "name": "no Worker is alive at any sample point",
+       "ok": true,
+       "observed": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "expected": [
+        0,
+        0,
+        0,
+        0
+       ]
+      },
+      {
+       "name": "Workers created equals jobs run (one dedicated Worker per job, none leaked)",
+       "ok": true,
+       "observed": true,
+       "expected": true
+      },
+      {
+       "name": "the document did not accumulate DOM nodes",
+       "ok": true,
+       "observed": 1,
+       "expected": 1
+      }
+     ],
+     "samples": [
+      {
+       "cycle": 0,
+       "workers": {
+        "created": 22,
+        "live": 0,
+        "max_live": 2
+       },
+       "heap": null,
+       "dom_nodes": 7
+      },
+      {
+       "cycle": 50,
+       "workers": {
+        "created": 172,
+        "live": 0,
+        "max_live": 2
+       },
+       "heap": null,
+       "dom_nodes": 7
+      },
+      {
+       "cycle": 100,
+       "workers": {
+        "created": 322,
+        "live": 0,
+        "max_live": 2
+       },
+       "heap": null,
+       "dom_nodes": 7
+      },
+      {
+       "cycle": 150,
+       "workers": {
+        "created": 472,
+        "live": 0,
+        "max_live": 2
+       },
+       "heap": null,
+       "dom_nodes": 7
+      }
+     ],
+     "metrics_start": null,
+     "metrics_end": null,
+     "thresholds": "declared before the run: workers live 0 at every sample; heap growth after GC < 4 MiB; documents unchanged; listeners within 5",
+     "duration_ms": 15288
+    }
+   ],
+   "calibration": {
+    "ms": 649,
+    "status": "success",
+    "value": "1744606652"
+   },
+   "ns_per_step": 0.00000649
+  }
+ },
+ "counts": {
+  "scenarios": 16,
+  "passed": 13,
+  "failed": 1,
+  "unmeasured": 2,
+  "checks": 110,
+  "checks_passed": 109
+ }
+}

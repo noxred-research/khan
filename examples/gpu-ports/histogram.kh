@@ -1,0 +1,7 @@
+# P004-T05 / K008-AC01: colliding histogram on the native NVIDIA backend.
+# `tensor.histogram` zeroes counts, then adds one per index with relaxed device atomics;
+# an index >= the count length is a fault (never a modulo). Specialized by explicit
+# lengths at compile time; this is not a reference fn main program.
+kernel histogram(in indices Buffer<u32>, inout counts Buffer<u32>) {
+    indices counts tensor.histogram
+}

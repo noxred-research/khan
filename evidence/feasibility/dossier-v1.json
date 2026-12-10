@@ -1,0 +1,2419 @@
+{
+ "schema": "feasibility-dossier-v1",
+ "task": "P001-T05",
+ "date": "2026-11-14",
+ "qualification": "not-qualified",
+ "scope": "Bounded feasibility dossier assembled from existing receipts. Each row cites artifact digests that resolve to a checked-in file or to a value recorded in a pinned receipt, states its specialization assumptions, and either cites an execution receipt or states that no device was available. It qualifies nothing and does not close K009-AC02.",
+ "receipts": {
+  "nvidia-native-aot": {
+   "path": "evidence/gpu-ports/rtx5080-native-aot-receipt-2026-12-10.json",
+   "sha256": "e1d9d1ff55447c705959b954046b27152e4f2bf36f444fb1910cd1c63353c237"
+  },
+  "amd-environment": {
+   "path": "evidence/amd-ports/environment-2026-11-14.json",
+   "sha256": "ee449b1a0bf15238448e525c076e0921fd59f291ba90ade602bc0c013ecdaf7f"
+  },
+  "amd-isa": {
+   "path": "evidence/amd-ports/isa-2026-11-14.json",
+   "sha256": "c51dad28ee132e8c48cfa8cf70a2f9a023dc8b4b706b0c608d0b5ff24ba41294"
+  },
+  "wgsl-playwright-chromium-1255": {
+   "path": "evidence/web/webgpu-wgsl/playwright-chromium-1255.json",
+   "sha256": "66366cb92e6a5999bff634a82cdab68fab90974204c1d36b36292ec3c2fe1490"
+  },
+  "wgsl-system-chrome": {
+   "path": "evidence/web/webgpu-wgsl/system-chrome.json",
+   "sha256": "9830db0127ac70b8fd48aad72fc0b9107fcc069ba7cf44313f6d4e395ae84921"
+  },
+  "wgsl-system-edge": {
+   "path": "evidence/web/webgpu-wgsl/system-edge.json",
+   "sha256": "cb572e95f9acf0b2c5fda8191e76bd0b9af604c3c0826176970c7e2cf28f362e"
+  },
+  "wgsl-system-chrome-sw-adapter": {
+   "path": "evidence/web/webgpu-wgsl/system-chrome-sw-adapter.json",
+   "sha256": "806f5ca09ebf951033e832fe8530ccdf0938fbea6fa015a3d8ffdb5bd414d7ad"
+  },
+  "wgsl-system-firefox": {
+   "path": "evidence/web/webgpu-wgsl/system-firefox.json",
+   "sha256": "ebdce4bd5a1770cd0b68c18b2d59ac68e2b10828b8d1ec7d2586ee6e27c8c381"
+  },
+  "wgsl-system-epiphany": {
+   "path": "evidence/web/webgpu-wgsl/system-epiphany.json",
+   "sha256": "58b6af135c5014633754fd497d935732d367856e5b1b0e1b28c2d593342cd73e"
+  },
+  "wgsl-playwright-webkit-2388": {
+   "path": "evidence/web/webgpu-wgsl/playwright-webkit-2388.json",
+   "sha256": "d95804142331242e473c12624b9b490af9eccd6b299662eaf48032154a12ad20"
+  },
+  "cpu-native-bundle": {
+   "path": "evidence/profiles/bundles-v1/x86_64-linux-glibc-native-cpu.json",
+   "sha256": "44ef50ddb817922abdeae524e508920064f895dc108e3d0a86c6f7b179df4edd"
+  }
+ },
+ "rows": [
+  {
+   "id": "nvidia",
+   "label": "NVIDIA sm_120 native cubins (RTX 5080)",
+   "claim": "executed",
+   "required_roles": [
+    "source",
+    "device-object"
+   ],
+   "artifacts": [
+    {
+     "role": "source",
+     "kind": "file",
+     "path": "examples/gpu-ports/vector-add-f32.kh",
+     "sha256": "db862bd335f70b4c5a4b3de35969bfeb0e3b3e642ec1b2e5d54932a40a1f5b0d"
+    },
+    {
+     "role": "source",
+     "kind": "file",
+     "path": "examples/gpu-ports/vector-add-u32.kh",
+     "sha256": "63cac6bae6d844b35bd38a7a48558125f861eb5c2e24a8458631eccc758797d5"
+    },
+    {
+     "role": "source",
+     "kind": "file",
+     "path": "examples/gpu-ports/vector-add-i32.kh",
+     "sha256": "22d8912b827ea55365567506b291fbe915fcc73b8ba1d82b535607796806a5b9"
+    },
+    {
+     "role": "source",
+     "kind": "file",
+     "path": "examples/gpu-ports/saxpy-relu.kh",
+     "sha256": "154b6aac8b5cc0b87c51fb2c42cdd6e85a3fdc7d1e2666135fe9e78660b73c30"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "nvidia-native-aot",
+     "pointer": "/kernels/0/cubinSha256",
+     "sha256": "4f9d776ccd27365567f3125ec2375d6640b769a2307a174ef6d2e5f32c9d06e3",
+     "label": "vector-add-f32 workgroup 1 sm_120 cubin"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "nvidia-native-aot",
+     "pointer": "/kernels/1/cubinSha256",
+     "sha256": "cefcc834977135c6d1e57d7b010f55d6b3c21cdf4a35c528dc81551be27b6a19",
+     "label": "vector-add-f32 workgroup 64 sm_120 cubin"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "nvidia-native-aot",
+     "pointer": "/kernels/2/cubinSha256",
+     "sha256": "032af652b3359b20f159b9c51199447c128f217ef291e93ebf2c3e6303e03262",
+     "label": "vector-add-f32 workgroup 256 sm_120 cubin"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "nvidia-native-aot",
+     "pointer": "/kernels/3/cubinSha256",
+     "sha256": "e3d5b8f56860600903956e71c770aa90f5b8e2bf52bace9cd62a493d68433644",
+     "label": "vector-add-u32 workgroup 1 sm_120 cubin"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "nvidia-native-aot",
+     "pointer": "/kernels/4/cubinSha256",
+     "sha256": "d1cb889dc1f501316cd2e948acd4f83ef9b455fbb791d09e133757061f95ec04",
+     "label": "vector-add-u32 workgroup 64 sm_120 cubin"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "nvidia-native-aot",
+     "pointer": "/kernels/5/cubinSha256",
+     "sha256": "7bb6521ed2f82a0304d7f5364e0ddffb5c5e744d51e9412595b6735d51bb2d94",
+     "label": "vector-add-u32 workgroup 256 sm_120 cubin"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "nvidia-native-aot",
+     "pointer": "/kernels/6/cubinSha256",
+     "sha256": "b7dd05f5dbdbaac0baa28d2858e9bc12c476765409fcaede7eb608da6e4170b5",
+     "label": "vector-add-i32 workgroup 1 sm_120 cubin"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "nvidia-native-aot",
+     "pointer": "/kernels/7/cubinSha256",
+     "sha256": "c3d32a3c645ac1d397fc7abb5dca7a48be529a3625f773c51fd729cff0fde929",
+     "label": "vector-add-i32 workgroup 64 sm_120 cubin"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "nvidia-native-aot",
+     "pointer": "/kernels/8/cubinSha256",
+     "sha256": "f59c39e6a20d0cb5529052c11c7bec54208190fddbdf70098e45890332b39705",
+     "label": "vector-add-i32 workgroup 256 sm_120 cubin"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "nvidia-native-aot",
+     "pointer": "/kernels/9/cubinSha256",
+     "sha256": "7b24139dae7806bf941f5fe6d97fc1185f634cfeae2be3e26a6c2631146664fd",
+     "label": "saxpy workgroup 1 sm_120 cubin"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "nvidia-native-aot",
+     "pointer": "/kernels/10/cubinSha256",
+     "sha256": "dfdca6aef19b80da7f9929951048fe4437ad1eb77473ae7bd9154fcf556ccc1a",
+     "label": "saxpy workgroup 64 sm_120 cubin"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "nvidia-native-aot",
+     "pointer": "/kernels/11/cubinSha256",
+     "sha256": "4751da5d774254d4199f530899b190769a2a35861a2390e2593a2e81e7276f4d",
+     "label": "saxpy workgroup 256 sm_120 cubin"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "nvidia-native-aot",
+     "pointer": "/kernels/12/cubinSha256",
+     "sha256": "1ff2802733a39afa684dd90993aea45c6239c35648cddb3902e90e1a63ba8fb6",
+     "label": "saxpy-relu workgroup 1 sm_120 cubin"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "nvidia-native-aot",
+     "pointer": "/kernels/13/cubinSha256",
+     "sha256": "76ff829d28943447de35f392be64522591c1fa9e31d172ce7badfc7614615627",
+     "label": "saxpy-relu workgroup 64 sm_120 cubin"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "nvidia-native-aot",
+     "pointer": "/kernels/14/cubinSha256",
+     "sha256": "1ffda18eee77bf58d44136daab19f1813449a4bf6273339ed5725255f939fd19",
+     "label": "saxpy-relu workgroup 256 sm_120 cubin"
+    }
+   ],
+   "execution": [
+    {
+     "receipt": "nvidia-native-aot",
+     "device": "NVIDIA GeForce RTX 5080, compute capability 12.0, driver 13050",
+     "assertions": [
+      {
+       "receipt": "nvidia-native-aot",
+       "pointer": "/kind",
+       "op": "eq",
+       "value": "khan-gpu-port-hardware-receipt"
+      },
+      {
+       "receipt": "nvidia-native-aot",
+       "pointer": "/device/computeCapability",
+       "op": "eq",
+       "value": [
+        12,
+        0
+       ]
+      },
+      {
+       "receipt": "nvidia-native-aot",
+       "pointer": "/device/driverVersion",
+       "op": "eq",
+       "value": 13050
+      },
+      {
+       "receipt": "nvidia-native-aot",
+       "pointer": "/cellsPassed",
+       "op": "eq",
+       "value": 500
+      },
+      {
+       "receipt": "nvidia-native-aot",
+       "pointer": "/quick",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "receipt": "nvidia-native-aot",
+       "pointer": "/kernels/0/port",
+       "op": "eq",
+       "value": "vector-add-f32"
+      },
+      {
+       "receipt": "nvidia-native-aot",
+       "pointer": "/kernels/0/workgroupSize",
+       "op": "eq",
+       "value": 1
+      },
+      {
+       "receipt": "nvidia-native-aot",
+       "pointer": "/kernels/0/lengths",
+       "op": "contains",
+       "value": 1
+      },
+      {
+       "receipt": "nvidia-native-aot",
+       "pointer": "/oracle",
+       "op": "contains",
+       "value": "bit-exact"
+      }
+     ]
+    }
+   ],
+   "absences": [],
+   "loader": {
+    "api": "CUDA driver module API through the production GpuRuntime, native images with the driver PTX JIT disabled",
+    "outcome": "every recorded cubin loaded and launched; runtime disposed with no leaked buffers, streams, jobs or modules",
+    "receipt": "nvidia-native-aot",
+    "assertions": [
+     {
+      "receipt": "nvidia-native-aot",
+      "pointer": "/execution",
+      "op": "eq",
+      "value": "native-aot-sm120-ptx-jit-disabled"
+     },
+     {
+      "receipt": "nvidia-native-aot",
+      "pointer": "/finalState",
+      "op": "contains",
+      "value": "state: Disposed"
+     },
+     {
+      "receipt": "nvidia-native-aot",
+      "pointer": "/finalState",
+      "op": "contains",
+      "value": "modules: 0"
+     }
+    ]
+   },
+   "specialization": [
+    {
+     "id": "nv-arch",
+     "assumption": "Images are sm_120 native cubins; no PTX or other architecture was loaded or JIT-compiled",
+     "receipt": "nvidia-native-aot",
+     "assertions": [
+      {
+       "receipt": "nvidia-native-aot",
+       "pointer": "/execution",
+       "op": "contains",
+       "value": "sm120"
+      },
+      {
+       "receipt": "nvidia-native-aot",
+       "pointer": "/execution",
+       "op": "contains",
+       "value": "ptx-jit-disabled"
+      }
+     ]
+    },
+    {
+     "id": "nv-workgroup",
+     "assumption": "Each port is specialized per workgroup size (1, 64, 256); the one-element launch uses the size-1 image and a length-1 cell",
+     "receipt": "nvidia-native-aot",
+     "assertions": [
+      {
+       "receipt": "nvidia-native-aot",
+       "pointer": "/kernels/0/workgroupSize",
+       "op": "eq",
+       "value": 1
+      },
+      {
+       "receipt": "nvidia-native-aot",
+       "pointer": "/kernels/1/workgroupSize",
+       "op": "eq",
+       "value": 64
+      },
+      {
+       "receipt": "nvidia-native-aot",
+       "pointer": "/kernels/2/workgroupSize",
+       "op": "eq",
+       "value": 256
+      },
+      {
+       "receipt": "nvidia-native-aot",
+       "pointer": "/paddings",
+       "op": "eq",
+       "value": [
+        0,
+        256
+       ]
+      }
+     ]
+    },
+    {
+     "id": "nv-device",
+     "assumption": "Results hold on this one device and driver; no other NVIDIA architecture or driver is measured",
+     "receipt": "nvidia-native-aot",
+     "assertions": [
+      {
+       "receipt": "nvidia-native-aot",
+       "pointer": "/device/driverVersion",
+       "op": "eq",
+       "value": 13050
+      }
+     ]
+    }
+   ],
+   "reproduction": {
+    "test_file": "tests/gpu_kernel_ports.rs",
+    "ignored": true,
+    "requires": "a local sm_120 NVIDIA GPU with CUDA_DISABLE_PTX_JIT=1; never falls back to the CPU"
+   },
+   "not_claimed": [
+    "Other NVIDIA architectures, drivers or CUDA releases.",
+    "Subgroup or warp-width behaviour beyond the recorded kernels (K009-AC02 is not closed by this row).",
+    "The cubin bytes: they are not checked in, so their digests resolve only to values recorded in the receipt.",
+    "Performance, occupancy or support state."
+   ]
+  },
+  {
+   "id": "amd",
+   "label": "AMD gfx900/gfx90a/gfx942/gfx1030/gfx1100/gfx1201 offline code objects",
+   "claim": "device-absent",
+   "required_roles": [
+    "device-object"
+   ],
+   "artifacts": [
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/0/codeObjectSha256",
+     "sha256": "5bf117e1f5499c47c1702b196afc18cafca1d81f026cb2d51810bf97bbb45a77",
+     "label": "histogram-1000x17 kernel 0 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/1/codeObjectSha256",
+     "sha256": "76bd243ad77497ef8602fa88eb878ce75687630d7b861097db6bd2608f75721d",
+     "label": "histogram-1000x17 kernel 1 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/2/codeObjectSha256",
+     "sha256": "a1795daa157ce3ab25d7e6baf715100013b48d4cf6cf7a43707c830dc6e76e5b",
+     "label": "histogram-1000x17 kernel 0 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/3/codeObjectSha256",
+     "sha256": "07ebce4eb6c6f44ce4fba09308b3cad24d5a463ba86fffce5d52ea3325137438",
+     "label": "histogram-1000x17 kernel 1 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/4/codeObjectSha256",
+     "sha256": "f150ecaa9bfe458fa5ad14c02a2dc69d9926d1c01c60356f35a463fd6a3b578d",
+     "label": "histogram-1000x17 kernel 0 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/5/codeObjectSha256",
+     "sha256": "d4944d1a605383766321baa461f63b7b45e0eb3050bf014723fe1757a258c617",
+     "label": "histogram-1000x17 kernel 1 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/6/codeObjectSha256",
+     "sha256": "286f11ea406852973bdaf777aa9b6f072f06a29a3bb2389560b75a51d21aa2d9",
+     "label": "histogram-1000x17 kernel 0 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/7/codeObjectSha256",
+     "sha256": "1a78ab07e8d6aadf337208e6a9af2b658929c94cb39c3ef1da9a48e94fc38d7a",
+     "label": "histogram-1000x17 kernel 1 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/8/codeObjectSha256",
+     "sha256": "333cbfe02efa734699cc71514368d420ac644b6ec545e3bff7369f9a6bbc6ff1",
+     "label": "histogram-1000x17 kernel 0 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/9/codeObjectSha256",
+     "sha256": "a743edce13dae2bd4f2c307b572750b04f33285974cf2910913796b3a74da58c",
+     "label": "histogram-1000x17 kernel 1 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/10/codeObjectSha256",
+     "sha256": "8d42b93c0d3d82e4a3fe53523547ac48c779a4877f6c5c4ccef2e884d75b4424",
+     "label": "histogram-1000x17 kernel 0 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/11/codeObjectSha256",
+     "sha256": "f55a00499109bfce695014479edee15d4c98b5a001dfcee5b06d9712edf9db56",
+     "label": "histogram-1000x17 kernel 1 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/12/codeObjectSha256",
+     "sha256": "d9d6b0e449f6c171e3de0f2b813fa3a6ac03dd94813a42821beb9856d14e8ab5",
+     "label": "reduce-1 kernel 0 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/13/codeObjectSha256",
+     "sha256": "d2bbc58d408f165b93145c8484f8036e849bae5680f3b4921eb2f8c28a25b2ed",
+     "label": "reduce-1 kernel 0 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/14/codeObjectSha256",
+     "sha256": "754679b6190fd0ecfb4a9209daccfa1262b37266b7a7337b3165c533788a1c6b",
+     "label": "reduce-1 kernel 0 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/15/codeObjectSha256",
+     "sha256": "548152faacbe1172dae65871f7c01613fd7bce74b97467d775465d60a7149186",
+     "label": "reduce-1 kernel 0 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/16/codeObjectSha256",
+     "sha256": "10956591a2e38de4f138308428531c8bb6a387138fda42266eb0e113ea0f4305",
+     "label": "reduce-1 kernel 0 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/17/codeObjectSha256",
+     "sha256": "5d8067b43d59368a59a9c0ec24215adf8e3c861353383342f7765583d8ffd0b4",
+     "label": "reduce-1 kernel 0 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/18/codeObjectSha256",
+     "sha256": "d9d6b0e449f6c171e3de0f2b813fa3a6ac03dd94813a42821beb9856d14e8ab5",
+     "label": "reduce-5000 kernel 0 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/19/codeObjectSha256",
+     "sha256": "d2bbc58d408f165b93145c8484f8036e849bae5680f3b4921eb2f8c28a25b2ed",
+     "label": "reduce-5000 kernel 0 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/20/codeObjectSha256",
+     "sha256": "754679b6190fd0ecfb4a9209daccfa1262b37266b7a7337b3165c533788a1c6b",
+     "label": "reduce-5000 kernel 0 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/21/codeObjectSha256",
+     "sha256": "548152faacbe1172dae65871f7c01613fd7bce74b97467d775465d60a7149186",
+     "label": "reduce-5000 kernel 0 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/22/codeObjectSha256",
+     "sha256": "10956591a2e38de4f138308428531c8bb6a387138fda42266eb0e113ea0f4305",
+     "label": "reduce-5000 kernel 0 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/23/codeObjectSha256",
+     "sha256": "5d8067b43d59368a59a9c0ec24215adf8e3c861353383342f7765583d8ffd0b4",
+     "label": "reduce-5000 kernel 0 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/24/codeObjectSha256",
+     "sha256": "e873f53237014581917530c3f1ef444142c6da667f7a7cbf9a1b6f2ec015fd38",
+     "label": "scan-5000 kernel 0 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/25/codeObjectSha256",
+     "sha256": "2fd6b2630e3420e2dcfda44fa469ebae3fcedf9bc2ff1745c95c8c7db7508e63",
+     "label": "scan-5000 kernel 1 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/26/codeObjectSha256",
+     "sha256": "e7efeff6879a2b97380d150826afd580085ce5ea181683793510e351a3e2af29",
+     "label": "scan-5000 kernel 2 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/27/codeObjectSha256",
+     "sha256": "a1a4af8f80acc8269b92e3ec0c27af0278c0e833b497b5f0bd2d195c92617997",
+     "label": "scan-5000 kernel 0 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/28/codeObjectSha256",
+     "sha256": "c17fc97df881adcddfa1f1014bbcc3335eb7c0fdb55e48bb8fa521a4cb4a496b",
+     "label": "scan-5000 kernel 1 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/29/codeObjectSha256",
+     "sha256": "aa3e160f1e0061b75d7cc64954ec406f58c9ec7ac04350da7bbf88e105c971ed",
+     "label": "scan-5000 kernel 2 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/30/codeObjectSha256",
+     "sha256": "9dc989de5de78a1392ebeeecf6a4549b07a67b9a2c0102052b3a6319edd13fcc",
+     "label": "scan-5000 kernel 0 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/31/codeObjectSha256",
+     "sha256": "b34c912932e84e751addbab65d0601d901ec5809554e776aa832960e25b93454",
+     "label": "scan-5000 kernel 1 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/32/codeObjectSha256",
+     "sha256": "9292a78be1d29f2a37a38367990e41a993bd4634be04cbcb1e97ecaa775eff28",
+     "label": "scan-5000 kernel 2 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/33/codeObjectSha256",
+     "sha256": "037b515b33c1d9229cbe0b82ef7be1d9607478de3f67c378162ff7d83cad4c1f",
+     "label": "scan-5000 kernel 0 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/34/codeObjectSha256",
+     "sha256": "6a2d9f923e12c88c58c8586fe3f389f29dac9060f9b339121f2210f2b9466d1a",
+     "label": "scan-5000 kernel 1 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/35/codeObjectSha256",
+     "sha256": "b34c92a3a174ea35db0a136a4d52db757dfa7cfaf129ee73184dfc780938de07",
+     "label": "scan-5000 kernel 2 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/36/codeObjectSha256",
+     "sha256": "f85bfc0d2fc918107a01282f8e03f476e15e01fd667bc1374c2135e68cbec821",
+     "label": "scan-5000 kernel 0 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/37/codeObjectSha256",
+     "sha256": "aa376cce7dfdadde65ce9b49d2d57a14a7a81317fea474b8ffdb8a2d642151eb",
+     "label": "scan-5000 kernel 1 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/38/codeObjectSha256",
+     "sha256": "090913b1236c2f22ba140ea5f37ce014804268ba48537975db0389b910c2cecc",
+     "label": "scan-5000 kernel 2 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/39/codeObjectSha256",
+     "sha256": "9d63714062b7993173e0be2f3cd9911b1a9ba0bb76bb70aea03144c2967f3f7a",
+     "label": "scan-5000 kernel 0 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/40/codeObjectSha256",
+     "sha256": "99ebb287c71a9cc4707763edc5c0dd5d8f7eb906cbaa8906e0ef7c0a3005b1e4",
+     "label": "scan-5000 kernel 1 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/41/codeObjectSha256",
+     "sha256": "27f8b7ef871466e7022cd2358344f7a26c4841b44bc3514302836839a99443b0",
+     "label": "scan-5000 kernel 2 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/42/codeObjectSha256",
+     "sha256": "57cbd88ed97428bad45d03c1a9bc6eff0aaa11de5ccf9f5939764d8cc2b459af",
+     "label": "transpose-13x29 kernel 0 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/43/codeObjectSha256",
+     "sha256": "d67ebcc58b66b1c9f6e2cd59e915c0298ba11d574447227cf23cec2297b3be81",
+     "label": "transpose-13x29 kernel 0 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/44/codeObjectSha256",
+     "sha256": "b8af5c2b8028abc7562633e7d80806f76cc948b5c61d018dc2aa76084348ab9d",
+     "label": "transpose-13x29 kernel 0 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/45/codeObjectSha256",
+     "sha256": "0bbb3f45ef802ae902d06c7f0023778362ca078a2b97665e46c155350212488e",
+     "label": "transpose-13x29 kernel 0 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/46/codeObjectSha256",
+     "sha256": "2b3260019665b6700ce4c6b2d957a4383f94c3ceef78e3e10db788163e2f0d3f",
+     "label": "transpose-13x29 kernel 0 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/47/codeObjectSha256",
+     "sha256": "6d144b00e2f2ca01a71b1a5f1c0faa5b29dd3ab75d4a4bea795966c20eb158cb",
+     "label": "transpose-13x29 kernel 0 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/48/codeObjectSha256",
+     "sha256": "b531ddb3b1ab0683b50e58e4e61ba3d5cfa18bb2a9dd41ad3b0da0b3c8b600bb",
+     "label": "matmul-16x24x8 kernel 0 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/49/codeObjectSha256",
+     "sha256": "4a9afb9d949a79c037b5ec4b5499a8a51b5341e8724cdd71ca75e112b9b28889",
+     "label": "matmul-16x24x8 kernel 0 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/50/codeObjectSha256",
+     "sha256": "969b299eff5e8d7bac352a1c0629878a7dd78ea3c2530397a5ed6554021eaafc",
+     "label": "matmul-16x24x8 kernel 0 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/51/codeObjectSha256",
+     "sha256": "9c1bc7fc700ac30c5a15d64d0f7546bf22de515d6d26eb4ddcbef530b8472f43",
+     "label": "matmul-16x24x8 kernel 0 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/52/codeObjectSha256",
+     "sha256": "9d3e27703b2c86baff53c82d8a1ee9d3a6d432a3d959943095aecfe3c93efa28",
+     "label": "matmul-16x24x8 kernel 0 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/53/codeObjectSha256",
+     "sha256": "95df17e8a8ac22a7c8b9abec29e190142eb4406c06571a7e5711eea2c23b9bf5",
+     "label": "matmul-16x24x8 kernel 0 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/54/codeObjectSha256",
+     "sha256": "21ca63b58dcdc03c3d96060fe4afe76b861b35766f112672e5077c3accfa5ae8",
+     "label": "matmul-relu-9x5x7 kernel 0 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/55/codeObjectSha256",
+     "sha256": "c91295586458654d7bad176d9cca06b0c465905007e581382313e7675468ffe9",
+     "label": "matmul-relu-9x5x7 kernel 0 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/56/codeObjectSha256",
+     "sha256": "6241afd2fc13678357edd4936c33556f4d97801b646741c7ea363bff2ece8c10",
+     "label": "matmul-relu-9x5x7 kernel 0 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/57/codeObjectSha256",
+     "sha256": "b13ad34a454ca670ad14c541e5dce1ecd4e60ff89d27e3ec1fe2d3d7f099fe37",
+     "label": "matmul-relu-9x5x7 kernel 0 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/58/codeObjectSha256",
+     "sha256": "ba2ebb512b96d92081f47683a5b61891a2d82e2a576e7fb29809ecc07144deaa",
+     "label": "matmul-relu-9x5x7 kernel 0 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/59/codeObjectSha256",
+     "sha256": "e44423a8283ccb523285e994cc6a3f575ec2a7dd972ec3d208104aa18ba14b7c",
+     "label": "matmul-relu-9x5x7 kernel 0 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/60/codeObjectSha256",
+     "sha256": "bf1c50a6cefdcc7e2dea49be459ad09932fdf17405efb1d1dd92e02c64e05fbf",
+     "label": "saxpy kernel 0 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/61/codeObjectSha256",
+     "sha256": "7190e1a3dd4fed9db1467dded14e5d5df9fae5730a078d676e44d6a251c5b7da",
+     "label": "saxpy kernel 0 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/62/codeObjectSha256",
+     "sha256": "c085342db6433b7befa214717f72ca8bd4eb589b0b1ca849df20d3a5117f421b",
+     "label": "saxpy kernel 0 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/63/codeObjectSha256",
+     "sha256": "2e1370db8bf0861dece4e38d5a8c81c79fe3b63255cfae62312fb7fcb5ed518e",
+     "label": "saxpy kernel 0 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/64/codeObjectSha256",
+     "sha256": "862c32d3ca2b4993db1888bcf15d3e3fb47f6bb4ef5ad02b074e67e90565799b",
+     "label": "saxpy kernel 0 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/65/codeObjectSha256",
+     "sha256": "41ec29e934f8f4634f64a892306c30cc8e9a692207befc4484ed18bdce7de1ad",
+     "label": "saxpy kernel 0 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/66/codeObjectSha256",
+     "sha256": "3c1af059f0ff37993c452c67dc4f7c31cfceebf41af131bd289f92d0b3eaeb1c",
+     "label": "vector-add-f32 kernel 0 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/67/codeObjectSha256",
+     "sha256": "eb43f5de4c9097d73f507a1115fa4eecd5a3f31dfdf5d70c04bf83cbd6bb269b",
+     "label": "vector-add-f32 kernel 0 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/68/codeObjectSha256",
+     "sha256": "f434e0e4ab7de8a90a1b75473df5cb6937d18b4054ee629a2b081481767f1aa6",
+     "label": "vector-add-f32 kernel 0 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/69/codeObjectSha256",
+     "sha256": "274f78cbe65bcd8547226a38c8ee25b6d9fc3b32d4b19d8e467fb9715a733461",
+     "label": "vector-add-f32 kernel 0 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/70/codeObjectSha256",
+     "sha256": "2621c646f7a558a53dc68eb407d005f04440761683935019d95e44707a7df471",
+     "label": "vector-add-f32 kernel 0 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/71/codeObjectSha256",
+     "sha256": "3e2edc9f97149893eb5980d9bfcad474dd0d746d078d631649949c23bbdf6da8",
+     "label": "vector-add-f32 kernel 0 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/72/codeObjectSha256",
+     "sha256": "3c9167bc69ab621c7344db243edecd968da2d340a98a5bda40d5b0f302279360",
+     "label": "vector-add-i32 kernel 0 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/73/codeObjectSha256",
+     "sha256": "c6b4bf424b95be3583bc5d7a8babcf76a85a2bf5c615df552b7d60777648d232",
+     "label": "vector-add-i32 kernel 0 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/74/codeObjectSha256",
+     "sha256": "20b617de9a4d0ca192f4ba8eaeaca76cccc495f91820b7e507ef0649a5a12376",
+     "label": "vector-add-i32 kernel 0 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/75/codeObjectSha256",
+     "sha256": "d2df5ae3c3afba9a147b2c24cfd0a0e084282fc50188e79049bd5879cb204598",
+     "label": "vector-add-i32 kernel 0 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/76/codeObjectSha256",
+     "sha256": "18114073cb9ea3ac18ff2ea9537218338e6207f7c3396fba2e33a267c89e0649",
+     "label": "vector-add-i32 kernel 0 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/77/codeObjectSha256",
+     "sha256": "6f548a3baabb1c110a26f8130349af4b8eb88e52c7d02b0dd172ef0b0d4eeda7",
+     "label": "vector-add-i32 kernel 0 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/78/codeObjectSha256",
+     "sha256": "adc2b3ea45952c55c6af77992991b5ba99ccc41012c2e30d9a8c0851a0a8684b",
+     "label": "vector-add-u32 kernel 0 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/79/codeObjectSha256",
+     "sha256": "c9ffe80572e530bc4b40d3ddcae4a23df49046c7530baa85ea0a11e11cb5b622",
+     "label": "vector-add-u32 kernel 0 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/80/codeObjectSha256",
+     "sha256": "62d70b046c3161a875088f9045921e19eb234471cba4847ad089147428845ec7",
+     "label": "vector-add-u32 kernel 0 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/81/codeObjectSha256",
+     "sha256": "595aa9d1dffa7820f83272fe454ff9c8d84081870a6e828557b9bfd312c7b3ef",
+     "label": "vector-add-u32 kernel 0 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/82/codeObjectSha256",
+     "sha256": "9d60970c264e86c989028d977efb23800ac071a3074bfa569c57c84977c8e9cb",
+     "label": "vector-add-u32 kernel 0 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/83/codeObjectSha256",
+     "sha256": "c32338fb74cc1ce2250cdd24d80cd5a20d2fc1018ed43510f502572856dc0612",
+     "label": "vector-add-u32 kernel 0 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/84/codeObjectSha256",
+     "sha256": "1cace3eeb6fc0828b09dd81873c84d75ecaff413fac5232eb04acd85ff125e08",
+     "label": "saxpy-relu kernel 0 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/85/codeObjectSha256",
+     "sha256": "ed729df996101d8b765fc43a03e0627ef621df196bafe4f2fa977483a6da6a7b",
+     "label": "saxpy-relu kernel 0 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/86/codeObjectSha256",
+     "sha256": "90dc918a885c216c9f78495db55a9346b18dd3ccc48aeaeec7abf44dbcc72170",
+     "label": "saxpy-relu kernel 0 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/87/codeObjectSha256",
+     "sha256": "63cec90eee6d96ccaf503adfb0d9fab504f7956f133ffeb6efddc86648a28415",
+     "label": "saxpy-relu kernel 0 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/88/codeObjectSha256",
+     "sha256": "dcbd155ef59d6555474e278771154d49ecac7260343b923591cb6390e5120877",
+     "label": "saxpy-relu kernel 0 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/89/codeObjectSha256",
+     "sha256": "25854676faee81d2a728b37a0f1703773e6481c8cf391c2725a051a25e05bc05",
+     "label": "saxpy-relu kernel 0 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/90/codeObjectSha256",
+     "sha256": "470f581ce3dcd944b7f49646b6acb037c38fe41b0cfbeb0827c880f4d66cc478",
+     "label": "atomic-histogram-u32 kernel 0 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/91/codeObjectSha256",
+     "sha256": "5d7c35f87111c8ae76e3695cf704993b072206b1f7893907aa45db09dc291dc1",
+     "label": "atomic-histogram-u32 kernel 0 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/92/codeObjectSha256",
+     "sha256": "7af3818fcb04ebf70cea3a09639ced870d514e7d72a39b4d2cd8c7b8093cce2a",
+     "label": "atomic-histogram-u32 kernel 0 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/93/codeObjectSha256",
+     "sha256": "98fa26daba2960b168b6db141f9ee534d950a5be538fa5a48106697cdb0cdfc0",
+     "label": "atomic-histogram-u32 kernel 0 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/94/codeObjectSha256",
+     "sha256": "868c5d620985c567f0bddfa1b17f031f938902f60b04e54ecddf5417b88ef2ec",
+     "label": "atomic-histogram-u32 kernel 0 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/95/codeObjectSha256",
+     "sha256": "056bc6160c4bc282dff24ee78d3e707452328b0803eb3d847772d92d22d4ee04",
+     "label": "atomic-histogram-u32 kernel 0 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/96/codeObjectSha256",
+     "sha256": "a8ed40aa91bd8a3f9e4405a096318c4774cf571f818a4746fa00e1409d493bc5",
+     "label": "atomic-scatter-add-i32 kernel 0 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/97/codeObjectSha256",
+     "sha256": "ffedc4b0e0ad716197445899cbcfa71518470e4750d3527b78ddb9ae95061ddc",
+     "label": "atomic-scatter-add-i32 kernel 0 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/98/codeObjectSha256",
+     "sha256": "2b7c63b0b69b0c495bcac0f8fb899cd58ccf8f123877af14e5e6832410fa5bb2",
+     "label": "atomic-scatter-add-i32 kernel 0 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/99/codeObjectSha256",
+     "sha256": "a023875e37381c2398791f4a90218f5c598115fa403e10f4f9970b7713741e54",
+     "label": "atomic-scatter-add-i32 kernel 0 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/100/codeObjectSha256",
+     "sha256": "1d65337cd011951895587fb5b955a36d7777ecbe6b0b91b7da70774cc91e83f4",
+     "label": "atomic-scatter-add-i32 kernel 0 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/101/codeObjectSha256",
+     "sha256": "59c8ea2ebd9ee253eff8d42761cd5ae5ce5c7f27098b9fad377f057d481a2386",
+     "label": "atomic-scatter-add-i32 kernel 0 gfx1201 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/102/codeObjectSha256",
+     "sha256": "de3fbe37cb4081c15211b12fde845cc03c5a08ab95016227d91156d198177f1e",
+     "label": "atomic-scatter-add-u32 kernel 0 gfx900 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/103/codeObjectSha256",
+     "sha256": "0f0d46ae340753cd73ea68471ba613b2c718737f727733e24c6b2ceb7157fbdd",
+     "label": "atomic-scatter-add-u32 kernel 0 gfx90a code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/104/codeObjectSha256",
+     "sha256": "ceaab6cd3df4a831e5960f5d31808ee69058647dbe765999e817e66867d774b7",
+     "label": "atomic-scatter-add-u32 kernel 0 gfx942 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/105/codeObjectSha256",
+     "sha256": "59631faba35f9e9a0639db5276e781885de064118aee4743b1104008fda6600c",
+     "label": "atomic-scatter-add-u32 kernel 0 gfx1030 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/106/codeObjectSha256",
+     "sha256": "2740080a6e1ec39a8ea787263ebe1a904c3a681256c876267bed9261a6f32c5d",
+     "label": "atomic-scatter-add-u32 kernel 0 gfx1100 code object"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "amd-isa",
+     "pointer": "/entries/107/codeObjectSha256",
+     "sha256": "5d7a7ef63a9342683d084ee71c345546913bd334547a0ab744110dad8d6f20bd",
+     "label": "atomic-scatter-add-u32 kernel 0 gfx1201 code object"
+    }
+   ],
+   "execution": [],
+   "absences": [
+    {
+     "receipt": "amd-environment",
+     "statement": "No AMD device is present on this host: /dev/kfd does not exist, rocm-smi finds no amdgpu driver and the HIP runtime reports zero devices. Nothing here executed on an AMD device.",
+     "assertions": [
+      {
+       "receipt": "amd-environment",
+       "pointer": "/conclusion",
+       "op": "contains",
+       "value": "no AMD device is present on this host"
+      },
+      {
+       "receipt": "amd-environment",
+       "pointer": "/observations/0/result",
+       "op": "contains",
+       "value": "No such file or directory"
+      },
+      {
+       "receipt": "amd-environment",
+       "pointer": "/observations/2/result",
+       "op": "contains",
+       "value": "amdgpu not found"
+      },
+      {
+       "receipt": "amd-environment",
+       "pointer": "/profiles/0/executed",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "receipt": "amd-environment",
+       "pointer": "/profiles/1/executed",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "receipt": "amd-environment",
+       "pointer": "/profiles/2/executed",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "receipt": "amd-environment",
+       "pointer": "/profiles/3/executed",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "receipt": "amd-environment",
+       "pointer": "/profiles/4/executed",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "receipt": "amd-environment",
+       "pointer": "/profiles/5/executed",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "receipt": "amd-environment",
+       "pointer": "/observations/5/result",
+       "op": "contains",
+       "value": "count 0"
+      },
+      {
+       "receipt": "amd-isa",
+       "pointer": "/hardware",
+       "op": "contains",
+       "value": "nothing here executed on an AMD device"
+      }
+     ]
+    }
+   ],
+   "loader": {
+    "api": "HIP module API (libamdhip64.so.7)",
+    "outcome": "not attempted beyond the device query: the runtime library loads and hipGetDeviceCount returns code 100 with count 0, so no code object was loaded",
+    "receipt": "amd-environment",
+    "assertions": [
+     {
+      "receipt": "amd-environment",
+      "pointer": "/observations/5/result",
+      "op": "contains",
+      "value": "return code 100"
+     },
+     {
+      "receipt": "amd-environment",
+      "pointer": "/observations/5/command",
+      "op": "contains",
+      "value": "hipGetDeviceCount"
+     }
+    ]
+   },
+   "specialization": [
+    {
+     "id": "amd-wave-gfx900",
+     "assumption": "gfx900 code objects are specialized for wavefront size 64",
+     "receipt": "amd-isa",
+     "assertions": [
+      {
+       "receipt": "amd-isa",
+       "pointer": "/entries/0/architecture",
+       "op": "eq",
+       "value": "gfx900"
+      },
+      {
+       "receipt": "amd-isa",
+       "pointer": "/entries/0/isa/resources/wavefrontSize",
+       "op": "eq",
+       "value": 64
+      }
+     ]
+    },
+    {
+     "id": "amd-wave-gfx90a",
+     "assumption": "gfx90a code objects are specialized for wavefront size 64",
+     "receipt": "amd-isa",
+     "assertions": [
+      {
+       "receipt": "amd-isa",
+       "pointer": "/entries/2/architecture",
+       "op": "eq",
+       "value": "gfx90a"
+      },
+      {
+       "receipt": "amd-isa",
+       "pointer": "/entries/2/isa/resources/wavefrontSize",
+       "op": "eq",
+       "value": 64
+      }
+     ]
+    },
+    {
+     "id": "amd-wave-gfx942",
+     "assumption": "gfx942 code objects are specialized for wavefront size 64",
+     "receipt": "amd-isa",
+     "assertions": [
+      {
+       "receipt": "amd-isa",
+       "pointer": "/entries/4/architecture",
+       "op": "eq",
+       "value": "gfx942"
+      },
+      {
+       "receipt": "amd-isa",
+       "pointer": "/entries/4/isa/resources/wavefrontSize",
+       "op": "eq",
+       "value": 64
+      }
+     ]
+    },
+    {
+     "id": "amd-wave-gfx1030",
+     "assumption": "gfx1030 code objects are specialized for wavefront size 32",
+     "receipt": "amd-isa",
+     "assertions": [
+      {
+       "receipt": "amd-isa",
+       "pointer": "/entries/6/architecture",
+       "op": "eq",
+       "value": "gfx1030"
+      },
+      {
+       "receipt": "amd-isa",
+       "pointer": "/entries/6/isa/resources/wavefrontSize",
+       "op": "eq",
+       "value": 32
+      }
+     ]
+    },
+    {
+     "id": "amd-wave-gfx1100",
+     "assumption": "gfx1100 code objects are specialized for wavefront size 32",
+     "receipt": "amd-isa",
+     "assertions": [
+      {
+       "receipt": "amd-isa",
+       "pointer": "/entries/8/architecture",
+       "op": "eq",
+       "value": "gfx1100"
+      },
+      {
+       "receipt": "amd-isa",
+       "pointer": "/entries/8/isa/resources/wavefrontSize",
+       "op": "eq",
+       "value": 32
+      }
+     ]
+    },
+    {
+     "id": "amd-wave-gfx1201",
+     "assumption": "gfx1201 code objects are specialized for wavefront size 32",
+     "receipt": "amd-isa",
+     "assertions": [
+      {
+       "receipt": "amd-isa",
+       "pointer": "/entries/10/architecture",
+       "op": "eq",
+       "value": "gfx1201"
+      },
+      {
+       "receipt": "amd-isa",
+       "pointer": "/entries/10/isa/resources/wavefrontSize",
+       "op": "eq",
+       "value": 32
+      }
+     ]
+    },
+    {
+     "id": "amd-barrier-elision",
+     "assumption": "Wave64 targets execute 64-lane workgroups as one wavefront and the backend removes every barrier there; this is unmeasured on hardware",
+     "receipt": "amd-environment",
+     "assertions": [
+      {
+       "receipt": "amd-environment",
+       "pointer": "/unmeasuredGates/1",
+       "op": "contains",
+       "value": "the backend removes every barrier"
+      }
+     ]
+    },
+    {
+     "id": "amd-feature-modes",
+     "assumption": "XNACK and SRAMECC feature modes are not taken from any real device",
+     "receipt": "amd-environment",
+     "assertions": [
+      {
+       "receipt": "amd-environment",
+       "pointer": "/unmeasuredGates/6",
+       "op": "contains",
+       "value": "XNACK"
+      }
+     ]
+    }
+   ],
+   "reproduction": {
+    "test_file": "tests/amdgpu_isa.rs",
+    "test": "committed_isa_evidence_matches_the_instructions_the_pinned_backend_produces_now",
+    "ignored": false,
+    "requires": "the pinned LLVM toolchain on PATH"
+   },
+   "not_claimed": [
+    "Any AMD execution, loading, memory-model, subgroup, barrier, atomic or performance behaviour.",
+    "The code-object bytes: they are not checked in; the committed isa receipt is regenerated by the named test and its digests resolve only to that receipt.",
+    "Support for any AMD architecture."
+   ]
+  },
+  {
+   "id": "webgpu-wgsl",
+   "label": "WGSL emitted for WebGPU, executed in browser engines",
+   "claim": "executed",
+   "required_roles": [
+    "device-object"
+   ],
+   "artifacts": [
+    {
+     "role": "device-object",
+     "kind": "file",
+     "path": "benchmarks/web/receipts-2026-11-14/artifacts/gpu-khan-saxpy-relu-f32.wgsl",
+     "sha256": "5c963735af4bdf0105c0c7bfe3a671f87aae32bd793f4d96c97843a119dc5b97",
+     "label": "Khan-emitted WGSL gpu-khan-saxpy-relu-f32.wgsl"
+    },
+    {
+     "role": "device-object",
+     "kind": "file",
+     "path": "benchmarks/web/receipts-2026-11-14/artifacts/gpu-khan-vector-add-f32.wgsl",
+     "sha256": "476e42e7d8dbc4d9fa302c5cef0604acebc143ba5ac755feff891956cc2eb25a",
+     "label": "Khan-emitted WGSL gpu-khan-vector-add-f32.wgsl"
+    },
+    {
+     "role": "device-object",
+     "kind": "file",
+     "path": "benchmarks/web/receipts-2026-11-14/artifacts/gpu-khan-vector-add-u32.wgsl",
+     "sha256": "61b0f6aa4c8ee569b59109d4a34bba8e3333febe27008846677669c69fade108",
+     "label": "Khan-emitted WGSL gpu-khan-vector-add-u32.wgsl"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/0/sha256",
+     "sha256": "ae3872bfe615b6f64b1d29f8c6be3aa2d5dadd0a3f01535ee31fb353f43133ca",
+     "label": "histogram package all-on-one-b1-n0"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/1/sha256",
+     "sha256": "69ff70163aab2990d8034732de68a5303e2daa5cdc81905685da41eb9d7c0ceb",
+     "label": "histogram package all-on-one-b2-n1"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/2/sha256",
+     "sha256": "e32ffe0c12499ab05e0fad604763179b84f629c1ef41585bf7a9265c50103a0f",
+     "label": "histogram package all-on-one-b7-n63"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/3/sha256",
+     "sha256": "045d277f27d35b7f5bf4762bdc35cc3f3285f40c868f65fc72ef78b9092e015a",
+     "label": "histogram package all-on-one-b64-n64"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/4/sha256",
+     "sha256": "72072e5cb763ab8c6a9367490e906093f1c09cdd23291b0df8a6d2ecf697ef26",
+     "label": "histogram package all-on-one-b251-n65"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/5/sha256",
+     "sha256": "fc3dadf24886b2d36b3de25a7160235f9ef0897f1c61cc77f88b91d6555f9cff",
+     "label": "histogram package all-on-one-b1024-n1000"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/6/sha256",
+     "sha256": "9d24f86926ab77d5f2d509c0e98beeac258f15ed7e63ca74e30a816c664c9de9",
+     "label": "histogram package two-hot-b1-n4099"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/7/sha256",
+     "sha256": "031c3c402fb115766e31f5f78f825eaa137a342795cb91442b113b38860bed75",
+     "label": "histogram package two-hot-b2-n65537"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/8/sha256",
+     "sha256": "d1eae491a2a6215da3291d8c7fb2e6a98ee4ba60e9e13dbee86d56b23ebd9240",
+     "label": "histogram package two-hot-b7-n1000003"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/9/sha256",
+     "sha256": "008767df654571b3fabd127393912e1ae3b4bec83a4cedd3ccc5001cf65519ad",
+     "label": "histogram package two-hot-b64-n0"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/10/sha256",
+     "sha256": "58c71e1a986e97990e448c1900b9e7565b8c614393c6c44b1e9e996a09bcd4fb",
+     "label": "histogram package two-hot-b251-n1"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/11/sha256",
+     "sha256": "c397a1f8f6b9422e94fa8e8567718c5e23ceb0905381f2ece79dbd630a60f3ed",
+     "label": "histogram package two-hot-b1024-n63"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/12/sha256",
+     "sha256": "261a33c4d020ef115b5102d62598ba8cd6f68efd0f680ec74bf0debf87863320",
+     "label": "histogram package skewed-b1-n64"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/13/sha256",
+     "sha256": "994c539d4a817091f9b230d1ae9316e5d756b00e86de264b3af3b0aa0e814e5e",
+     "label": "histogram package skewed-b2-n65"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/14/sha256",
+     "sha256": "565cbc7a72195d4cd19a7797adb4966c65ea462af0ddb5e6d007b2bee2c740c8",
+     "label": "histogram package skewed-b7-n1000"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/15/sha256",
+     "sha256": "a81df799f5389e0b4c7fb491f58c0b0dc4ed4ba8c46a75621c1108b729f549b6",
+     "label": "histogram package skewed-b64-n4099"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/16/sha256",
+     "sha256": "8d97e78c367f672009a6a639870dcb3b3a6587e470cfea64012382ebbf1cd4cd",
+     "label": "histogram package skewed-b251-n65537"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/17/sha256",
+     "sha256": "17d68dd17dffeea5be7bcd7763f9c59b00aa1f908e2c8cc132248130d9429ab4",
+     "label": "histogram package skewed-b1024-n1000003"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/18/sha256",
+     "sha256": "ae3872bfe615b6f64b1d29f8c6be3aa2d5dadd0a3f01535ee31fb353f43133ca",
+     "label": "histogram package uniform-b1-n0"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/19/sha256",
+     "sha256": "69ff70163aab2990d8034732de68a5303e2daa5cdc81905685da41eb9d7c0ceb",
+     "label": "histogram package uniform-b2-n1"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/20/sha256",
+     "sha256": "e32ffe0c12499ab05e0fad604763179b84f629c1ef41585bf7a9265c50103a0f",
+     "label": "histogram package uniform-b7-n63"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/21/sha256",
+     "sha256": "045d277f27d35b7f5bf4762bdc35cc3f3285f40c868f65fc72ef78b9092e015a",
+     "label": "histogram package uniform-b64-n64"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/22/sha256",
+     "sha256": "72072e5cb763ab8c6a9367490e906093f1c09cdd23291b0df8a6d2ecf697ef26",
+     "label": "histogram package uniform-b251-n65"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/23/sha256",
+     "sha256": "fc3dadf24886b2d36b3de25a7160235f9ef0897f1c61cc77f88b91d6555f9cff",
+     "label": "histogram package uniform-b1024-n1000"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/24/sha256",
+     "sha256": "9d24f86926ab77d5f2d509c0e98beeac258f15ed7e63ca74e30a816c664c9de9",
+     "label": "histogram package round-robin-b1-n4099"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/25/sha256",
+     "sha256": "031c3c402fb115766e31f5f78f825eaa137a342795cb91442b113b38860bed75",
+     "label": "histogram package round-robin-b2-n65537"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/26/sha256",
+     "sha256": "d1eae491a2a6215da3291d8c7fb2e6a98ee4ba60e9e13dbee86d56b23ebd9240",
+     "label": "histogram package round-robin-b7-n1000003"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/27/sha256",
+     "sha256": "008767df654571b3fabd127393912e1ae3b4bec83a4cedd3ccc5001cf65519ad",
+     "label": "histogram package round-robin-b64-n0"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/28/sha256",
+     "sha256": "58c71e1a986e97990e448c1900b9e7565b8c614393c6c44b1e9e996a09bcd4fb",
+     "label": "histogram package round-robin-b251-n1"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/29/sha256",
+     "sha256": "c397a1f8f6b9422e94fa8e8567718c5e23ceb0905381f2ece79dbd630a60f3ed",
+     "label": "histogram package round-robin-b1024-n63"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/30/sha256",
+     "sha256": "1f4e71e73f1a7864a7bfa1576513f6294c0578a6e2801cef0dd6a863827e511a",
+     "label": "histogram package all-on-one-b7-n1048573"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/31/sha256",
+     "sha256": "1f4e71e73f1a7864a7bfa1576513f6294c0578a6e2801cef0dd6a863827e511a",
+     "label": "histogram package two-hot-b7-n1048573"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/32/sha256",
+     "sha256": "1f4e71e73f1a7864a7bfa1576513f6294c0578a6e2801cef0dd6a863827e511a",
+     "label": "histogram package skewed-b7-n1048573"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/33/sha256",
+     "sha256": "1f4e71e73f1a7864a7bfa1576513f6294c0578a6e2801cef0dd6a863827e511a",
+     "label": "histogram package uniform-b7-n1048573"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/34/sha256",
+     "sha256": "1f4e71e73f1a7864a7bfa1576513f6294c0578a6e2801cef0dd6a863827e511a",
+     "label": "histogram package round-robin-b7-n1048573"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/35/sha256",
+     "sha256": "6e401b6420a833c02384e47e1cbd65229b688565ae8fa1197c862619e40bc08b",
+     "label": "histogram package fault-first"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/36/sha256",
+     "sha256": "6e401b6420a833c02384e47e1cbd65229b688565ae8fa1197c862619e40bc08b",
+     "label": "histogram package fault-last-u32max"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/37/sha256",
+     "sha256": "f2eb9985d885e5cb93ef5e329981ee17991cc5c0fd2a40829141d538ebc2b310",
+     "label": "histogram package fault-three-failing"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/38/sha256",
+     "sha256": "c987e49ad18b993b854d2e053588593c2593728de7ce31c2c3b5e814b6779a5d",
+     "label": "histogram package fault-zero-bins"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/39/sha256",
+     "sha256": "8a7595c5173ab71ea5417e8646a91df1e290bd524689fd2061597247e1ac25f5",
+     "label": "histogram package empty-empty"
+    },
+    {
+     "role": "device-object",
+     "kind": "recorded",
+     "receipt": "wgsl-system-chrome",
+     "pointer": "/inputs/histogram_packages/40/sha256",
+     "sha256": "27cb800e14bd846768d01810c2dae9bfc874b08856a16d8bba2232611e3d172f",
+     "label": "histogram package no-indices"
+    }
+   ],
+   "execution": [
+    {
+     "receipt": "wgsl-system-chrome",
+     "device": "Google Chrome 158 on a NVIDIA Blackwell adapter (command-line WebGPU flags, experimental)",
+     "assertions": [
+      {
+       "receipt": "wgsl-system-chrome",
+       "pointer": "/kind",
+       "op": "eq",
+       "value": "khan-browser-webgpu-wgsl-receipt"
+      },
+      {
+       "receipt": "wgsl-system-chrome",
+       "pointer": "/status",
+       "op": "eq",
+       "value": "observed-all-passed"
+      },
+      {
+       "receipt": "wgsl-system-chrome",
+       "pointer": "/adapter/available",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "receipt": "wgsl-system-chrome",
+       "pointer": "/failures",
+       "op": "eq",
+       "value": []
+      },
+      {
+       "receipt": "wgsl-system-chrome",
+       "pointer": "/rows",
+       "op": "len_ge",
+       "value": 118
+      },
+      {
+       "receipt": "wgsl-system-chrome",
+       "pointer": "/experimental",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "receipt": "wgsl-system-chrome",
+       "pointer": "/qualification",
+       "op": "eq",
+       "value": "not-qualified"
+      },
+      {
+       "receipt": "wgsl-system-chrome",
+       "pointer": "/adapter/vendor",
+       "op": "eq",
+       "value": "nvidia"
+      },
+      {
+       "receipt": "wgsl-system-chrome",
+       "pointer": "/adapter/architecture",
+       "op": "eq",
+       "value": "blackwell"
+      }
+     ]
+    },
+    {
+     "receipt": "wgsl-system-edge",
+     "device": "Microsoft Edge 158 on a NVIDIA Blackwell adapter (command-line WebGPU flags, experimental)",
+     "assertions": [
+      {
+       "receipt": "wgsl-system-edge",
+       "pointer": "/kind",
+       "op": "eq",
+       "value": "khan-browser-webgpu-wgsl-receipt"
+      },
+      {
+       "receipt": "wgsl-system-edge",
+       "pointer": "/status",
+       "op": "eq",
+       "value": "observed-all-passed"
+      },
+      {
+       "receipt": "wgsl-system-edge",
+       "pointer": "/adapter/available",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "receipt": "wgsl-system-edge",
+       "pointer": "/failures",
+       "op": "eq",
+       "value": []
+      },
+      {
+       "receipt": "wgsl-system-edge",
+       "pointer": "/rows",
+       "op": "len_ge",
+       "value": 118
+      },
+      {
+       "receipt": "wgsl-system-edge",
+       "pointer": "/experimental",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "receipt": "wgsl-system-edge",
+       "pointer": "/qualification",
+       "op": "eq",
+       "value": "not-qualified"
+      },
+      {
+       "receipt": "wgsl-system-edge",
+       "pointer": "/adapter/vendor",
+       "op": "eq",
+       "value": "nvidia"
+      }
+     ]
+    },
+    {
+     "receipt": "wgsl-playwright-chromium-1255",
+     "device": "Chrome for Testing 159 on a NVIDIA Blackwell adapter (command-line WebGPU flags, experimental)",
+     "assertions": [
+      {
+       "receipt": "wgsl-playwright-chromium-1255",
+       "pointer": "/kind",
+       "op": "eq",
+       "value": "khan-browser-webgpu-wgsl-receipt"
+      },
+      {
+       "receipt": "wgsl-playwright-chromium-1255",
+       "pointer": "/status",
+       "op": "eq",
+       "value": "observed-all-passed"
+      },
+      {
+       "receipt": "wgsl-playwright-chromium-1255",
+       "pointer": "/adapter/available",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "receipt": "wgsl-playwright-chromium-1255",
+       "pointer": "/failures",
+       "op": "eq",
+       "value": []
+      },
+      {
+       "receipt": "wgsl-playwright-chromium-1255",
+       "pointer": "/rows",
+       "op": "len_ge",
+       "value": 118
+      },
+      {
+       "receipt": "wgsl-playwright-chromium-1255",
+       "pointer": "/experimental",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "receipt": "wgsl-playwright-chromium-1255",
+       "pointer": "/qualification",
+       "op": "eq",
+       "value": "not-qualified"
+      },
+      {
+       "receipt": "wgsl-playwright-chromium-1255",
+       "pointer": "/adapter/vendor",
+       "op": "eq",
+       "value": "nvidia"
+      }
+     ]
+    },
+    {
+     "receipt": "wgsl-system-chrome-sw-adapter",
+     "device": "Google Chrome 158 with a software (SwiftShader) adapter, labelled software",
+     "assertions": [
+      {
+       "receipt": "wgsl-system-chrome-sw-adapter",
+       "pointer": "/kind",
+       "op": "eq",
+       "value": "khan-browser-webgpu-wgsl-receipt"
+      },
+      {
+       "receipt": "wgsl-system-chrome-sw-adapter",
+       "pointer": "/status",
+       "op": "eq",
+       "value": "observed-all-passed"
+      },
+      {
+       "receipt": "wgsl-system-chrome-sw-adapter",
+       "pointer": "/adapter/available",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "receipt": "wgsl-system-chrome-sw-adapter",
+       "pointer": "/failures",
+       "op": "eq",
+       "value": []
+      },
+      {
+       "receipt": "wgsl-system-chrome-sw-adapter",
+       "pointer": "/rows",
+       "op": "len_ge",
+       "value": 118
+      },
+      {
+       "receipt": "wgsl-system-chrome-sw-adapter",
+       "pointer": "/experimental",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "receipt": "wgsl-system-chrome-sw-adapter",
+       "pointer": "/qualification",
+       "op": "eq",
+       "value": "not-qualified"
+      },
+      {
+       "receipt": "wgsl-system-chrome-sw-adapter",
+       "pointer": "/adapter/architecture",
+       "op": "eq",
+       "value": "swiftshader"
+      },
+      {
+       "receipt": "wgsl-system-chrome-sw-adapter",
+       "pointer": "/adapter_kind",
+       "op": "eq",
+       "value": "sw-adapter"
+      }
+     ]
+    }
+   ],
+   "absences": [
+    {
+     "receipt": "wgsl-system-firefox",
+     "statement": "Firefox 161/159: navigator.gpu is undefined; nothing executed in this engine.",
+     "assertions": [
+      {
+       "receipt": "wgsl-system-firefox",
+       "pointer": "/status",
+       "op": "eq",
+       "value": "adapter-unavailable"
+      },
+      {
+       "receipt": "wgsl-system-firefox",
+       "pointer": "/adapter/available",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "receipt": "wgsl-system-firefox",
+       "pointer": "/adapter/reason",
+       "op": "contains",
+       "value": "navigator.gpu is undefined"
+      }
+     ]
+    },
+    {
+     "receipt": "wgsl-system-epiphany",
+     "statement": "GNOME Web 50.6: navigator.gpu is undefined; nothing executed in this engine.",
+     "assertions": [
+      {
+       "receipt": "wgsl-system-epiphany",
+       "pointer": "/status",
+       "op": "eq",
+       "value": "adapter-unavailable"
+      },
+      {
+       "receipt": "wgsl-system-epiphany",
+       "pointer": "/adapter/available",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "receipt": "wgsl-system-epiphany",
+       "pointer": "/adapter/reason",
+       "op": "contains",
+       "value": "navigator.gpu is undefined"
+      }
+     ]
+    },
+    {
+     "receipt": "wgsl-playwright-webkit-2388",
+     "statement": "Playwright WebKit 2388 cannot launch on this host; nothing executed in this engine.",
+     "assertions": [
+      {
+       "receipt": "wgsl-playwright-webkit-2388",
+       "pointer": "/status",
+       "op": "eq",
+       "value": "unmeasured"
+      },
+      {
+       "receipt": "wgsl-playwright-webkit-2388",
+       "pointer": "/reason",
+       "op": "contains",
+       "value": "launch failure"
+      }
+     ]
+    }
+   ],
+   "loader": {
+    "api": "WebGPU createShaderModule and compute pipeline through the web-dist gpu section and GpuRuntime",
+    "outcome": "gpu-section kernels load and the one-element histogram package (length 1) passed on every executed engine",
+    "receipt": "wgsl-system-chrome",
+    "assertions": [
+     {
+      "receipt": "wgsl-system-chrome",
+      "pointer": "/rows/0/id",
+      "op": "eq",
+      "value": "gpu-section-kernels-load"
+     },
+     {
+      "receipt": "wgsl-system-chrome",
+      "pointer": "/rows/0/status",
+      "op": "eq",
+      "value": "passed"
+     },
+     {
+      "receipt": "wgsl-system-chrome",
+      "pointer": "/inputs/histogram_packages/1/length",
+      "op": "eq",
+      "value": 1
+     }
+    ]
+   },
+   "specialization": [
+    {
+     "id": "wgsl-adapter",
+     "assumption": "Chromium-family runs needed command-line WebGPU flags (Vulkan/ANGLE), so every executed row is experimental",
+     "receipt": "wgsl-system-chrome",
+     "assertions": [
+      {
+       "receipt": "wgsl-system-chrome",
+       "pointer": "/flags",
+       "op": "contains",
+       "value": "--enable-unsafe-webgpu"
+      },
+      {
+       "receipt": "wgsl-system-chrome",
+       "pointer": "/experimental",
+       "op": "eq",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": "wgsl-adapter-identity",
+     "assumption": "Hardware rows ran on one NVIDIA Blackwell adapter; the software row ran on SwiftShader; bit-exactness is observed on these adapters only",
+     "receipt": "wgsl-system-chrome",
+     "assertions": [
+      {
+       "receipt": "wgsl-system-chrome",
+       "pointer": "/adapter/vendor",
+       "op": "eq",
+       "value": "nvidia"
+      },
+      {
+       "receipt": "wgsl-system-chrome-sw-adapter",
+       "pointer": "/adapter/architecture",
+       "op": "eq",
+       "value": "swiftshader"
+      }
+     ]
+    },
+    {
+     "id": "wgsl-subgroups",
+     "assumption": "No subgroup width is assumed by the elementwise and histogram packages; the adapter advertises subgroups but no row depends on a width",
+     "receipt": "wgsl-system-chrome",
+     "assertions": [
+      {
+       "receipt": "wgsl-system-chrome",
+       "pointer": "/adapter/features",
+       "op": "contains",
+       "value": "subgroups"
+      }
+     ]
+    }
+   ],
+   "reproduction": null,
+   "reproduction_absent": "Browser runs need a launchable WebGPU adapter and engine; the receipts are the observations and are checked, not regenerated, by this gate",
+   "not_claimed": [
+    "Firefox, GNOME Web and Playwright WebKit execution (listed as absences).",
+    "Non-NVIDIA hardware adapters or other software adapters.",
+    "The histogram package bytes: they are not checked in, so their digests resolve only to the receipt.",
+    "Performance, cross-adapter equality or support state."
+   ]
+  },
+  {
+   "id": "cpu-native",
+   "label": "x86-64 Linux glibc native CPU (LLVM-native AOT)",
+   "claim": "executed",
+   "required_roles": [
+    "compiler-binary",
+    "corpus"
+   ],
+   "artifacts": [
+    {
+     "role": "compiler-binary",
+     "kind": "recorded",
+     "receipt": "cpu-native-bundle",
+     "pointer": "/bundle_binary/khan_sha256",
+     "sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce",
+     "label": "khan release binary built from a clean checkout"
+    },
+    {
+     "role": "corpus",
+     "kind": "recorded",
+     "receipt": "cpu-native-bundle",
+     "pointer": "/rows/1/identity/artifact/corpus_sha256",
+     "sha256": "c49e4ddf4b1d8a7e95c45b167758c0ba4892c6d1c2f833168461842cccc2d89a",
+     "label": "production CLI conformance corpus"
+    }
+   ],
+   "execution": [
+    {
+     "receipt": "cpu-native-bundle",
+     "device": "x86-64 host, Fedora Linux 44, glibc, clang 23.1.7",
+     "assertions": [
+      {
+       "receipt": "cpu-native-bundle",
+       "pointer": "/profile/id",
+       "op": "eq",
+       "value": "x86_64-linux-glibc-native-cpu"
+      },
+      {
+       "receipt": "cpu-native-bundle",
+       "pointer": "/rows/1/id",
+       "op": "eq",
+       "value": "runtime.conformance-production-fixtures"
+      },
+      {
+       "receipt": "cpu-native-bundle",
+       "pointer": "/rows/1/status",
+       "op": "eq",
+       "value": "observed-passed"
+      },
+      {
+       "receipt": "cpu-native-bundle",
+       "pointer": "/rows/1/counts/failed",
+       "op": "eq",
+       "value": 0
+      },
+      {
+       "receipt": "cpu-native-bundle",
+       "pointer": "/rows/1/counts/passed",
+       "op": "eq",
+       "value": 102
+      },
+      {
+       "receipt": "cpu-native-bundle",
+       "pointer": "/rows/0/status",
+       "op": "eq",
+       "value": "observed-passed"
+      },
+      {
+       "receipt": "cpu-native-bundle",
+       "pointer": "/rows/0/counts/passed",
+       "op": "eq",
+       "value": 31
+      },
+      {
+       "receipt": "cpu-native-bundle",
+       "pointer": "/rows/5/id",
+       "op": "eq",
+       "value": "safety.traps-ownership-atomics"
+      },
+      {
+       "receipt": "cpu-native-bundle",
+       "pointer": "/rows/5/counts/passed",
+       "op": "eq",
+       "value": 128
+      }
+     ]
+    }
+   ],
+   "absences": [],
+   "loader": {
+    "api": "native executable launch of khan-emitted LLVM IR compiled by clang, plus clang-compiled C fixtures linking the exported C ABI",
+    "outcome": "102 production-corpus fixtures and 31 C ABI cells passed on the recorded binary",
+    "receipt": "cpu-native-bundle",
+    "assertions": [
+     {
+      "receipt": "cpu-native-bundle",
+      "pointer": "/rows/1/counts/executed",
+      "op": "eq",
+      "value": 102
+     },
+     {
+      "receipt": "cpu-native-bundle",
+      "pointer": "/rows/0/identity/tool/clang",
+      "op": "contains",
+      "value": "clang version 23.1.7"
+     }
+    ]
+   },
+   "specialization": [
+    {
+     "id": "cpu-target",
+     "assumption": "The recorded target is x86-64 Linux with glibc; no AArch64 or other CPU target was executed",
+     "receipt": "cpu-native-bundle",
+     "assertions": [
+      {
+       "receipt": "cpu-native-bundle",
+       "pointer": "/profile/description",
+       "op": "contains",
+       "value": "x86-64 Linux"
+      },
+      {
+       "receipt": "cpu-native-bundle",
+       "pointer": "/profile/class",
+       "op": "eq",
+       "value": "native-cpu"
+      }
+     ]
+    },
+    {
+     "id": "cpu-toolchain",
+     "assumption": "Executables are produced with the pinned clang 23.1.7 and a release binary built reproducibly from one commit",
+     "receipt": "cpu-native-bundle",
+     "assertions": [
+      {
+       "receipt": "cpu-native-bundle",
+       "pointer": "/bundle_binary/reproduction/identical_bytes/khan",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "receipt": "cpu-native-bundle",
+       "pointer": "/rows/0/identity/tool/clang",
+       "op": "contains",
+       "value": "23.1.7"
+      }
+     ]
+    },
+    {
+     "id": "cpu-support-state",
+     "assumption": "The profile is experimental and unqualified; the row records feasibility, not support",
+     "receipt": "cpu-native-bundle",
+     "assertions": [
+      {
+       "receipt": "cpu-native-bundle",
+       "pointer": "/profile/support_state",
+       "op": "eq",
+       "value": "experimental"
+      },
+      {
+       "receipt": "cpu-native-bundle",
+       "pointer": "/qualification",
+       "op": "eq",
+       "value": "not-qualified"
+      }
+     ]
+    }
+   ],
+   "reproduction": null,
+   "reproduction_absent": "The bundle was produced by tools/profile_bundle.py from a clean checkout; its sources are retained under evidence/profiles/fresh-2026-11-14",
+   "not_claimed": [
+    "Native executables are not retained: the digests identify the compiler binary and corpus, not emitted objects.",
+    "AArch64 or any non-x86-64 native execution.",
+    "Performance rows of the bundle (ports pass 9 of 14 and fail the gate)."
+   ]
+  }
+ ]
+}

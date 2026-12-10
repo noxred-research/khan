@@ -1,0 +1,866 @@
+{
+  "schema_version": 1,
+  "kind": "khan-production-conformance-corpus",
+  "corpus_version": "local-owning-records-1",
+  "policy": "Separate owning corpus with independent ordered-field/value/branch/loan invariants. All old corpus files and reports remain unchanged. Software observations do not qualify browsers, hardware or full tasks.",
+  "cases": [
+    {
+      "id": "owning-nested-borrows",
+      "category": "owning-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Pair {left Buffer<i64>,right Buffer<i64>} record Outer {pair Pair,marker i64} fn fill(inout b Buffer<i64>) effects [trap]{b 0 7 buffer.set} fn first(in b Buffer<i64>)->i64 effects [trap]{b 0 buffer.get} fn pass(take x Outer)->Outer effects []{x} fn main() effects [allocation trap host-io]{1 buffer.new 2 buffer.new record.new Pair 99 record.new Outer let original original field.with Outer pair inout{field.with Pair left inout{fill}} original pass let moved moved field.with Outer pair in{field.with Pair left in{first}} println moved field.get Outer marker println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The left field is written7 through nested exclusive loans; the independent Copy marker remains99.",
+        "expected_stdout": "7\n99\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 4 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "7\n99\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "7\n99\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "7\n99\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "owning-copy-bool",
+      "category": "owning-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {b Buffer<i64>,value bool} fn main() effects [allocation trap host-io]{1 buffer.new true record.new R field.get R value println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Reading a Copy bool field of a temporary drops its owning receiver and yields the supplied true.",
+        "expected_stdout": "true\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "owning-shared-helper",
+      "category": "owning-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Pair {left Buffer<i64>,right Buffer<i64>} fn length(in b Buffer<i64>)->i64 effects []{b buffer.len} fn main() effects [allocation trap host-io]{3 buffer.new 1 buffer.new record.new Pair field.with Pair left in{length} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The projected left buffer has independent declared length3; the shared helper cannot consume it.",
+        "expected_stdout": "3\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "owning-exclusive-helper",
+      "category": "owning-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {b Buffer<i64>} fn write(inout b Buffer<i64>) effects [trap]{b 0 7 buffer.set} fn read(in b Buffer<i64>)->i64 effects [trap]{b 0 buffer.get} fn main() effects [allocation trap host-io]{1 buffer.new record.new R let x x field.with R b inout{write} x field.with R b in{read} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Exclusive scoped write stores7; the later shared read observes that same allocation.",
+        "expected_stdout": "7\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 3 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "7\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "7\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "7\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "owning-take-result",
+      "category": "owning-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {b Buffer<i64>,marker i64} fn pass(take x R)->R effects []{x} fn main() effects [allocation trap host-io]{1 buffer.new 11 record.new R let x x pass field.get R marker println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Whole take/result transfer preserves the supplied Copy marker11.",
+        "expected_stdout": "11\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "11\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "11\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "11\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "owning-generic-values",
+      "category": "owning-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {b Buffer<i64>,value T} word make generic [T] where [T Copy] [T -- Box[T]] effects [allocation trap]{1 buffer.new swap record.new Box[T]} word pass generic [T] where [T Copy] [Box[T] -- Box[T]] effects []{} word value generic [T] where [T Copy] [Box[T] -- T] effects []{field.get Box[T] value} fn main() effects [allocation trap host-io]{41 generic.call make [i64] generic.call pass [i64] generic.call value [i64] println true generic.call make [bool] generic.call value [bool] println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Distinct Copy argument values41/true survive owned generic construction; five actual specializations plus main are required.",
+        "expected_stdout": "41\ntrue\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 6 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "41\ntrue\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "41\ntrue\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "41\ntrue\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "owning-fresh-join-true",
+      "category": "owning-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {b Buffer<i64>} fn main() effects [allocation trap host-io]{true if{1 buffer.new record.new R} else{2 buffer.new record.new R} field.with R b in{buffer.len} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Distinct initialized owner alternatives reconcile at the consuming interface; selected branch fixes the buffer length.",
+        "expected_stdout": "1\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "owning-fresh-join-false",
+      "category": "owning-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {b Buffer<i64>} fn main() effects [allocation trap host-io]{false if{1 buffer.new record.new R} else{2 buffer.new record.new R} field.with R b in{buffer.len} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Distinct initialized owner alternatives reconcile at the consuming interface; selected branch fixes the buffer length.",
+        "expected_stdout": "2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "owning-old-fresh-true",
+      "category": "owning-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {b Buffer<i64>,marker i64} fn main() effects [allocation trap host-io]{1 buffer.new 77 record.new R let old true if{old} else{old drop 1 buffer.new 88 record.new R} field.get R marker println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Both arms retire the original named binding; the selected whole owner contributes marker77 or88.",
+        "expected_stdout": "77\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "77\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "77\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "77\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "owning-old-fresh-false",
+      "category": "owning-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {b Buffer<i64>,marker i64} fn main() effects [allocation trap host-io]{1 buffer.new 77 record.new R let old false if{old} else{old drop 1 buffer.new 88 record.new R} field.get R marker println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Both arms retire the original named binding; the selected whole owner contributes marker77 or88.",
+        "expected_stdout": "88\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "88\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "88\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "88\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "owning-tuple-permutation",
+      "category": "owning-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "fn choose(take a Buffer<i64>,take b Buffer<i64>,flag bool)->(Buffer<i64>,Buffer<i64>) effects []{flag if{a b} else{b a}} fn main() effects [allocation trap host-io]{1 buffer.new 2 buffer.new true choose buffer.len println buffer.len println 1 buffer.new 2 buffer.new false choose buffer.len println buffer.len println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Both original owners are consumed; result stack order is a,b or b,a, so LIFO length reads are2/1 and1/2.",
+        "expected_stdout": "2\n1\n1\n2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n1\n1\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n1\n1\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n1\n1\n2\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "owning-generic-fresh-join",
+      "category": "owning-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {b Buffer<i64>,value T} word choose generic [T] where [T Copy] [T bool -- Box[T]] effects [allocation trap]{if{1 buffer.new swap record.new Box[T]} else{2 buffer.new swap record.new Box[T]}} fn main() effects [allocation trap host-io]{5 false generic.call choose [i64] field.with Box[i64] b in{buffer.len} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The universally checked false alternative creates length2; one concrete specialization plus main executes it.",
+        "expected_stdout": "2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "owning-dup",
+      "category": "owning-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {b Buffer<i64>} fn main() effects [allocation trap]{1 buffer.new record.new R dup drop drop}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Derived non-Copy ownership prohibits dup.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "E0205"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0205"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "owning-field-extraction",
+      "category": "owning-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {b Buffer<i64>} fn main() effects [allocation trap]{1 buffer.new record.new R field.get R b drop}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Owned fields require scoped borrowing; field.get cannot manufacture another owner.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "DT002"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "DT002"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "owning-generic-duplicate-pack",
+      "category": "owning-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Pair generic [T] where [T Copy] {a Buffer<i64>,b Buffer<i64>,value T} word bad generic [T] where [T Copy] [T -- Pair[T]] effects [allocation trap]{1 buffer.new let b b b rot record.new Pair[T]} fn main() effects []{}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Unused universal templates cannot pack the same allocation into two owning fields.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "O103"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "O103"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "owning-generic-use-after-drop",
+      "category": "owning-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {b Buffer<i64>,value T} word bad generic [T] where [T Copy] [Box[T] -- i64] effects []{let x x drop x field.with Box[T] b in{buffer.len}} fn main() effects []{}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "A dropped named universal owner remains tombstoned before any specialization.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "O100"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "O100"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "owning-generic-loan-strengthening",
+      "category": "owning-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {b Buffer<i64>,value T} fn write(inout b Buffer<i64>) effects [trap]{b 0 7 buffer.set} word bad generic [T] where [T Copy] [Box[T] -- Box[T]] effects [trap]{let x x field.with Box[T] b in{write} x} fn main() effects []{}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "An ordinary exclusive helper cannot strengthen its authentic shared parent loan.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "O101"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "O101"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "owning-generic-view-escape",
+      "category": "owning-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {b Buffer<i64>,value T} word bad generic [T] where [T Copy] [Box[T] -- Buffer<i64>] effects []{field.with Box[T] b in{}} fn main() effects []{}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "A scoped projected view cannot escape as an owned result.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "O107"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "O107"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "owning-generic-post-trap-reuse",
+      "category": "owning-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {b Buffer<i64>,value T} word bad generic [T] where [T Copy] [Box[T] --] effects [trap]{let x trap x drop x field.with Box[T] b in{buffer.len drop}} fn main() effects []{}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Omitted universal source keeps drop tombstones after trap and cannot resurrect an owner.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "O100"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "O100"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "owning-stale-name-after-join",
+      "category": "owning-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {b Buffer<i64>,marker i64} fn main() effects [allocation trap]{1 buffer.new 77 record.new R let old true if{old} else{old drop 1 buffer.new 88 record.new R} field.get R marker drop old field.get R marker drop}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Consuming join edges retire the original name on both arms; reading its Copy field cannot use a fresh phi owner.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "E0300",
+          "O100"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0300",
+              "O100"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+ "client": {
+  "trusted_types": {
+   "policy": "khan-worker"
+  }
+ },
+ "description": "require-trusted-types-for 'script' with trusted-types *: any policy name may be created, so the page's khan-worker policy is accepted and the Worker runs; a plain-URL new Worker is still refused. The linter rejects trusted-types * where Trusted Types is required (CSP_TRUSTED_TYPES_WILDCARD): the wildcard leaves the policy-name restriction empty.",
+ "expect": {
+  "doc.add": "42",
+  "doc.eval": "refused:*",
+  "doc.load": "ok",
+  "doc.loader_import": "ok",
+  "doc.manifest_fetch": "ok",
+  "doc.raw_compile": "ok",
+  "doc.streaming_compile": "ok",
+  "isolation.cross_origin_isolated": "false",
+  "tt.plain_worker": "refused:*",
+  "tt.policy_created": "ok",
+  "tt.policy_violation": "false",
+  "tt.sink_violation": "true",
+  "tt.supported": "true",
+  "violation.refused_has_event": "true",
+  "worker.add": "42",
+  "worker.load": "ok"
+ },
+ "expect_weakens": {
+  "document": [
+   "CSP_WEAKENS_TOKEN_ADDED",
+   "CSP_WEAKENS_TOKEN_DROPPED"
+  ]
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types *",
+   "x-content-type-options": "nosniff"
+  },
+  "worker": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "tt-wildcard-policy-names",
+ "lint": {
+  "document": {
+   "expect_codes": [
+    "CSP_TRUSTED_TYPES_WILDCARD"
+   ],
+   "expect_ok": false,
+   "require_trusted_types": true,
+   "role": "compute-document"
+  },
+  "worker": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-worker"
+  }
+ },
+ "required": "tt-policy-khan-worker",
+ "role": "compute-document+compute-worker",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {}
+ }
+}

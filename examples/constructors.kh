@@ -1,0 +1,11 @@
+record Box generic [T] where [T Copy] { value T }
+word box generic [T] where [T Copy] [T -- Box[T]] effects [] {
+    record.new Box[T]
+}
+word unbox generic [T] where [T Copy] [Box[T] -- T] effects [] {
+    field.get Box[T] value
+}
+fn main() effects [trap host-io] {
+    41 generic.call box [i64] generic.call unbox [i64] 1 + println
+    true generic.call box [bool] generic.call unbox [bool] println
+}

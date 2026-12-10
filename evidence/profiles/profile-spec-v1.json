@@ -1,0 +1,304 @@
+{
+ "schema_version": 1,
+ "kind": "khan-environment-profile-spec",
+ "note": "Declares which profiles exist and which rows each bundle must contain. Support states here are only `unsupported` or `experimental`; `qualified` is a reviewed support-ledger state that this tooling cannot issue.",
+ "dimensions": [
+  "abi",
+  "runtime",
+  "safety",
+  "performance"
+ ],
+ "profiles": [
+  {
+   "id": "x86_64-linux-glibc-native-cpu",
+   "class": "native-cpu",
+   "support_state": "experimental",
+   "description": "x86-64 Linux (Fedora 44, glibc) native CPU: source CLI, reference runner and LLVM-native AOT",
+   "required_rows": [
+    "abi.c-abi-and-imports",
+    "runtime.conformance-production-fixtures",
+    "runtime.conformance-native-views",
+    "runtime.conformance-lexical-wasm-native-cells",
+    "runtime.wasm-spec-numeric-differential",
+    "safety.traps-ownership-atomics",
+    "performance.cpu-ports-attempt-1",
+    "performance.cpu-ports-attempt-2"
+   ]
+  },
+  {
+   "id": "nvidia-rtx5080-sm120-linux-cuda",
+   "class": "cuda-gpu",
+   "support_state": "experimental",
+   "description": "NVIDIA GeForce RTX 5080 (sm_120), Linux, native-only CUDA images (no PTX JIT fallback)",
+   "required_rows": [
+    "abi.native-image-reproduction",
+    "abi.tile-matmul-image-reproduction",
+    "runtime.gpu-ports-hardware",
+    "runtime.gpu-schedules-softmax-hardware",
+    "safety.compute-sanitizer",
+    "safety.fault-cells-hardware",
+    "performance.gpu-schedule-timing"
+   ]
+  },
+  {
+   "id": "system-chrome-linux-x86_64",
+   "class": "browser",
+   "engine": "system-chrome",
+   "support_state": "experimental",
+   "description": "Google Chrome 158 (system package), Linux x86-64, NVIDIA Blackwell adapter via Vulkan flags",
+   "required_rows": [
+    "abi.js-binding-scalar",
+    "abi.web-dist-manifest",
+    "runtime.cpu-handoff",
+    "runtime.offline-update",
+    "runtime.bundlers",
+    "runtime.webgpu-wgsl",
+    "runtime.wasm-spec-numeric-differential",
+    "runtime.numeric-selftest-wgsl-builtins",
+    "runtime.numeric-selftest-khan-wgsl",
+    "runtime.webgpu-cts-subset",
+    "safety.host-authority",
+    "safety.policy",
+    "performance.budgets",
+    "performance.web-benchmark"
+   ]
+  },
+  {
+   "id": "system-edge-linux-x86_64",
+   "class": "browser",
+   "engine": "system-edge",
+   "support_state": "experimental",
+   "description": "Microsoft Edge 158 (system package), Linux x86-64, NVIDIA Blackwell adapter via Vulkan flags",
+   "required_rows": [
+    "abi.js-binding-scalar",
+    "abi.web-dist-manifest",
+    "runtime.cpu-handoff",
+    "runtime.offline-update",
+    "runtime.bundlers",
+    "runtime.webgpu-wgsl",
+    "runtime.wasm-spec-numeric-differential",
+    "runtime.numeric-selftest-wgsl-builtins",
+    "runtime.numeric-selftest-khan-wgsl",
+    "runtime.webgpu-cts-subset",
+    "safety.host-authority",
+    "safety.policy",
+    "performance.budgets"
+   ]
+  },
+  {
+   "id": "playwright-chromium-1255-linux-x86_64",
+   "class": "browser",
+   "engine": "playwright-chromium-1255",
+   "support_state": "experimental",
+   "description": "Chrome for Testing 159 (Playwright chromium-1255, Playwright cache), Linux x86-64, NVIDIA Blackwell adapter via Vulkan flags",
+   "required_rows": [
+    "abi.js-binding-scalar",
+    "abi.web-dist-manifest",
+    "runtime.cpu-handoff",
+    "runtime.offline-update",
+    "runtime.bundlers",
+    "runtime.webgpu-wgsl",
+    "runtime.wasm-spec-numeric-differential",
+    "runtime.numeric-selftest-wgsl-builtins",
+    "runtime.numeric-selftest-khan-wgsl",
+    "runtime.webgpu-cts-subset",
+    "safety.host-authority",
+    "safety.policy",
+    "performance.budgets"
+   ]
+  },
+  {
+   "id": "system-firefox-linux-x86_64",
+   "class": "browser",
+   "engine": "system-firefox",
+   "support_state": "experimental",
+   "description": "Firefox 161 (system package), Linux x86-64; no WebGPU",
+   "required_rows": [
+    "abi.js-binding-scalar",
+    "abi.web-dist-manifest",
+    "runtime.cpu-handoff",
+    "runtime.offline-update",
+    "runtime.bundlers",
+    "runtime.webgpu-wgsl",
+    "runtime.wasm-spec-numeric-differential",
+    "runtime.numeric-selftest-wgsl-builtins",
+    "runtime.numeric-selftest-khan-wgsl",
+    "runtime.webgpu-cts-subset",
+    "safety.host-authority",
+    "safety.policy",
+    "performance.budgets"
+   ]
+  },
+  {
+   "id": "playwright-firefox-1572-linux-x86_64",
+   "class": "browser",
+   "engine": "playwright-firefox-1572",
+   "support_state": "experimental",
+   "description": "Firefox 159 (Playwright cache), Linux x86-64; no WebGPU",
+   "required_rows": [
+    "abi.js-binding-scalar",
+    "abi.web-dist-manifest",
+    "runtime.cpu-handoff",
+    "runtime.offline-update",
+    "runtime.bundlers",
+    "runtime.webgpu-wgsl",
+    "runtime.wasm-spec-numeric-differential",
+    "runtime.numeric-selftest-wgsl-builtins",
+    "runtime.numeric-selftest-khan-wgsl",
+    "runtime.webgpu-cts-subset",
+    "safety.host-authority",
+    "safety.policy",
+    "performance.budgets"
+   ]
+  },
+  {
+   "id": "system-epiphany-linux-x86_64",
+   "class": "browser",
+   "engine": "system-epiphany",
+   "support_state": "experimental",
+   "description": "GNOME Web 50.6 on WebKitGTK, Linux x86-64; no WebGPU",
+   "required_rows": [
+    "abi.js-binding-scalar",
+    "abi.web-dist-manifest",
+    "runtime.cpu-handoff",
+    "runtime.offline-update",
+    "runtime.bundlers",
+    "runtime.webgpu-wgsl",
+    "runtime.wasm-spec-numeric-differential",
+    "runtime.numeric-selftest-wgsl-builtins",
+    "runtime.numeric-selftest-khan-wgsl",
+    "runtime.webgpu-cts-subset",
+    "safety.host-authority",
+    "safety.policy",
+    "performance.budgets"
+   ]
+  },
+  {
+   "id": "playwright-webkit-2388-linux-x86_64",
+   "class": "browser",
+   "engine": "playwright-webkit-2388",
+   "support_state": "unsupported",
+   "description": "Playwright WebKit bundle webkit-2388: did not launch on this host (missing shared libraries libicu 74 and libjpeg 8)",
+   "required_rows": [
+    "abi.js-binding-scalar",
+    "abi.web-dist-manifest",
+    "runtime.cpu-handoff",
+    "runtime.offline-update",
+    "runtime.bundlers",
+    "runtime.webgpu-wgsl",
+    "runtime.wasm-spec-numeric-differential",
+    "runtime.numeric-selftest-wgsl-builtins",
+    "runtime.numeric-selftest-khan-wgsl",
+    "runtime.webgpu-cts-subset",
+    "safety.host-authority",
+    "safety.policy",
+    "performance.budgets"
+   ]
+  },
+  {
+   "id": "system-chrome-swiftshader-linux-x86_64",
+   "class": "browser-software-adapter",
+   "engine": "system-chrome",
+   "support_state": "experimental",
+   "description": "Google Chrome 158 on the SwiftShader software WebGPU adapter (fallback-software; never a hardware claim)",
+   "required_rows": [
+    "runtime.webgpu-wgsl",
+    "runtime.numeric-selftest-wgsl-builtins",
+    "runtime.numeric-selftest-khan-wgsl",
+    "runtime.webgpu-cts-subset"
+   ]
+  },
+  {
+   "id": "aarch64-linux-native-cpu",
+   "class": "unavailable",
+   "support_state": "unsupported",
+   "description": "AArch64 Linux native CPU",
+   "unavailable": {
+    "reason": "No AArch64 machine or emulator was used: the host is x86_64. The system llc registers an AArch64 target, so code could be emitted, but no AArch64 artifact was executed and none is claimed.",
+    "sources": [
+     "evidence/profiles/fresh-2026-12-10/host-capabilities.json",
+     "docs/policy/support-tiers.md"
+    ]
+   }
+  },
+  {
+   "id": "amd-gfx-hip-rocm-linux",
+   "class": "unavailable",
+   "support_state": "unsupported",
+   "description": "AMD GPUs (gfx900, gfx90a, gfx942, gfx1030, gfx1100, gfx1201) with HIP/ROCm, Linux",
+   "unavailable": {
+    "reason": "No AMD GPU device is present (no /dev/kfd, display adapter is NVIDIA); compile, ELF/HSA metadata and ISA inspection only, no load, launch or result check.",
+    "sources": [
+     "evidence/profiles/fresh-2026-12-10/host-capabilities.json",
+     "docs/policy/support-tiers.md",
+     "evidence/amd-ports/environment-2026-11-14.json"
+    ]
+   }
+  },
+  {
+   "id": "safari-webkit-macos",
+   "class": "unavailable",
+   "support_state": "unsupported",
+   "description": "Safari on macOS",
+   "unavailable": {
+    "reason": "Not run: the host is Linux; GNOME Web on WebKitGTK is a different engine and is not Safari.",
+    "sources": [
+     "evidence/profiles/fresh-2026-12-10/host-capabilities.json",
+     "docs/policy/support-tiers.md"
+    ]
+   }
+  },
+  {
+   "id": "safari-ios",
+   "class": "unavailable",
+   "support_state": "unsupported",
+   "description": "Safari on iOS/iPadOS",
+   "unavailable": {
+    "reason": "Not run: no iOS device or simulator.",
+    "sources": [
+     "evidence/profiles/fresh-2026-12-10/host-capabilities.json",
+     "docs/policy/support-tiers.md"
+    ]
+   }
+  },
+  {
+   "id": "chrome-android",
+   "class": "unavailable",
+   "support_state": "unsupported",
+   "description": "Chrome on Android",
+   "unavailable": {
+    "reason": "Not run: no Android device or emulator was used.",
+    "sources": [
+     "evidence/profiles/fresh-2026-12-10/host-capabilities.json",
+     "docs/policy/support-tiers.md"
+    ]
+   }
+  },
+  {
+   "id": "windows-x86_64-native-and-browsers",
+   "class": "unavailable",
+   "support_state": "unsupported",
+   "description": "Windows x86-64 native CPU and browsers",
+   "unavailable": {
+    "reason": "Not run: ABI, link and runtime validation have not been performed on Windows.",
+    "sources": [
+     "evidence/profiles/fresh-2026-12-10/host-capabilities.json",
+     "docs/policy/support-tiers.md"
+    ]
+   }
+  },
+  {
+   "id": "macos-native",
+   "class": "unavailable",
+   "support_state": "unsupported",
+   "description": "macOS native (x86-64 and Apple silicon)",
+   "unavailable": {
+    "reason": "Not run: ABI, link and runtime validation have not been performed on macOS.",
+    "sources": [
+     "evidence/profiles/fresh-2026-12-10/host-capabilities.json",
+     "docs/policy/support-tiers.md"
+    ]
+   }
+  }
+ ]
+}

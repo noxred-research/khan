@@ -1,0 +1,6 @@
+# A user-authored kernel that copies a u32 storage buffer into another: it can read any storage buffer bound to it.
+kernel copy_u32(in a Buffer<u32>, inout c Buffer<u32>) {
+    c gpu.index
+    a gpu.index gpu.load
+    gpu.store
+}

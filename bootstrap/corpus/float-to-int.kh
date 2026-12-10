@@ -1,0 +1,10 @@
+# Float-to-integer casts truncate toward zero before the range check.
+fn main() {
+    2.75f64 i32.cast println
+    -2.75f64 i32.cast println
+    1.5f32 i64.cast println
+    -0.5f64 i32.cast println
+    2147483647.9f64 i32.cast println
+    -2147483648.9f64 i32.cast println
+    9007199254740993 f64.cast i64.cast println
+}

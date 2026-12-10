@@ -1,0 +1,10 @@
+fn main() effects [allocation trap host-io] {
+    "İ😀e\u{301}" let text
+    text text.len println
+    text text.scalars println
+    text 1 text.scalar println
+    text 2 6 text.slice.copy text.print
+    "\n" text.print
+    b"\xc4\xb0" bytes.decode text.print
+    "\n" text.print
+}

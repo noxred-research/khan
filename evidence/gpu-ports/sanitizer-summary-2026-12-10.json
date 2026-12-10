@@ -1,0 +1,47 @@
+{
+ "schemaVersion": 1,
+ "kind": "khan-gpu-port-sanitizer-summary",
+ "task": "P004-T05",
+ "tool": "NVIDIA Compute Sanitizer 2025.2.1.0 (build 35969825), /usr/local/cuda/bin",
+ "device": "NVIDIA GeForce RTX 5080, compute capability 12.0, driver API version 13050",
+ "target": "tests/gpu_kernel_ports.rs sm120_native_aot_ports_match_cpu_reference_on_ragged_sizes (CUDA_DISABLE_PTX_JIT=1, native sm_120 cubins only; the test checks compute capability 12.0, not the device name)",
+ "command": "compute-sanitizer --tool <tool> [--leak-check full] --target-processes application-only --error-exitcode 99 --log-file <log> <test-binary> --ignored --exact sm120_native_aot_ports_match_cpu_reference_on_ragged_sizes --nocapture",
+ "finalRuns": [
+  {
+   "tool": "memcheck",
+   "options": "--leak-check full",
+   "log": "compute-sanitizer-memcheck-full-2026-12-10.log",
+   "testCellsPassed": 500,
+   "exit": 0,
+   "summary": "LEAK SUMMARY: 0 bytes leaked in 0 allocations; ERROR SUMMARY: 0 errors"
+  },
+  {
+   "tool": "racecheck",
+   "log": "compute-sanitizer-racecheck-full-2026-12-10.log",
+   "testCellsPassed": 500,
+   "exit": 0,
+   "summary": "RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+  },
+  {
+   "tool": "synccheck",
+   "log": "compute-sanitizer-synccheck-full-2026-12-10.log",
+   "testCellsPassed": 500,
+   "exit": 0,
+   "summary": "ERROR SUMMARY: 0 errors"
+  },
+  {
+   "tool": "initcheck",
+   "log": "compute-sanitizer-initcheck-full-2026-12-10.log",
+   "testCellsPassed": 500,
+   "exit": 0,
+   "summary": "ERROR SUMMARY: 0 errors"
+  }
+ ],
+ "limits": "The kernels use no shared memory, barriers or atomics, so racecheck and synccheck have nothing to observe; their zero results are negative receipts, not synchronization evidence. Sanitizer runs do not cover llc/ptxas children (application-only).",
+ "retainedNonFinalRuns": [
+  {
+   "log": "../gpu-async/leak-before-teardown-fix-async-jobs-2026-12-10.log",
+   "note": "memcheck --leak-check full over the async-job target before `CudaRuntime::dispose` freed its allocations itself: 14 allocations / 2487640 bytes reported leaked and exit 99. Retained as the failing run the teardown fix answers; the async memcheck run counted above is the same check after the fix (0 bytes leaked)."
+  }
+ ]
+}

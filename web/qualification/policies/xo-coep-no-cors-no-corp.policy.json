@@ -1,0 +1,34 @@
+{
+ "description": "Isolated document, second origin with neither CORS nor CORP: blocked.",
+ "expect": {
+  "doc.loader_import": "refused:TypeError",
+  "doc.manifest_fetch": "refused:TypeError",
+  "doc.no_cors_fetch": "refused:TypeError",
+  "isolation.cross_origin_isolated": "true",
+  "worker.add": [
+   "failed:*",
+   "n/a:document-load-refused"
+  ],
+  "worker.load": "refused:*"
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "cross-origin-embedder-policy": "require-corp",
+   "cross-origin-opener-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "other_origin_assets": {
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "xo-coep-no-cors-no-corp",
+ "role": "compute-document-no-csp",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "other",
+  "media_types": {}
+ }
+}

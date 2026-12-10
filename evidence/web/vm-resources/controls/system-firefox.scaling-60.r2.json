@@ -1,0 +1,689 @@
+{
+ "schema_version": 1,
+ "kind": "khan-vm-resources-receipt",
+ "mode": "scaling",
+ "sessions_requested": 60,
+ "idle_ms": 3000,
+ "profile_id": "system-firefox",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "CPU VM (common32-wasm-v1) in module Workers: process-group PSS and CPU time at stage markers around sixty create/run/dispose sessions, one real engine, loopback http, shared noisy host",
+ "measured_at_utc": "2026-11-14T22:29:19.756Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "gecko",
+  "source": "system package",
+  "executable": "/usr/bin/firefox",
+  "version_output": "Mozilla Firefox 160.0",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0"
+ },
+ "inputs": {
+  "module_sha256": "50e5a2d4486527a3f5e6127f4b47109b3c5de1595abea9e4f08de852d83a6a33",
+  "corpus_sha256": "f337c8d172c45149c4c3e5af79d5584abae741a33b3fee6cce244c604b40930f",
+  "budgets_sha256": "8b1771fb844b625a7dddf8f9da6da854261b299e8541a1cd2df9bcf368f23661",
+  "harness_file_sha256": {
+   "khan/vm/web/vm-resources-run.mjs": "ace8e504cbc8090939e809c18b3f2ff1ee66ae5077c4b28d479a94812aa58665",
+   "khan/vm/web/vm-resources-page.mjs": "885aceb8be42001090580e26d4c9886c0076e02c00de207ff45b45ccbc752f92",
+   "khan/vm/web/vm-resources-attribution.mjs": "f605455727abac4adfbeece51d3d012e58f5b14d0c74a832a8d15503c85f7350",
+   "khan/vm/web/loader.mjs": "e951e3e2b24ae20b16a7a730371ce54386d2d5ae5977be0d257924f4c24c7f1b",
+   "khan/vm/web/worker-host.mjs": "fb6199efcf4e692f1c3717c632c9760b18f70b94ed4ea9eaf799fc5627da75d1",
+   "khan/vm/web/worker.mjs": "fd2b6c034b83e428c0aa0f5ec08d1045ef8df1b684c54edf43934fd03c6f21c9",
+   "khan/vm/web/contract.mjs": "be100666d49411eaa8992c1e920a0213ec4cb1de65c30023ecce63e01559b9bc"
+  },
+  "clk_tck": 100
+ },
+ "flags": [
+  "--headless",
+  "--no-remote",
+  "--profile",
+  "/tmp/khan-qual-T0szMK"
+ ],
+ "page": {
+  "sessions": 60,
+  "matching_native": 60,
+  "warm_matches_native": true,
+  "cycles_wall_ms": 750,
+  "workers_alive_after_cycles": 0,
+  "workers_alive_after_idle": 0
+ },
+ "stages": {
+  "baseline": {
+   "pss_kb": 371261,
+   "processes": 6,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "Isolated Web Co": 1,
+    "RDD Process": 1,
+    "Socket Process": 1,
+    "WebExtensions": 1,
+    "firefox": 1,
+    "forkserver": 1
+   },
+   "by_pid": [
+    {
+     "pid": 3410698,
+     "ppid": 3409344,
+     "comm": "firefox",
+     "role": "browser",
+     "pss_kb": 256677,
+     "cpu_ms": 1310
+    },
+    {
+     "pid": 3410784,
+     "ppid": 3410698,
+     "comm": "Socket Process",
+     "role": "socket",
+     "pss_kb": 15397,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3410805,
+     "ppid": 3410698,
+     "comm": "forkserver",
+     "role": "forkserver",
+     "pss_kb": 4617,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3410885,
+     "ppid": 3410805,
+     "comm": "WebExtensions",
+     "role": "tab",
+     "pss_kb": 50537,
+     "cpu_ms": 140
+    },
+    {
+     "pid": 3410894,
+     "ppid": 3410805,
+     "comm": "RDD Process",
+     "role": "rdd",
+     "pss_kb": 13762,
+     "cpu_ms": 10
+    },
+    {
+     "pid": 3410957,
+     "ppid": 3410805,
+     "comm": "Isolated Web Co",
+     "role": "tab",
+     "pss_kb": 30271,
+     "cpu_ms": 70
+    }
+   ],
+   "cpu_ms": 1580,
+   "cpu_processes": 6
+  },
+  "warm-done": {
+   "pss_kb": 550895,
+   "processes": 12,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "Isolated Web Co": 1,
+    "Privileged Cont": 1,
+    "RDD Process": 1,
+    "Socket Process": 1,
+    "Utility Process": 1,
+    "Web Content": 4,
+    "WebExtensions": 1,
+    "firefox": 1,
+    "forkserver": 1
+   },
+   "by_pid": [
+    {
+     "pid": 3410698,
+     "ppid": 3409344,
+     "comm": "firefox",
+     "role": "browser",
+     "pss_kb": 321291,
+     "cpu_ms": 1970
+    },
+    {
+     "pid": 3410784,
+     "ppid": 3410698,
+     "comm": "Socket Process",
+     "role": "socket",
+     "pss_kb": 14657,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3410805,
+     "ppid": 3410698,
+     "comm": "forkserver",
+     "role": "forkserver",
+     "pss_kb": 2958,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3410885,
+     "ppid": 3410805,
+     "comm": "WebExtensions",
+     "role": "tab",
+     "pss_kb": 45096,
+     "cpu_ms": 150
+    },
+    {
+     "pid": 3410894,
+     "ppid": 3410805,
+     "comm": "RDD Process",
+     "role": "rdd",
+     "pss_kb": 11811,
+     "cpu_ms": 10
+    },
+    {
+     "pid": 3410957,
+     "ppid": 3410805,
+     "comm": "Isolated Web Co",
+     "role": "tab",
+     "pss_kb": 29378,
+     "cpu_ms": 90
+    },
+    {
+     "pid": 3411106,
+     "ppid": 3410805,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 15988,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3411131,
+     "ppid": 3410805,
+     "comm": "Utility Process",
+     "role": "utility",
+     "pss_kb": 3510,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3411156,
+     "ppid": 3410805,
+     "comm": "Privileged Cont",
+     "role": "tab",
+     "pss_kb": 65334,
+     "cpu_ms": 260
+    },
+    {
+     "pid": 3411289,
+     "ppid": 3410805,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13679,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3411295,
+     "ppid": 3410805,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13778,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3411301,
+     "ppid": 3410805,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13415,
+     "cpu_ms": 30
+    }
+   ],
+   "cpu_ms": 2670,
+   "cpu_processes": 12
+  },
+  "cycles-begin": {
+   "pss_kb": 551361,
+   "processes": 12,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "Isolated Web Co": 1,
+    "Privileged Cont": 1,
+    "RDD Process": 1,
+    "Socket Process": 1,
+    "Utility Process": 1,
+    "Web Content": 4,
+    "WebExtensions": 1,
+    "firefox": 1,
+    "forkserver": 1
+   },
+   "by_pid": [
+    {
+     "pid": 3410698,
+     "ppid": 3409344,
+     "comm": "firefox",
+     "role": "browser",
+     "pss_kb": 321505,
+     "cpu_ms": 2030
+    },
+    {
+     "pid": 3410784,
+     "ppid": 3410698,
+     "comm": "Socket Process",
+     "role": "socket",
+     "pss_kb": 14657,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3410805,
+     "ppid": 3410698,
+     "comm": "forkserver",
+     "role": "forkserver",
+     "pss_kb": 2960,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3410885,
+     "ppid": 3410805,
+     "comm": "WebExtensions",
+     "role": "tab",
+     "pss_kb": 45081,
+     "cpu_ms": 150
+    },
+    {
+     "pid": 3410894,
+     "ppid": 3410805,
+     "comm": "RDD Process",
+     "role": "rdd",
+     "pss_kb": 11813,
+     "cpu_ms": 10
+    },
+    {
+     "pid": 3410957,
+     "ppid": 3410805,
+     "comm": "Isolated Web Co",
+     "role": "tab",
+     "pss_kb": 29363,
+     "cpu_ms": 90
+    },
+    {
+     "pid": 3411106,
+     "ppid": 3410805,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 15973,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3411131,
+     "ppid": 3410805,
+     "comm": "Utility Process",
+     "role": "utility",
+     "pss_kb": 3511,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3411156,
+     "ppid": 3410805,
+     "comm": "Privileged Cont",
+     "role": "tab",
+     "pss_kb": 65319,
+     "cpu_ms": 260
+    },
+    {
+     "pid": 3411289,
+     "ppid": 3410805,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13664,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3411295,
+     "ppid": 3410805,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13763,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3411301,
+     "ppid": 3410805,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13752,
+     "cpu_ms": 30
+    }
+   ],
+   "cpu_ms": 2730,
+   "cpu_processes": 12
+  },
+  "cycles-end": {
+   "pss_kb": 591250,
+   "processes": 12,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "Isolated Web Co": 1,
+    "Privileged Cont": 1,
+    "RDD Process": 1,
+    "Socket Process": 1,
+    "Utility Process": 1,
+    "Web Content": 4,
+    "WebExtensions": 1,
+    "firefox": 1,
+    "forkserver": 1
+   },
+   "by_pid": [
+    {
+     "pid": 3410698,
+     "ppid": 3409344,
+     "comm": "firefox",
+     "role": "browser",
+     "pss_kb": 335870,
+     "cpu_ms": 2430
+    },
+    {
+     "pid": 3410784,
+     "ppid": 3410698,
+     "comm": "Socket Process",
+     "role": "socket",
+     "pss_kb": 14657,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3410805,
+     "ppid": 3410698,
+     "comm": "forkserver",
+     "role": "forkserver",
+     "pss_kb": 2960,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3410885,
+     "ppid": 3410805,
+     "comm": "WebExtensions",
+     "role": "tab",
+     "pss_kb": 45037,
+     "cpu_ms": 150
+    },
+    {
+     "pid": 3410894,
+     "ppid": 3410805,
+     "comm": "RDD Process",
+     "role": "rdd",
+     "pss_kb": 11813,
+     "cpu_ms": 10
+    },
+    {
+     "pid": 3410957,
+     "ppid": 3410805,
+     "comm": "Isolated Web Co",
+     "role": "tab",
+     "pss_kb": 55977,
+     "cpu_ms": 1030
+    },
+    {
+     "pid": 3411106,
+     "ppid": 3410805,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 15984,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3411131,
+     "ppid": 3410805,
+     "comm": "Utility Process",
+     "role": "utility",
+     "pss_kb": 3512,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3411156,
+     "ppid": 3410805,
+     "comm": "Privileged Cont",
+     "role": "tab",
+     "pss_kb": 64277,
+     "cpu_ms": 260
+    },
+    {
+     "pid": 3411289,
+     "ppid": 3410805,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13662,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3411295,
+     "ppid": 3410805,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13751,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3411301,
+     "ppid": 3410805,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13750,
+     "cpu_ms": 30
+    }
+   ],
+   "cpu_ms": 4070,
+   "cpu_processes": 12
+  },
+  "idle-end": {
+   "pss_kb": 684907,
+   "processes": 12,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "Isolated Web Co": 1,
+    "Privileged Cont": 1,
+    "RDD Process": 1,
+    "Socket Process": 1,
+    "Utility Process": 1,
+    "Web Content": 4,
+    "WebExtensions": 1,
+    "firefox": 1,
+    "forkserver": 1
+   },
+   "by_pid": [
+    {
+     "pid": 3410698,
+     "ppid": 3409344,
+     "comm": "firefox",
+     "role": "browser",
+     "pss_kb": 420980,
+     "cpu_ms": 3520
+    },
+    {
+     "pid": 3410784,
+     "ppid": 3410698,
+     "comm": "Socket Process",
+     "role": "socket",
+     "pss_kb": 14815,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3410805,
+     "ppid": 3410698,
+     "comm": "forkserver",
+     "role": "forkserver",
+     "pss_kb": 2980,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3410885,
+     "ppid": 3410805,
+     "comm": "WebExtensions",
+     "role": "tab",
+     "pss_kb": 44070,
+     "cpu_ms": 150
+    },
+    {
+     "pid": 3410894,
+     "ppid": 3410805,
+     "comm": "RDD Process",
+     "role": "rdd",
+     "pss_kb": 12031,
+     "cpu_ms": 10
+    },
+    {
+     "pid": 3410957,
+     "ppid": 3410805,
+     "comm": "Isolated Web Co",
+     "role": "tab",
+     "pss_kb": 54829,
+     "cpu_ms": 1030
+    },
+    {
+     "pid": 3411106,
+     "ppid": 3410805,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 15878,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3411131,
+     "ppid": 3410805,
+     "comm": "Utility Process",
+     "role": "utility",
+     "pss_kb": 3727,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3411156,
+     "ppid": 3410805,
+     "comm": "Privileged Cont",
+     "role": "tab",
+     "pss_kb": 74340,
+     "cpu_ms": 350
+    },
+    {
+     "pid": 3411289,
+     "ppid": 3410805,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13690,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3411295,
+     "ppid": 3410805,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13781,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3411301,
+     "ppid": 3410805,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13786,
+     "cpu_ms": 30
+    }
+   ],
+   "cpu_ms": 5260,
+   "cpu_processes": 12
+  }
+ },
+ "attribution": {
+  "interval": {
+   "from": "warm-done",
+   "to": "idle-end"
+  },
+  "split": {
+   "group_growth_kb": 134012,
+   "persisting_growth_kb": 134012,
+   "spawned_kb": 0,
+   "exited_kb": 0,
+   "by_role": {
+    "browser": {
+     "persisting_growth_kb": 99689,
+     "persisting": 1,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "forkserver": {
+     "persisting_growth_kb": 22,
+     "persisting": 1,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "rdd": {
+     "persisting_growth_kb": 220,
+     "persisting": 1,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "socket": {
+     "persisting_growth_kb": 158,
+     "persisting": 1,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "tab": {
+     "persisting_growth_kb": 33706,
+     "persisting": 7,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "utility": {
+     "persisting_growth_kb": 217,
+     "persisting": 1,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    }
+   }
+  },
+  "host": {
+   "pid": 3410957,
+   "role": "tab",
+   "cycle_cpu_ms": 940,
+   "next_cpu_ms": 0,
+   "candidates": [
+    {
+     "pid": 3410957,
+     "cpu_ms": 940
+    },
+    {
+     "pid": 3411106,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3411289,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3411295,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3411301,
+     "cpu_ms": 0
+    }
+   ],
+   "pss_kb": {
+    "warm-done": 29378,
+    "cycles-begin": 29363,
+    "cycles-end": 55977,
+    "idle-end": 54829
+   },
+   "growth_kb": 25451
+  }
+ },
+ "status": "scaling-observed",
+ "reason": "control or scaling page: stage samples only, no budget verdict"
+}

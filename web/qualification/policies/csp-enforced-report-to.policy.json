@@ -1,0 +1,54 @@
+{
+ "description": "Strict enforced policy with report-to csp-endpoint and a Reporting-Endpoints header naming the runner's /v/<id>/csp-report endpoint (and no report-uri): the eval control is refused and the runner counts the report actually delivered through the Reporting API (application/reports+json). Engines without CSP report-to deliver none.",
+ "expect": {
+  "doc.add": "42",
+  "doc.eval": "refused:EvalError",
+  "doc.load": "ok",
+  "doc.loader_import": "ok",
+  "doc.manifest_fetch": "ok",
+  "doc.raw_compile": "ok",
+  "doc.streaming_compile": "ok",
+  "isolation.cross_origin_isolated": "false",
+  "report.delivered": "true",
+  "report.dispositions": "enforce",
+  "report.format": "reporting-api",
+  "violation.refused_has_event": "false",
+  "worker.add": "42",
+  "worker.load": "ok"
+ },
+ "expect_weakens": {},
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; report-to csp-endpoint",
+   "reporting-endpoints": "csp-endpoint=\"{{report_uri}}\"",
+   "x-content-type-options": "nosniff"
+  },
+  "worker": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "csp-enforced-report-to",
+ "lint": {
+  "document": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-document"
+  },
+  "worker": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-worker"
+  }
+ },
+ "required": "csp-strict-compute-document",
+ "role": "compute-document+compute-worker",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {}
+ }
+}

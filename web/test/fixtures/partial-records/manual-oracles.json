@@ -1,0 +1,303 @@
+[
+  {
+    "id": "partial-optional-true",
+    "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p true if {3 buffer.new p field.replace P a} else {} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}\n",
+    "source_sha256": "224a0daed24639fca8707318431f6e89c940c3f1e9965ddd81022ffe91f26fdb",
+    "expected_stdout": "3\n2\n",
+    "releases": [
+      8,
+      16,
+      24
+    ],
+    "trap": false,
+    "oracle_source": "existing immutable partial corpus manual oracle"
+  },
+  {
+    "id": "partial-optional-false",
+    "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p false if {3 buffer.new p field.replace P a} else {} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}\n",
+    "source_sha256": "03075a0913dae99cfac3969ddddbca1242d2c3dc88a5261ef53a320352946870",
+    "expected_stdout": "1\n2\n",
+    "releases": [
+      16,
+      8
+    ],
+    "trap": false,
+    "oracle_source": "existing immutable partial corpus manual oracle"
+  },
+  {
+    "id": "partial-different-true",
+    "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p true if {3 buffer.new p field.replace P a} else {4 buffer.new p field.replace P b} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}\n",
+    "source_sha256": "6793adb5ca0449ae48ef120f3f2526b6da4d694b4d19435f8560da2c61a0ac5a",
+    "expected_stdout": "3\n2\n",
+    "releases": [
+      8,
+      16,
+      24
+    ],
+    "trap": false,
+    "oracle_source": "existing immutable partial corpus manual oracle"
+  },
+  {
+    "id": "partial-different-false",
+    "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p false if {3 buffer.new p field.replace P a} else {4 buffer.new p field.replace P b} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}\n",
+    "source_sha256": "36c2ca96fa0ed800139c0aed80f99e5dbd35651d81e0be773167aeae6491ecd9",
+    "expected_stdout": "1\n4\n",
+    "releases": [
+      16,
+      32,
+      8
+    ],
+    "trap": false,
+    "oracle_source": "existing immutable partial corpus manual oracle"
+  },
+  {
+    "id": "partial-loan-optional-true",
+    "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p p field.with P b in {true if {3 buffer.new p field.replace P a} else {} buffer.len println} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}\n",
+    "source_sha256": "f0435592a1b60246e31c6cb9b49b73f96ec5ce944eba1e5cfad7413b2ca85cc5",
+    "expected_stdout": "2\n3\n2\n",
+    "releases": [
+      8,
+      16,
+      24
+    ],
+    "trap": false,
+    "oracle_source": "existing immutable partial corpus manual oracle"
+  },
+  {
+    "id": "partial-loan-optional-false",
+    "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p p field.with P b in {false if {3 buffer.new p field.replace P a} else {} buffer.len println} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}\n",
+    "source_sha256": "3e3f8378ea1eda320fa2d14c1d0736ed714a24323d57b758c02a8c5a07a28b3a",
+    "expected_stdout": "2\n1\n2\n",
+    "releases": [
+      16,
+      8
+    ],
+    "trap": false,
+    "oracle_source": "existing immutable partial corpus manual oracle"
+  },
+  {
+    "id": "partial-loan-both-arms",
+    "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p p field.with P b in {false if {3 buffer.new p field.replace P a} else {4 buffer.new p field.replace P a} buffer.len println} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}\n",
+    "source_sha256": "9d29c4e5c235a27ea9c41db6c4f1fb4dccb9fd23ce7c1f9f57d126ba2bf74414",
+    "expected_stdout": "2\n4\n2\n",
+    "releases": [
+      8,
+      16,
+      32
+    ],
+    "trap": false,
+    "oracle_source": "existing immutable partial corpus manual oracle"
+  },
+  {
+    "id": "partial-loop-optional",
+    "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p 0 while {dup 2 <} {1 + dup 1 == if {3 buffer.new p field.replace P a} else {}} drop p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}\n",
+    "source_sha256": "1828cd18631896937dc551e2f7ce510c14626ddfd10447890dadd95ef006872f",
+    "expected_stdout": "3\n2\n",
+    "releases": [
+      8,
+      16,
+      24
+    ],
+    "trap": false,
+    "oracle_source": "existing immutable partial corpus manual oracle"
+  },
+  {
+    "id": "partial-loop-different",
+    "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p 0 while {dup 2 <} {1 + dup 1 == if {3 buffer.new p field.replace P a} else {4 buffer.new p field.replace P b}} drop p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}\n",
+    "source_sha256": "1a466530e9d928eef35650e4ab49fc98c67efc9409997f50410ba2060db8a62d",
+    "expected_stdout": "3\n4\n",
+    "releases": [
+      8,
+      16,
+      32,
+      24
+    ],
+    "trap": false,
+    "oracle_source": "existing immutable partial corpus manual oracle"
+  },
+  {
+    "id": "partial-loop-loan-optional",
+    "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p p field.with P b in {0 while {dup 2 <} {1 + dup 1 == if {3 buffer.new p field.replace P a} else {}} drop buffer.len println} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}\n",
+    "source_sha256": "70f07d2329fbf33469f269f002949bf05c74db01ca90c54c9b9aa8f6e91c0711",
+    "expected_stdout": "2\n3\n2\n",
+    "releases": [
+      8,
+      16,
+      24
+    ],
+    "trap": false,
+    "oracle_source": "existing immutable partial corpus manual oracle"
+  },
+  {
+    "id": "partial-condition-replace",
+    "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p 0 while {3 buffer.new p field.replace P a dup 2 <} {1 +} drop p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}\n",
+    "source_sha256": "9db20a6a082fa0b78ae06670c4b35d4953942755c6a90802fa381a6f89f18ce5",
+    "expected_stdout": "3\n2\n",
+    "releases": [
+      8,
+      24,
+      24,
+      16,
+      24
+    ],
+    "trap": false,
+    "oracle_source": "existing immutable partial corpus manual oracle"
+  },
+  {
+    "id": "partial-branch-trap-cleanup",
+    "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p true if {3 buffer.new p field.replace P a} else {trap} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}\n",
+    "source_sha256": "cffb4cc16a9985c0aa0201d9fe201950f3bd23016648600fc388abcad0c9ce3e",
+    "expected_stdout": "3\n2\n",
+    "releases": [
+      8,
+      16,
+      24
+    ],
+    "trap": false,
+    "oracle_source": "existing immutable partial corpus manual oracle"
+  },
+  {
+    "id": "local-move",
+    "source": "record Pair {left Buffer<i64>,right Buffer<i64>} fn consume(take p Pair) effects [] {} fn main() effects [allocation trap host-io] {1 buffer.new 2 buffer.new record.new Pair let original original field.take Pair left buffer.drop original let moved moved field.with Pair right in {buffer.len println} 3 buffer.new moved field.init Pair left moved consume}\n",
+    "source_sha256": "09802c10f4648dbcd9d0d2be101493c5a139cdd5ec317f5a6b03ac544067662f",
+    "expected_stdout": "2\n",
+    "releases": [
+      8,
+      16,
+      24
+    ],
+    "trap": false,
+    "oracle_source": "khan/tests/partial_native.rs"
+  },
+  {
+    "id": "optional-loop-loan",
+    "source": "record Pair {left Buffer<i64>,right Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new Pair let p p field.with Pair right in {0 while {dup 3 <} {1 + dup 2 == if {3 buffer.new p field.replace Pair left} else {}} drop buffer.len println} p field.with Pair left in {buffer.len println}}\n",
+    "source_sha256": "651f22d7e0e8759ea4af351c41529a2768b218386f2acb4b0fbba4b598f82cee",
+    "expected_stdout": "2\n3\n",
+    "releases": [
+      8,
+      16,
+      24
+    ],
+    "trap": false,
+    "oracle_source": "khan/tests/partial_native.rs"
+  },
+  {
+    "id": "loan-loop",
+    "source": "record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new 77 record.new Pair let p p field.with Pair right in {0 while {dup 2 <} {1 + dup 1 == if {3 buffer.new p field.replace Pair left} else {4 buffer.new p field.replace Pair left}} drop buffer.len println} p field.with Pair left in {buffer.len println}}\n",
+    "source_sha256": "99a5ee0bce5cb0e6b1529e63a5c73a8cdd14ca00b55130b9897f68cfbcd15ed7",
+    "expected_stdout": "2\n4\n",
+    "releases": [
+      8,
+      24,
+      16,
+      32
+    ],
+    "trap": false,
+    "oracle_source": "khan/tests/partial_native.rs"
+  },
+  {
+    "id": "loan-set",
+    "source": "record Pair {left Buffer<i64>,right Buffer<i64>} fn main() effects [allocation trap host-io] {1 buffer.new 2 buffer.new record.new Pair let p p field.with Pair left inout {3 buffer.new p field.replace Pair right 0 77 buffer.set} p field.with Pair left in {0 buffer.get println} p field.with Pair right in {buffer.len println}}\n",
+    "source_sha256": "41b486f75ad48b8f569fa158e2241c8dc347fb74d12dfd3613e9068511598b13",
+    "expected_stdout": "77\n3\n",
+    "releases": [
+      16,
+      24,
+      8
+    ],
+    "trap": false,
+    "oracle_source": "khan/tests/partial_native.rs"
+  },
+  {
+    "id": "quota",
+    "source": "record Pair {left Buffer<i64>,right Buffer<i64>} fn main() effects [allocation trap host-io] {true if {1 buffer.new 2 buffer.new record.new Pair let p p field.take Pair left buffer.drop p field.take Pair right buffer.drop} else {} 2097152 buffer.new buffer.drop 42 println}\n",
+    "source_sha256": "0d5fe99a29e3ca760fd7368f57a3d6424ad277db90b0c1ee3530dd6427c3ff9e",
+    "expected_stdout": "42\n",
+    "releases": [
+      8,
+      16,
+      16777216
+    ],
+    "trap": false,
+    "oracle_source": "khan/tests/partial_native.rs"
+  },
+  {
+    "id": "trap",
+    "source": "record Pair {left Buffer<i64>,right Buffer<i64>} fn main() effects [allocation trap host-io] {1 buffer.new 2 buffer.new record.new Pair let p 3 buffer.new let newer 5 buffer.new p field.replace Pair left p field.with Pair right in {buffer.len println} trap}\n",
+    "source_sha256": "6e50b9adc0788f39724e2c1b0753d41f851004a3fcca10b107471b7d3df9a52b",
+    "expected_stdout": "2\n",
+    "releases": [
+      8,
+      24,
+      16,
+      40
+    ],
+    "trap": true,
+    "oracle_source": "khan/tests/partial_native.rs"
+  },
+  {
+    "id": "middle",
+    "source": "record Trio {left Buffer<i64>,middle Buffer<i64>,right Buffer<i64>} fn main() effects [allocation trap host-io] {1 buffer.new 2 buffer.new 3 buffer.new record.new Trio let p p field.take Trio middle let middle middle buffer.len println middle buffer.drop p field.with Trio left in {buffer.len println} p field.with Trio right in {buffer.len println}}\n",
+    "source_sha256": "174bd649a9328edd186beb6b1be40b42d7cad71beb33c678b518fd81148cfd36",
+    "expected_stdout": "2\n1\n3\n",
+    "releases": [
+      16,
+      24,
+      8
+    ],
+    "trap": false,
+    "oracle_source": "khan/tests/partial_native.rs"
+  },
+  {
+    "id": "nested-view",
+    "source": "record Child {b Buffer<i64>} record Outer {left Child,right Child} fn main() effects [allocation trap host-io] {1 buffer.new record.new Child 2 buffer.new record.new Child record.new Outer let p p field.with Outer right in {3 buffer.new record.new Child p field.replace Outer left field.with Child b in {buffer.len println}} p field.with Outer left in {field.with Child b in {buffer.len println}}}\n",
+    "source_sha256": "07b89183607c11883f9767edec217294ddf7c41cb5cdc7dca9e1bb0c0ed40e7b",
+    "expected_stdout": "2\n3\n",
+    "releases": [
+      8,
+      16,
+      24
+    ],
+    "trap": false,
+    "oracle_source": "khan/tests/partial_native.rs"
+  },
+  {
+    "id": "all-holes",
+    "source": "record R {left Buffer<i64>,right Buffer<i64>,marker i64} fn main() effects [allocation trap host-io] {1 buffer.new 2 buffer.new 77 record.new R let p p field.take R marker println 99 p field.init R marker p field.take R left buffer.drop p field.take R right buffer.drop p field.get R marker println 3 buffer.new p field.init R left 4 buffer.new p field.init R right p field.with R left in {buffer.len println} p field.with R right in {buffer.len println}}\n",
+    "source_sha256": "d091ed7c586198b1d818919c8e50f88ba5cf1924a5b153d10709b927af2e3e83",
+    "expected_stdout": "77\n99\n3\n4\n",
+    "releases": [
+      8,
+      16,
+      32,
+      24
+    ],
+    "trap": false,
+    "oracle_source": "khan/tests/partial_native.rs"
+  },
+  {
+    "id": "nested",
+    "source": "record Empty {} record Inner {data Buffer<i64>,marker i64,empty Empty} record Outer {inner Inner,tail Buffer<i64>} fn main() effects [allocation trap host-io] {1 buffer.new 77 record.new Empty record.new Inner 2 buffer.new record.new Outer let p p field.take Outer inner let child child field.take Inner data buffer.drop child field.get Inner marker println child field.take Inner empty drop record.new Empty child field.init Inner empty 3 buffer.new child field.init Inner data child p field.init Outer inner p field.with Outer inner in {field.with Inner data in {buffer.len println}}}\n",
+    "source_sha256": "b9cbd860c9d2c1a66e293e563b8d7d7daa5008b77d8a7389bd7370de52e0b355",
+    "expected_stdout": "77\n3\n",
+    "releases": [
+      8,
+      16,
+      24
+    ],
+    "trap": false,
+    "oracle_source": "khan/tests/partial_native.rs"
+  },
+  {
+    "id": "small-tuple",
+    "source": "record R {b Buffer<i64>} fn values()->(i64,i64) {7 8} fn main() effects [allocation trap host-io] {1 buffer.new record.new R field.take R b buffer.drop values println println}\n",
+    "source_sha256": "27b4553bfec7198990f08b5a10f9a1af50d60047c9613d70effcfa9f682a5f7e",
+    "expected_stdout": "8\n7\n",
+    "releases": [
+      8
+    ],
+    "trap": false,
+    "oracle_source": "khan/tests/partial_native.rs"
+  }
+]

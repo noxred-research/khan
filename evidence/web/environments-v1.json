@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "kind": "khan-private-browser-environment-matrix",
+  "qualification": "not-evaluated",
+  "publication_authorized": false,
+  "view": "historical-observations-chrome-155",
+  "superseded_for_current_evidence_by": "evidence/web/registry/matrix-v1.json",
+  "superseded_note": "The profiles below are unmodified historical Chrome 155 observations. Current browser evidence, exact builds, flags, artifacts and software/hardware classes live in the versioned matrix; this file is not a current candidate view.",
+  "profiles": [
+    {
+      "id": "chrome-155-linux-x86_64-common32-cpu-loopback",
+      "status": "experimental-unqualified",
+      "browser": "Google Chrome 155.0.8059.39",
+      "host": "Linux x86_64",
+      "flags": [
+        "--headless",
+        "--disable-gpu",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0"
+      ],
+      "subset": "common32-wasm-v1 CPU bytecode; source compiler and GPU absent",
+      "module_sha256": "a90252a638c2cd13a05867d0d6ea10e947d20785c342b212c8abcf81c32fccb7",
+      "memory_max_bytes": 67108864,
+      "direct_and_worker_cases": [
+        "add",
+        "fuel",
+        "memory_lanes",
+        "div_zero"
+      ],
+      "observed_cases": 8,
+      "limitations": [
+        "Loopback development serving only",
+        "No GPU or adapter probe",
+        "No CTS, mobile, device-loss, performance or full-browser qualification"
+      ]
+    },
+    {
+      "id": "firefox-common32-cpu",
+      "status": "not-run",
+      "reason": "No Firefox run performed; exact environment remains unselected"
+    },
+    {
+      "id": "safari-common32-cpu",
+      "status": "not-run",
+      "reason": "No Safari run performed; exact environment remains unselected"
+    },
+    {
+      "id": "mobile-common32-cpu",
+      "status": "not-run",
+      "reason": "No mobile browser/device execution performed"
+    },
+    {
+      "id": "chrome-155-linux-x86_64-lexical-wasm-loopback",
+      "status": "experimental-unqualified",
+      "browser": "Google Chrome 155.0.8059.39",
+      "host": "Linux x86_64",
+      "flags": [
+        "--headless",
+        "--disable-gpu",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--remote-debugging-address=127.0.0.1",
+        "--remote-debugging-port=0",
+        "--user-data-dir=<private-temporary-profile>"
+      ],
+      "subset": "lexical-octets-wasm-v1 standalone Unicode/NUL extent; direct loader and browser Worker",
+      "language_profile": "text-views-experiment-0",
+      "module_sha256": "a8bf2f23226e95d05e07906aba144a836dfe3ba35ea6deefcf9a4d294acd63a0",
+      "memory_max_bytes": 16777216,
+      "direct_and_worker_cases": [
+        "unicode-nul-view"
+      ],
+      "observed_cases": 2,
+      "limitations": [
+        "Loopback development serving only; fixture source/module/transport are trusted local inputs",
+        "No GPU or adapter probe",
+        "No generic/nested-sum browser execution in this row",
+        "No CTS, Firefox/Safari/mobile, deployment-header or complete browser qualification"
+      ]
+    },
+    {
+      "id": "chrome-155-linux-x86_64-physical-common32-gpu-vm",
+      "status": "experimental-unqualified",
+      "browser": "Google Chrome 155.0.8059.39",
+      "host": "Linux x86_64",
+      "adapter": {
+        "vendor": "nvidia",
+        "architecture": "blackwell",
+        "isFallbackAdapter": false
+      },
+      "execution_family": "optional-common32-gpu-vm",
+      "dispatch_forms": [
+        "switch",
+        "select-chain"
+      ],
+      "observed_cases": 118,
+      "negative_cases": 48,
+      "covered_opcodes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "limitations": [
+        "Private loopback development serving",
+        "No CTS, cross-browser/device, device-loss or performance qualification",
+        "Exact package and observed output identities retained in private recovery receipt"
+      ]
+    },
+    {
+      "id": "chrome-155-linux-x86_64-offline-source-common32-cpu",
+      "status": "experimental-unqualified",
+      "browser": "Google Chrome 155.0.8059.39",
+      "host": "Linux x86_64",
+      "profile": "legacy-common32-source-v1",
+      "identity": {
+        "compilerModuleSha256": "5a7e97a18930050583b94efa6d9dad713e9609219a97afe32430938cb4bc981c",
+        "compilerProducerSha256": "92af6fbadc7fddbd2c01401e22b30fad866930f7e8d388cc718c3295fea7893e",
+        "vmModuleSha256": "50e5a2d4486527a3f5e6127f4b47109b3c5de1595abea9e4f08de852d83a6a33",
+        "sourceSha256": "d702ad2516b3f27dfd943f605c6439ad33215fc71aaa464679d8f5e0a999ad56",
+        "imageSha256": "6a9eadf2357474a5fb3bf342805477e3479cb36264293d751419fb64eab9a427",
+        "schemaSha256": "d7bb53e2415d4ba449ee1daaf9d3540c82e072826dec73bf8691ac88cb78db9b",
+        "profile": "legacy-common32-source-v1",
+        "compilerRevision": 1,
+        "workerGeneration": 1
+      },
+      "expected": 37,
+      "actual": [
+        37
+      ],
+      "network_control_blocked": true,
+      "enforcement": "Fresh target; CDP offline=true/cacheDisabled=true after Worker+artifact preload; main-world execution",
+      "limitations": [
+        "Artifacts and Worker preload before enforced offline mode",
+        "No process heap/RSS, independent production delivery or cross-browser qualification"
+      ],
+      "compiler_raw_bytes": 2942668,
+      "compiler_gzip_bytes": 658820
+    }
+  ]
+}

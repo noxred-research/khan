@@ -1,0 +1,62 @@
+{
+ "client": {
+  "injected_script": true
+ },
+ "description": "Per-response nonce on the page script but neither 'self' nor 'strict-dynamic' in script-src. Per the HTML Standard the modules a nonced module script imports inherit its nonce (the descendant script fetch options copy the original options), so the page's loader import is admitted and Wasm, the loader and the Worker work; a script element the page creates without a nonce is refused (script-src-elem violation), which is what 'strict-dynamic' would have admitted. The linter rejects the policy for lacking script admission: nothing but the nonced script and its module graph can run.",
+ "expect": {
+  "doc.add": "42",
+  "doc.eval": "refused:EvalError",
+  "doc.injected_script": "refused:error-event",
+  "doc.load": "ok",
+  "doc.loader_import": "ok",
+  "doc.manifest_fetch": "ok",
+  "doc.raw_compile": "ok",
+  "doc.streaming_compile": "ok",
+  "isolation.cross_origin_isolated": "false",
+  "nonce.distinct_per_response": "true",
+  "nonce.script_matches_navigation_header": "true",
+  "violation.refused_has_event": "true",
+  "worker.add": "42",
+  "worker.load": "ok"
+ },
+ "expect_weakens": {
+  "document": [
+   "CSP_WEAKENS_TOKEN_DROPPED"
+  ]
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'nonce-{{nonce}}' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+   "x-content-type-options": "nosniff"
+  },
+  "worker": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "csp-nonce-without-strict-dynamic",
+ "lint": {
+  "document": {
+   "expect_codes": [
+    "CSP_SCRIPT_SRC_NO_SELF"
+   ],
+   "expect_ok": false,
+   "role": "compute-document"
+  },
+  "worker": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-worker"
+  }
+ },
+ "required": "csp-strict-compute-document",
+ "role": "compute-document+compute-worker",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {}
+ }
+}

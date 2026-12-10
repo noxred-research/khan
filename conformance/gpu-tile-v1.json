@@ -1,0 +1,2374 @@
+{
+ "schema_version": 1,
+ "kind": "khan-gpu-tile-corpus",
+ "corpus_version": "gpu-tile-plan-1",
+ "policy": "Frozen expectations for the fixed 8x8 f32 matmul tile planner and ReLU-epilogue fusion legality. They are computed independently of the Rust planner; a disagreement is a failure, never a corpus edit.",
+ "cap_elements": 1048576,
+ "mask_cases": [
+  {
+   "id": "rank2-m1-k1-n1",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 1,
+    "k": 1,
+    "n": 1
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     1,
+     1,
+     1
+    ],
+    "k_blocks": 1,
+    "elements": [
+     1,
+     1,
+     1
+    ],
+    "a_loads": 1,
+    "a_masked_off": 63,
+    "b_loads": 1,
+    "b_masked_off": 63,
+    "stores": 1,
+    "stores_masked_off": 63,
+    "barriers_per_workgroup": 2,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank2-m1-k5-n1",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 1,
+    "k": 5,
+    "n": 1
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     1,
+     1,
+     1
+    ],
+    "k_blocks": 1,
+    "elements": [
+     5,
+     5,
+     1
+    ],
+    "a_loads": 5,
+    "a_masked_off": 59,
+    "b_loads": 5,
+    "b_masked_off": 59,
+    "stores": 1,
+    "stores_masked_off": 63,
+    "barriers_per_workgroup": 2,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank2-m1-k0-n1",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 1,
+    "k": 0,
+    "n": 1
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     1,
+     1,
+     1
+    ],
+    "k_blocks": 0,
+    "elements": [
+     0,
+     0,
+     1
+    ],
+    "a_loads": 0,
+    "a_masked_off": 0,
+    "b_loads": 0,
+    "b_masked_off": 0,
+    "stores": 1,
+    "stores_masked_off": 63,
+    "barriers_per_workgroup": 0,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank2-m0-k5-n5",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 0,
+    "k": 5,
+    "n": 5
+   },
+   "expect": {
+    "empty": true,
+    "elements": [
+     0,
+     25,
+     0
+    ]
+   }
+  },
+  {
+   "id": "rank2-m5-k5-n0",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 5,
+    "k": 5,
+    "n": 0
+   },
+   "expect": {
+    "empty": true,
+    "elements": [
+     25,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "rank2-m7-k9-n5",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 7,
+    "k": 9,
+    "n": 5
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     1,
+     1,
+     1
+    ],
+    "k_blocks": 2,
+    "elements": [
+     63,
+     45,
+     35
+    ],
+    "a_loads": 63,
+    "a_masked_off": 65,
+    "b_loads": 45,
+    "b_masked_off": 83,
+    "stores": 35,
+    "stores_masked_off": 29,
+    "barriers_per_workgroup": 4,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank2-m8-k8-n8",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 8,
+    "k": 8,
+    "n": 8
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     1,
+     1,
+     1
+    ],
+    "k_blocks": 1,
+    "elements": [
+     64,
+     64,
+     64
+    ],
+    "a_loads": 64,
+    "a_masked_off": 0,
+    "b_loads": 64,
+    "b_masked_off": 0,
+    "stores": 64,
+    "stores_masked_off": 0,
+    "barriers_per_workgroup": 2,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank2-m9-k9-n9",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 9,
+    "k": 9,
+    "n": 9
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     2,
+     2,
+     1
+    ],
+    "k_blocks": 2,
+    "elements": [
+     81,
+     81,
+     81
+    ],
+    "a_loads": 162,
+    "a_masked_off": 350,
+    "b_loads": 162,
+    "b_masked_off": 350,
+    "stores": 81,
+    "stores_masked_off": 175,
+    "barriers_per_workgroup": 4,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank2-m16-k17-n15",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 16,
+    "k": 17,
+    "n": 15
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     2,
+     2,
+     1
+    ],
+    "k_blocks": 3,
+    "elements": [
+     272,
+     255,
+     240
+    ],
+    "a_loads": 544,
+    "a_masked_off": 224,
+    "b_loads": 510,
+    "b_masked_off": 258,
+    "stores": 240,
+    "stores_masked_off": 16,
+    "barriers_per_workgroup": 6,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank2-m17-k7-n33",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 17,
+    "k": 7,
+    "n": 33
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     5,
+     3,
+     1
+    ],
+    "k_blocks": 1,
+    "elements": [
+     119,
+     231,
+     561
+    ],
+    "a_loads": 595,
+    "a_masked_off": 365,
+    "b_loads": 693,
+    "b_masked_off": 267,
+    "stores": 561,
+    "stores_masked_off": 399,
+    "barriers_per_workgroup": 2,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank2-m1-k64-n1",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 1,
+    "k": 64,
+    "n": 1
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     1,
+     1,
+     1
+    ],
+    "k_blocks": 8,
+    "elements": [
+     64,
+     64,
+     1
+    ],
+    "a_loads": 64,
+    "a_masked_off": 448,
+    "b_loads": 64,
+    "b_masked_off": 448,
+    "stores": 1,
+    "stores_masked_off": 63,
+    "barriers_per_workgroup": 16,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank2-m64-k1-n64",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 64,
+    "k": 1,
+    "n": 64
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     8,
+     8,
+     1
+    ],
+    "k_blocks": 1,
+    "elements": [
+     64,
+     64,
+     4096
+    ],
+    "a_loads": 512,
+    "a_masked_off": 3584,
+    "b_loads": 512,
+    "b_masked_off": 3584,
+    "stores": 4096,
+    "stores_masked_off": 0,
+    "barriers_per_workgroup": 2,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank2-m33-k129-n31",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 33,
+    "k": 129,
+    "n": 31
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     4,
+     5,
+     1
+    ],
+    "k_blocks": 17,
+    "elements": [
+     4257,
+     3999,
+     1023
+    ],
+    "a_loads": 17028,
+    "a_masked_off": 4732,
+    "b_loads": 19995,
+    "b_masked_off": 1765,
+    "stores": 1023,
+    "stores_masked_off": 257,
+    "barriers_per_workgroup": 34,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank2-m1-k8-n1",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 1,
+    "k": 8,
+    "n": 1
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     1,
+     1,
+     1
+    ],
+    "k_blocks": 1,
+    "elements": [
+     8,
+     8,
+     1
+    ],
+    "a_loads": 8,
+    "a_masked_off": 56,
+    "b_loads": 8,
+    "b_masked_off": 56,
+    "stores": 1,
+    "stores_masked_off": 63,
+    "barriers_per_workgroup": 2,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank2-m1-k9-n1",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 1,
+    "k": 9,
+    "n": 1
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     1,
+     1,
+     1
+    ],
+    "k_blocks": 2,
+    "elements": [
+     9,
+     9,
+     1
+    ],
+    "a_loads": 9,
+    "a_masked_off": 119,
+    "b_loads": 9,
+    "b_masked_off": 119,
+    "stores": 1,
+    "stores_masked_off": 63,
+    "barriers_per_workgroup": 4,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank2-m3-k2-n2",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 3,
+    "k": 2,
+    "n": 2
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     1,
+     1,
+     1
+    ],
+    "k_blocks": 1,
+    "elements": [
+     6,
+     4,
+     6
+    ],
+    "a_loads": 6,
+    "a_masked_off": 58,
+    "b_loads": 4,
+    "b_masked_off": 60,
+    "stores": 6,
+    "stores_masked_off": 58,
+    "barriers_per_workgroup": 2,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank2-m40-k3-n1",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 40,
+    "k": 3,
+    "n": 1
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     1,
+     5,
+     1
+    ],
+    "k_blocks": 1,
+    "elements": [
+     120,
+     3,
+     40
+    ],
+    "a_loads": 120,
+    "a_masked_off": 200,
+    "b_loads": 15,
+    "b_masked_off": 305,
+    "stores": 40,
+    "stores_masked_off": 280,
+    "barriers_per_workgroup": 2,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank2-m2-k2-n40",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 2,
+    "k": 2,
+    "n": 40
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     5,
+     1,
+     1
+    ],
+    "k_blocks": 1,
+    "elements": [
+     4,
+     80,
+     80
+    ],
+    "a_loads": 20,
+    "a_masked_off": 300,
+    "b_loads": 80,
+    "b_masked_off": 240,
+    "stores": 80,
+    "stores_masked_off": 240,
+    "barriers_per_workgroup": 2,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank3-b3-m5-k7-n9",
+   "shape": {
+    "rank": 3,
+    "batch": 3,
+    "m": 5,
+    "k": 7,
+    "n": 9
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     2,
+     1,
+     3
+    ],
+    "k_blocks": 1,
+    "elements": [
+     105,
+     189,
+     135
+    ],
+    "a_loads": 210,
+    "a_masked_off": 174,
+    "b_loads": 189,
+    "b_masked_off": 195,
+    "stores": 135,
+    "stores_masked_off": 249,
+    "barriers_per_workgroup": 2,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank3-b2-m1-k1-n1",
+   "shape": {
+    "rank": 3,
+    "batch": 2,
+    "m": 1,
+    "k": 1,
+    "n": 1
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     1,
+     1,
+     2
+    ],
+    "k_blocks": 1,
+    "elements": [
+     2,
+     2,
+     2
+    ],
+    "a_loads": 2,
+    "a_masked_off": 126,
+    "b_loads": 2,
+    "b_masked_off": 126,
+    "stores": 2,
+    "stores_masked_off": 126,
+    "barriers_per_workgroup": 2,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank3-b4-m0-k3-n3",
+   "shape": {
+    "rank": 3,
+    "batch": 4,
+    "m": 0,
+    "k": 3,
+    "n": 3
+   },
+   "expect": {
+    "empty": true,
+    "elements": [
+     0,
+     36,
+     0
+    ]
+   }
+  },
+  {
+   "id": "rank3-b0-m3-k3-n3",
+   "shape": {
+    "rank": 3,
+    "batch": 0,
+    "m": 3,
+    "k": 3,
+    "n": 3
+   },
+   "expect": {
+    "empty": true,
+    "elements": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "rank3-b2-m9-k0-n9",
+   "shape": {
+    "rank": 3,
+    "batch": 2,
+    "m": 9,
+    "k": 0,
+    "n": 9
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     2,
+     2,
+     2
+    ],
+    "k_blocks": 0,
+    "elements": [
+     0,
+     0,
+     162
+    ],
+    "a_loads": 0,
+    "a_masked_off": 0,
+    "b_loads": 0,
+    "b_masked_off": 0,
+    "stores": 162,
+    "stores_masked_off": 350,
+    "barriers_per_workgroup": 0,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank3-b5-m8-k8-n8",
+   "shape": {
+    "rank": 3,
+    "batch": 5,
+    "m": 8,
+    "k": 8,
+    "n": 8
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     1,
+     1,
+     5
+    ],
+    "k_blocks": 1,
+    "elements": [
+     320,
+     320,
+     320
+    ],
+    "a_loads": 320,
+    "a_masked_off": 0,
+    "b_loads": 320,
+    "b_masked_off": 0,
+    "stores": 320,
+    "stores_masked_off": 0,
+    "barriers_per_workgroup": 2,
+    "shared_bytes": 512
+   }
+  },
+  {
+   "id": "rank3-b2-m17-k9-n10",
+   "shape": {
+    "rank": 3,
+    "batch": 2,
+    "m": 17,
+    "k": 9,
+    "n": 10
+   },
+   "expect": {
+    "empty": false,
+    "grid": [
+     2,
+     3,
+     2
+    ],
+    "k_blocks": 2,
+    "elements": [
+     306,
+     180,
+     340
+    ],
+    "a_loads": 612,
+    "a_masked_off": 924,
+    "b_loads": 540,
+    "b_masked_off": 996,
+    "stores": 340,
+    "stores_masked_off": 428,
+    "barriers_per_workgroup": 4,
+    "shared_bytes": 512
+   }
+  }
+ ],
+ "rejections": [
+  {
+   "id": "a-over-cap",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 2048,
+    "k": 1025,
+    "n": 1
+   },
+   "code": "E0514",
+   "contains": "exceeds the target cap"
+  },
+  {
+   "id": "b-over-cap",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 1,
+    "k": 1025,
+    "n": 1025
+   },
+   "code": "E0514",
+   "contains": "exceeds the target cap"
+  },
+  {
+   "id": "c-over-cap",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 1025,
+    "k": 1,
+    "n": 1025
+   },
+   "code": "E0514",
+   "contains": "exceeds the target cap"
+  },
+  {
+   "id": "u32-max-dims",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 4294967295,
+    "k": 4294967295,
+    "n": 4294967295
+   },
+   "code": "E0514",
+   "contains": "exceeds the target cap"
+  },
+  {
+   "id": "u32-max-k-zero-output-ok-b-over",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 0,
+    "k": 5,
+    "n": 4294967295
+   },
+   "code": "E0514",
+   "contains": "exceeds the target cap"
+  },
+  {
+   "id": "mk-overflows-u32",
+   "shape": {
+    "rank": 2,
+    "batch": 1,
+    "m": 65536,
+    "k": 65536,
+    "n": 1
+   },
+   "code": "E0514",
+   "contains": "exceeds the target cap"
+  },
+  {
+   "id": "overflows-u64",
+   "shape": {
+    "rank": 3,
+    "batch": 4294967295,
+    "m": 4294967295,
+    "k": 4294967295,
+    "n": 1
+   },
+   "code": "E0514",
+   "contains": "batch exceeds"
+  },
+  {
+   "id": "overflows-u64-batch-ok",
+   "shape": {
+    "rank": 3,
+    "batch": 65535,
+    "m": 4294967295,
+    "k": 4294967295,
+    "n": 1
+   },
+   "code": "E0514",
+   "contains": "overflow"
+  },
+  {
+   "id": "batch-over-grid-z",
+   "shape": {
+    "rank": 3,
+    "batch": 65536,
+    "m": 1,
+    "k": 1,
+    "n": 1
+   },
+   "code": "E0514",
+   "contains": "batch exceeds"
+  },
+  {
+   "id": "rank2-batch-two",
+   "shape": {
+    "rank": 2,
+    "batch": 2,
+    "m": 1,
+    "k": 1,
+    "n": 1
+   },
+   "code": "E0514",
+   "contains": "exactly one batch"
+  },
+  {
+   "id": "rank-four",
+   "shape": {
+    "rank": 4,
+    "batch": 1,
+    "m": 1,
+    "k": 1,
+    "n": 1
+   },
+   "code": "E0514",
+   "contains": "rank must be two or three"
+  },
+  {
+   "id": "rank-one",
+   "shape": {
+    "rank": 1,
+    "batch": 1,
+    "m": 1,
+    "k": 1,
+    "n": 1
+   },
+   "code": "E0514",
+   "contains": "rank must be two or three"
+  }
+ ],
+ "fusion_cases": [
+  {
+   "id": "legal-chain",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "t",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "scratch"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "t"
+    },
+    {
+     "op": "relu",
+     "input": "t",
+     "output": "c"
+    }
+   ],
+   "expect": {
+    "verdicts": [
+     "fused"
+    ],
+    "eliminated": [
+     "t"
+    ]
+   }
+  },
+  {
+   "id": "legal-rank3",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      3,
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      3,
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "t",
+     "shape": [
+      3,
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "scratch"
+    },
+    {
+     "name": "c",
+     "shape": [
+      3,
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "t"
+    },
+    {
+     "op": "relu",
+     "input": "t",
+     "output": "c"
+    }
+   ],
+   "expect": {
+    "verdicts": [
+     "fused"
+    ],
+    "eliminated": [
+     "t"
+    ]
+   }
+  },
+  {
+   "id": "legal-two-pairs",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b2",
+     "shape": [
+      9,
+      4
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "t1",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "scratch"
+    },
+    {
+     "name": "c1",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    },
+    {
+     "name": "t2",
+     "shape": [
+      5,
+      4
+     ],
+     "element": "f32",
+     "role": "scratch"
+    },
+    {
+     "name": "c2",
+     "shape": [
+      5,
+      4
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "t1"
+    },
+    {
+     "op": "relu",
+     "input": "t1",
+     "output": "c1"
+    },
+    {
+     "op": "matmul",
+     "left": "c1",
+     "right": "b2",
+     "output": "t2"
+    },
+    {
+     "op": "relu",
+     "input": "t2",
+     "output": "c2"
+    }
+   ],
+   "expect": {
+    "verdicts": [
+     "fused",
+     "fused"
+    ],
+    "eliminated": [
+     "t1",
+     "t2"
+    ]
+   }
+  },
+  {
+   "id": "legal-unrelated-step-between",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "a2",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "t",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "scratch"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    },
+    {
+     "name": "u",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "t"
+    },
+    {
+     "op": "matmul",
+     "left": "a2",
+     "right": "b",
+     "output": "u"
+    },
+    {
+     "op": "relu",
+     "input": "t",
+     "output": "c"
+    }
+   ],
+   "expect": {
+    "verdicts": [
+     "fused"
+    ],
+    "eliminated": [
+     "t"
+    ]
+   }
+  },
+  {
+   "id": "legal-relu-into-scratch-then-matmul",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b2",
+     "shape": [
+      9,
+      4
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "t",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "scratch"
+    },
+    {
+     "name": "s",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "scratch"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      4
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "t"
+    },
+    {
+     "op": "relu",
+     "input": "t",
+     "output": "s"
+    },
+    {
+     "op": "matmul",
+     "left": "s",
+     "right": "b2",
+     "output": "c"
+    }
+   ],
+   "expect": {
+    "verdicts": [
+     "fused"
+    ],
+    "eliminated": [
+     "t"
+    ]
+   }
+  },
+  {
+   "id": "kept-pre-activation-is-output",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "t",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "t"
+    },
+    {
+     "op": "relu",
+     "input": "t",
+     "output": "c"
+    }
+   ],
+   "expect": {
+    "verdicts": [
+     "kept:pre-activation-observable"
+    ],
+    "eliminated": []
+   }
+  },
+  {
+   "id": "kept-pre-activation-consumed-twice",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "t",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "scratch"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    },
+    {
+     "name": "d",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "t"
+    },
+    {
+     "op": "relu",
+     "input": "t",
+     "output": "c"
+    },
+    {
+     "op": "relu",
+     "input": "t",
+     "output": "d"
+    }
+   ],
+   "expect": {
+    "verdicts": [
+     "kept:pre-activation-consumed",
+     "kept:pre-activation-consumed"
+    ],
+    "eliminated": []
+   }
+  },
+  {
+   "id": "kept-pre-activation-also-read-by-matmul",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b2",
+     "shape": [
+      9,
+      4
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "t",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "scratch"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    },
+    {
+     "name": "d",
+     "shape": [
+      5,
+      4
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "t"
+    },
+    {
+     "op": "relu",
+     "input": "t",
+     "output": "c"
+    },
+    {
+     "op": "matmul",
+     "left": "t",
+     "right": "b2",
+     "output": "d"
+    }
+   ],
+   "expect": {
+    "verdicts": [
+     "kept:pre-activation-consumed"
+    ],
+    "eliminated": []
+   }
+  },
+  {
+   "id": "kept-relu-of-input",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "relu",
+     "input": "a",
+     "output": "c"
+    }
+   ],
+   "expect": {
+    "verdicts": [
+     "kept:no-matmul-producer"
+    ],
+    "eliminated": []
+   }
+  },
+  {
+   "id": "kept-relu-of-fused-matmul-output",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    },
+    {
+     "name": "d",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul_relu",
+     "left": "a",
+     "right": "b",
+     "output": "c"
+    },
+    {
+     "op": "relu",
+     "input": "c",
+     "output": "d"
+    }
+   ],
+   "expect": {
+    "verdicts": [
+     "kept:no-matmul-producer"
+    ],
+    "eliminated": []
+   }
+  },
+  {
+   "id": "kept-destination-read-between",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b2",
+     "shape": [
+      9,
+      4
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "t",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "scratch"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    },
+    {
+     "name": "d",
+     "shape": [
+      5,
+      4
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "t"
+    },
+    {
+     "op": "matmul",
+     "left": "c",
+     "right": "b2",
+     "output": "d"
+    },
+    {
+     "op": "relu",
+     "input": "t",
+     "output": "c"
+    }
+   ],
+   "expect": {
+    "verdicts": [
+     "kept:destination-hazard"
+    ],
+    "eliminated": []
+   }
+  },
+  {
+   "id": "kept-destination-aliases-operand",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b2",
+     "shape": [
+      9,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "o",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    },
+    {
+     "name": "p",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "scratch"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "o",
+     "right": "b2",
+     "output": "p"
+    },
+    {
+     "op": "relu",
+     "input": "p",
+     "output": "o"
+    }
+   ],
+   "expect": {
+    "verdicts": [
+     "kept:destination-aliases-operand"
+    ],
+    "eliminated": []
+   }
+  },
+  {
+   "id": "error-output-two-writers",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "a2",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "t",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "scratch"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "t"
+    },
+    {
+     "op": "matmul",
+     "left": "a2",
+     "right": "b",
+     "output": "c"
+    },
+    {
+     "op": "relu",
+     "input": "t",
+     "output": "c"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "E0515",
+     "contains": "more than one writer"
+    }
+   }
+  },
+  {
+   "id": "error-element-not-f32",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "i32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "c"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "E0515",
+     "contains": "requires f32"
+    }
+   }
+  },
+  {
+   "id": "error-inner-dimension",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      8,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "c"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "E0515",
+     "contains": "dimensions or batches mismatch"
+    }
+   }
+  },
+  {
+   "id": "error-batch-broadcast",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      1,
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      3,
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "c",
+     "shape": [
+      3,
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "c"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "E0515",
+     "contains": "dimensions or batches mismatch"
+    }
+   }
+  },
+  {
+   "id": "error-rank-one",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "c",
+     "shape": [
+      7
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "c"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "E0515",
+     "contains": "equal rank two or three"
+    }
+   }
+  },
+  {
+   "id": "error-relu-shape",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      6
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "relu",
+     "input": "a",
+     "output": "c"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "E0515",
+     "contains": "relu shape mismatch"
+    }
+   }
+  },
+  {
+   "id": "error-in-place-relu",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "c"
+    },
+    {
+     "op": "relu",
+     "input": "c",
+     "output": "c"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "E0515",
+     "contains": "in-place"
+    }
+   }
+  },
+  {
+   "id": "error-write-input",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "a"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "E0515",
+     "contains": "dimensions or batches mismatch"
+    }
+   }
+  },
+  {
+   "id": "error-write-input-relu",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "a2",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    }
+   ],
+   "steps": [
+    {
+     "op": "relu",
+     "input": "a",
+     "output": "a2"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "E0515",
+     "contains": "writes the read-only input"
+    }
+   }
+  },
+  {
+   "id": "error-read-unwritten-scratch",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "t",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "scratch"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "relu",
+     "input": "t",
+     "output": "c"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "E0515",
+     "contains": "before it is written"
+    }
+   }
+  },
+  {
+   "id": "error-scratch-two-writers",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "t",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "scratch"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    },
+    {
+     "name": "d",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "t"
+    },
+    {
+     "op": "relu",
+     "input": "t",
+     "output": "c"
+    },
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": "t"
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "E0515",
+     "contains": "more than one writer"
+    }
+   }
+  },
+  {
+   "id": "error-unknown-tensor",
+   "tensors": [
+    {
+     "name": "a",
+     "shape": [
+      5,
+      7
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "b",
+     "shape": [
+      7,
+      9
+     ],
+     "element": "f32",
+     "role": "input"
+    },
+    {
+     "name": "c",
+     "shape": [
+      5,
+      9
+     ],
+     "element": "f32",
+     "role": "output"
+    }
+   ],
+   "steps": [
+    {
+     "op": "matmul",
+     "left": "a",
+     "right": "b",
+     "output": 99
+    }
+   ],
+   "expect": {
+    "error": {
+     "code": "E0515",
+     "contains": "unknown tensor"
+    }
+   }
+  }
+ ]
+}

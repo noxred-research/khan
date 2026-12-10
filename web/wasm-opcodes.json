@@ -1,0 +1,81 @@
+{
+ "schema_version": 1,
+ "kind": "khan-wasm-feature-table",
+ "notes": "Single source for the Rust (khan/src/wasm_features.rs) and JavaScript (khan/web/wasm-features.mjs) module inspectors. Instruction rows give the byte immediate shape and the optional proposal an instruction belongs to; an opcode absent from every row is rejected as unrecognized, never skipped. The inspector is a feature detector, not a validator: the engine validates instruction legality.",
+ "valtypes": {
+  "0x7f": null,
+  "0x7e": null,
+  "0x7d": null,
+  "0x7c": null,
+  "0x7b": "simd128",
+  "0x70": "reference-types",
+  "0x6f": "reference-types"
+ },
+ "single": [
+  {"op": [0, 1], "imm": "none"},
+  {"op": [2, 4], "imm": "blocktype"},
+  {"op": 5, "imm": "none"},
+  {"op": 6, "imm": "blocktype", "feature": "exception-handling"},
+  {"op": [7, 9], "imm": "u32", "feature": "exception-handling"},
+  {"op": 11, "imm": "none"},
+  {"op": [12, 13], "imm": "u32"},
+  {"op": 14, "imm": "br_table"},
+  {"op": 15, "imm": "none"},
+  {"op": 16, "imm": "u32"},
+  {"op": 17, "imm": "u32x2"},
+  {"op": 18, "imm": "u32", "feature": "tail-call"},
+  {"op": 19, "imm": "u32x2", "feature": "tail-call"},
+  {"op": 24, "imm": "u32", "feature": "exception-handling"},
+  {"op": 25, "imm": "none", "feature": "exception-handling"},
+  {"op": [26, 27], "imm": "none"},
+  {"op": 28, "imm": "select_t", "feature": "reference-types"},
+  {"op": [32, 36], "imm": "u32"},
+  {"op": [37, 38], "imm": "u32", "feature": "reference-types"},
+  {"op": [40, 62], "imm": "memarg"},
+  {"op": [63, 64], "imm": "u32"},
+  {"op": 65, "imm": "s32"},
+  {"op": 66, "imm": "s64"},
+  {"op": 67, "imm": "f32"},
+  {"op": 68, "imm": "f64"},
+  {"op": [69, 191], "imm": "none"},
+  {"op": [192, 196], "imm": "none", "feature": "sign-extension"},
+  {"op": 208, "imm": "heaptype", "feature": "reference-types"},
+  {"op": 209, "imm": "none", "feature": "reference-types"},
+  {"op": 210, "imm": "u32", "feature": "reference-types"}
+ ],
+ "fc": [
+  {"op": [0, 7], "imm": "none", "feature": "nontrapping-fptoint"},
+  {"op": 8, "imm": "u32x2", "feature": "bulk-memory"},
+  {"op": 9, "imm": "u32", "feature": "bulk-memory"},
+  {"op": 10, "imm": "u32x2", "feature": "bulk-memory"},
+  {"op": 11, "imm": "u32", "feature": "bulk-memory"},
+  {"op": 12, "imm": "u32x2", "feature": "bulk-memory"},
+  {"op": 13, "imm": "u32", "feature": "bulk-memory"},
+  {"op": 14, "imm": "u32x2", "feature": "bulk-memory"},
+  {"op": [15, 17], "imm": "u32", "feature": "reference-types"}
+ ],
+ "fd": [
+  {"op": [0, 11], "imm": "memarg", "feature": "simd128"},
+  {"op": 12, "imm": "v128", "feature": "simd128"},
+  {"op": 13, "imm": "shuffle", "feature": "simd128"},
+  {"op": [14, 20], "imm": "none", "feature": "simd128"},
+  {"op": [21, 34], "imm": "lane", "feature": "simd128"},
+  {"op": [35, 83], "imm": "none", "feature": "simd128"},
+  {"op": [84, 91], "imm": "memarg_lane", "feature": "simd128"},
+  {"op": [92, 93], "imm": "memarg", "feature": "simd128"},
+  {"op": [94, 255], "imm": "none", "feature": "simd128"},
+  {"op": [256, 275], "imm": "none", "feature": "relaxed-simd"}
+ ],
+ "fe": [
+  {"op": [0, 2], "imm": "memarg", "feature": "atomics"},
+  {"op": 3, "imm": "fence", "feature": "atomics"},
+  {"op": [16, 78], "imm": "memarg", "feature": "atomics"}
+ ],
+ "probes": {
+  "simd128": "0061736d010000000105016000017b030201000a16011400fd0c000000000000000000000000000000000b",
+  "bulk-memory": "0061736d010000000104016000000302010005030100010a0d010b00410041004100fc0b000b",
+  "atomics": "0061736d010000000105016000017f0302010005030100010a0a0108004100fe1002000b",
+  "shared-memory": "0061736d01000000050401030101",
+  "memory64": "0061736d010000000503010401"
+ }
+}

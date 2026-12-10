@@ -1,0 +1,2900 @@
+{
+  "claim": "static inspection and contract comparison only; no code object was loaded, launched or measured on AMD hardware",
+  "date": "2026-11-15",
+  "flags": [
+    "--genco",
+    "--no-gpu-bundle-output",
+    "-nogpuinc",
+    "-nohipwrapperinc",
+    "-O3"
+  ],
+  "kind": "khan-amdgpu-code-object-matrix",
+  "schemaVersion": 1,
+  "source": {
+    "file": "tests/fixtures/hipcc/increment.hip",
+    "sha256": "ffa2e9b3b180b7b63e4164894e5044f45baf68ba4876e1d9aa8eb8d5fe422672"
+  },
+  "targets": [
+    {
+      "sealedTargetId": "amdgcn-amd-amdhsa--gfx900:xnack-",
+      "target": "gfx900",
+      "variants": [
+        {
+          "codeObjectSha256": "7e2d6ba44618e7a6c3780437c37b8a4f56fd74ba56689c97cd99b285d2307e9b",
+          "deviceLibraries": [],
+          "mismatches": [],
+          "producer": "khan llc 22.1.8 + ld.lld 22.1.8",
+          "report": {
+            "architecture": "gfx900",
+            "codeObjectVersion": 4,
+            "elfAbiVersion": 2,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": null,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0x8f0080",
+                  "computePgmRsrc2": "0x39c",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4224,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": [
+                  64,
+                  1,
+                  1
+                ],
+                "sgprCount": 19,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 64
+              }
+            ],
+            "machineFlags": "0x22c",
+            "metadataVersion": [
+              1,
+              1
+            ],
+            "producers": [
+              "Linker: LLD 22.1.8"
+            ],
+            "sramecc": "unsupported",
+            "targetId": "amdgcn-amd-amdhsa--gfx900:xnack-",
+            "undefinedSymbols": [],
+            "xnack": "off"
+          }
+        },
+        {
+          "codeObjectSha256": "d35b8aa05c4f1509a094dd60f0e22873ae40809378fb33cadcd0ddf647d65258",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_on.bc",
+              "sha256": "daee54bc2c24af15542f07ac8f7ab73bb929d7aaf82a62c24e7c5aa801978ae2"
+            },
+            {
+              "file": "oclc_isa_version_900.bc",
+              "sha256": "e5d8d7d0f4c54121b5d837ce40e869a15225c15452905b2fe0f0af61ad45ceb9"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "0x200",
+              "field": "featureFlags",
+              "observed": "0x100"
+            },
+            {
+              "expected": "amdgcn-amd-amdhsa--gfx900:xnack-",
+              "field": "targetId",
+              "observed": "amdgcn-amd-amdhsa--gfx900"
+            },
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx900 -mcode-object-version=4",
+          "report": {
+            "architecture": "gfx900",
+            "codeObjectVersion": 4,
+            "elfAbiVersion": 2,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": null,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xaf0040",
+                  "computePgmRsrc2": "0x8c",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4352,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 16,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 64
+              }
+            ],
+            "machineFlags": "0x12c",
+            "metadataVersion": [
+              1,
+              1
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "unsupported",
+            "targetId": "amdgcn-amd-amdhsa--gfx900",
+            "undefinedSymbols": [],
+            "xnack": "any"
+          }
+        },
+        {
+          "codeObjectSha256": "105f9f6c541b0db1c9a27ca21243e118d4e6986b429e41bfb3cb1835beadef19",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_on.bc",
+              "sha256": "daee54bc2c24af15542f07ac8f7ab73bb929d7aaf82a62c24e7c5aa801978ae2"
+            },
+            {
+              "file": "oclc_isa_version_900.bc",
+              "sha256": "e5d8d7d0f4c54121b5d837ce40e869a15225c15452905b2fe0f0af61ad45ceb9"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "2",
+              "field": "elfAbiVersion",
+              "observed": "3"
+            },
+            {
+              "expected": "0x200",
+              "field": "featureFlags",
+              "observed": "0x100"
+            },
+            {
+              "expected": "[1, 1]",
+              "field": "metadataVersion",
+              "observed": "[1, 2]"
+            },
+            {
+              "expected": "amdgcn-amd-amdhsa--gfx900:xnack-",
+              "field": "targetId",
+              "observed": "amdgcn-amd-amdhsa--gfx900"
+            },
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx900 -mcode-object-version=5",
+          "report": {
+            "architecture": "gfx900",
+            "codeObjectVersion": 5,
+            "elfAbiVersion": 3,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": null,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xaf0040",
+                  "computePgmRsrc2": "0x8c",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4352,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 16,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 64
+              }
+            ],
+            "machineFlags": "0x12c",
+            "metadataVersion": [
+              1,
+              2
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "unsupported",
+            "targetId": "amdgcn-amd-amdhsa--gfx900",
+            "undefinedSymbols": [],
+            "xnack": "any"
+          }
+        },
+        {
+          "codeObjectSha256": "99f320ed05e2dea8f8518c00168cb11960427eb168e2e897f6a37601e692adae",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_on.bc",
+              "sha256": "daee54bc2c24af15542f07ac8f7ab73bb929d7aaf82a62c24e7c5aa801978ae2"
+            },
+            {
+              "file": "oclc_isa_version_900.bc",
+              "sha256": "e5d8d7d0f4c54121b5d837ce40e869a15225c15452905b2fe0f0af61ad45ceb9"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "2",
+              "field": "elfAbiVersion",
+              "observed": "4"
+            },
+            {
+              "expected": "0x200",
+              "field": "featureFlags",
+              "observed": "0x100"
+            },
+            {
+              "expected": "[1, 1]",
+              "field": "metadataVersion",
+              "observed": "[1, 2]"
+            },
+            {
+              "expected": "amdgcn-amd-amdhsa--gfx900:xnack-",
+              "field": "targetId",
+              "observed": "amdgcn-amd-amdhsa--gfx900"
+            },
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx900 -mcode-object-version=6",
+          "report": {
+            "architecture": "gfx900",
+            "codeObjectVersion": 6,
+            "elfAbiVersion": 4,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": null,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xaf0040",
+                  "computePgmRsrc2": "0x8c",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4352,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 16,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 64
+              }
+            ],
+            "machineFlags": "0x12c",
+            "metadataVersion": [
+              1,
+              2
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "unsupported",
+            "targetId": "amdgcn-amd-amdhsa--gfx900",
+            "undefinedSymbols": [],
+            "xnack": "any"
+          }
+        }
+      ]
+    },
+    {
+      "sealedTargetId": "amdgcn-amd-amdhsa--gfx90a",
+      "target": "gfx90a",
+      "variants": [
+        {
+          "codeObjectSha256": "165ec1921ee0ea627782dc8bf0304a4990deca6647b0fbca373a47514169c193",
+          "deviceLibraries": [],
+          "mismatches": [],
+          "producer": "khan llc 22.1.8 + ld.lld 22.1.8",
+          "report": {
+            "architecture": "gfx90a",
+            "codeObjectVersion": 4,
+            "elfAbiVersion": 2,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": 0,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0x8f0080",
+                  "computePgmRsrc2": "0x39c",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4224,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": [
+                  64,
+                  1,
+                  1
+                ],
+                "sgprCount": 21,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 64
+              }
+            ],
+            "machineFlags": "0x53f",
+            "metadataVersion": [
+              1,
+              1
+            ],
+            "producers": [
+              "Linker: LLD 22.1.8"
+            ],
+            "sramecc": "any",
+            "targetId": "amdgcn-amd-amdhsa--gfx90a",
+            "undefinedSymbols": [],
+            "xnack": "any"
+          }
+        },
+        {
+          "codeObjectSha256": "d6ea8eb9d24fbb6db266d0b356fce7710a1b83062a0168d059da160f34083498",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_on.bc",
+              "sha256": "daee54bc2c24af15542f07ac8f7ab73bb929d7aaf82a62c24e7c5aa801978ae2"
+            },
+            {
+              "file": "oclc_isa_version_90a.bc",
+              "sha256": "2bb63512a82a76b949183fc8c8af7505c21bfd33dcc49e0df194d440fec867a7"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx90a -mcode-object-version=4",
+          "report": {
+            "architecture": "gfx90a",
+            "codeObjectVersion": 4,
+            "elfAbiVersion": 2,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": 0,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xaf0040",
+                  "computePgmRsrc2": "0x8c",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4352,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 16,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 64
+              }
+            ],
+            "machineFlags": "0x53f",
+            "metadataVersion": [
+              1,
+              1
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "any",
+            "targetId": "amdgcn-amd-amdhsa--gfx90a",
+            "undefinedSymbols": [],
+            "xnack": "any"
+          }
+        },
+        {
+          "codeObjectSha256": "ca5562731807371190e94642d3222f76ef39950ba00da9dd0d22ed8d541f407f",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_on.bc",
+              "sha256": "daee54bc2c24af15542f07ac8f7ab73bb929d7aaf82a62c24e7c5aa801978ae2"
+            },
+            {
+              "file": "oclc_isa_version_90a.bc",
+              "sha256": "2bb63512a82a76b949183fc8c8af7505c21bfd33dcc49e0df194d440fec867a7"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "2",
+              "field": "elfAbiVersion",
+              "observed": "3"
+            },
+            {
+              "expected": "[1, 1]",
+              "field": "metadataVersion",
+              "observed": "[1, 2]"
+            },
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx90a -mcode-object-version=5",
+          "report": {
+            "architecture": "gfx90a",
+            "codeObjectVersion": 5,
+            "elfAbiVersion": 3,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": 0,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xaf0040",
+                  "computePgmRsrc2": "0x8c",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4288,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 16,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 64
+              }
+            ],
+            "machineFlags": "0x53f",
+            "metadataVersion": [
+              1,
+              2
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "any",
+            "targetId": "amdgcn-amd-amdhsa--gfx90a",
+            "undefinedSymbols": [],
+            "xnack": "any"
+          }
+        },
+        {
+          "codeObjectSha256": "6167685180d14a113a67e858374e11f56df81e5540b865239ca769e95f32ff8b",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_on.bc",
+              "sha256": "daee54bc2c24af15542f07ac8f7ab73bb929d7aaf82a62c24e7c5aa801978ae2"
+            },
+            {
+              "file": "oclc_isa_version_90a.bc",
+              "sha256": "2bb63512a82a76b949183fc8c8af7505c21bfd33dcc49e0df194d440fec867a7"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "2",
+              "field": "elfAbiVersion",
+              "observed": "4"
+            },
+            {
+              "expected": "[1, 1]",
+              "field": "metadataVersion",
+              "observed": "[1, 2]"
+            },
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx90a -mcode-object-version=6",
+          "report": {
+            "architecture": "gfx90a",
+            "codeObjectVersion": 6,
+            "elfAbiVersion": 4,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": 0,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xaf0040",
+                  "computePgmRsrc2": "0x8c",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4288,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 16,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 64
+              }
+            ],
+            "machineFlags": "0x53f",
+            "metadataVersion": [
+              1,
+              2
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "any",
+            "targetId": "amdgcn-amd-amdhsa--gfx90a",
+            "undefinedSymbols": [],
+            "xnack": "any"
+          }
+        }
+      ]
+    },
+    {
+      "sealedTargetId": "amdgcn-amd-amdhsa--gfx942",
+      "target": "gfx942",
+      "variants": [
+        {
+          "codeObjectSha256": "ea9b625f02d1ea79fa188f4c9b346039fd7c0d285b15dd7f55deaf038cd901f2",
+          "deviceLibraries": [],
+          "mismatches": [],
+          "producer": "khan llc 22.1.8 + ld.lld 22.1.8",
+          "report": {
+            "architecture": "gfx942",
+            "codeObjectVersion": 4,
+            "elfAbiVersion": 2,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": 0,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0x8f0080",
+                  "computePgmRsrc2": "0x390",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4224,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": [
+                  64,
+                  1,
+                  1
+                ],
+                "sgprCount": 17,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 4,
+                "wavefrontSize": 64
+              }
+            ],
+            "machineFlags": "0x54c",
+            "metadataVersion": [
+              1,
+              1
+            ],
+            "producers": [
+              "Linker: LLD 22.1.8"
+            ],
+            "sramecc": "any",
+            "targetId": "amdgcn-amd-amdhsa--gfx942",
+            "undefinedSymbols": [],
+            "xnack": "any"
+          }
+        },
+        {
+          "codeObjectSha256": "353c2eaa008d64a306233edac90981df9aedcc8368b7d6bcd383fc800031c804",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_on.bc",
+              "sha256": "daee54bc2c24af15542f07ac8f7ab73bb929d7aaf82a62c24e7c5aa801978ae2"
+            },
+            {
+              "file": "oclc_isa_version_942.bc",
+              "sha256": "0a18f926f64d9be0c0e0e0978ee842e4c9ea89af9cbb6254fb9f3bc3d3978d01"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx942 -mcode-object-version=4",
+          "report": {
+            "architecture": "gfx942",
+            "codeObjectVersion": 4,
+            "elfAbiVersion": 2,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": 0,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xaf0080",
+                  "computePgmRsrc2": "0x84",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4352,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 19,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 4,
+                "wavefrontSize": 64
+              }
+            ],
+            "machineFlags": "0x54c",
+            "metadataVersion": [
+              1,
+              1
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "any",
+            "targetId": "amdgcn-amd-amdhsa--gfx942",
+            "undefinedSymbols": [],
+            "xnack": "any"
+          }
+        },
+        {
+          "codeObjectSha256": "933c8dec571fc5b61dbac001acc2c29eb5c68c1007dc2947fe177fb94154b262",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_on.bc",
+              "sha256": "daee54bc2c24af15542f07ac8f7ab73bb929d7aaf82a62c24e7c5aa801978ae2"
+            },
+            {
+              "file": "oclc_isa_version_942.bc",
+              "sha256": "0a18f926f64d9be0c0e0e0978ee842e4c9ea89af9cbb6254fb9f3bc3d3978d01"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "2",
+              "field": "elfAbiVersion",
+              "observed": "3"
+            },
+            {
+              "expected": "[1, 1]",
+              "field": "metadataVersion",
+              "observed": "[1, 2]"
+            },
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx942 -mcode-object-version=5",
+          "report": {
+            "architecture": "gfx942",
+            "codeObjectVersion": 5,
+            "elfAbiVersion": 3,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": 0,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xaf0080",
+                  "computePgmRsrc2": "0x84",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4288,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 19,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 4,
+                "wavefrontSize": 64
+              }
+            ],
+            "machineFlags": "0x54c",
+            "metadataVersion": [
+              1,
+              2
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "any",
+            "targetId": "amdgcn-amd-amdhsa--gfx942",
+            "undefinedSymbols": [],
+            "xnack": "any"
+          }
+        },
+        {
+          "codeObjectSha256": "1f4de258219a12a960329ad814bc310fdec0397147cbb446e57319a21170929b",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_on.bc",
+              "sha256": "daee54bc2c24af15542f07ac8f7ab73bb929d7aaf82a62c24e7c5aa801978ae2"
+            },
+            {
+              "file": "oclc_isa_version_942.bc",
+              "sha256": "0a18f926f64d9be0c0e0e0978ee842e4c9ea89af9cbb6254fb9f3bc3d3978d01"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "2",
+              "field": "elfAbiVersion",
+              "observed": "4"
+            },
+            {
+              "expected": "[1, 1]",
+              "field": "metadataVersion",
+              "observed": "[1, 2]"
+            },
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx942 -mcode-object-version=6",
+          "report": {
+            "architecture": "gfx942",
+            "codeObjectVersion": 6,
+            "elfAbiVersion": 4,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": 0,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xaf0080",
+                  "computePgmRsrc2": "0x84",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4288,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 19,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 4,
+                "wavefrontSize": 64
+              }
+            ],
+            "machineFlags": "0x54c",
+            "metadataVersion": [
+              1,
+              2
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "any",
+            "targetId": "amdgcn-amd-amdhsa--gfx942",
+            "undefinedSymbols": [],
+            "xnack": "any"
+          }
+        }
+      ]
+    },
+    {
+      "sealedTargetId": "amdgcn-amd-amdhsa--gfx1030",
+      "target": "gfx1030",
+      "variants": [
+        {
+          "codeObjectSha256": "2806ca6bf0014210fcfcf756ef69945b740f415e0c4407d226981db899a556df",
+          "deviceLibraries": [],
+          "mismatches": [],
+          "producer": "khan llc 22.1.8 + ld.lld 22.1.8",
+          "report": {
+            "architecture": "gfx1030",
+            "codeObjectVersion": 4,
+            "elfAbiVersion": 2,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": null,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xe08f0000",
+                  "computePgmRsrc2": "0x39c",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4224,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": [
+                  64,
+                  1,
+                  1
+                ],
+                "sgprCount": 19,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 32
+              }
+            ],
+            "machineFlags": "0x36",
+            "metadataVersion": [
+              1,
+              1
+            ],
+            "producers": [
+              "Linker: LLD 22.1.8"
+            ],
+            "sramecc": "unsupported",
+            "targetId": "amdgcn-amd-amdhsa--gfx1030",
+            "undefinedSymbols": [],
+            "xnack": "unsupported"
+          }
+        },
+        {
+          "codeObjectSha256": "fe9be689bb2b3b54b602baa23b6ffed6daf8648314e0e4e6baac3113a8d88e6e",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_off.bc",
+              "sha256": "a993992c5b4a43e92929a68cc5524fe9b801794ffa3213f94109a89a55d9b1c8"
+            },
+            {
+              "file": "oclc_isa_version_1030.bc",
+              "sha256": "96f34f53e6547b84b10c884854a6442b47172b24a0159bdf473ea8f99eecbf7b"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx1030 -mcode-object-version=4",
+          "report": {
+            "architecture": "gfx1030",
+            "codeObjectVersion": 4,
+            "elfAbiVersion": 2,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": null,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xe0af0040",
+                  "computePgmRsrc2": "0x8c",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4352,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 12,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 32
+              }
+            ],
+            "machineFlags": "0x36",
+            "metadataVersion": [
+              1,
+              1
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "unsupported",
+            "targetId": "amdgcn-amd-amdhsa--gfx1030",
+            "undefinedSymbols": [],
+            "xnack": "unsupported"
+          }
+        },
+        {
+          "codeObjectSha256": "96ce3acadaa85e45bf42f73f72217a9509e6f5acdb7b8cad15ca64de3def73d2",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_off.bc",
+              "sha256": "a993992c5b4a43e92929a68cc5524fe9b801794ffa3213f94109a89a55d9b1c8"
+            },
+            {
+              "file": "oclc_isa_version_1030.bc",
+              "sha256": "96f34f53e6547b84b10c884854a6442b47172b24a0159bdf473ea8f99eecbf7b"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "2",
+              "field": "elfAbiVersion",
+              "observed": "3"
+            },
+            {
+              "expected": "[1, 1]",
+              "field": "metadataVersion",
+              "observed": "[1, 2]"
+            },
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx1030 -mcode-object-version=5",
+          "report": {
+            "architecture": "gfx1030",
+            "codeObjectVersion": 5,
+            "elfAbiVersion": 3,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": null,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xe0af0040",
+                  "computePgmRsrc2": "0x8c",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4288,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 12,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 32
+              }
+            ],
+            "machineFlags": "0x36",
+            "metadataVersion": [
+              1,
+              2
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "unsupported",
+            "targetId": "amdgcn-amd-amdhsa--gfx1030",
+            "undefinedSymbols": [],
+            "xnack": "unsupported"
+          }
+        },
+        {
+          "codeObjectSha256": "25619ff79a5452cb24f1b96296b4fdabc92438ebf31927a228fec91478987e6c",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_off.bc",
+              "sha256": "a993992c5b4a43e92929a68cc5524fe9b801794ffa3213f94109a89a55d9b1c8"
+            },
+            {
+              "file": "oclc_isa_version_1030.bc",
+              "sha256": "96f34f53e6547b84b10c884854a6442b47172b24a0159bdf473ea8f99eecbf7b"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "2",
+              "field": "elfAbiVersion",
+              "observed": "4"
+            },
+            {
+              "expected": "[1, 1]",
+              "field": "metadataVersion",
+              "observed": "[1, 2]"
+            },
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx1030 -mcode-object-version=6",
+          "report": {
+            "architecture": "gfx1030",
+            "codeObjectVersion": 6,
+            "elfAbiVersion": 4,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": null,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xe0af0040",
+                  "computePgmRsrc2": "0x8c",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4288,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 12,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 32
+              }
+            ],
+            "machineFlags": "0x36",
+            "metadataVersion": [
+              1,
+              2
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "unsupported",
+            "targetId": "amdgcn-amd-amdhsa--gfx1030",
+            "undefinedSymbols": [],
+            "xnack": "unsupported"
+          }
+        }
+      ]
+    },
+    {
+      "sealedTargetId": "amdgcn-amd-amdhsa--gfx1100",
+      "target": "gfx1100",
+      "variants": [
+        {
+          "codeObjectSha256": "4872b552b6ee6a944493329ca4d130c031ad8fb29803296eecee678ad5874247",
+          "deviceLibraries": [],
+          "mismatches": [],
+          "producer": "khan llc 22.1.8 + ld.lld 22.1.8",
+          "report": {
+            "architecture": "gfx1100",
+            "codeObjectVersion": 4,
+            "elfAbiVersion": 2,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": null,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xe08f0000",
+                  "computePgmRsrc2": "0x39a",
+                  "computePgmRsrc3": "0x30",
+                  "entryOffset": 4224,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": [
+                  64,
+                  1,
+                  1
+                ],
+                "sgprCount": 18,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 32
+              }
+            ],
+            "machineFlags": "0x41",
+            "metadataVersion": [
+              1,
+              1
+            ],
+            "producers": [
+              "Linker: LLD 22.1.8"
+            ],
+            "sramecc": "unsupported",
+            "targetId": "amdgcn-amd-amdhsa--gfx1100",
+            "undefinedSymbols": [],
+            "xnack": "unsupported"
+          }
+        },
+        {
+          "codeObjectSha256": "2157acc7ad87e0c42e84239e5dab13e8a02009a2f4e8169b1d969b63f57827ab",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_off.bc",
+              "sha256": "a993992c5b4a43e92929a68cc5524fe9b801794ffa3213f94109a89a55d9b1c8"
+            },
+            {
+              "file": "oclc_isa_version_1100.bc",
+              "sha256": "ac922b7438e8456d4394798ba31bdbe1de6221dc456a32fec57dc4116b4da351"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx1100 -mcode-object-version=4",
+          "report": {
+            "architecture": "gfx1100",
+            "codeObjectVersion": 4,
+            "elfAbiVersion": 2,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": null,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xe0af0080",
+                  "computePgmRsrc2": "0x9e",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4352,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 18,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 32
+              }
+            ],
+            "machineFlags": "0x41",
+            "metadataVersion": [
+              1,
+              1
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "unsupported",
+            "targetId": "amdgcn-amd-amdhsa--gfx1100",
+            "undefinedSymbols": [],
+            "xnack": "unsupported"
+          }
+        },
+        {
+          "codeObjectSha256": "89a0a2d85c7002a63b9738805a79ef5551afbbbc167f9c1c388ca061e149f0bc",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_off.bc",
+              "sha256": "a993992c5b4a43e92929a68cc5524fe9b801794ffa3213f94109a89a55d9b1c8"
+            },
+            {
+              "file": "oclc_isa_version_1100.bc",
+              "sha256": "ac922b7438e8456d4394798ba31bdbe1de6221dc456a32fec57dc4116b4da351"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "2",
+              "field": "elfAbiVersion",
+              "observed": "3"
+            },
+            {
+              "expected": "[1, 1]",
+              "field": "metadataVersion",
+              "observed": "[1, 2]"
+            },
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx1100 -mcode-object-version=5",
+          "report": {
+            "architecture": "gfx1100",
+            "codeObjectVersion": 5,
+            "elfAbiVersion": 3,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": null,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xe0af0080",
+                  "computePgmRsrc2": "0x9e",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4288,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 18,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 32
+              }
+            ],
+            "machineFlags": "0x41",
+            "metadataVersion": [
+              1,
+              2
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "unsupported",
+            "targetId": "amdgcn-amd-amdhsa--gfx1100",
+            "undefinedSymbols": [],
+            "xnack": "unsupported"
+          }
+        },
+        {
+          "codeObjectSha256": "0287dee739a543fe6f51a85f9e0d96d81570841404fc6cce4ea40f71bf7178fc",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_off.bc",
+              "sha256": "a993992c5b4a43e92929a68cc5524fe9b801794ffa3213f94109a89a55d9b1c8"
+            },
+            {
+              "file": "oclc_isa_version_1100.bc",
+              "sha256": "ac922b7438e8456d4394798ba31bdbe1de6221dc456a32fec57dc4116b4da351"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "2",
+              "field": "elfAbiVersion",
+              "observed": "4"
+            },
+            {
+              "expected": "[1, 1]",
+              "field": "metadataVersion",
+              "observed": "[1, 2]"
+            },
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx1100 -mcode-object-version=6",
+          "report": {
+            "architecture": "gfx1100",
+            "codeObjectVersion": 6,
+            "elfAbiVersion": 4,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": null,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xe0af0080",
+                  "computePgmRsrc2": "0x9e",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4288,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 18,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 32
+              }
+            ],
+            "machineFlags": "0x41",
+            "metadataVersion": [
+              1,
+              2
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "unsupported",
+            "targetId": "amdgcn-amd-amdhsa--gfx1100",
+            "undefinedSymbols": [],
+            "xnack": "unsupported"
+          }
+        }
+      ]
+    },
+    {
+      "sealedTargetId": "amdgcn-amd-amdhsa--gfx1201",
+      "target": "gfx1201",
+      "variants": [
+        {
+          "codeObjectSha256": "d67e15c8600e0dab36e1ad42f61504a80ee86f793d0c236e8ee7b36101fc99d3",
+          "deviceLibraries": [],
+          "mismatches": [],
+          "producer": "khan llc 22.1.8 + ld.lld 22.1.8",
+          "report": {
+            "architecture": "gfx1201",
+            "codeObjectVersion": 4,
+            "elfAbiVersion": 2,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": null,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xe00f0000",
+                  "computePgmRsrc2": "0x390",
+                  "computePgmRsrc3": "0x30",
+                  "entryOffset": 4224,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": [
+                  64,
+                  1,
+                  1
+                ],
+                "sgprCount": 9,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 32
+              }
+            ],
+            "machineFlags": "0x4e",
+            "metadataVersion": [
+              1,
+              1
+            ],
+            "producers": [
+              "Linker: LLD 22.1.8"
+            ],
+            "sramecc": "unsupported",
+            "targetId": "amdgcn-amd-amdhsa--gfx1201",
+            "undefinedSymbols": [],
+            "xnack": "unsupported"
+          }
+        },
+        {
+          "codeObjectSha256": "8f47c8c7bd6ef933da80438e946c16c544f258f0734ea97d1e718ed28d0515e3",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_off.bc",
+              "sha256": "a993992c5b4a43e92929a68cc5524fe9b801794ffa3213f94109a89a55d9b1c8"
+            },
+            {
+              "file": "oclc_isa_version_1201.bc",
+              "sha256": "e21fa122e8f2ac6fe5f5d63983592ed6024b7e9b5c2bdbfa9b7ff1e9547a7293"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx1201 -mcode-object-version=4",
+          "report": {
+            "architecture": "gfx1201",
+            "codeObjectVersion": 4,
+            "elfAbiVersion": 2,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": null,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xe00f0040",
+                  "computePgmRsrc2": "0x84",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4352,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 11,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 32
+              }
+            ],
+            "machineFlags": "0x4e",
+            "metadataVersion": [
+              1,
+              1
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "unsupported",
+            "targetId": "amdgcn-amd-amdhsa--gfx1201",
+            "undefinedSymbols": [],
+            "xnack": "unsupported"
+          }
+        },
+        {
+          "codeObjectSha256": "7ae1b9c73638efb1da8f73a26b55a96ba7c41e0cc8038fb7e3831bfa7fe779c1",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_off.bc",
+              "sha256": "a993992c5b4a43e92929a68cc5524fe9b801794ffa3213f94109a89a55d9b1c8"
+            },
+            {
+              "file": "oclc_isa_version_1201.bc",
+              "sha256": "e21fa122e8f2ac6fe5f5d63983592ed6024b7e9b5c2bdbfa9b7ff1e9547a7293"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "2",
+              "field": "elfAbiVersion",
+              "observed": "3"
+            },
+            {
+              "expected": "[1, 1]",
+              "field": "metadataVersion",
+              "observed": "[1, 2]"
+            },
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx1201 -mcode-object-version=5",
+          "report": {
+            "architecture": "gfx1201",
+            "codeObjectVersion": 5,
+            "elfAbiVersion": 3,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": null,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xe00f0040",
+                  "computePgmRsrc2": "0x84",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4288,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 11,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 32
+              }
+            ],
+            "machineFlags": "0x4e",
+            "metadataVersion": [
+              1,
+              2
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "unsupported",
+            "targetId": "amdgcn-amd-amdhsa--gfx1201",
+            "undefinedSymbols": [],
+            "xnack": "unsupported"
+          }
+        },
+        {
+          "codeObjectSha256": "e1e556dec18935dea7428e92f5c5ade4c46064d200c05966bbfe23cbd3906963",
+          "deviceLibraries": [
+            {
+              "file": "hip.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "ocml.bc",
+              "sha256": "0016ecffbf762f318652756b5958d8961fdf16f0632c862c607389117e8e945d"
+            },
+            {
+              "file": "ockl.bc",
+              "sha256": "8dd7436f35809b81119956dcc17a6fa5a29f4bc532bdaeda0307b83e00176fcb"
+            },
+            {
+              "file": "oclc_daz_opt_off.bc",
+              "sha256": "6a0d1e18eb2f45ad3f3be74a22367a7a948433933b000b78d3b35900002920ef"
+            },
+            {
+              "file": "oclc_unsafe_math_off.bc",
+              "sha256": "f2b45041a9c07eae9f0d442a19d8f75dd126810bd6d988d834082b0cb855e19e"
+            },
+            {
+              "file": "oclc_finite_only_off.bc",
+              "sha256": "01fa85fa8f6e8b5b5e5d7d4380e0f8da9263c7ccb7b1639c4ccbe730f33c3257"
+            },
+            {
+              "file": "oclc_correctly_rounded_sqrt_on.bc",
+              "sha256": "7658f4898fb8bb9c93e6b60ae6a270c69a35cd41e22a571e5413998c204ec273"
+            },
+            {
+              "file": "oclc_wavefrontsize64_off.bc",
+              "sha256": "a993992c5b4a43e92929a68cc5524fe9b801794ffa3213f94109a89a55d9b1c8"
+            },
+            {
+              "file": "oclc_isa_version_1201.bc",
+              "sha256": "e21fa122e8f2ac6fe5f5d63983592ed6024b7e9b5c2bdbfa9b7ff1e9547a7293"
+            },
+            {
+              "file": "oclc_abi_version_600.bc",
+              "sha256": "8629ce71bd58c83c144193017c1cd60439bf93f8838c2b6a41ecd9b0a1f07270"
+            }
+          ],
+          "mismatches": [
+            {
+              "expected": "2",
+              "field": "elfAbiVersion",
+              "observed": "4"
+            },
+            {
+              "expected": "[1, 1]",
+              "field": "metadataVersion",
+              "observed": "[1, 2]"
+            },
+            {
+              "expected": "Some([64, 1, 1])",
+              "field": "kernel.reqdWorkgroupSize",
+              "observed": "None"
+            }
+          ],
+          "producer": "hipcc offload-arch=gfx1201 -mcode-object-version=6",
+          "report": {
+            "architecture": "gfx1201",
+            "codeObjectVersion": 6,
+            "elfAbiVersion": 4,
+            "fileType": 3,
+            "kernels": [
+              {
+                "agprCount": null,
+                "arguments": [
+                  {
+                    "addressSpace": "global",
+                    "offset": 0,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 8,
+                    "size": 8,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": null,
+                    "offset": 16,
+                    "size": 4,
+                    "valueKind": "by_value"
+                  },
+                  {
+                    "addressSpace": "global",
+                    "offset": 24,
+                    "size": 8,
+                    "valueKind": "global_buffer"
+                  }
+                ],
+                "descriptor": {
+                  "computePgmRsrc1": "0xe00f0040",
+                  "computePgmRsrc2": "0x84",
+                  "computePgmRsrc3": "0x0",
+                  "entryOffset": 4288,
+                  "groupSegmentFixedSize": 0,
+                  "kernargSize": 32,
+                  "privateSegmentFixedSize": 0
+                },
+                "groupSegmentFixedSize": 0,
+                "kernargSegmentAlign": 8,
+                "kernargSegmentSize": 32,
+                "maxFlatWorkgroupSize": 64,
+                "name": "khan_kernel_696e6372656d656e74",
+                "privateSegmentFixedSize": 0,
+                "reqdWorkgroupSize": null,
+                "sgprCount": 11,
+                "symbol": "khan_kernel_696e6372656d656e74.kd",
+                "vgprCount": 3,
+                "wavefrontSize": 32
+              }
+            ],
+            "machineFlags": "0x4e",
+            "metadataVersion": [
+              1,
+              2
+            ],
+            "producers": [
+              "Linker: LLD 20.0.0",
+              "clang version 20.0.0.rocm"
+            ],
+            "sramecc": "unsupported",
+            "targetId": "amdgcn-amd-amdhsa--gfx1201",
+            "undefinedSymbols": [],
+            "xnack": "unsupported"
+          }
+        }
+      ]
+    }
+  ],
+  "task": "P005-T01",
+  "tools": {
+    "hipcc": "HIP version: 7.1.52802-9999",
+    "hipccClang": "clang version 20.0.0.rocm",
+    "llvmReadelf": "LLVM version 22.1.8",
+    "readelfPath": "/usr/bin/llvm-readelf"
+  }
+}

@@ -1,0 +1,133 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-webgpu-layout-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "note": "Local observations. Chromium-family runs used command-line WebGPU flags and are experimental; no environment here is a support-ledger qualified state.",
+ "scenarios_sha256": "a894c07ff7f3dc99fe1272faf4a808dcbadb1a63fb2a0a104a2d48bbf577cb53",
+ "layout_schema_sha256": "92f964c2dc5b7dd05aac60c2b1b7481e3ebf8219290d18762d26bbe73ecaceb6",
+ "receipts": [
+  {
+   "file": "playwright-chromium-1254.json",
+   "profile_id": "playwright-chromium-1254",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome for Testing 158.0.8127.18",
+   "adapter_kind": "hardware-or-driver-reported",
+   "counts": {
+    "roundtrip": {
+     "passed": 226,
+     "failed": 0
+    },
+    "schema-refusal": {
+     "passed": 14,
+     "failed": 0
+    },
+    "zero-length": {
+     "passed": 4,
+     "failed": 0
+    },
+    "negative-control": {
+     "passed": 10,
+     "failed": 0
+    }
+   }
+  },
+  {
+   "file": "system-chrome-sw-adapter.json",
+   "profile_id": "system-chrome-sw-adapter",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome 157.0.8103.78",
+   "adapter_kind": "sw-adapter",
+   "counts": {
+    "roundtrip": {
+     "passed": 226,
+     "failed": 0
+    },
+    "schema-refusal": {
+     "passed": 14,
+     "failed": 0
+    },
+    "zero-length": {
+     "passed": 4,
+     "failed": 0
+    },
+    "negative-control": {
+     "passed": 10,
+     "failed": 0
+    }
+   }
+  },
+  {
+   "file": "system-chrome.json",
+   "profile_id": "system-chrome",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome 157.0.8103.78",
+   "adapter_kind": "hardware-or-driver-reported",
+   "counts": {
+    "roundtrip": {
+     "passed": 226,
+     "failed": 0
+    },
+    "schema-refusal": {
+     "passed": 14,
+     "failed": 0
+    },
+    "zero-length": {
+     "passed": 4,
+     "failed": 0
+    },
+    "negative-control": {
+     "passed": 10,
+     "failed": 0
+    }
+   }
+  },
+  {
+   "file": "system-edge.json",
+   "profile_id": "system-edge",
+   "status": "observed-all-passed",
+   "engine": "Microsoft Edge 157.0.4341.46",
+   "adapter_kind": "hardware-or-driver-reported",
+   "counts": {
+    "roundtrip": {
+     "passed": 226,
+     "failed": 0
+    },
+    "schema-refusal": {
+     "passed": 14,
+     "failed": 0
+    },
+    "zero-length": {
+     "passed": 4,
+     "failed": 0
+    },
+    "negative-control": {
+     "passed": 10,
+     "failed": 0
+    }
+   }
+  }
+ ],
+ "unmeasured_gates": [
+  {
+   "id": "safari-ios-android-windows-macos-hosts",
+   "reason": "no such host or device was run"
+  },
+  {
+   "id": "non-nvidia-adapters",
+   "reason": "only the adapter(s) of this host were observed; AMD, Intel, Apple and mobile adapters were not run"
+  },
+  {
+   "id": "webgpu-in-firefox-and-webkitgtk",
+   "reason": "the installed Firefox and WebKitGTK builds expose no navigator.gpu here and were not re-run for this family"
+  },
+  {
+   "id": "software-adapters-other-than-swiftshader",
+   "reason": "only a SwiftShader software adapter (system Chrome, explicitly requested) was run"
+  },
+  {
+   "id": "cross-adapter-equivalence",
+   "reason": "each adapter was compared with the host oracle only; no cross-adapter equivalence is claimed"
+  }
+ ]
+}

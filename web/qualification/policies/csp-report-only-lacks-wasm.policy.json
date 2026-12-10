@@ -1,0 +1,48 @@
+{
+ "description": "Enforced strict CSP plus a Content-Security-Policy-Report-Only without wasm-unsafe-eval: nothing is blocked; the violation event has disposition report. The linter judges the enforced header only.",
+ "expect": {
+  "doc.add": "42",
+  "doc.load": "ok",
+  "doc.loader_import": "ok",
+  "doc.manifest_fetch": "ok",
+  "doc.raw_compile": "ok",
+  "doc.streaming_compile": "ok",
+  "violation.refused_has_event": "false",
+  "violation.report_only_event": "true",
+  "worker.add": "42",
+  "worker.load": "ok"
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+   "content-security-policy-report-only": "default-src 'none'; script-src 'self'; connect-src 'self'",
+   "x-content-type-options": "nosniff"
+  },
+  "worker": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "csp-report-only-lacks-wasm",
+ "lint": {
+  "document": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-document"
+  },
+  "worker": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-worker"
+  }
+ },
+ "role": "compute-document",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {}
+ }
+}

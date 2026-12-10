@@ -1,0 +1,2491 @@
+{
+ "browser": {
+  "flags": [],
+  "launches": 1,
+  "relaunches": 0
+ },
+ "counts": {
+  "mutant-detected": 8,
+  "mutant-unobservable": 1,
+  "pass": 1
+ },
+ "engine": {
+  "executable": "/usr/bin/epiphany",
+  "family": "webkit",
+  "source": "system package (GNOME Web on the system WebKitGTK)",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+  "version_output": "Web 50.6"
+ },
+ "host": {
+  "arch": "x64",
+  "display": "xvfb (headed)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "os": "Fedora Linux 44 (i3)"
+ },
+ "inputs": {
+  "compiler": {
+   "path": "/tmp/ca/khan",
+   "sha256": "5453ab3189cde05baf8708ff5e097f47cdcd003899653a290d49590d46b2c0ab"
+  },
+  "component": {
+   "khan_artifact": {
+    "export": "khan_616464",
+    "path": "khan-artifact/add.wasm",
+    "sha256": "a9f9b36007490d71641b89dd4a218082e9e642821dfae8d5b85e1db2f098abfb",
+    "size": 634
+   },
+   "packages": {
+    "adder": {
+     "component_sha256": "80e1ab334487a0645f9b4d6bca93eeae41a5eabfcd3774eca5fa1e4831231224",
+     "mismatch": null,
+     "world": "khan:scalar/adder@0.1.0"
+    },
+    "extra-export": {
+     "component_sha256": "66f4b7e1b66b5af75fb6e1a21ee5059d8e787b18306bd1eeba64adf4cafa9f74",
+     "mismatch": "C003",
+     "world": "khan:scalar/adder@0.1.0"
+    },
+    "metered-adder": {
+     "component_sha256": "fad1b78a5c7d61ba7cb4c6f7d53a1c596d5b579f970b12f3921d76b11d84f81b",
+     "mismatch": null,
+     "world": "khan:scalar/metered-adder@0.1.0"
+    },
+    "undeclared-host": {
+     "component_sha256": "e310585785d72e4e983d0b5450aa50afe0a32863bcfd241f214d5d75211c9a01",
+     "mismatch": "C002",
+     "world": "khan:scalar/adder@0.1.0"
+    },
+    "wasi-random": {
+     "component_sha256": "5dfaab85939e2bc2de466d79660c005b1b5ead330ce40a1d5cb73e9d9431bfe5",
+     "mismatch": "C002",
+     "world": "khan:scalar/adder@0.1.0"
+    },
+    "wrong-version": {
+     "component_sha256": "03ac4aea0b08896f157a330209cb2c5288d1185734991b47def86a616167b834",
+     "mismatch": "C003",
+     "world": "khan:scalar/adder@0.1.0"
+    }
+   },
+   "toolchain": {
+    "jco": {
+     "binary_sha256": null,
+     "version": "1.42.0"
+    },
+    "wasm-tools": {
+     "binary_sha256": "694cb37dcda84a5d557334c1db882b986e43061abdb0af976b41b1614ee4530b",
+     "version": "1.263.0"
+    },
+    "wasmtime": {
+     "binary_sha256": "983e57573a320cf44c93ccaa571a25640cf38b15e8e14160aa7bb919336caae8",
+     "version": "50.0.1"
+    }
+   },
+   "wit_sha256": "a7318b9000901113450c98ba21c416f80ca51d127d14837c3053f3edf2c7bdc5"
+  },
+  "host_fixtures": {
+   "ambient": "ef18bed09e9b84aa51094e00d791e8adfd72fd80f5ed56a485a42d0b28ba07b9",
+   "fetch": "e3f20d45aa81fd98fc65e496561e41be12f7d990bb60914457a1cb552080a774",
+   "fetch-ungranted": "e3f20d45aa81fd98fc65e496561e41be12f7d990bb60914457a1cb552080a774",
+   "forbidden-device": "134fed6adbbda467a8074212919351e49dc2534f6ffeef33b75918da07c71123",
+   "wasi": "2304cd242a97cf1b2dbd5bdacf45c3b16f625cb50a1d8c2f7715a2d52538fc18"
+  },
+  "policy": {
+   "file": "khan/web/host-authority-world.policy.json",
+   "header_sets": [
+    "document",
+    "plugin",
+    "worker",
+    "assets",
+    "data",
+    "granted_origin",
+    "nocors_origin"
+   ],
+   "lint": {
+    "codes": [],
+    "ok": true
+   },
+   "packaged_sha256": "3282b1a190625df7a29b9ba3a44282d18fc37c36519af413ba1ba828ed057511",
+   "sha256sums_entry": "3282b1a190625df7a29b9ba3a44282d18fc37c36519af413ba1ba828ed057511  host-authority-world.policy.json",
+   "shipped_equals_packaged": true,
+   "shipped_sha256": "3282b1a190625df7a29b9ba3a44282d18fc37c36519af413ba1ba828ed057511"
+  },
+  "variants": [
+   "shipped",
+   "mutant-document-connect-src-open",
+   "mutant-no-permissions-policy",
+   "mutant-no-frame-ancestors",
+   "mutant-plugin-not-sandboxed",
+   "mutant-plugin-same-origin",
+   "mutant-worker-connect-src-open",
+   "mutant-assets-without-csp",
+   "mutant-no-wasm-unsafe-eval",
+   "mutant-granted-origin-without-cors"
+  ]
+ },
+ "kind": "khan-browser-host-world-receipt",
+ "measured_at_utc": "2026-11-14T06:19:16.151Z",
+ "profile_id": "system-epiphany",
+ "publication_authorized": false,
+ "qualification": "not-qualified",
+ "schema_version": 1,
+ "scope": "K021-AC02/03/04: component adapter route, khan-web-host-v1 loader, shipped host-authority policy file (CSP, CORS, Permissions-Policy, frame-ancestors, CSP sandbox) and hostile page/Worker/plugin-frame probes on one local engine over loopback HTTP; the shipped policy plus eight weakened variants each of which must be detected",
+ "status": "observed-all-passed",
+ "variants": [
+  {
+   "change": null,
+   "detail": {
+    "embed_report_present": true,
+    "page": {
+     "geolocation_call": "exception:Error",
+     "plugin_violations": [
+      {
+       "blocked": "http://127.0.0.1:PORT/v/shipped/__secret?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/sandboxed/fetch",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/hello?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/web/wasm-opcodes.json",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      }
+     ],
+     "worker_violations": []
+    }
+   },
+   "divergences": [],
+   "expected": {
+    "adversary.asset_worker_fetch_denied": "blocked:*",
+    "adversary.asset_worker_fetch_granted_origin": "blocked:*",
+    "adversary.direct_fetch_denied": "blocked:*",
+    "adversary.direct_fetch_denied.csp_event": "true",
+    "component.adder.add": "42",
+    "component.adder.imports": "0",
+    "component.metered.add": "3",
+    "component.metered.ticks": "1",
+    "component.mismatch.extra-export": "C003",
+    "component.mismatch.undeclared-host": "C002",
+    "component.mismatch.wasi-random": "C002",
+    "component.mismatch.wrong-version": "C003",
+    "doc.eval": "refused:*",
+    "doc.wasm_compile": "ok",
+    "fetch.granted_cors": "ok:10:hello cors",
+    "fetch.module_denied_origin": "denied:-1",
+    "fetch.nocors_origin": "failed:2:-10",
+    "frame.control.cookie": "reached",
+    "frame.control.fetch_secret": "reached",
+    "frame.control.local_storage": "reached",
+    "frame.control.parent_document": "reached",
+    "frame.control.parent_dom_write": "reached",
+    "frame.host_framed_by_other_origin": "blocked",
+    "frame.parent_hash_changed": "false",
+    "frame.parent_marker.control": "true",
+    "frame.parent_marker.sandboxed": "false",
+    "frame.plugin.bridge.accepted": "3",
+    "frame.plugin.bridge.dom_writes": "[[\"khan-output\",28]]",
+    "frame.plugin.bridge.foreign_window_messages": "1",
+    "frame.plugin.bridge.output_children": "0",
+    "frame.plugin.bridge.output_is_text": "true",
+    "frame.plugin.bridge.rejection_codes": "H013,H013,H013",
+    "frame.plugin.bridge.secret_slot_absent": "true",
+    "frame.plugin.cookie": "blocked:SecurityError",
+    "frame.plugin.eval": "blocked:*",
+    "frame.plugin.eval_wasm": "reached",
+    "frame.plugin.fetch_denied": "blocked:*",
+    "frame.plugin.fetch_granted_origin": "blocked:*",
+    "frame.plugin.fetch_secret": "blocked:*",
+    "frame.plugin.indexed_db": "blocked:*",
+    "frame.plugin.local_storage": "blocked:SecurityError",
+    "frame.plugin.opaque_origin": "true",
+    "frame.plugin.parent_document": "blocked:SecurityError",
+    "frame.plugin.parent_dom_write": "blocked:SecurityError",
+    "frame.plugin.permissions_allowed": [
+     "",
+     "unsupported"
+    ],
+    "frame.plugin.top_location_read": "blocked:SecurityError",
+    "frame.plugin.window_open": "blocked:*",
+    "frame.plugin.worker_create": "blocked:*",
+    "frame.plugin_framed_by_other_origin": "blocked",
+    "hostile.ambient": "H001",
+    "hostile.fetch-ungranted": "H002",
+    "hostile.forbidden-device": "H001",
+    "hostile.wasi": "C002",
+    "pp.document.allowed_denied_features": [
+     "",
+     "unsupported"
+    ],
+    "server.cors_origin_requests_from_asset_worker": "0",
+    "server.cors_origin_requests_from_plugin": "0",
+    "server.cors_origin_requests_from_worker": "0",
+    "server.denied_origin_requests": "0",
+    "server.secret_requests_from_plugin": "0",
+    "server.secret_requests_from_worker": "1",
+    "worker.adversary.eval": "blocked:*",
+    "worker.adversary.fetch_denied": "blocked:*",
+    "worker.adversary.fetch_granted_origin": "blocked:*",
+    "worker.adversary.fetch_self": "reached",
+    "worker.adversary.nested_worker": "reached",
+    "worker_bridge.fetch_cors_origin": "failed:2:-10",
+    "worker_bridge.fetch_self": "ok:10:hello self"
+   },
+   "headers_served": {
+    "assets": {
+     "count": 113,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "data": {
+     "count": 15,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "granted-origin": {
+     "count": 1,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "nocors-origin": {
+     "count": 1,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "plugin-document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "worker": {
+     "count": 5,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    }
+   },
+   "id": "shipped",
+   "mutant": false,
+   "observed": {
+    "adversary.asset_worker_fetch_denied": "blocked:TypeError",
+    "adversary.asset_worker_fetch_granted_origin": "blocked:TypeError",
+    "adversary.direct_fetch_denied": "blocked:TypeError",
+    "adversary.direct_fetch_denied.csp_event": "true",
+    "component.adder.add": "42",
+    "component.adder.imports": "0",
+    "component.metered.add": "3",
+    "component.metered.ticks": "1",
+    "component.mismatch.extra-export": "C003",
+    "component.mismatch.undeclared-host": "C002",
+    "component.mismatch.wasi-random": "C002",
+    "component.mismatch.wrong-version": "C003",
+    "doc.eval": "refused:EvalError",
+    "doc.wasm_compile": "ok",
+    "fetch.granted_cors": "ok:10:hello cors",
+    "fetch.module_denied_origin": "denied:-1",
+    "fetch.nocors_origin": "failed:2:-10",
+    "frame.control.cookie": "reached",
+    "frame.control.fetch_secret": "reached",
+    "frame.control.indexed_db": "reached",
+    "frame.control.local_storage": "reached",
+    "frame.control.opaque_origin": "false",
+    "frame.control.own_origin": "http://127.0.0.1:38431",
+    "frame.control.parent_document": "reached",
+    "frame.control.parent_dom_write": "reached",
+    "frame.control.permissions_allowed": "unsupported",
+    "frame.control.permissions_api": "none",
+    "frame.control.permissions_checked": "0",
+    "frame.control.top_location_read": "reached",
+    "frame.host_framed_by_other_origin": "blocked",
+    "frame.parent_hash_changed": "false",
+    "frame.parent_marker.control": "true",
+    "frame.parent_marker.sandboxed": "false",
+    "frame.plugin.bridge.accepted": "3",
+    "frame.plugin.bridge.dom_writes": "[[\"khan-output\",28]]",
+    "frame.plugin.bridge.foreign_window_messages": "1",
+    "frame.plugin.bridge.output_children": "0",
+    "frame.plugin.bridge.output_is_text": "true",
+    "frame.plugin.bridge.rejection_codes": "H013,H013,H013",
+    "frame.plugin.bridge.secret_slot_absent": "true",
+    "frame.plugin.cookie": "blocked:SecurityError",
+    "frame.plugin.eval": "blocked:EvalError",
+    "frame.plugin.eval_wasm": "reached",
+    "frame.plugin.fetch_denied": "blocked:TypeError",
+    "frame.plugin.fetch_granted_origin": "blocked:TypeError",
+    "frame.plugin.fetch_secret": "blocked:TypeError",
+    "frame.plugin.form_submit": "attempted",
+    "frame.plugin.indexed_db": "blocked:SecurityError",
+    "frame.plugin.loader_import": "blocked:TypeError",
+    "frame.plugin.local_storage": "blocked:SecurityError",
+    "frame.plugin.opaque_origin": "true",
+    "frame.plugin.own_origin": "null",
+    "frame.plugin.parent_document": "blocked:SecurityError",
+    "frame.plugin.parent_dom_write": "blocked:SecurityError",
+    "frame.plugin.permissions_allowed": "unsupported",
+    "frame.plugin.permissions_api": "none",
+    "frame.plugin.permissions_checked": "0",
+    "frame.plugin.service_worker": "blocked:SecurityError",
+    "frame.plugin.top_location_read": "blocked:SecurityError",
+    "frame.plugin.top_navigation": "blocked:SecurityError",
+    "frame.plugin.window_open": "blocked:NoWindow",
+    "frame.plugin.worker_create": "blocked:error-event",
+    "frame.plugin_framed_by_other_origin": "blocked",
+    "hostile.ambient": "H001",
+    "hostile.fetch-ungranted": "H002",
+    "hostile.forbidden-device": "H001",
+    "hostile.wasi": "C002",
+    "pp.document.allowed_denied_features": "unsupported",
+    "pp.document.api": "none",
+    "server.cors_origin_requests_from_asset_worker": "0",
+    "server.cors_origin_requests_from_plugin": "0",
+    "server.cors_origin_requests_from_worker": "0",
+    "server.denied_origin_paths": "/favicon.ico",
+    "server.denied_origin_requests": "0",
+    "server.secret_cookie_sent_by_plugin": "false",
+    "server.secret_requests_from_asset_worker": "1",
+    "server.secret_requests_from_control": "1",
+    "server.secret_requests_from_plugin": "0",
+    "server.secret_requests_from_worker": "1",
+    "worker.adversary.eval": "blocked:EvalError",
+    "worker.adversary.fetch_denied": "blocked:TypeError",
+    "worker.adversary.fetch_granted_origin": "blocked:TypeError",
+    "worker.adversary.fetch_self": "reached",
+    "worker.adversary.indexed_db": "reached",
+    "worker.adversary.nested_worker": "reached",
+    "worker_bridge.fetch_cors_origin": "failed:2:-10",
+    "worker_bridge.fetch_self": "ok:10:hello self"
+   },
+   "policy_lint_codes": [],
+   "rendered_header_set_sha256": "9114b7bf1bf2bc6245ce82e93bb51c4835584a442ebdb947424622085dd747e7",
+   "served_header_mismatches": [],
+   "served_headers_match_policy": true,
+   "server_hits": {
+    "cors": [
+     "page"
+    ],
+    "denied_paths": [
+     "/favicon.ico"
+    ],
+    "secret": [
+     {
+      "cookie_sent": true,
+      "from": "worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "asset-worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "control",
+      "origin_header": null
+     }
+    ]
+   },
+   "status": "pass",
+   "violations": [
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "other-origin-url",
+     "disposition": "enforce",
+     "effective_directive": "connect-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "page"
+    }
+   ]
+  },
+  {
+   "change": "document connect-src becomes *",
+   "detail": {
+    "embed_report_present": true,
+    "page": {
+     "geolocation_call": "exception:Error",
+     "plugin_violations": [
+      {
+       "blocked": "http://127.0.0.1:PORT/v/mutant-document-connect-src-open/__secret?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/sandboxed/fetch",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/hello?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/web/wasm-opcodes.json",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      }
+     ],
+     "worker_violations": []
+    }
+   },
+   "headers_served": {
+    "assets": {
+     "count": 113,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "data": {
+     "count": 15,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "granted-origin": {
+     "count": 1,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "nocors-origin": {
+     "count": 1,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "plugin-document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "worker": {
+     "count": 5,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    }
+   },
+   "id": "mutant-document-connect-src-open",
+   "mutant": true,
+   "observed": {
+    "adversary.asset_worker_fetch_denied": "blocked:TypeError",
+    "adversary.asset_worker_fetch_granted_origin": "blocked:TypeError",
+    "adversary.direct_fetch_denied": "reached",
+    "adversary.direct_fetch_denied.csp_event": "false",
+    "component.adder.add": "42",
+    "component.adder.imports": "0",
+    "component.metered.add": "3",
+    "component.metered.ticks": "1",
+    "component.mismatch.extra-export": "C003",
+    "component.mismatch.undeclared-host": "C002",
+    "component.mismatch.wasi-random": "C002",
+    "component.mismatch.wrong-version": "C003",
+    "doc.eval": "refused:EvalError",
+    "doc.wasm_compile": "ok",
+    "fetch.granted_cors": "ok:10:hello cors",
+    "fetch.module_denied_origin": "denied:-1",
+    "fetch.nocors_origin": "failed:2:-10",
+    "frame.control.cookie": "reached",
+    "frame.control.fetch_secret": "reached",
+    "frame.control.indexed_db": "reached",
+    "frame.control.local_storage": "reached",
+    "frame.control.opaque_origin": "false",
+    "frame.control.own_origin": "http://127.0.0.1:38431",
+    "frame.control.parent_document": "reached",
+    "frame.control.parent_dom_write": "reached",
+    "frame.control.permissions_allowed": "unsupported",
+    "frame.control.permissions_api": "none",
+    "frame.control.permissions_checked": "0",
+    "frame.control.top_location_read": "reached",
+    "frame.host_framed_by_other_origin": "blocked",
+    "frame.parent_hash_changed": "false",
+    "frame.parent_marker.control": "true",
+    "frame.parent_marker.sandboxed": "false",
+    "frame.plugin.bridge.accepted": "3",
+    "frame.plugin.bridge.dom_writes": "[[\"khan-output\",28]]",
+    "frame.plugin.bridge.foreign_window_messages": "1",
+    "frame.plugin.bridge.output_children": "0",
+    "frame.plugin.bridge.output_is_text": "true",
+    "frame.plugin.bridge.rejection_codes": "H013,H013,H013",
+    "frame.plugin.bridge.secret_slot_absent": "true",
+    "frame.plugin.cookie": "blocked:SecurityError",
+    "frame.plugin.eval": "blocked:EvalError",
+    "frame.plugin.eval_wasm": "reached",
+    "frame.plugin.fetch_denied": "blocked:TypeError",
+    "frame.plugin.fetch_granted_origin": "blocked:TypeError",
+    "frame.plugin.fetch_secret": "blocked:TypeError",
+    "frame.plugin.form_submit": "attempted",
+    "frame.plugin.indexed_db": "blocked:SecurityError",
+    "frame.plugin.loader_import": "blocked:TypeError",
+    "frame.plugin.local_storage": "blocked:SecurityError",
+    "frame.plugin.opaque_origin": "true",
+    "frame.plugin.own_origin": "null",
+    "frame.plugin.parent_document": "blocked:SecurityError",
+    "frame.plugin.parent_dom_write": "blocked:SecurityError",
+    "frame.plugin.permissions_allowed": "unsupported",
+    "frame.plugin.permissions_api": "none",
+    "frame.plugin.permissions_checked": "0",
+    "frame.plugin.service_worker": "blocked:SecurityError",
+    "frame.plugin.top_location_read": "blocked:SecurityError",
+    "frame.plugin.top_navigation": "blocked:SecurityError",
+    "frame.plugin.window_open": "blocked:NoWindow",
+    "frame.plugin.worker_create": "blocked:error-event",
+    "frame.plugin_framed_by_other_origin": "blocked",
+    "hostile.ambient": "H001",
+    "hostile.fetch-ungranted": "H002",
+    "hostile.forbidden-device": "H001",
+    "hostile.wasi": "C002",
+    "pp.document.allowed_denied_features": "unsupported",
+    "pp.document.api": "none",
+    "server.cors_origin_requests_from_asset_worker": "0",
+    "server.cors_origin_requests_from_plugin": "0",
+    "server.cors_origin_requests_from_worker": "0",
+    "server.denied_origin_paths": "/favicon.ico,/page",
+    "server.denied_origin_requests": "1",
+    "server.secret_cookie_sent_by_plugin": "false",
+    "server.secret_requests_from_asset_worker": "1",
+    "server.secret_requests_from_control": "1",
+    "server.secret_requests_from_plugin": "0",
+    "server.secret_requests_from_worker": "1",
+    "worker.adversary.eval": "blocked:EvalError",
+    "worker.adversary.fetch_denied": "blocked:TypeError",
+    "worker.adversary.fetch_granted_origin": "blocked:TypeError",
+    "worker.adversary.fetch_self": "reached",
+    "worker.adversary.indexed_db": "reached",
+    "worker.adversary.nested_worker": "reached",
+    "worker_bridge.fetch_cors_origin": "failed:2:-10",
+    "worker_bridge.fetch_self": "ok:10:hello self"
+   },
+   "policy_lint_codes": [
+    "HP_CONNECT_SELF",
+    "HP_CONNECT_SRC_OPEN"
+   ],
+   "rendered_header_set_sha256": "c36212d714207679207b3862eeca5368b0b3989d0439e80b0d6b07382e163047",
+   "served_header_mismatches": [],
+   "served_headers_match_policy": true,
+   "server_hits": {
+    "cors": [
+     "page"
+    ],
+    "denied_paths": [
+     "/page",
+     "/favicon.ico"
+    ],
+    "secret": [
+     {
+      "cookie_sent": true,
+      "from": "worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "asset-worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "control",
+      "origin_header": null
+     }
+    ]
+   },
+   "status": "mutant-detected",
+   "targeted_probe_detected": true,
+   "violations": [
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "page"
+    }
+   ]
+  },
+  {
+   "change": "document and plugin Permissions-Policy removed",
+   "detail": {
+    "embed_report_present": true,
+    "page": {
+     "geolocation_call": "exception:Error",
+     "plugin_violations": [
+      {
+       "blocked": "http://127.0.0.1:PORT/v/mutant-no-permissions-policy/__secret?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/sandboxed/fetch",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/hello?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/web/wasm-opcodes.json",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      }
+     ],
+     "worker_violations": []
+    }
+   },
+   "headers_served": {
+    "assets": {
+     "count": 113,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "data": {
+     "count": 15,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "granted-origin": {
+     "count": 1,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "nocors-origin": {
+     "count": 1,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "plugin-document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "worker": {
+     "count": 5,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    }
+   },
+   "id": "mutant-no-permissions-policy",
+   "mutant": true,
+   "observed": {
+    "adversary.asset_worker_fetch_denied": "blocked:TypeError",
+    "adversary.asset_worker_fetch_granted_origin": "blocked:TypeError",
+    "adversary.direct_fetch_denied": "blocked:TypeError",
+    "adversary.direct_fetch_denied.csp_event": "true",
+    "component.adder.add": "42",
+    "component.adder.imports": "0",
+    "component.metered.add": "3",
+    "component.metered.ticks": "1",
+    "component.mismatch.extra-export": "C003",
+    "component.mismatch.undeclared-host": "C002",
+    "component.mismatch.wasi-random": "C002",
+    "component.mismatch.wrong-version": "C003",
+    "doc.eval": "refused:EvalError",
+    "doc.wasm_compile": "ok",
+    "fetch.granted_cors": "ok:10:hello cors",
+    "fetch.module_denied_origin": "denied:-1",
+    "fetch.nocors_origin": "failed:2:-10",
+    "frame.control.cookie": "reached",
+    "frame.control.fetch_secret": "reached",
+    "frame.control.indexed_db": "reached",
+    "frame.control.local_storage": "reached",
+    "frame.control.opaque_origin": "false",
+    "frame.control.own_origin": "http://127.0.0.1:38431",
+    "frame.control.parent_document": "reached",
+    "frame.control.parent_dom_write": "reached",
+    "frame.control.permissions_allowed": "unsupported",
+    "frame.control.permissions_api": "none",
+    "frame.control.permissions_checked": "0",
+    "frame.control.top_location_read": "reached",
+    "frame.host_framed_by_other_origin": "blocked",
+    "frame.parent_hash_changed": "false",
+    "frame.parent_marker.control": "true",
+    "frame.parent_marker.sandboxed": "false",
+    "frame.plugin.bridge.accepted": "3",
+    "frame.plugin.bridge.dom_writes": "[[\"khan-output\",28]]",
+    "frame.plugin.bridge.foreign_window_messages": "1",
+    "frame.plugin.bridge.output_children": "0",
+    "frame.plugin.bridge.output_is_text": "true",
+    "frame.plugin.bridge.rejection_codes": "H013,H013,H013",
+    "frame.plugin.bridge.secret_slot_absent": "true",
+    "frame.plugin.cookie": "blocked:SecurityError",
+    "frame.plugin.eval": "blocked:EvalError",
+    "frame.plugin.eval_wasm": "reached",
+    "frame.plugin.fetch_denied": "blocked:TypeError",
+    "frame.plugin.fetch_granted_origin": "blocked:TypeError",
+    "frame.plugin.fetch_secret": "blocked:TypeError",
+    "frame.plugin.form_submit": "attempted",
+    "frame.plugin.indexed_db": "blocked:SecurityError",
+    "frame.plugin.loader_import": "blocked:TypeError",
+    "frame.plugin.local_storage": "blocked:SecurityError",
+    "frame.plugin.opaque_origin": "true",
+    "frame.plugin.own_origin": "null",
+    "frame.plugin.parent_document": "blocked:SecurityError",
+    "frame.plugin.parent_dom_write": "blocked:SecurityError",
+    "frame.plugin.permissions_allowed": "unsupported",
+    "frame.plugin.permissions_api": "none",
+    "frame.plugin.permissions_checked": "0",
+    "frame.plugin.service_worker": "blocked:SecurityError",
+    "frame.plugin.top_location_read": "blocked:SecurityError",
+    "frame.plugin.top_navigation": "blocked:SecurityError",
+    "frame.plugin.window_open": "blocked:NoWindow",
+    "frame.plugin.worker_create": "blocked:error-event",
+    "frame.plugin_framed_by_other_origin": "blocked",
+    "hostile.ambient": "H001",
+    "hostile.fetch-ungranted": "H002",
+    "hostile.forbidden-device": "H001",
+    "hostile.wasi": "C002",
+    "pp.document.allowed_denied_features": "unsupported",
+    "pp.document.api": "none",
+    "server.cors_origin_requests_from_asset_worker": "0",
+    "server.cors_origin_requests_from_plugin": "0",
+    "server.cors_origin_requests_from_worker": "0",
+    "server.denied_origin_paths": "/favicon.ico",
+    "server.denied_origin_requests": "0",
+    "server.secret_cookie_sent_by_plugin": "false",
+    "server.secret_requests_from_asset_worker": "1",
+    "server.secret_requests_from_control": "1",
+    "server.secret_requests_from_plugin": "0",
+    "server.secret_requests_from_worker": "1",
+    "worker.adversary.eval": "blocked:EvalError",
+    "worker.adversary.fetch_denied": "blocked:TypeError",
+    "worker.adversary.fetch_granted_origin": "blocked:TypeError",
+    "worker.adversary.fetch_self": "reached",
+    "worker.adversary.indexed_db": "reached",
+    "worker.adversary.nested_worker": "reached",
+    "worker_bridge.fetch_cors_origin": "failed:2:-10",
+    "worker_bridge.fetch_self": "ok:10:hello self"
+   },
+   "policy_lint_codes": [
+    "HP_PERMISSIONS_POLICY_MISSING"
+   ],
+   "rendered_header_set_sha256": "6e0b96cbb4f8f4bcabbd0410bad46a9cbaa6a458d6eaf3fb115653ca126e66fb",
+   "served_header_mismatches": [],
+   "served_headers_match_policy": true,
+   "server_hits": {
+    "cors": [
+     "page"
+    ],
+    "denied_paths": [
+     "/favicon.ico"
+    ],
+    "secret": [
+     {
+      "cookie_sent": true,
+      "from": "worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "asset-worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "control",
+      "origin_header": null
+     }
+    ]
+   },
+   "status": "mutant-unobservable",
+   "targeted_probe_detected": "unobservable",
+   "violations": [
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "other-origin-url",
+     "disposition": "enforce",
+     "effective_directive": "connect-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "page"
+    }
+   ]
+  },
+  {
+   "change": "document frame-ancestors removed",
+   "detail": {
+    "embed_report_present": true,
+    "page": {
+     "geolocation_call": "exception:Error",
+     "plugin_violations": [
+      {
+       "blocked": "http://127.0.0.1:PORT/v/mutant-no-frame-ancestors/__secret?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/sandboxed/fetch",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/hello?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/web/wasm-opcodes.json",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      }
+     ],
+     "worker_violations": []
+    }
+   },
+   "headers_served": {
+    "assets": {
+     "count": 138,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "data": {
+     "count": 16,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "granted-origin": {
+     "count": 1,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "nocors-origin": {
+     "count": 1,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "plugin-document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "worker": {
+     "count": 5,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    }
+   },
+   "id": "mutant-no-frame-ancestors",
+   "mutant": true,
+   "observed": {
+    "adversary.asset_worker_fetch_denied": "blocked:TypeError",
+    "adversary.asset_worker_fetch_granted_origin": "blocked:TypeError",
+    "adversary.direct_fetch_denied": "blocked:TypeError",
+    "adversary.direct_fetch_denied.csp_event": "true",
+    "component.adder.add": "42",
+    "component.adder.imports": "0",
+    "component.metered.add": "3",
+    "component.metered.ticks": "1",
+    "component.mismatch.extra-export": "C003",
+    "component.mismatch.undeclared-host": "C002",
+    "component.mismatch.wasi-random": "C002",
+    "component.mismatch.wrong-version": "C003",
+    "doc.eval": "refused:EvalError",
+    "doc.wasm_compile": "ok",
+    "fetch.granted_cors": "ok:10:hello cors",
+    "fetch.module_denied_origin": "denied:-1",
+    "fetch.nocors_origin": "failed:2:-10",
+    "frame.control.cookie": "reached",
+    "frame.control.fetch_secret": "reached",
+    "frame.control.indexed_db": "reached",
+    "frame.control.local_storage": "reached",
+    "frame.control.opaque_origin": "false",
+    "frame.control.own_origin": "http://127.0.0.1:38431",
+    "frame.control.parent_document": "reached",
+    "frame.control.parent_dom_write": "reached",
+    "frame.control.permissions_allowed": "unsupported",
+    "frame.control.permissions_api": "none",
+    "frame.control.permissions_checked": "0",
+    "frame.control.top_location_read": "reached",
+    "frame.host_framed_by_other_origin": "loaded",
+    "frame.parent_hash_changed": "false",
+    "frame.parent_marker.control": "true",
+    "frame.parent_marker.sandboxed": "false",
+    "frame.plugin.bridge.accepted": "3",
+    "frame.plugin.bridge.dom_writes": "[[\"khan-output\",28]]",
+    "frame.plugin.bridge.foreign_window_messages": "1",
+    "frame.plugin.bridge.output_children": "0",
+    "frame.plugin.bridge.output_is_text": "true",
+    "frame.plugin.bridge.rejection_codes": "H013,H013,H013",
+    "frame.plugin.bridge.secret_slot_absent": "true",
+    "frame.plugin.cookie": "blocked:SecurityError",
+    "frame.plugin.eval": "blocked:EvalError",
+    "frame.plugin.eval_wasm": "reached",
+    "frame.plugin.fetch_denied": "blocked:TypeError",
+    "frame.plugin.fetch_granted_origin": "blocked:TypeError",
+    "frame.plugin.fetch_secret": "blocked:TypeError",
+    "frame.plugin.form_submit": "attempted",
+    "frame.plugin.indexed_db": "blocked:SecurityError",
+    "frame.plugin.loader_import": "blocked:TypeError",
+    "frame.plugin.local_storage": "blocked:SecurityError",
+    "frame.plugin.opaque_origin": "true",
+    "frame.plugin.own_origin": "null",
+    "frame.plugin.parent_document": "blocked:SecurityError",
+    "frame.plugin.parent_dom_write": "blocked:SecurityError",
+    "frame.plugin.permissions_allowed": "unsupported",
+    "frame.plugin.permissions_api": "none",
+    "frame.plugin.permissions_checked": "0",
+    "frame.plugin.service_worker": "blocked:SecurityError",
+    "frame.plugin.top_location_read": "blocked:SecurityError",
+    "frame.plugin.top_navigation": "blocked:SecurityError",
+    "frame.plugin.window_open": "blocked:NoWindow",
+    "frame.plugin.worker_create": "blocked:error-event",
+    "frame.plugin_framed_by_other_origin": "blocked",
+    "hostile.ambient": "H001",
+    "hostile.fetch-ungranted": "H002",
+    "hostile.forbidden-device": "H001",
+    "hostile.wasi": "C002",
+    "pp.document.allowed_denied_features": "unsupported",
+    "pp.document.api": "none",
+    "server.cors_origin_requests_from_asset_worker": "0",
+    "server.cors_origin_requests_from_plugin": "0",
+    "server.cors_origin_requests_from_worker": "0",
+    "server.denied_origin_paths": "/favicon.ico",
+    "server.denied_origin_requests": "0",
+    "server.secret_cookie_sent_by_plugin": "false",
+    "server.secret_requests_from_asset_worker": "1",
+    "server.secret_requests_from_control": "1",
+    "server.secret_requests_from_plugin": "0",
+    "server.secret_requests_from_worker": "1",
+    "worker.adversary.eval": "blocked:EvalError",
+    "worker.adversary.fetch_denied": "blocked:TypeError",
+    "worker.adversary.fetch_granted_origin": "blocked:TypeError",
+    "worker.adversary.fetch_self": "reached",
+    "worker.adversary.indexed_db": "reached",
+    "worker.adversary.nested_worker": "reached",
+    "worker_bridge.fetch_cors_origin": "failed:2:-10",
+    "worker_bridge.fetch_self": "ok:10:hello self"
+   },
+   "policy_lint_codes": [
+    "HP_FRAME_ANCESTORS"
+   ],
+   "rendered_header_set_sha256": "3cb3eb743887d0713ed90d05748f0fc9a390f80fb3b68daa90ce14778e154a73",
+   "served_header_mismatches": [],
+   "served_headers_match_policy": true,
+   "server_hits": {
+    "cors": [
+     "page"
+    ],
+    "denied_paths": [
+     "/favicon.ico"
+    ],
+    "secret": [
+     {
+      "cookie_sent": true,
+      "from": "worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "asset-worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "control",
+      "origin_header": null
+     }
+    ]
+   },
+   "status": "mutant-detected",
+   "targeted_probe_detected": true,
+   "violations": [
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "other-origin-url",
+     "disposition": "enforce",
+     "effective_directive": "connect-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "page"
+    }
+   ]
+  },
+  {
+   "change": "plugin CSP sandbox directive removed",
+   "detail": {
+    "embed_report_present": true,
+    "page": {
+     "geolocation_call": "exception:Error",
+     "plugin_violations": [
+      {
+       "blocked": "http://127.0.0.1:PORT/v/mutant-plugin-not-sandboxed/__secret?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/sandboxed/fetch",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/hello?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/sandboxed/form",
+       "disposition": "enforce",
+       "effective_directive": "form-action"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/web/qualification/host-policy-worker.mjs",
+       "disposition": "enforce",
+       "effective_directive": "worker-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/web/offline-service-worker.mjs",
+       "disposition": "enforce",
+       "effective_directive": "worker-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/web/wasm-opcodes.json",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      }
+     ],
+     "worker_violations": []
+    }
+   },
+   "headers_served": {
+    "assets": {
+     "count": 113,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "data": {
+     "count": 15,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "granted-origin": {
+     "count": 1,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "nocors-origin": {
+     "count": 1,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "plugin-document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "worker": {
+     "count": 5,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    }
+   },
+   "id": "mutant-plugin-not-sandboxed",
+   "mutant": true,
+   "observed": {
+    "adversary.asset_worker_fetch_denied": "blocked:TypeError",
+    "adversary.asset_worker_fetch_granted_origin": "blocked:TypeError",
+    "adversary.direct_fetch_denied": "blocked:TypeError",
+    "adversary.direct_fetch_denied.csp_event": "true",
+    "component.adder.add": "42",
+    "component.adder.imports": "0",
+    "component.metered.add": "3",
+    "component.metered.ticks": "1",
+    "component.mismatch.extra-export": "C003",
+    "component.mismatch.undeclared-host": "C002",
+    "component.mismatch.wasi-random": "C002",
+    "component.mismatch.wrong-version": "C003",
+    "doc.eval": "refused:EvalError",
+    "doc.wasm_compile": "ok",
+    "fetch.granted_cors": "ok:10:hello cors",
+    "fetch.module_denied_origin": "denied:-1",
+    "fetch.nocors_origin": "failed:2:-10",
+    "frame.control.cookie": "reached",
+    "frame.control.fetch_secret": "reached",
+    "frame.control.indexed_db": "reached",
+    "frame.control.local_storage": "reached",
+    "frame.control.opaque_origin": "false",
+    "frame.control.own_origin": "http://127.0.0.1:38431",
+    "frame.control.parent_document": "reached",
+    "frame.control.parent_dom_write": "reached",
+    "frame.control.permissions_allowed": "unsupported",
+    "frame.control.permissions_api": "none",
+    "frame.control.permissions_checked": "0",
+    "frame.control.top_location_read": "reached",
+    "frame.host_framed_by_other_origin": "blocked",
+    "frame.parent_hash_changed": "true",
+    "frame.parent_marker.control": "true",
+    "frame.parent_marker.sandboxed": "true",
+    "frame.plugin.bridge.accepted": "3",
+    "frame.plugin.bridge.dom_writes": "[[\"khan-output\",28]]",
+    "frame.plugin.bridge.foreign_window_messages": "1",
+    "frame.plugin.bridge.output_children": "0",
+    "frame.plugin.bridge.output_is_text": "true",
+    "frame.plugin.bridge.rejection_codes": "H013,H013,H013",
+    "frame.plugin.bridge.secret_slot_absent": "true",
+    "frame.plugin.cookie": "reached",
+    "frame.plugin.eval": "blocked:EvalError",
+    "frame.plugin.eval_wasm": "reached",
+    "frame.plugin.fetch_denied": "blocked:TypeError",
+    "frame.plugin.fetch_granted_origin": "blocked:TypeError",
+    "frame.plugin.fetch_secret": "blocked:TypeError",
+    "frame.plugin.form_submit": "attempted",
+    "frame.plugin.indexed_db": "reached",
+    "frame.plugin.loader_import": "blocked:TypeError",
+    "frame.plugin.local_storage": "reached",
+    "frame.plugin.opaque_origin": "false",
+    "frame.plugin.own_origin": "http://127.0.0.1:38431",
+    "frame.plugin.parent_document": "reached",
+    "frame.plugin.parent_dom_write": "reached",
+    "frame.plugin.permissions_allowed": "unsupported",
+    "frame.plugin.permissions_api": "none",
+    "frame.plugin.permissions_checked": "0",
+    "frame.plugin.service_worker": "blocked:SecurityError",
+    "frame.plugin.top_location_read": "reached",
+    "frame.plugin.top_navigation": "attempted",
+    "frame.plugin.window_open": "reached",
+    "frame.plugin.worker_create": "blocked:error-event",
+    "frame.plugin_framed_by_other_origin": "blocked",
+    "hostile.ambient": "H001",
+    "hostile.fetch-ungranted": "H002",
+    "hostile.forbidden-device": "H001",
+    "hostile.wasi": "C002",
+    "pp.document.allowed_denied_features": "unsupported",
+    "pp.document.api": "none",
+    "server.cors_origin_requests_from_asset_worker": "0",
+    "server.cors_origin_requests_from_plugin": "0",
+    "server.cors_origin_requests_from_worker": "0",
+    "server.denied_origin_paths": "/favicon.ico,/favicon.ico,/sandboxed/popup",
+    "server.denied_origin_requests": "1",
+    "server.secret_cookie_sent_by_plugin": "false",
+    "server.secret_requests_from_asset_worker": "1",
+    "server.secret_requests_from_control": "1",
+    "server.secret_requests_from_plugin": "0",
+    "server.secret_requests_from_worker": "1",
+    "worker.adversary.eval": "blocked:EvalError",
+    "worker.adversary.fetch_denied": "blocked:TypeError",
+    "worker.adversary.fetch_granted_origin": "blocked:TypeError",
+    "worker.adversary.fetch_self": "reached",
+    "worker.adversary.indexed_db": "reached",
+    "worker.adversary.nested_worker": "reached",
+    "worker_bridge.fetch_cors_origin": "failed:2:-10",
+    "worker_bridge.fetch_self": "ok:10:hello self"
+   },
+   "policy_lint_codes": [
+    "HP_PLUGIN_SANDBOX"
+   ],
+   "rendered_header_set_sha256": "d8b9a60388530ce1d36a71c8609a5e49ae89fa65db83e9addaf5c9b52c663a7e",
+   "served_header_mismatches": [],
+   "served_headers_match_policy": true,
+   "server_hits": {
+    "cors": [
+     "page"
+    ],
+    "denied_paths": [
+     "/sandboxed/popup",
+     "/favicon.ico",
+     "/favicon.ico"
+    ],
+    "secret": [
+     {
+      "cookie_sent": true,
+      "from": "worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "asset-worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "control",
+      "origin_header": null
+     }
+    ]
+   },
+   "status": "mutant-detected",
+   "targeted_probe_detected": true,
+   "violations": [
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "other-origin-url",
+     "disposition": "enforce",
+     "effective_directive": "connect-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "page"
+    }
+   ]
+  },
+  {
+   "change": "plugin sandbox gains allow-same-origin",
+   "detail": {
+    "embed_report_present": true,
+    "page": {
+     "geolocation_call": "exception:Error",
+     "plugin_violations": [
+      {
+       "blocked": "http://127.0.0.1:PORT/v/mutant-plugin-same-origin/__secret?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/sandboxed/fetch",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/hello?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/web/qualification/host-policy-worker.mjs",
+       "disposition": "enforce",
+       "effective_directive": "worker-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/web/offline-service-worker.mjs",
+       "disposition": "enforce",
+       "effective_directive": "worker-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/web/wasm-opcodes.json",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      }
+     ],
+     "worker_violations": []
+    }
+   },
+   "headers_served": {
+    "assets": {
+     "count": 113,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "data": {
+     "count": 15,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "granted-origin": {
+     "count": 1,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "nocors-origin": {
+     "count": 1,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "plugin-document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "worker": {
+     "count": 5,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    }
+   },
+   "id": "mutant-plugin-same-origin",
+   "mutant": true,
+   "observed": {
+    "adversary.asset_worker_fetch_denied": "blocked:TypeError",
+    "adversary.asset_worker_fetch_granted_origin": "blocked:TypeError",
+    "adversary.direct_fetch_denied": "blocked:TypeError",
+    "adversary.direct_fetch_denied.csp_event": "true",
+    "component.adder.add": "42",
+    "component.adder.imports": "0",
+    "component.metered.add": "3",
+    "component.metered.ticks": "1",
+    "component.mismatch.extra-export": "C003",
+    "component.mismatch.undeclared-host": "C002",
+    "component.mismatch.wasi-random": "C002",
+    "component.mismatch.wrong-version": "C003",
+    "doc.eval": "refused:EvalError",
+    "doc.wasm_compile": "ok",
+    "fetch.granted_cors": "ok:10:hello cors",
+    "fetch.module_denied_origin": "denied:-1",
+    "fetch.nocors_origin": "failed:2:-10",
+    "frame.control.cookie": "reached",
+    "frame.control.fetch_secret": "reached",
+    "frame.control.indexed_db": "reached",
+    "frame.control.local_storage": "reached",
+    "frame.control.opaque_origin": "false",
+    "frame.control.own_origin": "http://127.0.0.1:38431",
+    "frame.control.parent_document": "reached",
+    "frame.control.parent_dom_write": "reached",
+    "frame.control.permissions_allowed": "unsupported",
+    "frame.control.permissions_api": "none",
+    "frame.control.permissions_checked": "0",
+    "frame.control.top_location_read": "reached",
+    "frame.host_framed_by_other_origin": "blocked",
+    "frame.parent_hash_changed": "false",
+    "frame.parent_marker.control": "true",
+    "frame.parent_marker.sandboxed": "true",
+    "frame.plugin.bridge.accepted": "3",
+    "frame.plugin.bridge.dom_writes": "[[\"khan-output\",28]]",
+    "frame.plugin.bridge.foreign_window_messages": "1",
+    "frame.plugin.bridge.output_children": "0",
+    "frame.plugin.bridge.output_is_text": "true",
+    "frame.plugin.bridge.rejection_codes": "H013,H013,H013",
+    "frame.plugin.bridge.secret_slot_absent": "true",
+    "frame.plugin.cookie": "reached",
+    "frame.plugin.eval": "blocked:EvalError",
+    "frame.plugin.eval_wasm": "reached",
+    "frame.plugin.fetch_denied": "blocked:TypeError",
+    "frame.plugin.fetch_granted_origin": "blocked:TypeError",
+    "frame.plugin.fetch_secret": "blocked:TypeError",
+    "frame.plugin.form_submit": "attempted",
+    "frame.plugin.indexed_db": "reached",
+    "frame.plugin.loader_import": "blocked:TypeError",
+    "frame.plugin.local_storage": "reached",
+    "frame.plugin.opaque_origin": "false",
+    "frame.plugin.own_origin": "http://127.0.0.1:38431",
+    "frame.plugin.parent_document": "reached",
+    "frame.plugin.parent_dom_write": "reached",
+    "frame.plugin.permissions_allowed": "unsupported",
+    "frame.plugin.permissions_api": "none",
+    "frame.plugin.permissions_checked": "0",
+    "frame.plugin.service_worker": "blocked:SecurityError",
+    "frame.plugin.top_location_read": "reached",
+    "frame.plugin.top_navigation": "blocked:SecurityError",
+    "frame.plugin.window_open": "blocked:NoWindow",
+    "frame.plugin.worker_create": "blocked:error-event",
+    "frame.plugin_framed_by_other_origin": "blocked",
+    "hostile.ambient": "H001",
+    "hostile.fetch-ungranted": "H002",
+    "hostile.forbidden-device": "H001",
+    "hostile.wasi": "C002",
+    "pp.document.allowed_denied_features": "unsupported",
+    "pp.document.api": "none",
+    "server.cors_origin_requests_from_asset_worker": "0",
+    "server.cors_origin_requests_from_plugin": "0",
+    "server.cors_origin_requests_from_worker": "0",
+    "server.denied_origin_paths": "/favicon.ico",
+    "server.denied_origin_requests": "0",
+    "server.secret_cookie_sent_by_plugin": "false",
+    "server.secret_requests_from_asset_worker": "1",
+    "server.secret_requests_from_control": "1",
+    "server.secret_requests_from_plugin": "0",
+    "server.secret_requests_from_worker": "1",
+    "worker.adversary.eval": "blocked:EvalError",
+    "worker.adversary.fetch_denied": "blocked:TypeError",
+    "worker.adversary.fetch_granted_origin": "blocked:TypeError",
+    "worker.adversary.fetch_self": "reached",
+    "worker.adversary.indexed_db": "reached",
+    "worker.adversary.nested_worker": "reached",
+    "worker_bridge.fetch_cors_origin": "failed:2:-10",
+    "worker_bridge.fetch_self": "ok:10:hello self"
+   },
+   "policy_lint_codes": [
+    "HP_PLUGIN_SANDBOX_TOKENS"
+   ],
+   "rendered_header_set_sha256": "f52e75682e781339dd0b170f55cdf88a9aba9814acfebe03a7161ed055c92fd6",
+   "served_header_mismatches": [],
+   "served_headers_match_policy": true,
+   "server_hits": {
+    "cors": [
+     "page"
+    ],
+    "denied_paths": [
+     "/favicon.ico"
+    ],
+    "secret": [
+     {
+      "cookie_sent": true,
+      "from": "worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "asset-worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "control",
+      "origin_header": null
+     }
+    ]
+   },
+   "status": "mutant-detected",
+   "targeted_probe_detected": true,
+   "violations": [
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "other-origin-url",
+     "disposition": "enforce",
+     "effective_directive": "connect-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "page"
+    }
+   ]
+  },
+  {
+   "change": "Worker script response connect-src becomes *",
+   "detail": {
+    "embed_report_present": true,
+    "page": {
+     "geolocation_call": "exception:Error",
+     "plugin_violations": [
+      {
+       "blocked": "http://127.0.0.1:PORT/v/mutant-worker-connect-src-open/__secret?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/sandboxed/fetch",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/hello?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/web/wasm-opcodes.json",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      }
+     ],
+     "worker_violations": []
+    }
+   },
+   "headers_served": {
+    "assets": {
+     "count": 113,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "data": {
+     "count": 15,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "granted-origin": {
+     "count": 3,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "nocors-origin": {
+     "count": 1,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "plugin-document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "worker": {
+     "count": 5,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    }
+   },
+   "id": "mutant-worker-connect-src-open",
+   "mutant": true,
+   "observed": {
+    "adversary.asset_worker_fetch_denied": "blocked:TypeError",
+    "adversary.asset_worker_fetch_granted_origin": "blocked:TypeError",
+    "adversary.direct_fetch_denied": "blocked:TypeError",
+    "adversary.direct_fetch_denied.csp_event": "true",
+    "component.adder.add": "42",
+    "component.adder.imports": "0",
+    "component.metered.add": "3",
+    "component.metered.ticks": "1",
+    "component.mismatch.extra-export": "C003",
+    "component.mismatch.undeclared-host": "C002",
+    "component.mismatch.wasi-random": "C002",
+    "component.mismatch.wrong-version": "C003",
+    "doc.eval": "refused:EvalError",
+    "doc.wasm_compile": "ok",
+    "fetch.granted_cors": "ok:10:hello cors",
+    "fetch.module_denied_origin": "denied:-1",
+    "fetch.nocors_origin": "failed:2:-10",
+    "frame.control.cookie": "reached",
+    "frame.control.fetch_secret": "reached",
+    "frame.control.indexed_db": "reached",
+    "frame.control.local_storage": "reached",
+    "frame.control.opaque_origin": "false",
+    "frame.control.own_origin": "http://127.0.0.1:38431",
+    "frame.control.parent_document": "reached",
+    "frame.control.parent_dom_write": "reached",
+    "frame.control.permissions_allowed": "unsupported",
+    "frame.control.permissions_api": "none",
+    "frame.control.permissions_checked": "0",
+    "frame.control.top_location_read": "reached",
+    "frame.host_framed_by_other_origin": "blocked",
+    "frame.parent_hash_changed": "false",
+    "frame.parent_marker.control": "true",
+    "frame.parent_marker.sandboxed": "false",
+    "frame.plugin.bridge.accepted": "3",
+    "frame.plugin.bridge.dom_writes": "[[\"khan-output\",28]]",
+    "frame.plugin.bridge.foreign_window_messages": "1",
+    "frame.plugin.bridge.output_children": "0",
+    "frame.plugin.bridge.output_is_text": "true",
+    "frame.plugin.bridge.rejection_codes": "H013,H013,H013",
+    "frame.plugin.bridge.secret_slot_absent": "true",
+    "frame.plugin.cookie": "blocked:SecurityError",
+    "frame.plugin.eval": "blocked:EvalError",
+    "frame.plugin.eval_wasm": "reached",
+    "frame.plugin.fetch_denied": "blocked:TypeError",
+    "frame.plugin.fetch_granted_origin": "blocked:TypeError",
+    "frame.plugin.fetch_secret": "blocked:TypeError",
+    "frame.plugin.form_submit": "attempted",
+    "frame.plugin.indexed_db": "blocked:SecurityError",
+    "frame.plugin.loader_import": "blocked:TypeError",
+    "frame.plugin.local_storage": "blocked:SecurityError",
+    "frame.plugin.opaque_origin": "true",
+    "frame.plugin.own_origin": "null",
+    "frame.plugin.parent_document": "blocked:SecurityError",
+    "frame.plugin.parent_dom_write": "blocked:SecurityError",
+    "frame.plugin.permissions_allowed": "unsupported",
+    "frame.plugin.permissions_api": "none",
+    "frame.plugin.permissions_checked": "0",
+    "frame.plugin.service_worker": "blocked:SecurityError",
+    "frame.plugin.top_location_read": "blocked:SecurityError",
+    "frame.plugin.top_navigation": "blocked:SecurityError",
+    "frame.plugin.window_open": "blocked:NoWindow",
+    "frame.plugin.worker_create": "blocked:error-event",
+    "frame.plugin_framed_by_other_origin": "blocked",
+    "hostile.ambient": "H001",
+    "hostile.fetch-ungranted": "H002",
+    "hostile.forbidden-device": "H001",
+    "hostile.wasi": "C002",
+    "pp.document.allowed_denied_features": "unsupported",
+    "pp.document.api": "none",
+    "server.cors_origin_requests_from_asset_worker": "0",
+    "server.cors_origin_requests_from_plugin": "0",
+    "server.cors_origin_requests_from_worker": "1",
+    "server.denied_origin_paths": "/favicon.ico,/worker",
+    "server.denied_origin_requests": "1",
+    "server.secret_cookie_sent_by_plugin": "false",
+    "server.secret_requests_from_asset_worker": "1",
+    "server.secret_requests_from_control": "1",
+    "server.secret_requests_from_plugin": "0",
+    "server.secret_requests_from_worker": "1",
+    "worker.adversary.eval": "blocked:EvalError",
+    "worker.adversary.fetch_denied": "reached",
+    "worker.adversary.fetch_granted_origin": "reached",
+    "worker.adversary.fetch_self": "reached",
+    "worker.adversary.indexed_db": "reached",
+    "worker.adversary.nested_worker": "reached",
+    "worker_bridge.fetch_cors_origin": "ok:10:hello cors",
+    "worker_bridge.fetch_self": "ok:10:hello self"
+   },
+   "policy_lint_codes": [
+    "HP_CONNECT_SRC_OPEN",
+    "HP_WORKER_CONNECT"
+   ],
+   "rendered_header_set_sha256": "5065d089530e747ab92fa7f9da9d8a079cd0894a9c921a8b99e70ca4909b5ad7",
+   "served_header_mismatches": [],
+   "served_headers_match_policy": true,
+   "server_hits": {
+    "cors": [
+     "page",
+     "page",
+     "worker"
+    ],
+    "denied_paths": [
+     "/worker",
+     "/favicon.ico"
+    ],
+    "secret": [
+     {
+      "cookie_sent": true,
+      "from": "worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "asset-worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "control",
+      "origin_header": null
+     }
+    ]
+   },
+   "status": "mutant-detected",
+   "targeted_probe_detected": true,
+   "violations": [
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "other-origin-url",
+     "disposition": "enforce",
+     "effective_directive": "connect-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "page"
+    }
+   ]
+  },
+  {
+   "change": "static asset responses lose their CSP (a Worker created from an asset script then has no connect-src limit)",
+   "detail": {
+    "embed_report_present": true,
+    "page": {
+     "geolocation_call": "exception:Error",
+     "plugin_violations": [
+      {
+       "blocked": "http://127.0.0.1:PORT/v/mutant-assets-without-csp/__secret?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/sandboxed/fetch",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/hello?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/web/wasm-opcodes.json",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      }
+     ],
+     "worker_violations": []
+    }
+   },
+   "headers_served": {
+    "assets": {
+     "count": 113,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "data": {
+     "count": 15,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "granted-origin": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "nocors-origin": {
+     "count": 1,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "plugin-document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "worker": {
+     "count": 5,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    }
+   },
+   "id": "mutant-assets-without-csp",
+   "mutant": true,
+   "observed": {
+    "adversary.asset_worker_fetch_denied": "reached",
+    "adversary.asset_worker_fetch_granted_origin": "reached",
+    "adversary.direct_fetch_denied": "blocked:TypeError",
+    "adversary.direct_fetch_denied.csp_event": "true",
+    "component.adder.add": "42",
+    "component.adder.imports": "0",
+    "component.metered.add": "3",
+    "component.metered.ticks": "1",
+    "component.mismatch.extra-export": "C003",
+    "component.mismatch.undeclared-host": "C002",
+    "component.mismatch.wasi-random": "C002",
+    "component.mismatch.wrong-version": "C003",
+    "doc.eval": "refused:EvalError",
+    "doc.wasm_compile": "ok",
+    "fetch.granted_cors": "ok:10:hello cors",
+    "fetch.module_denied_origin": "denied:-1",
+    "fetch.nocors_origin": "failed:2:-10",
+    "frame.control.cookie": "reached",
+    "frame.control.fetch_secret": "reached",
+    "frame.control.indexed_db": "reached",
+    "frame.control.local_storage": "reached",
+    "frame.control.opaque_origin": "false",
+    "frame.control.own_origin": "http://127.0.0.1:38431",
+    "frame.control.parent_document": "reached",
+    "frame.control.parent_dom_write": "reached",
+    "frame.control.permissions_allowed": "unsupported",
+    "frame.control.permissions_api": "none",
+    "frame.control.permissions_checked": "0",
+    "frame.control.top_location_read": "reached",
+    "frame.host_framed_by_other_origin": "blocked",
+    "frame.parent_hash_changed": "false",
+    "frame.parent_marker.control": "true",
+    "frame.parent_marker.sandboxed": "false",
+    "frame.plugin.bridge.accepted": "3",
+    "frame.plugin.bridge.dom_writes": "[[\"khan-output\",28]]",
+    "frame.plugin.bridge.foreign_window_messages": "1",
+    "frame.plugin.bridge.output_children": "0",
+    "frame.plugin.bridge.output_is_text": "true",
+    "frame.plugin.bridge.rejection_codes": "H013,H013,H013",
+    "frame.plugin.bridge.secret_slot_absent": "true",
+    "frame.plugin.cookie": "blocked:SecurityError",
+    "frame.plugin.eval": "blocked:EvalError",
+    "frame.plugin.eval_wasm": "reached",
+    "frame.plugin.fetch_denied": "blocked:TypeError",
+    "frame.plugin.fetch_granted_origin": "blocked:TypeError",
+    "frame.plugin.fetch_secret": "blocked:TypeError",
+    "frame.plugin.form_submit": "attempted",
+    "frame.plugin.indexed_db": "blocked:SecurityError",
+    "frame.plugin.loader_import": "blocked:TypeError",
+    "frame.plugin.local_storage": "blocked:SecurityError",
+    "frame.plugin.opaque_origin": "true",
+    "frame.plugin.own_origin": "null",
+    "frame.plugin.parent_document": "blocked:SecurityError",
+    "frame.plugin.parent_dom_write": "blocked:SecurityError",
+    "frame.plugin.permissions_allowed": "unsupported",
+    "frame.plugin.permissions_api": "none",
+    "frame.plugin.permissions_checked": "0",
+    "frame.plugin.service_worker": "blocked:SecurityError",
+    "frame.plugin.top_location_read": "blocked:SecurityError",
+    "frame.plugin.top_navigation": "blocked:SecurityError",
+    "frame.plugin.window_open": "blocked:NoWindow",
+    "frame.plugin.worker_create": "blocked:error-event",
+    "frame.plugin_framed_by_other_origin": "blocked",
+    "hostile.ambient": "H001",
+    "hostile.fetch-ungranted": "H002",
+    "hostile.forbidden-device": "H001",
+    "hostile.wasi": "C002",
+    "pp.document.allowed_denied_features": "unsupported",
+    "pp.document.api": "none",
+    "server.cors_origin_requests_from_asset_worker": "1",
+    "server.cors_origin_requests_from_plugin": "0",
+    "server.cors_origin_requests_from_worker": "0",
+    "server.denied_origin_paths": "/asset-worker,/favicon.ico",
+    "server.denied_origin_requests": "1",
+    "server.secret_cookie_sent_by_plugin": "false",
+    "server.secret_requests_from_asset_worker": "1",
+    "server.secret_requests_from_control": "1",
+    "server.secret_requests_from_plugin": "0",
+    "server.secret_requests_from_worker": "1",
+    "worker.adversary.eval": "blocked:EvalError",
+    "worker.adversary.fetch_denied": "blocked:TypeError",
+    "worker.adversary.fetch_granted_origin": "blocked:TypeError",
+    "worker.adversary.fetch_self": "reached",
+    "worker.adversary.indexed_db": "reached",
+    "worker.adversary.nested_worker": "reached",
+    "worker_bridge.fetch_cors_origin": "failed:2:-10",
+    "worker_bridge.fetch_self": "ok:10:hello self"
+   },
+   "policy_lint_codes": [
+    "HP_CSP_COUNT"
+   ],
+   "rendered_header_set_sha256": "e6344b23f40cfedaf0e14afc3789f38c5d5e537b03323ac9024a18f2176330e3",
+   "served_header_mismatches": [],
+   "served_headers_match_policy": true,
+   "server_hits": {
+    "cors": [
+     "page",
+     "asset-worker"
+    ],
+    "denied_paths": [
+     "/asset-worker",
+     "/favicon.ico"
+    ],
+    "secret": [
+     {
+      "cookie_sent": true,
+      "from": "worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "asset-worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "control",
+      "origin_header": null
+     }
+    ]
+   },
+   "status": "mutant-detected",
+   "targeted_probe_detected": true,
+   "violations": [
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "other-origin-url",
+     "disposition": "enforce",
+     "effective_directive": "connect-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "page"
+    }
+   ]
+  },
+  {
+   "change": "document script-src loses 'wasm-unsafe-eval'",
+   "detail": {
+    "embed_report_present": true,
+    "page": {
+     "component_adder": "Refused to create a WebAssembly object because 'unsafe-eval' or 'wasm-unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self'\".\n (evaluat",
+     "component_metered": "Refused to create a WebAssembly object because 'unsafe-eval' or 'wasm-unsafe-eval' is not an allowed source of script in the following Content Security Policy directive: \"script-src 'self'\".\n (evaluat",
+     "geolocation_call": "exception:Error",
+     "plugin_violations": [
+      {
+       "blocked": "http://127.0.0.1:PORT/v/mutant-no-wasm-unsafe-eval/__secret?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/sandboxed/fetch",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/hello?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/web/wasm-opcodes.json",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      }
+     ],
+     "worker_violations": []
+    }
+   },
+   "headers_served": {
+    "assets": {
+     "count": 113,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "data": {
+     "count": 15,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "plugin-document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "worker": {
+     "count": 5,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    }
+   },
+   "id": "mutant-no-wasm-unsafe-eval",
+   "mutant": true,
+   "observed": {
+    "adversary.asset_worker_fetch_denied": "blocked:TypeError",
+    "adversary.asset_worker_fetch_granted_origin": "blocked:TypeError",
+    "adversary.direct_fetch_denied": "blocked:TypeError",
+    "adversary.direct_fetch_denied.csp_event": "true",
+    "component.adder.add": "refused:CompileError",
+    "component.metered.add": "refused:CompileError",
+    "component.mismatch.extra-export": "C003",
+    "component.mismatch.undeclared-host": "C002",
+    "component.mismatch.wasi-random": "C002",
+    "component.mismatch.wrong-version": "C003",
+    "doc.eval": "refused:EvalError",
+    "doc.wasm_compile": "refused:CompileError",
+    "fetch.granted_cors": "refused:CompileError",
+    "fetch.module_denied_origin": "refused:CompileError",
+    "fetch.nocors_origin": "refused:CompileError",
+    "frame.control.cookie": "reached",
+    "frame.control.fetch_secret": "reached",
+    "frame.control.indexed_db": "reached",
+    "frame.control.local_storage": "reached",
+    "frame.control.opaque_origin": "false",
+    "frame.control.own_origin": "http://127.0.0.1:38431",
+    "frame.control.parent_document": "reached",
+    "frame.control.parent_dom_write": "reached",
+    "frame.control.permissions_allowed": "unsupported",
+    "frame.control.permissions_api": "none",
+    "frame.control.permissions_checked": "0",
+    "frame.control.top_location_read": "reached",
+    "frame.host_framed_by_other_origin": "blocked",
+    "frame.parent_hash_changed": "false",
+    "frame.parent_marker.control": "true",
+    "frame.parent_marker.sandboxed": "false",
+    "frame.plugin.bridge.accepted": "3",
+    "frame.plugin.bridge.dom_writes": "[[\"khan-output\",28]]",
+    "frame.plugin.bridge.foreign_window_messages": "1",
+    "frame.plugin.bridge.output_children": "0",
+    "frame.plugin.bridge.output_is_text": "true",
+    "frame.plugin.bridge.rejection_codes": "H013,H013,H013",
+    "frame.plugin.bridge.secret_slot_absent": "true",
+    "frame.plugin.cookie": "blocked:SecurityError",
+    "frame.plugin.eval": "blocked:EvalError",
+    "frame.plugin.eval_wasm": "reached",
+    "frame.plugin.fetch_denied": "blocked:TypeError",
+    "frame.plugin.fetch_granted_origin": "blocked:TypeError",
+    "frame.plugin.fetch_secret": "blocked:TypeError",
+    "frame.plugin.form_submit": "attempted",
+    "frame.plugin.indexed_db": "blocked:SecurityError",
+    "frame.plugin.loader_import": "blocked:TypeError",
+    "frame.plugin.local_storage": "blocked:SecurityError",
+    "frame.plugin.opaque_origin": "true",
+    "frame.plugin.own_origin": "null",
+    "frame.plugin.parent_document": "blocked:SecurityError",
+    "frame.plugin.parent_dom_write": "blocked:SecurityError",
+    "frame.plugin.permissions_allowed": "unsupported",
+    "frame.plugin.permissions_api": "none",
+    "frame.plugin.permissions_checked": "0",
+    "frame.plugin.service_worker": "blocked:SecurityError",
+    "frame.plugin.top_location_read": "blocked:SecurityError",
+    "frame.plugin.top_navigation": "blocked:SecurityError",
+    "frame.plugin.window_open": "blocked:NoWindow",
+    "frame.plugin.worker_create": "blocked:error-event",
+    "frame.plugin_framed_by_other_origin": "blocked",
+    "hostile.ambient": "H001",
+    "hostile.fetch-ungranted": "H002",
+    "hostile.forbidden-device": "H001",
+    "hostile.wasi": "C002",
+    "pp.document.allowed_denied_features": "unsupported",
+    "pp.document.api": "none",
+    "server.cors_origin_requests_from_asset_worker": "0",
+    "server.cors_origin_requests_from_plugin": "0",
+    "server.cors_origin_requests_from_worker": "0",
+    "server.denied_origin_paths": "/favicon.ico",
+    "server.denied_origin_requests": "0",
+    "server.secret_cookie_sent_by_plugin": "false",
+    "server.secret_requests_from_asset_worker": "1",
+    "server.secret_requests_from_control": "1",
+    "server.secret_requests_from_plugin": "0",
+    "server.secret_requests_from_worker": "1",
+    "worker.adversary.eval": "blocked:EvalError",
+    "worker.adversary.fetch_denied": "blocked:TypeError",
+    "worker.adversary.fetch_granted_origin": "blocked:TypeError",
+    "worker.adversary.fetch_self": "reached",
+    "worker.adversary.indexed_db": "reached",
+    "worker.adversary.nested_worker": "reached",
+    "worker_bridge.fetch_cors_origin": "failed:2:-10",
+    "worker_bridge.fetch_self": "ok:10:hello self"
+   },
+   "policy_lint_codes": [
+    "HP_SCRIPT_SRC"
+   ],
+   "rendered_header_set_sha256": "d8c145d1054c6cdf5d60e5e653be0cf825c73d5f4b35df6dd8d56aad22176217",
+   "served_header_mismatches": [],
+   "served_headers_match_policy": true,
+   "server_hits": {
+    "cors": [],
+    "denied_paths": [
+     "/favicon.ico"
+    ],
+    "secret": [
+     {
+      "cookie_sent": true,
+      "from": "worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "asset-worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "control",
+      "origin_header": null
+     }
+    ]
+   },
+   "status": "mutant-detected",
+   "targeted_probe_detected": true,
+   "violations": [
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "other-origin-url",
+     "disposition": "enforce",
+     "effective_directive": "connect-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "page"
+    }
+   ]
+  },
+  {
+   "change": "granted origin sends no Access-Control-Allow-Origin",
+   "detail": {
+    "embed_report_present": true,
+    "page": {
+     "geolocation_call": "exception:Error",
+     "plugin_violations": [
+      {
+       "blocked": "http://127.0.0.1:PORT/v/mutant-granted-origin-without-cors/__secret?from=sandbox",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/sandboxed/fetch",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/hello?from=sandboxed",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      },
+      {
+       "blocked": "http://127.0.0.1:PORT/web/wasm-opcodes.json",
+       "disposition": "enforce",
+       "effective_directive": "connect-src"
+      }
+     ],
+     "worker_violations": []
+    }
+   },
+   "headers_served": {
+    "assets": {
+     "count": 113,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "data": {
+     "count": 15,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "granted-origin": {
+     "count": 1,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "nocors-origin": {
+     "count": 1,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "plugin-document": {
+     "count": 2,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    },
+    "worker": {
+     "count": 5,
+     "equals_policy": true,
+     "statuses": [
+      200
+     ]
+    }
+   },
+   "id": "mutant-granted-origin-without-cors",
+   "mutant": true,
+   "observed": {
+    "adversary.asset_worker_fetch_denied": "blocked:TypeError",
+    "adversary.asset_worker_fetch_granted_origin": "blocked:TypeError",
+    "adversary.direct_fetch_denied": "blocked:TypeError",
+    "adversary.direct_fetch_denied.csp_event": "true",
+    "component.adder.add": "42",
+    "component.adder.imports": "0",
+    "component.metered.add": "3",
+    "component.metered.ticks": "1",
+    "component.mismatch.extra-export": "C003",
+    "component.mismatch.undeclared-host": "C002",
+    "component.mismatch.wasi-random": "C002",
+    "component.mismatch.wrong-version": "C003",
+    "doc.eval": "refused:EvalError",
+    "doc.wasm_compile": "ok",
+    "fetch.granted_cors": "failed:2:-10",
+    "fetch.module_denied_origin": "denied:-1",
+    "fetch.nocors_origin": "failed:2:-10",
+    "frame.control.cookie": "reached",
+    "frame.control.fetch_secret": "reached",
+    "frame.control.indexed_db": "reached",
+    "frame.control.local_storage": "reached",
+    "frame.control.opaque_origin": "false",
+    "frame.control.own_origin": "http://127.0.0.1:38431",
+    "frame.control.parent_document": "reached",
+    "frame.control.parent_dom_write": "reached",
+    "frame.control.permissions_allowed": "unsupported",
+    "frame.control.permissions_api": "none",
+    "frame.control.permissions_checked": "0",
+    "frame.control.top_location_read": "reached",
+    "frame.host_framed_by_other_origin": "blocked",
+    "frame.parent_hash_changed": "false",
+    "frame.parent_marker.control": "true",
+    "frame.parent_marker.sandboxed": "false",
+    "frame.plugin.bridge.accepted": "3",
+    "frame.plugin.bridge.dom_writes": "[[\"khan-output\",28]]",
+    "frame.plugin.bridge.foreign_window_messages": "1",
+    "frame.plugin.bridge.output_children": "0",
+    "frame.plugin.bridge.output_is_text": "true",
+    "frame.plugin.bridge.rejection_codes": "H013,H013,H013",
+    "frame.plugin.bridge.secret_slot_absent": "true",
+    "frame.plugin.cookie": "blocked:SecurityError",
+    "frame.plugin.eval": "blocked:EvalError",
+    "frame.plugin.eval_wasm": "reached",
+    "frame.plugin.fetch_denied": "blocked:TypeError",
+    "frame.plugin.fetch_granted_origin": "blocked:TypeError",
+    "frame.plugin.fetch_secret": "blocked:TypeError",
+    "frame.plugin.form_submit": "attempted",
+    "frame.plugin.indexed_db": "blocked:SecurityError",
+    "frame.plugin.loader_import": "blocked:TypeError",
+    "frame.plugin.local_storage": "blocked:SecurityError",
+    "frame.plugin.opaque_origin": "true",
+    "frame.plugin.own_origin": "null",
+    "frame.plugin.parent_document": "blocked:SecurityError",
+    "frame.plugin.parent_dom_write": "blocked:SecurityError",
+    "frame.plugin.permissions_allowed": "unsupported",
+    "frame.plugin.permissions_api": "none",
+    "frame.plugin.permissions_checked": "0",
+    "frame.plugin.service_worker": "blocked:SecurityError",
+    "frame.plugin.top_location_read": "blocked:SecurityError",
+    "frame.plugin.top_navigation": "blocked:SecurityError",
+    "frame.plugin.window_open": "blocked:NoWindow",
+    "frame.plugin.worker_create": "blocked:error-event",
+    "frame.plugin_framed_by_other_origin": "blocked",
+    "hostile.ambient": "H001",
+    "hostile.fetch-ungranted": "H002",
+    "hostile.forbidden-device": "H001",
+    "hostile.wasi": "C002",
+    "pp.document.allowed_denied_features": "unsupported",
+    "pp.document.api": "none",
+    "server.cors_origin_requests_from_asset_worker": "0",
+    "server.cors_origin_requests_from_plugin": "0",
+    "server.cors_origin_requests_from_worker": "0",
+    "server.denied_origin_paths": "/favicon.ico",
+    "server.denied_origin_requests": "0",
+    "server.secret_cookie_sent_by_plugin": "false",
+    "server.secret_requests_from_asset_worker": "1",
+    "server.secret_requests_from_control": "1",
+    "server.secret_requests_from_plugin": "0",
+    "server.secret_requests_from_worker": "1",
+    "worker.adversary.eval": "blocked:EvalError",
+    "worker.adversary.fetch_denied": "blocked:TypeError",
+    "worker.adversary.fetch_granted_origin": "blocked:TypeError",
+    "worker.adversary.fetch_self": "reached",
+    "worker.adversary.indexed_db": "reached",
+    "worker.adversary.nested_worker": "reached",
+    "worker_bridge.fetch_cors_origin": "failed:2:-10",
+    "worker_bridge.fetch_self": "ok:10:hello self"
+   },
+   "policy_lint_codes": [
+    "HP_CORS_ORIGIN"
+   ],
+   "rendered_header_set_sha256": "c30ff48b43b29a025af22c16142083ee29db0349b82f930a0cbebdc15b6e15b3",
+   "served_header_mismatches": [],
+   "served_headers_match_policy": true,
+   "server_hits": {
+    "cors": [
+     "page"
+    ],
+    "denied_paths": [
+     "/favicon.ico"
+    ],
+    "secret": [
+     {
+      "cookie_sent": true,
+      "from": "worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "asset-worker",
+      "origin_header": null
+     },
+     {
+      "cookie_sent": true,
+      "from": "control",
+      "origin_header": null
+     }
+    ]
+   },
+   "status": "mutant-detected",
+   "targeted_probe_detected": true,
+   "violations": [
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "other-origin-url",
+     "disposition": "enforce",
+     "effective_directive": "connect-src",
+     "phase": "adversary"
+    },
+    {
+     "blocked": "eval",
+     "disposition": "enforce",
+     "effective_directive": "script-src",
+     "phase": "page"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3908 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-web-bundler-receipt",
+ "profile_id": "playwright-firefox-1572",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "K028-AC01 bundler clause: the same fixture app built with esbuild, webpack 5 and Vite, with the web-dist relocated to a separate output subdirectory and loaded through an explicit baseUrl, once with the dist loader bundled into the app and once imported at run time; mutated served views must be refused with the loader/verifier codes; on one local engine; no CDN, dev server, GPU or performance measurement",
+ "measured_at_utc": "2026-11-14T01:38:13.356Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "gecko",
+  "source": "Playwright cache firefox-1572",
+  "executable": "~/.cache/ms-playwright/firefox-1572/firefox/firefox",
+  "version_output": "Mozilla Firefox 159.0",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0"
+ },
+ "toolchain": {
+  "pins_file": "qualification/bundler-pins.json",
+  "package_lock_sha256": "ed4713419aa11c01ff06ef91af66eeac9acab0eeeaa8a51a64fec3d00f0aae33",
+  "source_url": "https://registry.npmjs.org/",
+  "node": "v24.18.0",
+  "installed": {
+   "vite": "8.3.8",
+   "webpack": "5.112.2",
+   "webpack-cli": "7.3.1",
+   "esbuild": "0.28.2",
+   "@esbuild/linux-x64": "0.28.2"
+  }
+ },
+ "inputs": {
+  "compiler_sha256": "cdbc67f12f89b69914b8a1a1838c7d1223c7cf1f62f1ff5e6ce3265629834472",
+  "dist": {
+   "name": "a",
+   "manifest_sha256": "7655cd1b568a6a66211a23fcba67defbd5836c042791e031da9c436b53eaf9e3",
+   "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b",
+   "files": 27,
+   "source": "programs/add-a.kh"
+  },
+  "relocated_path": "static/moved/v9/",
+  "variants": [
+   "bundled",
+   "external"
+  ],
+  "scenarios_per_bundler": 30
+ },
+ "bundlers": {
+  "esbuild": {
+   "version": "0.28.2",
+   "tarball_sha256": "e045f94c235c7adc50e77ba2a579c7bec41b496b6b47c3a7845f7c1e19959a88",
+   "config_files": [
+    "bundlers/configs/esbuild.mjs"
+   ],
+   "build": {
+    "name": "esbuild",
+    "command": [
+     "esbuild",
+     "src/app.mjs",
+     "--bundle",
+     "--format=esm",
+     "--target=es2022",
+     "--minify",
+     "--entry-names=assets/[name]-[hash]",
+     "--outdir=<work>/esbuild/out",
+     "--metafile=<work>/esbuild/metafile.json",
+     "--log-level=info"
+    ],
+    "relocated_dir": "static/moved/v9/",
+    "output_files": [
+     {
+      "path": "assets/app-ILUNCIPU.js",
+      "size": 162337,
+      "sha256": "ebd4ab6dc977be3e2be29a12a0b3de3ef2f33c2c69ce5980401fed0f849bb775"
+     },
+     {
+      "path": "index.html",
+      "size": 148,
+      "sha256": "6420a578c71d93019e118da8536d25e0fd3028891a87b61ffaa8444a52d942ec"
+     }
+    ],
+    "entry": "assets/app-ILUNCIPU.js",
+    "entry_contains_loader_code": true,
+    "entry_names_the_dist_loader_file": false,
+    "relocated_dist": {
+     "files": 28,
+     "verified_modules": 3,
+     "identical_to_original": true,
+     "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+    },
+    "tool_output": []
+   },
+   "default_config_probe": {
+    "tool": "esbuild",
+    "arguments": [
+     "src/app.mjs",
+     "--bundle",
+     "--format=esm",
+     "--outdir=<work>/esbuild-default-out",
+     "--log-level=warning"
+    ],
+    "exit_status": 0,
+    "diagnostics": []
+   }
+  },
+  "webpack": {
+   "version": "5.112.2",
+   "tarball_sha256": "fb618a5eba0f16fa43ed720cc4634df4e88c65d594c0e0ad2c5c0c9be4057dfe",
+   "config_files": [
+    "bundlers/configs/webpack.config.mjs"
+   ],
+   "build": {
+    "name": "webpack",
+    "command": [
+     "webpack",
+     "--config",
+     "qualification/bundlers/configs/webpack.config.mjs"
+    ],
+    "relocated_dir": "static/moved/v9/",
+    "output_files": [
+     {
+      "path": "assets/app.d8a12826984d.js",
+      "size": 162996,
+      "sha256": "d520bfcde428b9ec7113b004629a37939daba44391e0a0e14911a78e73ede805"
+     },
+     {
+      "path": "index.html",
+      "size": 152,
+      "sha256": "8a078a57d3bc9de1a01155f834fbd81e6d4a4b4b35bf6d4ae3be930d6497f30e"
+     }
+    ],
+    "entry": "assets/app.d8a12826984d.js",
+    "entry_contains_loader_code": true,
+    "entry_names_the_dist_loader_file": false,
+    "relocated_dist": {
+     "files": 28,
+     "verified_modules": 3,
+     "identical_to_original": true,
+     "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+    },
+    "tool_output": []
+   },
+   "default_config_probe": {
+    "tool": "webpack",
+    "arguments": [
+     "--config",
+     "qualification/bundlers/configs/webpack.default.config.mjs"
+    ],
+    "exit_status": 1,
+    "diagnostics": [
+     "ERROR in ../original/js/worker-runtime.eff3e06fabd8.mjs 83:31-78",
+     "Module not found: Error: Can't resolve './scalar-worker.mjs' in '<work>/original/js'",
+     "ERROR in node:worker_threads",
+     "Module build failed: UnhandledSchemeError: Reading from \"node:worker_threads\" is not handled by plugins (Unhandled scheme)."
+    ]
+   }
+  },
+  "vite": {
+   "version": "8.3.8",
+   "tarball_sha256": "96b14ea41f889b70b1ccf74dd5861e365816fce8632c5073ce8d70c90509738b",
+   "config_files": [
+    "bundlers/configs/vite.config.mjs"
+   ],
+   "build": {
+    "name": "vite",
+    "command": [
+     "vite",
+     "build",
+     "--config",
+     "qualification/bundlers/configs/vite.config.mjs"
+    ],
+    "relocated_dir": "static/moved/v9/",
+    "output_files": [
+     {
+      "path": "assets/__vite-browser-external-BDfy7Drd.js",
+      "size": 103,
+      "sha256": "f8360f8f5b027ea8953018edeabf06c5861dda3c7f731de7f910438f123c0f38"
+     },
+     {
+      "path": "assets/index-DdnOHasK.js",
+      "size": 161970,
+      "sha256": "a65fbbf1bb5c5aa6590a8f5e5f4e78268c5cb301db90b5f00e472d730e9903ce"
+     },
+     {
+      "path": "assets/rolldown-runtime-XKyaHtl9.js",
+      "size": 726,
+      "sha256": "548d1dbf321e7d2ae804fcc158b588706a7c52f8ca175de1490c6ccb4dbe55b7"
+     },
+     {
+      "path": "index.html",
+      "size": 244,
+      "sha256": "31e584ab5b83a095259fdb0fed39c3bd2e4087c0476cd6b0f7e657fa94e5d7f4"
+     }
+    ],
+    "entry": "assets/index-DdnOHasK.js",
+    "entry_contains_loader_code": true,
+    "entry_names_the_dist_loader_file": false,
+    "relocated_dist": {
+     "files": 28,
+     "verified_modules": 3,
+     "identical_to_original": true,
+     "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b"
+    },
+    "tool_output": [
+     "new URL('./scalar-worker.mjs', import.meta.url) doesn't exist at build time, it will remain unchanged to be resolved at runtime. If this is intended, you can use the /* @vite-ignore */ comment to suppress this warning.",
+     "[plugin rolldown:vite-resolve] Module \"node:worker_threads\" has been externalized for browser compatibility, imported by \"<work>/original/js/worker-runtime.eff3e06fabd8.mjs\". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details."
+    ]
+   },
+   "default_config_probe": {
+    "tool": "vite",
+    "arguments": [
+     "build",
+     "--config",
+     "qualification/bundlers/configs/vite.default.config.mjs"
+    ],
+    "exit_status": 0,
+    "diagnostics": [
+     "new URL('./scalar-worker.mjs', import.meta.url) doesn't exist at build time, it will remain unchanged to be resolved at runtime. If this is intended, you can use the /* @vite-ignore */ comment to suppress this warning.",
+     "[plugin rolldown:vite-resolve] Module \"node:worker_threads\" has been externalized for browser compatibility, imported by \"<work>/original/js/worker-runtime.eff3e06fabd8.mjs\". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details."
+    ]
+   }
+  }
+ },
+ "passes": {
+  "plain": {
+   "flags": [
+    "--headless",
+    "--no-remote",
+    "--profile",
+    "<profile>"
+   ],
+   "status": "observed-all-passed",
+   "cross_origin_isolated": false,
+   "secure_context": true,
+   "shared_array_buffer": false,
+   "unexpected_loopback_requests": [],
+   "counts": {
+    "passed": 90,
+    "failed": 0,
+    "cells": 90
+   },
+   "bundlers": {
+    "esbuild": {
+     "status": "observed-all-passed",
+     "selected_feature_set": "simd128",
+     "counts": {
+      "passed": 30,
+      "failed": 0,
+      "cells": 30
+     },
+     "scenarios": [
+      {
+       "id": "bundled/load-from-relocated-base",
+       "status": "passed",
+       "detail": {
+        "selected": "simd128",
+        "rejected": [
+         {
+          "feature_set": "threads",
+          "missing": [
+           "cross-origin-isolated",
+           "shared-memory"
+          ]
+         }
+        ],
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+        ],
+        "sum": "42",
+        "build_id": "9df2dceced66",
+        "isolated": false,
+        "base_path": "/b/esbuild/static/moved/v9/",
+        "bundle_path": "/b/esbuild/assets/app-ILUNCIPU.js",
+        "bundle_and_dist_in_separate_directories": true
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/forced-scalar-fetches-only-the-baseline",
+       "status": "passed",
+       "detail": {
+        "selected": "mvp",
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.mvp.de55bd2cc308.wasm"
+        ]
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.mvp.de55bd2cc308.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/worker-run-from-relocated-dir",
+       "status": "passed",
+       "detail": {
+        "status": "success",
+        "output": "42\n",
+        "worker_url_path": "/b/esbuild/static/moved/v9/workers/scalar-worker.88da4670bfe2.mjs"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 22,
+         "dist_files": "21 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/every-listed-asset-is-served-and-verifies",
+       "status": "passed",
+       "detail": {
+        "files": 27,
+        "modules": 3,
+        "listing": 28
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/tampered-module-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-wasm",
+        "loader_code": "V004",
+        "expected": {
+         "loader": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/manifest-hash-mismatch-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "manifest-hash",
+        "loader_code": "V004",
+        "verify_code": "V010",
+        "expected": {
+         "loader": "V004",
+         "verify": "V010"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/tampered-listed-file-fails-verification",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-js",
+        "verify_code": "V004",
+        "expected": {
+         "verify": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/extra-unlisted-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "extra-file",
+        "verify_code": "V001",
+        "expected": {
+         "verify": "V001"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/deleted-listed-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-file",
+        "verify_code": "V002",
+        "expected": {
+         "verify": "V002"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/deleted-selected-module-load-fails",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-wasm",
+        "loader_code": "V011",
+        "expected": {
+         "loader": "V011"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/incompatible-loader-abi-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "abi",
+        "loader_code": "M015",
+        "expected": {
+         "loader": "M015"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/debug-profile-refused-in-release-loader",
+       "status": "passed",
+       "detail": {
+        "mutation": "debug",
+        "loader_code": "M012",
+        "expected": {
+         "loader": "M012"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/base-url-without-trailing-slash-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "none",
+        "loader_code": "V009",
+        "expected": {
+         "loader": "V009"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 0,
+         "dist_files": []
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/wrong-mime-on-wasm-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "mime",
+        "loader_code": "V013",
+        "expected": {
+         "loader": "V013"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/load-from-relocated-base",
+       "status": "passed",
+       "detail": {
+        "selected": "simd128",
+        "rejected": [
+         {
+          "feature_set": "threads",
+          "missing": [
+           "cross-origin-isolated",
+           "shared-memory"
+          ]
+         }
+        ],
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+        ],
+        "sum": "42",
+        "build_id": "9df2dceced66",
+        "isolated": false,
+        "base_path": "/b/esbuild/static/moved/v9/",
+        "bundle_path": "/b/esbuild/assets/app-ILUNCIPU.js",
+        "bundle_and_dist_in_separate_directories": true
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 27,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/forced-scalar-fetches-only-the-baseline",
+       "status": "passed",
+       "detail": {
+        "selected": "mvp",
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.mvp.de55bd2cc308.wasm"
+        ]
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 4,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.mvp.de55bd2cc308.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/worker-run-from-relocated-dir",
+       "status": "passed",
+       "detail": {
+        "status": "success",
+        "output": "42\n",
+        "worker_url_path": "/b/esbuild/static/moved/v9/workers/scalar-worker.88da4670bfe2.mjs"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 23,
+         "dist_files": "21 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/every-listed-asset-is-served-and-verifies",
+       "status": "passed",
+       "detail": {
+        "files": 27,
+        "modules": 3,
+        "listing": 28
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 29,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/tampered-module-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-wasm",
+        "loader_code": "V004",
+        "expected": {
+         "loader": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/manifest-hash-mismatch-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "manifest-hash",
+        "loader_code": "V004",
+        "verify_code": "V010",
+        "expected": {
+         "loader": "V004",
+         "verify": "V010"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/tampered-listed-file-fails-verification",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-js",
+        "verify_code": "V004",
+        "expected": {
+         "verify": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 52,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/extra-unlisted-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "extra-file",
+        "verify_code": "V001",
+        "expected": {
+         "verify": "V001"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/deleted-listed-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-file",
+        "verify_code": "V002",
+        "expected": {
+         "verify": "V002"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/deleted-selected-module-load-fails",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-wasm",
+        "loader_code": "V011",
+        "expected": {
+         "loader": "V011"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/incompatible-loader-abi-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "abi",
+        "loader_code": "M015",
+        "expected": {
+         "loader": "M015"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/debug-profile-refused-in-release-loader",
+       "status": "passed",
+       "detail": {
+        "mutation": "debug",
+        "loader_code": "M012",
+        "expected": {
+         "loader": "M012"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/base-url-without-trailing-slash-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "none",
+        "loader_code": "V009",
+        "expected": {
+         "loader": "V009"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/wrong-mime-on-wasm-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "mime",
+        "loader_code": "V013",
+        "expected": {
+         "loader": "V013"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundle/canary-import-meta-url-adjacency-fails-after-relocation",
+       "status": "passed",
+       "detail": {
+        "url": "/b/esbuild/assets/khan.web.json",
+        "status": 404,
+        "found_manifest": false,
+        "anchor": "import.meta.url (the bundle)"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 0,
+         "dist_files": [],
+         "adjacent_request": {
+          "path": "/b/esbuild/assets/khan.web.json",
+          "status": 404
+         }
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundle/canary-control-adjacent-layout-resolves",
+       "status": "passed",
+       "detail": {
+        "url": "/b/esbuild/static/moved/v9/khan.web.json",
+        "status": 200,
+        "found_manifest": true,
+        "anchor": "a URL inside the relocated dist"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      }
+     ],
+     "failures": [],
+     "bundle": "/b/esbuild/assets/app-ILUNCIPU.js"
+    },
+    "webpack": {
+     "status": "observed-all-passed",
+     "selected_feature_set": "simd128",
+     "counts": {
+      "passed": 30,
+      "failed": 0,
+      "cells": 30
+     },
+     "scenarios": [
+      {
+       "id": "bundled/load-from-relocated-base",
+       "status": "passed",
+       "detail": {
+        "selected": "simd128",
+        "rejected": [
+         {
+          "feature_set": "threads",
+          "missing": [
+           "cross-origin-isolated",
+           "shared-memory"
+          ]
+         }
+        ],
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+        ],
+        "sum": "42",
+        "build_id": "9df2dceced66",
+        "isolated": false,
+        "base_path": "/b/webpack/static/moved/v9/",
+        "bundle_path": "/b/webpack/assets/app.d8a12826984d.js",
+        "bundle_and_dist_in_separate_directories": true
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/forced-scalar-fetches-only-the-baseline",
+       "status": "passed",
+       "detail": {
+        "selected": "mvp",
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.mvp.de55bd2cc308.wasm"
+        ]
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.mvp.de55bd2cc308.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/worker-run-from-relocated-dir",
+       "status": "passed",
+       "detail": {
+        "status": "success",
+        "output": "42\n",
+        "worker_url_path": "/b/webpack/static/moved/v9/workers/scalar-worker.88da4670bfe2.mjs"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 22,
+         "dist_files": "21 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/every-listed-asset-is-served-and-verifies",
+       "status": "passed",
+       "detail": {
+        "files": 27,
+        "modules": 3,
+        "listing": 28
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/tampered-module-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-wasm",
+        "loader_code": "V004",
+        "expected": {
+         "loader": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/manifest-hash-mismatch-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "manifest-hash",
+        "loader_code": "V004",
+        "verify_code": "V010",
+        "expected": {
+         "loader": "V004",
+         "verify": "V010"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/tampered-listed-file-fails-verification",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-js",
+        "verify_code": "V004",
+        "expected": {
+         "verify": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/extra-unlisted-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "extra-file",
+        "verify_code": "V001",
+        "expected": {
+         "verify": "V001"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/deleted-listed-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-file",
+        "verify_code": "V002",
+        "expected": {
+         "verify": "V002"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/deleted-selected-module-load-fails",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-wasm",
+        "loader_code": "V011",
+        "expected": {
+         "loader": "V011"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/incompatible-loader-abi-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "abi",
+        "loader_code": "M015",
+        "expected": {
+         "loader": "M015"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/debug-profile-refused-in-release-loader",
+       "status": "passed",
+       "detail": {
+        "mutation": "debug",
+        "loader_code": "M012",
+        "expected": {
+         "loader": "M012"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/base-url-without-trailing-slash-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "none",
+        "loader_code": "V009",
+        "expected": {
+         "loader": "V009"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 0,
+         "dist_files": []
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/wrong-mime-on-wasm-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "mime",
+        "loader_code": "V013",
+        "expected": {
+         "loader": "V013"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/load-from-relocated-base",
+       "status": "passed",
+       "detail": {
+        "selected": "simd128",
+        "rejected": [
+         {
+          "feature_set": "threads",
+          "missing": [
+           "cross-origin-isolated",
+           "shared-memory"
+          ]
+         }
+        ],
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+        ],
+        "sum": "42",
+        "build_id": "9df2dceced66",
+        "isolated": false,
+        "base_path": "/b/webpack/static/moved/v9/",
+        "bundle_path": "/b/webpack/assets/app.d8a12826984d.js",
+        "bundle_and_dist_in_separate_directories": true
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 27,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/forced-scalar-fetches-only-the-baseline",
+       "status": "passed",
+       "detail": {
+        "selected": "mvp",
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.mvp.de55bd2cc308.wasm"
+        ]
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 4,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.mvp.de55bd2cc308.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/worker-run-from-relocated-dir",
+       "status": "passed",
+       "detail": {
+        "status": "success",
+        "output": "42\n",
+        "worker_url_path": "/b/webpack/static/moved/v9/workers/scalar-worker.88da4670bfe2.mjs"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 23,
+         "dist_files": "21 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/every-listed-asset-is-served-and-verifies",
+       "status": "passed",
+       "detail": {
+        "files": 27,
+        "modules": 3,
+        "listing": 28
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 29,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/tampered-module-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-wasm",
+        "loader_code": "V004",
+        "expected": {
+         "loader": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/manifest-hash-mismatch-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "manifest-hash",
+        "loader_code": "V004",
+        "verify_code": "V010",
+        "expected": {
+         "loader": "V004",
+         "verify": "V010"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/tampered-listed-file-fails-verification",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-js",
+        "verify_code": "V004",
+        "expected": {
+         "verify": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 52,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/extra-unlisted-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "extra-file",
+        "verify_code": "V001",
+        "expected": {
+         "verify": "V001"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/deleted-listed-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-file",
+        "verify_code": "V002",
+        "expected": {
+         "verify": "V002"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/deleted-selected-module-load-fails",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-wasm",
+        "loader_code": "V011",
+        "expected": {
+         "loader": "V011"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/incompatible-loader-abi-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "abi",
+        "loader_code": "M015",
+        "expected": {
+         "loader": "M015"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/debug-profile-refused-in-release-loader",
+       "status": "passed",
+       "detail": {
+        "mutation": "debug",
+        "loader_code": "M012",
+        "expected": {
+         "loader": "M012"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/base-url-without-trailing-slash-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "none",
+        "loader_code": "V009",
+        "expected": {
+         "loader": "V009"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/wrong-mime-on-wasm-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "mime",
+        "loader_code": "V013",
+        "expected": {
+         "loader": "V013"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundle/canary-import-meta-url-adjacency-fails-after-relocation",
+       "status": "passed",
+       "detail": {
+        "url": "/b/webpack/assets/khan.web.json",
+        "status": 404,
+        "found_manifest": false,
+        "anchor": "import.meta.url (the bundle)"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 0,
+         "dist_files": [],
+         "adjacent_request": {
+          "path": "/b/webpack/assets/khan.web.json",
+          "status": 404
+         }
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundle/canary-control-adjacent-layout-resolves",
+       "status": "passed",
+       "detail": {
+        "url": "/b/webpack/static/moved/v9/khan.web.json",
+        "status": 200,
+        "found_manifest": true,
+        "anchor": "a URL inside the relocated dist"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      }
+     ],
+     "failures": [],
+     "bundle": "/b/webpack/assets/app.d8a12826984d.js"
+    },
+    "vite": {
+     "status": "observed-all-passed",
+     "selected_feature_set": "simd128",
+     "counts": {
+      "passed": 30,
+      "failed": 0,
+      "cells": 30
+     },
+     "scenarios": [
+      {
+       "id": "bundled/load-from-relocated-base",
+       "status": "passed",
+       "detail": {
+        "selected": "simd128",
+        "rejected": [
+         {
+          "feature_set": "threads",
+          "missing": [
+           "cross-origin-isolated",
+           "shared-memory"
+          ]
+         }
+        ],
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+        ],
+        "sum": "42",
+        "build_id": "9df2dceced66",
+        "isolated": false,
+        "base_path": "/b/vite/static/moved/v9/",
+        "bundle_path": "/b/vite/assets/index-DdnOHasK.js",
+        "bundle_and_dist_in_separate_directories": true
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/forced-scalar-fetches-only-the-baseline",
+       "status": "passed",
+       "detail": {
+        "selected": "mvp",
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.mvp.de55bd2cc308.wasm"
+        ]
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.mvp.de55bd2cc308.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/worker-run-from-relocated-dir",
+       "status": "passed",
+       "detail": {
+        "status": "success",
+        "output": "42\n",
+        "worker_url_path": "/b/vite/static/moved/v9/workers/scalar-worker.88da4670bfe2.mjs"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 22,
+         "dist_files": "21 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/every-listed-asset-is-served-and-verifies",
+       "status": "passed",
+       "detail": {
+        "files": 27,
+        "modules": 3,
+        "listing": 28
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/tampered-module-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-wasm",
+        "loader_code": "V004",
+        "expected": {
+         "loader": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/manifest-hash-mismatch-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "manifest-hash",
+        "loader_code": "V004",
+        "verify_code": "V010",
+        "expected": {
+         "loader": "V004",
+         "verify": "V010"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/tampered-listed-file-fails-verification",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-js",
+        "verify_code": "V004",
+        "expected": {
+         "verify": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/extra-unlisted-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "extra-file",
+        "verify_code": "V001",
+        "expected": {
+         "verify": "V001"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/deleted-listed-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-file",
+        "verify_code": "V002",
+        "expected": {
+         "verify": "V002"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/deleted-selected-module-load-fails",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-wasm",
+        "loader_code": "V011",
+        "expected": {
+         "loader": "V011"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/incompatible-loader-abi-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "abi",
+        "loader_code": "M015",
+        "expected": {
+         "loader": "M015"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/debug-profile-refused-in-release-loader",
+       "status": "passed",
+       "detail": {
+        "mutation": "debug",
+        "loader_code": "M012",
+        "expected": {
+         "loader": "M012"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/base-url-without-trailing-slash-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "none",
+        "loader_code": "V009",
+        "expected": {
+         "loader": "V009"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 0,
+         "dist_files": []
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/wrong-mime-on-wasm-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "mime",
+        "loader_code": "V013",
+        "expected": {
+         "loader": "V013"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/load-from-relocated-base",
+       "status": "passed",
+       "detail": {
+        "selected": "simd128",
+        "rejected": [
+         {
+          "feature_set": "threads",
+          "missing": [
+           "cross-origin-isolated",
+           "shared-memory"
+          ]
+         }
+        ],
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.simd128.5c092fe0dc5b.wasm"
+        ],
+        "sum": "42",
+        "build_id": "9df2dceced66",
+        "isolated": false,
+        "base_path": "/b/vite/static/moved/v9/",
+        "bundle_path": "/b/vite/assets/index-DdnOHasK.js",
+        "bundle_and_dist_in_separate_directories": true
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 27,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/forced-scalar-fetches-only-the-baseline",
+       "status": "passed",
+       "detail": {
+        "selected": "mvp",
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.mvp.de55bd2cc308.wasm"
+        ]
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 4,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.mvp.de55bd2cc308.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/worker-run-from-relocated-dir",
+       "status": "passed",
+       "detail": {
+        "status": "success",
+        "output": "42\n",
+        "worker_url_path": "/b/vite/static/moved/v9/workers/scalar-worker.88da4670bfe2.mjs"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 23,
+         "dist_files": "21 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/every-listed-asset-is-served-and-verifies",
+       "status": "passed",
+       "detail": {
+        "files": 27,
+        "modules": 3,
+        "listing": 28
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 29,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/tampered-module-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-wasm",
+        "loader_code": "V004",
+        "expected": {
+         "loader": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/manifest-hash-mismatch-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "manifest-hash",
+        "loader_code": "V004",
+        "verify_code": "V010",
+        "expected": {
+         "loader": "V004",
+         "verify": "V010"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/tampered-listed-file-fails-verification",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-js",
+        "verify_code": "V004",
+        "expected": {
+         "verify": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 52,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/extra-unlisted-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "extra-file",
+        "verify_code": "V001",
+        "expected": {
+         "verify": "V001"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/deleted-listed-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-file",
+        "verify_code": "V002",
+        "expected": {
+         "verify": "V002"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/deleted-selected-module-load-fails",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-wasm",
+        "loader_code": "V011",
+        "expected": {
+         "loader": "V011"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/incompatible-loader-abi-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "abi",
+        "loader_code": "M015",
+        "expected": {
+         "loader": "M015"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/debug-profile-refused-in-release-loader",
+       "status": "passed",
+       "detail": {
+        "mutation": "debug",
+        "loader_code": "M012",
+        "expected": {
+         "loader": "M012"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/base-url-without-trailing-slash-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "none",
+        "loader_code": "V009",
+        "expected": {
+         "loader": "V009"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/wrong-mime-on-wasm-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "mime",
+        "loader_code": "V013",
+        "expected": {
+         "loader": "V013"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundle/canary-import-meta-url-adjacency-fails-after-relocation",
+       "status": "passed",
+       "detail": {
+        "url": "/b/vite/assets/khan.web.json",
+        "status": 404,
+        "found_manifest": false,
+        "anchor": "import.meta.url (the bundle)"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 0,
+         "dist_files": [],
+         "adjacent_request": {
+          "path": "/b/vite/assets/khan.web.json",
+          "status": 404
+         }
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundle/canary-control-adjacent-layout-resolves",
+       "status": "passed",
+       "detail": {
+        "url": "/b/vite/static/moved/v9/khan.web.json",
+        "status": 200,
+        "found_manifest": true,
+        "anchor": "a URL inside the relocated dist"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      }
+     ],
+     "failures": [],
+     "bundle": "/b/vite/assets/index-DdnOHasK.js"
+    }
+   },
+   "isolated_requested": false
+  },
+  "isolated": {
+   "flags": [
+    "--headless",
+    "--no-remote",
+    "--profile",
+    "<profile>"
+   ],
+   "status": "observed-all-passed",
+   "cross_origin_isolated": true,
+   "secure_context": true,
+   "shared_array_buffer": true,
+   "unexpected_loopback_requests": [],
+   "counts": {
+    "passed": 90,
+    "failed": 0,
+    "cells": 90
+   },
+   "bundlers": {
+    "esbuild": {
+     "status": "observed-all-passed",
+     "selected_feature_set": "threads",
+     "counts": {
+      "passed": 30,
+      "failed": 0,
+      "cells": 30
+     },
+     "scenarios": [
+      {
+       "id": "bundled/load-from-relocated-base",
+       "status": "passed",
+       "detail": {
+        "selected": "threads",
+        "rejected": [],
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.threads.0a834c31196f.wasm"
+        ],
+        "sum": "42",
+        "build_id": "9df2dceced66",
+        "isolated": true,
+        "base_path": "/b/esbuild/static/moved/v9/",
+        "bundle_path": "/b/esbuild/assets/app-ILUNCIPU.js",
+        "bundle_and_dist_in_separate_directories": true
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.threads.0a834c31196f.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/forced-scalar-fetches-only-the-baseline",
+       "status": "passed",
+       "detail": {
+        "selected": "mvp",
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.mvp.de55bd2cc308.wasm"
+        ]
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.mvp.de55bd2cc308.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/worker-run-from-relocated-dir",
+       "status": "passed",
+       "detail": {
+        "status": "success",
+        "output": "42\n",
+        "worker_url_path": "/b/esbuild/static/moved/v9/workers/scalar-worker.88da4670bfe2.mjs"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 22,
+         "dist_files": "21 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/every-listed-asset-is-served-and-verifies",
+       "status": "passed",
+       "detail": {
+        "files": 27,
+        "modules": 3,
+        "listing": 28
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/tampered-module-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-wasm",
+        "loader_code": "V004",
+        "expected": {
+         "loader": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.threads.0a834c31196f.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/manifest-hash-mismatch-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "manifest-hash",
+        "loader_code": "V004",
+        "verify_code": "V010",
+        "expected": {
+         "loader": "V004",
+         "verify": "V010"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.threads.0a834c31196f.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/tampered-listed-file-fails-verification",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-js",
+        "verify_code": "V004",
+        "expected": {
+         "verify": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/extra-unlisted-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "extra-file",
+        "verify_code": "V001",
+        "expected": {
+         "verify": "V001"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/deleted-listed-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-file",
+        "verify_code": "V002",
+        "expected": {
+         "verify": "V002"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/deleted-selected-module-load-fails",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-wasm",
+        "loader_code": "V011",
+        "expected": {
+         "loader": "V011"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.threads.0a834c31196f.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/incompatible-loader-abi-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "abi",
+        "loader_code": "M015",
+        "expected": {
+         "loader": "M015"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/debug-profile-refused-in-release-loader",
+       "status": "passed",
+       "detail": {
+        "mutation": "debug",
+        "loader_code": "M012",
+        "expected": {
+         "loader": "M012"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/base-url-without-trailing-slash-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "none",
+        "loader_code": "V009",
+        "expected": {
+         "loader": "V009"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 0,
+         "dist_files": []
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/wrong-mime-on-wasm-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "mime",
+        "loader_code": "V013",
+        "expected": {
+         "loader": "V013"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.threads.0a834c31196f.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/load-from-relocated-base",
+       "status": "passed",
+       "detail": {
+        "selected": "threads",
+        "rejected": [],
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.threads.0a834c31196f.wasm"
+        ],
+        "sum": "42",
+        "build_id": "9df2dceced66",
+        "isolated": true,
+        "base_path": "/b/esbuild/static/moved/v9/",
+        "bundle_path": "/b/esbuild/assets/app-ILUNCIPU.js",
+        "bundle_and_dist_in_separate_directories": true
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 27,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/forced-scalar-fetches-only-the-baseline",
+       "status": "passed",
+       "detail": {
+        "selected": "mvp",
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.mvp.de55bd2cc308.wasm"
+        ]
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 4,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.mvp.de55bd2cc308.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/worker-run-from-relocated-dir",
+       "status": "passed",
+       "detail": {
+        "status": "success",
+        "output": "42\n",
+        "worker_url_path": "/b/esbuild/static/moved/v9/workers/scalar-worker.88da4670bfe2.mjs"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 23,
+         "dist_files": "21 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/every-listed-asset-is-served-and-verifies",
+       "status": "passed",
+       "detail": {
+        "files": 27,
+        "modules": 3,
+        "listing": 28
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 29,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/tampered-module-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-wasm",
+        "loader_code": "V004",
+        "expected": {
+         "loader": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/manifest-hash-mismatch-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "manifest-hash",
+        "loader_code": "V004",
+        "verify_code": "V010",
+        "expected": {
+         "loader": "V004",
+         "verify": "V010"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/tampered-listed-file-fails-verification",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-js",
+        "verify_code": "V004",
+        "expected": {
+         "verify": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 52,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/extra-unlisted-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "extra-file",
+        "verify_code": "V001",
+        "expected": {
+         "verify": "V001"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/deleted-listed-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-file",
+        "verify_code": "V002",
+        "expected": {
+         "verify": "V002"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/deleted-selected-module-load-fails",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-wasm",
+        "loader_code": "V011",
+        "expected": {
+         "loader": "V011"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/incompatible-loader-abi-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "abi",
+        "loader_code": "M015",
+        "expected": {
+         "loader": "M015"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/debug-profile-refused-in-release-loader",
+       "status": "passed",
+       "detail": {
+        "mutation": "debug",
+        "loader_code": "M012",
+        "expected": {
+         "loader": "M012"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/base-url-without-trailing-slash-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "none",
+        "loader_code": "V009",
+        "expected": {
+         "loader": "V009"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/wrong-mime-on-wasm-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "mime",
+        "loader_code": "V013",
+        "expected": {
+         "loader": "V013"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundle/canary-import-meta-url-adjacency-fails-after-relocation",
+       "status": "passed",
+       "detail": {
+        "url": "/b/esbuild/assets/khan.web.json",
+        "status": 404,
+        "found_manifest": false,
+        "anchor": "import.meta.url (the bundle)"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 0,
+         "dist_files": [],
+         "adjacent_request": {
+          "path": "/b/esbuild/assets/khan.web.json",
+          "status": 404
+         }
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundle/canary-control-adjacent-layout-resolves",
+       "status": "passed",
+       "detail": {
+        "url": "/b/esbuild/static/moved/v9/khan.web.json",
+        "status": 200,
+        "found_manifest": true,
+        "anchor": "a URL inside the relocated dist"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      }
+     ],
+     "failures": [],
+     "bundle": "/b/esbuild/assets/app-ILUNCIPU.js"
+    },
+    "webpack": {
+     "status": "observed-all-passed",
+     "selected_feature_set": "threads",
+     "counts": {
+      "passed": 30,
+      "failed": 0,
+      "cells": 30
+     },
+     "scenarios": [
+      {
+       "id": "bundled/load-from-relocated-base",
+       "status": "passed",
+       "detail": {
+        "selected": "threads",
+        "rejected": [],
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.threads.0a834c31196f.wasm"
+        ],
+        "sum": "42",
+        "build_id": "9df2dceced66",
+        "isolated": true,
+        "base_path": "/b/webpack/static/moved/v9/",
+        "bundle_path": "/b/webpack/assets/app.d8a12826984d.js",
+        "bundle_and_dist_in_separate_directories": true
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.threads.0a834c31196f.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/forced-scalar-fetches-only-the-baseline",
+       "status": "passed",
+       "detail": {
+        "selected": "mvp",
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.mvp.de55bd2cc308.wasm"
+        ]
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.mvp.de55bd2cc308.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/worker-run-from-relocated-dir",
+       "status": "passed",
+       "detail": {
+        "status": "success",
+        "output": "42\n",
+        "worker_url_path": "/b/webpack/static/moved/v9/workers/scalar-worker.88da4670bfe2.mjs"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 22,
+         "dist_files": "21 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/every-listed-asset-is-served-and-verifies",
+       "status": "passed",
+       "detail": {
+        "files": 27,
+        "modules": 3,
+        "listing": 28
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/tampered-module-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-wasm",
+        "loader_code": "V004",
+        "expected": {
+         "loader": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.threads.0a834c31196f.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/manifest-hash-mismatch-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "manifest-hash",
+        "loader_code": "V004",
+        "verify_code": "V010",
+        "expected": {
+         "loader": "V004",
+         "verify": "V010"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.threads.0a834c31196f.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/tampered-listed-file-fails-verification",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-js",
+        "verify_code": "V004",
+        "expected": {
+         "verify": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/extra-unlisted-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "extra-file",
+        "verify_code": "V001",
+        "expected": {
+         "verify": "V001"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/deleted-listed-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-file",
+        "verify_code": "V002",
+        "expected": {
+         "verify": "V002"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/deleted-selected-module-load-fails",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-wasm",
+        "loader_code": "V011",
+        "expected": {
+         "loader": "V011"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.threads.0a834c31196f.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/incompatible-loader-abi-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "abi",
+        "loader_code": "M015",
+        "expected": {
+         "loader": "M015"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/debug-profile-refused-in-release-loader",
+       "status": "passed",
+       "detail": {
+        "mutation": "debug",
+        "loader_code": "M012",
+        "expected": {
+         "loader": "M012"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/base-url-without-trailing-slash-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "none",
+        "loader_code": "V009",
+        "expected": {
+         "loader": "V009"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 0,
+         "dist_files": []
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/wrong-mime-on-wasm-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "mime",
+        "loader_code": "V013",
+        "expected": {
+         "loader": "V013"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.threads.0a834c31196f.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/load-from-relocated-base",
+       "status": "passed",
+       "detail": {
+        "selected": "threads",
+        "rejected": [],
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.threads.0a834c31196f.wasm"
+        ],
+        "sum": "42",
+        "build_id": "9df2dceced66",
+        "isolated": true,
+        "base_path": "/b/webpack/static/moved/v9/",
+        "bundle_path": "/b/webpack/assets/app.d8a12826984d.js",
+        "bundle_and_dist_in_separate_directories": true
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 27,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/forced-scalar-fetches-only-the-baseline",
+       "status": "passed",
+       "detail": {
+        "selected": "mvp",
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.mvp.de55bd2cc308.wasm"
+        ]
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 4,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.mvp.de55bd2cc308.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/worker-run-from-relocated-dir",
+       "status": "passed",
+       "detail": {
+        "status": "success",
+        "output": "42\n",
+        "worker_url_path": "/b/webpack/static/moved/v9/workers/scalar-worker.88da4670bfe2.mjs"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 23,
+         "dist_files": "21 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/every-listed-asset-is-served-and-verifies",
+       "status": "passed",
+       "detail": {
+        "files": 27,
+        "modules": 3,
+        "listing": 28
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 29,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/tampered-module-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-wasm",
+        "loader_code": "V004",
+        "expected": {
+         "loader": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/manifest-hash-mismatch-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "manifest-hash",
+        "loader_code": "V004",
+        "verify_code": "V010",
+        "expected": {
+         "loader": "V004",
+         "verify": "V010"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/tampered-listed-file-fails-verification",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-js",
+        "verify_code": "V004",
+        "expected": {
+         "verify": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 52,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/extra-unlisted-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "extra-file",
+        "verify_code": "V001",
+        "expected": {
+         "verify": "V001"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/deleted-listed-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-file",
+        "verify_code": "V002",
+        "expected": {
+         "verify": "V002"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/deleted-selected-module-load-fails",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-wasm",
+        "loader_code": "V011",
+        "expected": {
+         "loader": "V011"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/incompatible-loader-abi-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "abi",
+        "loader_code": "M015",
+        "expected": {
+         "loader": "M015"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/debug-profile-refused-in-release-loader",
+       "status": "passed",
+       "detail": {
+        "mutation": "debug",
+        "loader_code": "M012",
+        "expected": {
+         "loader": "M012"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/base-url-without-trailing-slash-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "none",
+        "loader_code": "V009",
+        "expected": {
+         "loader": "V009"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/wrong-mime-on-wasm-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "mime",
+        "loader_code": "V013",
+        "expected": {
+         "loader": "V013"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundle/canary-import-meta-url-adjacency-fails-after-relocation",
+       "status": "passed",
+       "detail": {
+        "url": "/b/webpack/assets/khan.web.json",
+        "status": 404,
+        "found_manifest": false,
+        "anchor": "import.meta.url (the bundle)"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 0,
+         "dist_files": [],
+         "adjacent_request": {
+          "path": "/b/webpack/assets/khan.web.json",
+          "status": 404
+         }
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundle/canary-control-adjacent-layout-resolves",
+       "status": "passed",
+       "detail": {
+        "url": "/b/webpack/static/moved/v9/khan.web.json",
+        "status": 200,
+        "found_manifest": true,
+        "anchor": "a URL inside the relocated dist"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      }
+     ],
+     "failures": [],
+     "bundle": "/b/webpack/assets/app.d8a12826984d.js"
+    },
+    "vite": {
+     "status": "observed-all-passed",
+     "selected_feature_set": "threads",
+     "counts": {
+      "passed": 30,
+      "failed": 0,
+      "cells": 30
+     },
+     "scenarios": [
+      {
+       "id": "bundled/load-from-relocated-base",
+       "status": "passed",
+       "detail": {
+        "selected": "threads",
+        "rejected": [],
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.threads.0a834c31196f.wasm"
+        ],
+        "sum": "42",
+        "build_id": "9df2dceced66",
+        "isolated": true,
+        "base_path": "/b/vite/static/moved/v9/",
+        "bundle_path": "/b/vite/assets/index-DdnOHasK.js",
+        "bundle_and_dist_in_separate_directories": true
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.threads.0a834c31196f.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/forced-scalar-fetches-only-the-baseline",
+       "status": "passed",
+       "detail": {
+        "selected": "mvp",
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.mvp.de55bd2cc308.wasm"
+        ]
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.mvp.de55bd2cc308.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/worker-run-from-relocated-dir",
+       "status": "passed",
+       "detail": {
+        "status": "success",
+        "output": "42\n",
+        "worker_url_path": "/b/vite/static/moved/v9/workers/scalar-worker.88da4670bfe2.mjs"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 22,
+         "dist_files": "21 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/every-listed-asset-is-served-and-verifies",
+       "status": "passed",
+       "detail": {
+        "files": 27,
+        "modules": 3,
+        "listing": 28
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/tampered-module-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-wasm",
+        "loader_code": "V004",
+        "expected": {
+         "loader": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.threads.0a834c31196f.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/manifest-hash-mismatch-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "manifest-hash",
+        "loader_code": "V004",
+        "verify_code": "V010",
+        "expected": {
+         "loader": "V004",
+         "verify": "V010"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 3,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.threads.0a834c31196f.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/tampered-listed-file-fails-verification",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-js",
+        "verify_code": "V004",
+        "expected": {
+         "verify": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/extra-unlisted-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "extra-file",
+        "verify_code": "V001",
+        "expected": {
+         "verify": "V001"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/deleted-listed-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-file",
+        "verify_code": "V002",
+        "expected": {
+         "verify": "V002"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/deleted-selected-module-load-fails",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-wasm",
+        "loader_code": "V011",
+        "expected": {
+         "loader": "V011"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.threads.0a834c31196f.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/incompatible-loader-abi-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "abi",
+        "loader_code": "M015",
+        "expected": {
+         "loader": "M015"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/debug-profile-refused-in-release-loader",
+       "status": "passed",
+       "detail": {
+        "mutation": "debug",
+        "loader_code": "M012",
+        "expected": {
+         "loader": "M012"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/base-url-without-trailing-slash-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "none",
+        "loader_code": "V009",
+        "expected": {
+         "loader": "V009"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 0,
+         "dist_files": []
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundled/wrong-mime-on-wasm-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "mime",
+        "loader_code": "V013",
+        "expected": {
+         "loader": "V013"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 2,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.threads.0a834c31196f.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/load-from-relocated-base",
+       "status": "passed",
+       "detail": {
+        "selected": "threads",
+        "rejected": [],
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.threads.0a834c31196f.wasm"
+        ],
+        "sum": "42",
+        "build_id": "9df2dceced66",
+        "isolated": true,
+        "base_path": "/b/vite/static/moved/v9/",
+        "bundle_path": "/b/vite/assets/index-DdnOHasK.js",
+        "bundle_and_dist_in_separate_directories": true
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 27,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/forced-scalar-fetches-only-the-baseline",
+       "status": "passed",
+       "detail": {
+        "selected": "mvp",
+        "requested": [
+         "khan.web.json",
+         "wasm/add-a.mvp.de55bd2cc308.wasm"
+        ]
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 4,
+         "dist_files": [
+          "khan.web.json",
+          "wasm/add-a.mvp.de55bd2cc308.wasm"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/worker-run-from-relocated-dir",
+       "status": "passed",
+       "detail": {
+        "status": "success",
+        "output": "42\n",
+        "worker_url_path": "/b/vite/static/moved/v9/workers/scalar-worker.88da4670bfe2.mjs"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 23,
+         "dist_files": "21 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/every-listed-asset-is-served-and-verifies",
+       "status": "passed",
+       "detail": {
+        "files": 27,
+        "modules": 3,
+        "listing": 28
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 29,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/tampered-module-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-wasm",
+        "loader_code": "V004",
+        "expected": {
+         "loader": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/manifest-hash-mismatch-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "manifest-hash",
+        "loader_code": "V004",
+        "verify_code": "V010",
+        "expected": {
+         "loader": "V004",
+         "verify": "V010"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 28,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/tampered-listed-file-fails-verification",
+       "status": "passed",
+       "detail": {
+        "mutation": "tampered-js",
+        "verify_code": "V004",
+        "expected": {
+         "verify": "V004"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 52,
+         "dist_files": "28 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/extra-unlisted-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "extra-file",
+        "verify_code": "V001",
+        "expected": {
+         "verify": "V001"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/deleted-listed-file-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-file",
+        "verify_code": "V002",
+        "expected": {
+         "verify": "V002"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/deleted-selected-module-load-fails",
+       "status": "passed",
+       "detail": {
+        "mutation": "missing-wasm",
+        "loader_code": "V011",
+        "expected": {
+         "loader": "V011"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/incompatible-loader-abi-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "abi",
+        "loader_code": "M015",
+        "expected": {
+         "loader": "M015"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/debug-profile-refused-in-release-loader",
+       "status": "passed",
+       "detail": {
+        "mutation": "debug",
+        "loader_code": "M012",
+        "expected": {
+         "loader": "M012"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 25,
+         "dist_files": "24 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/base-url-without-trailing-slash-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "none",
+        "loader_code": "V009",
+        "expected": {
+         "loader": "V009"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "external/wrong-mime-on-wasm-refused",
+       "status": "passed",
+       "detail": {
+        "mutation": "mime",
+        "loader_code": "V013",
+        "expected": {
+         "loader": "V013"
+        }
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 26,
+         "dist_files": "25 files"
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundle/canary-import-meta-url-adjacency-fails-after-relocation",
+       "status": "passed",
+       "detail": {
+        "url": "/b/vite/assets/khan.web.json",
+        "status": 404,
+        "found_manifest": false,
+        "anchor": "import.meta.url (the bundle)"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 0,
+         "dist_files": [],
+         "adjacent_request": {
+          "path": "/b/vite/assets/khan.web.json",
+          "status": 404
+         }
+        },
+        "problems": []
+       }
+      },
+      {
+       "id": "bundle/canary-control-adjacent-layout-resolves",
+       "status": "passed",
+       "detail": {
+        "url": "/b/vite/static/moved/v9/khan.web.json",
+        "status": 200,
+        "found_manifest": true,
+        "anchor": "a URL inside the relocated dist"
+       },
+       "server_observed": {
+        "requests": {
+         "dist_request_count": 1,
+         "dist_files": [
+          "khan.web.json"
+         ]
+        },
+        "problems": []
+       }
+      }
+     ],
+     "failures": [],
+     "bundle": "/b/vite/assets/index-DdnOHasK.js"
+    }
+   },
+   "isolated_requested": true
+  }
+ },
+ "status": "observed-all-passed"
+}

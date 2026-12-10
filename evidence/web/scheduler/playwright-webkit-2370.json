@@ -1,0 +1,190 @@
+{
+ "browser": {
+  "flags": []
+ },
+ "counts": {
+  "fail": 0,
+  "no-report": 5,
+  "observed-divergence": 0,
+  "pass": 0,
+  "variants": 5
+ },
+ "engine": {
+  "executable": "~/.cache/ms-playwright/webkit-2370/minibrowser-gtk/MiniBrowser",
+  "family": "webkit",
+  "missing_shared_libraries": [
+   "libicudata.so.74",
+   "libicui18n.so.74",
+   "libicuuc.so.74",
+   "libjpeg.so.8"
+  ],
+  "source": "Playwright cache webkit-2370 (WebKitGTK MiniBrowser)"
+ },
+ "host": {
+  "arch": "x64",
+  "display": "xvfb (headed)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "os": "Fedora Linux 44 (i3)"
+ },
+ "inputs": {
+  "budgets": {
+   "max_event_loop_gap_ms": 250,
+   "note": "declared before measurement; a loopback headless page is not a user-device budget"
+  },
+  "compiler_sha256": "fbae82b1804b898e51fa5fe142a777b09fbce5d48b91424edfa367be178bedfb",
+  "dist": {
+   "build_id": "d072ebccabee47db0b6fb7622f66d5fe603fad2879acf804bf39460a27f0afce",
+   "feature_sets": [
+    "mvp",
+    "simd128",
+    "threads"
+   ],
+   "files": 28,
+   "manifest_sha256": "8c2f6bf61a1bb7f6ca739d0f61b36888a4c1e7ff22366799bac49a384baebe33",
+   "name": "tasks"
+  },
+  "scheduler_declaration": {
+   "default": "dedicated-worker",
+   "fallbacks": [
+    {
+     "equivalent_for": [
+      "parallel-map",
+      "ordered-reduce"
+     ],
+     "from": "shared-memory-workers",
+     "reasons": [
+      "not-cross-origin-isolated",
+      "shared-memory-unavailable"
+     ],
+     "to": "dedicated-worker"
+    },
+    {
+     "equivalent_for": [
+      "parallel-map",
+      "ordered-reduce"
+     ],
+     "from": "shared-memory-workers",
+     "reasons": [
+      "worker-create-failed",
+      "worker-csp-denied"
+     ],
+     "to": "main-realm"
+    },
+    {
+     "equivalent_for": [
+      "parallel-map",
+      "ordered-reduce"
+     ],
+     "from": "dedicated-worker",
+     "reasons": [
+      "worker-create-failed",
+      "worker-csp-denied"
+     ],
+     "to": "main-realm"
+    }
+   ],
+   "isolation": {
+    "coep": "require-corp",
+    "coop": "same-origin"
+   },
+   "modes": [
+    {
+     "name": "main-realm",
+     "requires": []
+    },
+    {
+     "name": "dedicated-worker",
+     "requires": [
+      "worker"
+     ]
+    },
+    {
+     "name": "shared-memory-workers",
+     "requires": [
+      "worker",
+      "shared-memory"
+     ]
+    }
+   ],
+   "shared_memory_scheduler": true
+  },
+  "variants": [
+   {
+    "id": "isolated",
+    "policy_hash": "15a77e3f90257018cf6be4450afcea1e243be3711a80018cc7feedbd362e43ce"
+   },
+   {
+    "id": "non-isolated",
+    "policy_hash": "3c71a7bf425ba2659cb83c6eeb7baf4916776067b051090cb17bc0f742468047"
+   },
+   {
+    "id": "isolated-worker-src-none",
+    "policy_hash": "98f48bf37c83f5a44cf0d51ce248720d21dc31b68390f8d7ecc50f587f9fe704"
+   },
+   {
+    "id": "non-isolated-worker-src-none",
+    "policy_hash": "bae48bdc8c01762561910b6d6c411e5f0420a87b31e7b07359b23c5a6fcb6891"
+   },
+   {
+    "id": "isolated-worker-constructor-fails",
+    "policy_hash": "36069b4e602d6551721d4f44ade46a1d7227b7ce86d59ab1531dad425058bb56"
+   }
+  ]
+ },
+ "kind": "khan-browser-scheduler-receipt",
+ "measured_at_utc": "2026-11-14T06:15:23.051Z",
+ "profile_id": "playwright-webkit-2370",
+ "publication_authorized": false,
+ "qualification": "not-qualified",
+ "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+ "schema_version": 1,
+ "scope": "structured-task scheduler equivalence (shared-memory / message-passing / single-thread), Worker-creation and CSP worker-src fallback, typed thread-required failure, cancellation, deadlines and disposal, per deployment, on one local engine; K025-AC01..AC04 observations, not qualification",
+ "status": "unmeasured",
+ "variants": [
+  {
+   "description": "COOP same-origin + COEP require-corp; worker-src self: every mode can run",
+   "id": "isolated",
+   "last_progress": null,
+   "policy_hash": "15a77e3f90257018cf6be4450afcea1e243be3711a80018cc7feedbd362e43ce",
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "status": "no-report",
+   "stderr_tail": ""
+  },
+  {
+   "description": "no COOP/COEP; worker-src self: shared memory is unavailable, message passing runs",
+   "id": "non-isolated",
+   "last_progress": null,
+   "policy_hash": "3c71a7bf425ba2659cb83c6eeb7baf4916776067b051090cb17bc0f742468047",
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "status": "no-report",
+   "stderr_tail": ""
+  },
+  {
+   "description": "isolated, but worker-src 'none': Worker creation is denied by CSP; only single-thread can run",
+   "id": "isolated-worker-src-none",
+   "last_progress": null,
+   "policy_hash": "98f48bf37c83f5a44cf0d51ce248720d21dc31b68390f8d7ecc50f587f9fe704",
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "status": "no-report",
+   "stderr_tail": ""
+  },
+  {
+   "description": "not isolated and worker-src 'none': two fallbacks in a row, ending in single-thread",
+   "id": "non-isolated-worker-src-none",
+   "last_progress": null,
+   "policy_hash": "bae48bdc8c01762561910b6d6c411e5f0420a87b31e7b07359b23c5a6fcb6891",
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "status": "no-report",
+   "stderr_tail": ""
+  },
+  {
+   "description": "isolated and CSP-clean, but the Worker constructor is made to throw in the page (induced creation failure)",
+   "id": "isolated-worker-constructor-fails",
+   "last_progress": null,
+   "policy_hash": "36069b4e602d6551721d4f44ade46a1d7227b7ce86d59ab1531dad425058bb56",
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "status": "no-report",
+   "stderr_tail": ""
+  }
+ ]
+}

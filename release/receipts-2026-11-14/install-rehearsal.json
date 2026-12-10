@@ -1,0 +1,171 @@
+{
+ "all_as_expected": true,
+ "first": "khan-0.1.0-rc1-8be3020",
+ "isolation": "each step ran under unshare --user --net --map-root-user (no network interface)",
+ "kind": "khan-release-install-rehearsal",
+ "schema_version": 1,
+ "scope": "a rehearsal into scratch prefixes; no qualification, no publication",
+ "second": "khan-0.1.0-rc2-ccb9706",
+ "steps": [
+  {
+   "as_expected": true,
+   "exit": 0,
+   "expect_ok": true,
+   "prefix_files": [
+    "bin",
+    "bin/khan",
+    "bin/khan-macro-worker",
+    "current",
+    "releases",
+    "releases/khan-0.1.0-rc1-8be3020",
+    "releases/khan-0.1.0-rc1-8be3020/bin",
+    "releases/khan-0.1.0-rc1-8be3020/bin/khan",
+    "releases/khan-0.1.0-rc1-8be3020/bin/khan-macro-worker",
+    "releases/khan-0.1.0-rc1-8be3020/manifest.json",
+    "releases/khan-0.1.0-rc1-8be3020/manifest.sig.json",
+    "releases/khan-0.1.0-rc1-8be3020/share",
+    "releases/khan-0.1.0-rc1-8be3020/share/khan-source-8be3020b21d3.tar.gz",
+    "state.json"
+   ],
+   "stderr": "",
+   "stdout": "{\"operation\": \"install\", \"release_id\": \"khan-0.1.0-rc1-8be3020\", \"previous\": null, \"verification_report_sha256\": \"d3888b995d972eb465ed5c5a3d70998c4fc17776a11bd927bde2d6d4fd7377f7\"}",
+   "step": "install first"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "stdout": "3816",
+   "step": "run installed first"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"error\": \"release khan-0.1.0-rc1-8be3020 is already installed\"}",
+   "step": "re-install of the installed release is refused"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "expect_ok": true,
+   "prefix_files": [
+    "bin",
+    "bin/khan",
+    "bin/khan-macro-worker",
+    "current",
+    "releases",
+    "releases/khan-0.1.0-rc1-8be3020",
+    "releases/khan-0.1.0-rc1-8be3020/bin",
+    "releases/khan-0.1.0-rc1-8be3020/bin/khan",
+    "releases/khan-0.1.0-rc1-8be3020/bin/khan-macro-worker",
+    "releases/khan-0.1.0-rc1-8be3020/manifest.json",
+    "releases/khan-0.1.0-rc1-8be3020/manifest.sig.json",
+    "releases/khan-0.1.0-rc1-8be3020/share",
+    "releases/khan-0.1.0-rc1-8be3020/share/khan-source-8be3020b21d3.tar.gz",
+    "releases/khan-0.1.0-rc2-ccb9706",
+    "releases/khan-0.1.0-rc2-ccb9706/bin",
+    "releases/khan-0.1.0-rc2-ccb9706/bin/khan",
+    "releases/khan-0.1.0-rc2-ccb9706/bin/khan-macro-worker",
+    "releases/khan-0.1.0-rc2-ccb9706/manifest.json",
+    "releases/khan-0.1.0-rc2-ccb9706/manifest.sig.json",
+    "releases/khan-0.1.0-rc2-ccb9706/share",
+    "releases/khan-0.1.0-rc2-ccb9706/share/khan-source-ccb97061ee5e.tar.gz",
+    "state.json"
+   ],
+   "stderr": "",
+   "stdout": "{\"operation\": \"upgrade\", \"release_id\": \"khan-0.1.0-rc2-ccb9706\", \"previous\": \"khan-0.1.0-rc1-8be3020\", \"verification_report_sha256\": \"b05cbd06dfe169e5c34ace293636669083da8f6d2a79c370fb04173b0d05d83b\"}",
+   "step": "upgrade to second"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "stdout": "3816",
+   "step": "run installed second"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "expect_ok": true,
+   "stderr": "",
+   "stdout": "{\"ok\": true, \"current\": \"khan-0.1.0-rc2-ccb9706\", \"problems\": []}",
+   "step": "doctor"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "expect_ok": true,
+   "stderr": "",
+   "stdout": "{\"operation\": \"rollback\", \"release_id\": \"khan-0.1.0-rc1-8be3020\", \"from\": \"khan-0.1.0-rc2-ccb9706\"}",
+   "step": "rollback to first"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "stdout": "3816",
+   "step": "run installed after rollback"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"error\": \"nothing to roll back to\"}",
+   "step": "rollback with nothing older"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "expect_ok": true,
+   "stderr": "",
+   "stdout": "{\"operation\": \"uninstall\", \"release_id\": \"khan-0.1.0-rc2-ccb9706\"}",
+   "step": "uninstall non-current second"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "prefix_untouched": true,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"error\": \"unknown trust key or wrong role\"}",
+   "step": "install under a trust store without the signing key"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "prefix_untouched": true,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"error\": \"release verification failed: artifact khan: digest mismatch\"}",
+   "step": "install with a tampered artifact"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"error\": \"release khan-0.1.0-rc1-8be3020 is already installed\"}",
+   "step": "re-install of the installed release is refused again (state unchanged)"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"current\": \"khan-0.1.0-rc1-8be3020\", \"problems\": [\"installed file releases/khan-0.1.0-rc1-8be3020/bin/khan of khan-0.1.0-rc1-8be3020 does not match its recorded digest\"]}",
+   "step": "doctor after modification"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "expect_ok": true,
+   "stderr": "",
+   "stdout": "{\"operation\": \"uninstall\", \"removed_releases\": [\"khan-0.1.0-rc1-8be3020\"]}",
+   "step": "uninstall everything"
+  },
+  {
+   "as_expected": true,
+   "step": "prefix empty after uninstall"
+  }
+ ]
+}

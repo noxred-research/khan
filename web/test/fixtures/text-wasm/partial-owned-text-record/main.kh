@@ -1,0 +1,1 @@
+record R {t Text,b Bytes} fn main() effects [allocation trap host-io] { "İ😀" b"\xff" record.new R let p p field.with R t in {text.len println} p field.take R t text.scalars println "x" p field.init R t p field.with R t in {text.len println} }

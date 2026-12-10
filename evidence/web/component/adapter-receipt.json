@@ -1,0 +1,252 @@
+{
+ "schema_version": 1,
+ "kind": "khan-component-adapter-receipt",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "K021-AC02: one Khan scalar artifact wrapped as a component with a declared world, run in wasmtime and through the pinned jco transpile route in Node; mismatches refused. One Linux host; the browser runs of the same route are in khan/evidence/web/host-world/.",
+ "measured_at_utc": "2026-12-10T08:09:20.976Z",
+ "node": "v26.15.0",
+ "pins": {
+  "install_root": "/buildspace/workspace/khan-offline-toolchains-2026-12-10/wasm-component",
+  "wasmtime": "wasmtime 51.0.1 (af889753a 2026-12-04)",
+  "wasm_tools": "wasm-tools 1.264.0 (9929c14cf 2026-12-02)",
+  "jco": "1.43.0",
+  "jco_transpile": "0.25.0",
+  "binary_sha256": {
+   "wasmtime": "a29b54a6ab83f5d70d85af3f1315135ca573955a63e8b3296cd6ca8b374b6890",
+   "wasm-tools": "b3da8951da00ec4a0347a699c141deb3ee7b07415dbf5f4a7d1dcf4c35fbc415"
+  },
+  "jco_tarball_sha256": "9317d8cf759685f14f29c056d16cdba2c28f0b3cc04acbf80d867ad5db833509",
+  "jco_package_lock_sha256": "9d2a5fd6cf11a86a635f399197299c1d5ae2016780671e4159357e1ab85c7186",
+  "wit_sha256": "a7318b9000901113450c98ba21c416f80ca51d127d14837c3053f3edf2c7bdc5",
+  "wasi_version_used_by_mismatch_fixture": "0.2.12",
+  "transpile_options": [
+   "--instantiation",
+   "async",
+   "--no-wasi-shim",
+   "--no-nodejs-compat",
+   "--no-typescript",
+   "--quiet"
+  ]
+ },
+ "khan": {
+  "source": "fn add(a i64, b i64) -> i64 { a b + }",
+  "compiler_sha256": "edb183e454e228d0cda6c536bbbd58e709f3af199f03de72391efb9c74fe6859",
+  "artifact": {
+   "path": "khan-artifact/add.wasm",
+   "sha256": "a9f9b36007490d71641b89dd4a218082e9e642821dfae8d5b85e1db2f098abfb",
+   "size": 634,
+   "export": "khan_616464"
+  }
+ },
+ "components": {
+  "adder": {
+   "world": "khan:scalar/adder@0.1.0",
+   "component_sha256": "80e1ab334487a0645f9b4d6bca93eeae41a5eabfcd3774eca5fa1e4831231224",
+   "targets_declared_world": "wasm-tools component targets --world adder: conforms",
+   "adapter_files": [
+    {
+     "path": "js/adder.core.wasm",
+     "role": "core",
+     "size": 634,
+     "sha256": "a9f9b36007490d71641b89dd4a218082e9e642821dfae8d5b85e1db2f098abfb"
+    },
+    {
+     "path": "js/adder.js",
+     "role": "glue",
+     "size": 77971,
+     "sha256": "0e50782251110a26b846f11dbcde560e16c54b9e708686b845f23d9c3166f48b"
+    }
+   ]
+  },
+  "metered-adder": {
+   "world": "khan:scalar/metered-adder@0.1.0",
+   "component_sha256": "fad1b78a5c7d61ba7cb4c6f7d53a1c596d5b579f970b12f3921d76b11d84f81b",
+   "targets_declared_world": "wasm-tools component targets --world metered-adder: conforms",
+   "adapter_files": [
+    {
+     "path": "js/metered-adder.core.wasm",
+     "role": "core",
+     "size": 634,
+     "sha256": "a9f9b36007490d71641b89dd4a218082e9e642821dfae8d5b85e1db2f098abfb"
+    },
+    {
+     "path": "js/metered-adder.core2.wasm",
+     "role": "core",
+     "size": 113,
+     "sha256": "b6890cee3328c59f116d9bbc2b019dc6fdbbbcfe5349eb8c97379b14916827b4"
+    },
+    {
+     "path": "js/metered-adder.js",
+     "role": "glue",
+     "size": 83397,
+     "sha256": "f1eb45cb421a8d4846f6307b38d723cf009b3749576603218592702dc099cf9d"
+    }
+   ]
+  },
+  "wasi-random": {
+   "world": "khan:scalar/adder@0.1.0",
+   "component_sha256": "5dfaab85939e2bc2de466d79660c005b1b5ead330ce40a1d5cb73e9d9431bfe5",
+   "targets_declared_world": null,
+   "adapter_files": []
+  },
+  "undeclared-host": {
+   "world": "khan:scalar/adder@0.1.0",
+   "component_sha256": "e310585785d72e4e983d0b5450aa50afe0a32863bcfd241f214d5d75211c9a01",
+   "targets_declared_world": null,
+   "adapter_files": []
+  },
+  "wrong-version": {
+   "world": "khan:scalar/adder@0.1.0",
+   "component_sha256": "03ac4aea0b08896f157a330209cb2c5288d1185734991b47def86a616167b834",
+   "targets_declared_world": null,
+   "adapter_files": []
+  },
+  "extra-export": {
+   "world": "khan:scalar/adder@0.1.0",
+   "component_sha256": "66f4b7e1b66b5af75fb6e1a21ee5059d8e787b18306bd1eeba64adf4cafa9f74",
+   "targets_declared_world": null,
+   "adapter_files": []
+  }
+ },
+ "wasm_tools_component_targets": {
+  "adder": {
+   "world": "adder",
+   "exit": 0,
+   "stderr_tail": ""
+  },
+  "metered-adder": {
+   "world": "metered-adder",
+   "exit": 0,
+   "stderr_tail": ""
+  },
+  "wasi-random": {
+   "world": "adder",
+   "exit": 1,
+   "stderr_tail": "error: failed to validate encoded bytes"
+  },
+  "wrong-version": {
+   "world": "adder",
+   "exit": 1,
+   "stderr_tail": "error: failed to validate encoded bytes"
+  },
+  "extra-export": {
+   "world": "adder",
+   "exit": 0,
+   "stderr_tail": ""
+  },
+  "undeclared-host": {
+   "world": "adder",
+   "exit": 1,
+   "stderr_tail": "error: failed to validate encoded bytes"
+  }
+ },
+ "wasmtime": {
+  "adder": [
+   {
+    "call": "add(40, 2)",
+    "exit": 0,
+    "stdout": "42",
+    "stderr_tail": ""
+   },
+   {
+    "call": "add(-5, 3)",
+    "exit": 0,
+    "stdout": "-2",
+    "stderr_tail": ""
+   },
+   {
+    "call": "add(0, 0)",
+    "exit": 0,
+    "stdout": "0",
+    "stderr_tail": ""
+   }
+  ],
+  "metered-adder": [
+   {
+    "call": "add(1, 2)",
+    "exit": 1,
+    "stdout": "",
+    "stderr_tail": "Error: failed to run main module `<temp>/out/metered-adder/component.wasm` | Caused by: |     0: component imports instance `khan:scalar/meter@0.1.0`, but a matching implementation was not found in the linker |     1: instance export `tick` has the wrong type |     2: function implementation is missing"
+   }
+  ],
+  "wasi-random": [
+   {
+    "call": "add(40, 2)",
+    "exit": 0,
+    "stdout": "42",
+    "stderr_tail": ""
+   }
+  ]
+ },
+ "jco": {
+  "adder": {
+   "imports": [],
+   "results": [
+    {
+     "call": "add(40, 2)",
+     "value": "42"
+    },
+    {
+     "call": "add(-5, 3)",
+     "value": "-2"
+    },
+    {
+     "call": "add(0, 0)",
+     "value": "0"
+    }
+   ]
+  },
+  "metered-adder": {
+   "imports": [
+    "khan:scalar/meter@0.1.0"
+   ],
+   "call": "add(40, 2)",
+   "value": "42",
+   "ticks_observed": 1
+  }
+ },
+ "adapter": {
+  "adder": {
+   "declared_world": "khan:scalar/adder@0.1.0",
+   "code": "no error",
+   "expected": "no error"
+  },
+  "metered-adder": {
+   "declared_world": "khan:scalar/metered-adder@0.1.0",
+   "code": "no error",
+   "expected": "no error"
+  },
+  "wasi-random": {
+   "declared_world": "khan:scalar/adder@0.1.0",
+   "code": "C002",
+   "expected": "C002"
+  },
+  "undeclared-host": {
+   "declared_world": "khan:scalar/adder@0.1.0",
+   "code": "C002",
+   "expected": "C002"
+  },
+  "wrong-version": {
+   "declared_world": "khan:scalar/adder@0.1.0",
+   "code": "C003",
+   "expected": "C003"
+  },
+  "extra-export": {
+   "declared_world": "khan:scalar/adder@0.1.0",
+   "code": "C003",
+   "expected": "C003"
+  },
+  "metered-adder-declared-as-adder": {
+   "declared_world": "khan:scalar/adder@0.1.0",
+   "code": "C002",
+   "expected": "C002"
+  }
+ },
+ "notes": [
+  "wasmtime ran with default flags and no --dir/--env/-S inherit options.",
+  "The wasi-random sample is deliberately outside its declared world: the adapter refuses it (C002) although wasmtime links its WASI import from its own default WASI implementation; this is why the declared world is checked before any engine links the component.",
+  "wasm-tools component targets accepts the extra-export sample (a component may export more than a world requires); the adapter is stricter by design and requires the exact declared export set (C003).",
+  "jco output was generated with --no-wasi-shim, so @bytecodealliance/preview2-shim is not part of any generated file."
+ ]
+}

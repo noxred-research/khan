@@ -1,0 +1,3402 @@
+{
+ "schema_version": 1,
+ "kind": "khan-numeric-divergence-list",
+ "version": "v1",
+ "qualification": false,
+ "publication_authorized": false,
+ "corpus": {
+  "id": "numeric-selftest@v1",
+  "sha256": "052fc0c1e0f98ea3a344abab4572df08f80fa6988e6e3b3a4a649f7f6d9d13b0",
+  "specification": {
+   "pin": "wgsl_specification",
+   "repository": "https://github.com/gpuweb/gpuweb",
+   "commit": "10be35c70d7bfc37e0557f2d0e38ec42742aba63",
+   "file_sha256": "839281f70fe12031e179a27b4a82439eb54462545b651af93a7516a49a2127c6",
+   "section": "Floating Point Accuracy {#floating-point-accuracy}, line 14434"
+  }
+ },
+ "scope": "WGSL built-in accuracy (sin, cos, exp, log, inverseSqrt, sqrt, fma, atan2; f32 and, where shader-f16 is granted, f16) on the listed environment profiles, sampled at the corpus inputs only, plus differential Wasm-spec numeric agreement of the shipped scalar words. Not Khan-emitted WGSL, not a qualification of any profile, not language soundness. Software-adapter rows are fallback-software and never a hardware claim.",
+ "profiles": [
+  {
+   "raw_file": "numeric-selftest/playwright-chromium-1254.numeric-hardware.raw.json",
+   "raw_sha256": "b20466b558d6e16187e91cdc01ebe61d3f69755433151b9b9b9c671ecf91a9b7",
+   "profile_id": "playwright-chromium-1254",
+   "status": "analyzed",
+   "requested_adapter_mode": "hardware",
+   "kind": "khan-numeric-selftest-raw",
+   "engine": {
+    "family": "chromium",
+    "source": "Playwright cache chromium-1254",
+    "executable": "~/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome",
+    "version_output": "Google Chrome for Testing 158.0.8127.18",
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+   },
+   "adapter": {
+    "available": true,
+    "requestOptions": null,
+    "isFallbackAdapter": false,
+    "vendor": "nvidia",
+    "architecture": "blackwell",
+    "device": "",
+    "description": "",
+    "subgroupMinSize": 32,
+    "subgroupMaxSize": 32,
+    "features": [
+     "atomic-vec2u-min-max",
+     "bgra8unorm-storage",
+     "chromium-experimental-multi-draw-indirect",
+     "chromium-experimental-sampling-resource-table",
+     "chromium-experimental-subgroup-matrix",
+     "chromium-experimental-timestamp-query-inside-passes",
+     "clip-distances",
+     "core-features-and-limits",
+     "depth-clip-control",
+     "depth32float-stencil8",
+     "dual-source-blending",
+     "float32-blendable",
+     "float32-filterable",
+     "indirect-first-instance",
+     "primitive-index",
+     "rg11b10ufloat-renderable",
+     "shader-f16",
+     "subgroup-size-control",
+     "subgroups",
+     "texture-component-swizzle",
+     "texture-compression-bc",
+     "texture-compression-bc-sliced-3d",
+     "texture-compression-unaligned",
+     "texture-formats-tier1",
+     "texture-formats-tier2",
+     "timestamp-query"
+    ]
+   },
+   "adapter_class": "hardware",
+   "corpus_sha256": "052fc0c1e0f98ea3a344abab4572df08f80fa6988e6e3b3a4a649f7f6d9d13b0",
+   "flags": [
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-sync",
+    "--disable-background-networking",
+    "--proxy-server=http://127.0.0.1:9",
+    "--proxy-bypass-list=<-loopback>;127.0.0.1",
+    "--user-data-dir=<fresh private profile>",
+    "--enable-unsafe-webgpu",
+    "--ignore-gpu-blocklist",
+    "--enable-features=Vulkan",
+    "--use-angle=vulkan",
+    "--disable-vulkan-surface",
+    "--no-sandbox"
+   ],
+   "features": [
+    "core-features-and-limits",
+    "shader-f16"
+   ],
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+   "hardware_claim_eligible": true,
+   "operations": [
+    {
+     "id": "sin.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 56,
+     "differing_from_correctly_rounded": 328,
+     "violations": 0,
+     "max_abs_error": 2.656991887457716e-07,
+     "max_ulp_error": 16776813.0,
+     "bound": "absolute error at most 2^-11",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "cos.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 197,
+     "differing_from_correctly_rounded": 187,
+     "violations": 0,
+     "max_abs_error": 3.4743059801712503e-07,
+     "max_ulp_error": 12303662.482764624,
+     "bound": "absolute error at most 2^-11",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "exp.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 134,
+     "differing_from_correctly_rounded": 250,
+     "violations": 0,
+     "max_abs_error": 3.031219311741641e+32,
+     "max_ulp_error": 54.457902333431,
+     "bound": "3 + 2 * |x| ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "log.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 145,
+     "differing_from_correctly_rounded": 239,
+     "violations": 0,
+     "max_abs_error": 7.752225236020925e-06,
+     "max_ulp_error": 10471342.99999992,
+     "bound": "absolute error at most 2^-21 on [0.5, 2.0], otherwise 3 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "inverseSqrt.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 308,
+     "differing_from_correctly_rounded": 76,
+     "violations": 0,
+     "max_abs_error": 147577343304.90872,
+     "max_ulp_error": 1.2030314441111383,
+     "bound": "2 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "sqrt.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 306,
+     "differing_from_correctly_rounded": 78,
+     "violations": 0,
+     "max_abs_error": 549755805695.99976,
+     "max_ulp_error": 0.8295360399131129,
+     "bound": "inherited from 1.0 / inverseSqrt(x): inverseSqrt within 2 ULP, then division within 2.5 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "fma.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 3880721995266674.0,
+     "max_ulp_error": 0.5,
+     "bound": "inherited from x * y + z: any value between the fused and the separately rounded evaluation",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "atan2.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 296,
+     "differing_from_correctly_rounded": 88,
+     "violations": 0,
+     "max_abs_error": 2.0468921169768387e-07,
+     "max_ulp_error": 1.4692942994902978,
+     "bound": "4096 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "sin.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 129,
+     "differing_from_correctly_rounded": 127,
+     "violations": 0,
+     "max_abs_error": 0.0011498569026721867,
+     "max_ulp_error": 2029.316344449135,
+     "bound": "absolute error at most 2^-7",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "cos.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 73,
+     "differing_from_correctly_rounded": 183,
+     "violations": 0,
+     "max_abs_error": 0.00099864622306368,
+     "max_ulp_error": 2029.3165819688331,
+     "bound": "absolute error at most 2^-7",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "exp.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 82,
+     "differing_from_correctly_rounded": 174,
+     "violations": 0,
+     "max_abs_error": 138.5419203349791,
+     "max_ulp_error": 8.658870020936194,
+     "bound": "1 + 2 * |x| ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "log.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 184,
+     "differing_from_correctly_rounded": 72,
+     "violations": 0,
+     "max_abs_error": 0.005264763314683913,
+     "max_ulp_error": 1.165285299158175,
+     "bound": "absolute error at most 2^-7 on [0.5, 2.0], otherwise 3 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "inverseSqrt.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 143,
+     "differing_from_correctly_rounded": 113,
+     "violations": 0,
+     "max_abs_error": 0.05902528057878914,
+     "max_ulp_error": 0.9875535277117773,
+     "bound": "2 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "sqrt.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 127,
+     "differing_from_correctly_rounded": 129,
+     "violations": 0,
+     "max_abs_error": 0.12193324945052221,
+     "max_ulp_error": 0.9960861019279359,
+     "bound": "inherited from 1.0 / inverseSqrt(x): inverseSqrt within 2 ULP, then division within 2.5 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "fma.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 256,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 0.02392578125,
+     "max_ulp_error": 0.5,
+     "bound": "inherited from x * y + z: any value between the fused and the separately rounded evaluation",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "atan2.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 256,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 0.0009648989130821913,
+     "max_ulp_error": 0.49972965705712274,
+     "bound": "5 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    }
+   ],
+   "divergence_list": [
+    {
+     "test_id": "numeric-selftest@v1/sin.f32",
+     "id": "sin.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 328,
+     "violations": 0,
+     "max_abs_error": 2.656991887457716e-07,
+     "max_ulp_error": 16776813.0,
+     "bound": "absolute error at most 2^-11",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/cos.f32",
+     "id": "cos.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 187,
+     "violations": 0,
+     "max_abs_error": 3.4743059801712503e-07,
+     "max_ulp_error": 12303662.482764624,
+     "bound": "absolute error at most 2^-11",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/exp.f32",
+     "id": "exp.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 250,
+     "violations": 0,
+     "max_abs_error": 3.031219311741641e+32,
+     "max_ulp_error": 54.457902333431,
+     "bound": "3 + 2 * |x| ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/log.f32",
+     "id": "log.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 239,
+     "violations": 0,
+     "max_abs_error": 7.752225236020925e-06,
+     "max_ulp_error": 10471342.99999992,
+     "bound": "absolute error at most 2^-21 on [0.5, 2.0], otherwise 3 ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/inverseSqrt.f32",
+     "id": "inverseSqrt.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 76,
+     "violations": 0,
+     "max_abs_error": 147577343304.90872,
+     "max_ulp_error": 1.2030314441111383,
+     "bound": "2 ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/sqrt.f32",
+     "id": "sqrt.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 78,
+     "violations": 0,
+     "max_abs_error": 549755805695.99976,
+     "max_ulp_error": 0.8295360399131129,
+     "bound": "inherited from 1.0 / inverseSqrt(x): inverseSqrt within 2 ULP, then division within 2.5 ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/atan2.f32",
+     "id": "atan2.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 88,
+     "violations": 0,
+     "max_abs_error": 2.0468921169768387e-07,
+     "max_ulp_error": 1.4692942994902978,
+     "bound": "4096 ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/sin.f16",
+     "id": "sin.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 127,
+     "violations": 0,
+     "max_abs_error": 0.0011498569026721867,
+     "max_ulp_error": 2029.316344449135,
+     "bound": "absolute error at most 2^-7",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/cos.f16",
+     "id": "cos.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 183,
+     "violations": 0,
+     "max_abs_error": 0.00099864622306368,
+     "max_ulp_error": 2029.3165819688331,
+     "bound": "absolute error at most 2^-7",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/exp.f16",
+     "id": "exp.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 174,
+     "violations": 0,
+     "max_abs_error": 138.5419203349791,
+     "max_ulp_error": 8.658870020936194,
+     "bound": "1 + 2 * |x| ULP",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/log.f16",
+     "id": "log.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 72,
+     "violations": 0,
+     "max_abs_error": 0.005264763314683913,
+     "max_ulp_error": 1.165285299158175,
+     "bound": "absolute error at most 2^-7 on [0.5, 2.0], otherwise 3 ULP",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/inverseSqrt.f16",
+     "id": "inverseSqrt.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 113,
+     "violations": 0,
+     "max_abs_error": 0.05902528057878914,
+     "max_ulp_error": 0.9875535277117773,
+     "bound": "2 ULP",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/sqrt.f16",
+     "id": "sqrt.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 129,
+     "violations": 0,
+     "max_abs_error": 0.12193324945052221,
+     "max_ulp_error": 0.9960861019279359,
+     "bound": "inherited from 1.0 / inverseSqrt(x): inverseSqrt within 2 ULP, then division within 2.5 ULP",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    }
+   ],
+   "blocks_qualification": false
+  },
+  {
+   "raw_file": "numeric-selftest/playwright-firefox-1572.numeric-hardware.raw.json",
+   "raw_sha256": "437ef5972f05771aaf9bdff905dedaef757456c408f13202f2b84c5e57322711",
+   "profile_id": "playwright-firefox-1572",
+   "status": "unmeasured",
+   "reason": "no usable WebGPU adapter: navigator.gpu is undefined",
+   "requested_adapter_mode": "hardware"
+  },
+  {
+   "raw_file": "numeric-selftest/playwright-webkit-2370.numeric-hardware.raw.json",
+   "raw_sha256": "462d058739f0181a5841985565e89abb4024678e7bc08106b080d0504943e6e7",
+   "profile_id": "playwright-webkit-2370",
+   "status": "unmeasured",
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "requested_adapter_mode": "hardware"
+  },
+  {
+   "raw_file": "numeric-selftest/system-chrome.numeric-fallback-software.raw.json",
+   "raw_sha256": "3657cae8d7bce3dea710267c96f6c2aa7f59b6b8bd1b19fcf2de8aad1bdc2076",
+   "profile_id": "system-chrome",
+   "status": "analyzed",
+   "requested_adapter_mode": "fallback-software",
+   "kind": "khan-numeric-selftest-raw",
+   "engine": {
+    "family": "chromium",
+    "source": "system package",
+    "executable": "/usr/bin/google-chrome",
+    "version_output": "Google Chrome 157.0.8103.78",
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+   },
+   "adapter": {
+    "available": true,
+    "requestOptions": {
+     "forceFallbackAdapter": true
+    },
+    "isFallbackAdapter": true,
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "device": "",
+    "description": "",
+    "subgroupMinSize": 4,
+    "subgroupMaxSize": 4,
+    "features": [
+     "bgra8unorm-storage",
+     "chromium-experimental-sampling-resource-table",
+     "chromium-experimental-timestamp-query-inside-passes",
+     "clip-distances",
+     "core-features-and-limits",
+     "depth-clip-control",
+     "depth32float-stencil8",
+     "float32-blendable",
+     "float32-filterable",
+     "indirect-first-instance",
+     "rg11b10ufloat-renderable",
+     "subgroup-size-control",
+     "subgroups",
+     "texture-component-swizzle",
+     "texture-compression-astc",
+     "texture-compression-astc-sliced-3d",
+     "texture-compression-bc",
+     "texture-compression-bc-sliced-3d",
+     "texture-compression-etc2",
+     "texture-compression-unaligned",
+     "timestamp-query"
+    ]
+   },
+   "adapter_class": "fallback-software",
+   "corpus_sha256": "052fc0c1e0f98ea3a344abab4572df08f80fa6988e6e3b3a4a649f7f6d9d13b0",
+   "flags": [
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-sync",
+    "--disable-background-networking",
+    "--proxy-server=http://127.0.0.1:9",
+    "--proxy-bypass-list=<-loopback>;127.0.0.1",
+    "--user-data-dir=<fresh private profile>",
+    "--enable-unsafe-webgpu",
+    "--ignore-gpu-blocklist",
+    "--use-webgpu-adapter=swiftshader",
+    "--use-angle=swiftshader",
+    "--enable-features=Vulkan",
+    "--no-sandbox"
+   ],
+   "features": [
+    "core-features-and-limits"
+   ],
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+   "hardware_claim_eligible": false,
+   "operations": [
+    {
+     "id": "sin.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 4,
+     "differing_from_correctly_rounded": 380,
+     "violations": 0,
+     "max_abs_error": 0.0001889790526655372,
+     "max_ulp_error": 16776813.0,
+     "bound": "absolute error at most 2^-11",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "cos.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 159,
+     "differing_from_correctly_rounded": 225,
+     "violations": 0,
+     "max_abs_error": 0.0001888594002958817,
+     "max_ulp_error": 12303662.482764624,
+     "bound": "absolute error at most 2^-11",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "exp.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 132,
+     "differing_from_correctly_rounded": 252,
+     "violations": 0,
+     "max_abs_error": 2.9298072637233827e+32,
+     "max_ulp_error": 57.457902333431,
+     "bound": "3 + 2 * |x| ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "log.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 216,
+     "differing_from_correctly_rounded": 168,
+     "violations": 0,
+     "max_abs_error": 5.082384253923529e-06,
+     "max_ulp_error": 3240471.74999999,
+     "bound": "absolute error at most 2^-21 on [0.5, 2.0], otherwise 3 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "inverseSqrt.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 273,
+     "differing_from_correctly_rounded": 111,
+     "violations": 0,
+     "max_abs_error": 127300563639.09128,
+     "max_ulp_error": 1.2165323151936,
+     "bound": "2 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "sqrt.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 549755805695.99976,
+     "max_ulp_error": 0.4999999925494192,
+     "bound": "inherited from 1.0 / inverseSqrt(x): inverseSqrt within 2 ULP, then division within 2.5 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "fma.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 274,
+     "differing_from_correctly_rounded": 110,
+     "violations": 0,
+     "max_abs_error": 3880721995266674.0,
+     "max_ulp_error": 16777216.0,
+     "bound": "inherited from x * y + z: any value between the fused and the separately rounded evaluation",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "atan2.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 320,
+     "differing_from_correctly_rounded": 64,
+     "violations": 0,
+     "max_abs_error": 2.177072690517039e-07,
+     "max_ulp_error": 1.4692942994902978,
+     "bound": "4096 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "sin.f16",
+     "status": "unmeasured",
+     "reason": "adapter does not grant shader-f16"
+    },
+    {
+     "id": "cos.f16",
+     "status": "unmeasured",
+     "reason": "adapter does not grant shader-f16"
+    },
+    {
+     "id": "exp.f16",
+     "status": "unmeasured",
+     "reason": "adapter does not grant shader-f16"
+    },
+    {
+     "id": "log.f16",
+     "status": "unmeasured",
+     "reason": "adapter does not grant shader-f16"
+    },
+    {
+     "id": "inverseSqrt.f16",
+     "status": "unmeasured",
+     "reason": "adapter does not grant shader-f16"
+    },
+    {
+     "id": "sqrt.f16",
+     "status": "unmeasured",
+     "reason": "adapter does not grant shader-f16"
+    },
+    {
+     "id": "fma.f16",
+     "status": "unmeasured",
+     "reason": "adapter does not grant shader-f16"
+    },
+    {
+     "id": "atan2.f16",
+     "status": "unmeasured",
+     "reason": "adapter does not grant shader-f16"
+    }
+   ],
+   "divergence_list": [
+    {
+     "test_id": "numeric-selftest@v1/sin.f32",
+     "id": "sin.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 380,
+     "violations": 0,
+     "max_abs_error": 0.0001889790526655372,
+     "max_ulp_error": 16776813.0,
+     "bound": "absolute error at most 2^-11",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/cos.f32",
+     "id": "cos.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 225,
+     "violations": 0,
+     "max_abs_error": 0.0001888594002958817,
+     "max_ulp_error": 12303662.482764624,
+     "bound": "absolute error at most 2^-11",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/exp.f32",
+     "id": "exp.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 252,
+     "violations": 0,
+     "max_abs_error": 2.9298072637233827e+32,
+     "max_ulp_error": 57.457902333431,
+     "bound": "3 + 2 * |x| ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/log.f32",
+     "id": "log.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 168,
+     "violations": 0,
+     "max_abs_error": 5.082384253923529e-06,
+     "max_ulp_error": 3240471.74999999,
+     "bound": "absolute error at most 2^-21 on [0.5, 2.0], otherwise 3 ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/inverseSqrt.f32",
+     "id": "inverseSqrt.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 111,
+     "violations": 0,
+     "max_abs_error": 127300563639.09128,
+     "max_ulp_error": 1.2165323151936,
+     "bound": "2 ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/fma.f32",
+     "id": "fma.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 110,
+     "violations": 0,
+     "max_abs_error": 3880721995266674.0,
+     "max_ulp_error": 16777216.0,
+     "bound": "inherited from x * y + z: any value between the fused and the separately rounded evaluation",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/atan2.f32",
+     "id": "atan2.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 64,
+     "violations": 0,
+     "max_abs_error": 2.177072690517039e-07,
+     "max_ulp_error": 1.4692942994902978,
+     "bound": "4096 ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    }
+   ],
+   "blocks_qualification": false
+  },
+  {
+   "raw_file": "numeric-selftest/system-chrome.numeric-hardware.raw.json",
+   "raw_sha256": "55afadd899513653f7ee0ec141bbd65fd3e7a8ad96d9f9eb8bf53deff27a7b4d",
+   "profile_id": "system-chrome",
+   "status": "analyzed",
+   "requested_adapter_mode": "hardware",
+   "kind": "khan-numeric-selftest-raw",
+   "engine": {
+    "family": "chromium",
+    "source": "system package",
+    "executable": "/usr/bin/google-chrome",
+    "version_output": "Google Chrome 157.0.8103.78",
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+   },
+   "adapter": {
+    "available": true,
+    "requestOptions": null,
+    "isFallbackAdapter": false,
+    "vendor": "nvidia",
+    "architecture": "blackwell",
+    "device": "",
+    "description": "",
+    "subgroupMinSize": 32,
+    "subgroupMaxSize": 32,
+    "features": [
+     "atomic-vec2u-min-max",
+     "bgra8unorm-storage",
+     "chromium-experimental-multi-draw-indirect",
+     "chromium-experimental-sampling-resource-table",
+     "chromium-experimental-subgroup-matrix",
+     "chromium-experimental-timestamp-query-inside-passes",
+     "clip-distances",
+     "core-features-and-limits",
+     "depth-clip-control",
+     "depth32float-stencil8",
+     "dual-source-blending",
+     "float32-blendable",
+     "float32-filterable",
+     "indirect-first-instance",
+     "primitive-index",
+     "rg11b10ufloat-renderable",
+     "shader-f16",
+     "subgroup-size-control",
+     "subgroups",
+     "texture-component-swizzle",
+     "texture-compression-bc",
+     "texture-compression-bc-sliced-3d",
+     "texture-compression-unaligned",
+     "texture-formats-tier1",
+     "texture-formats-tier2",
+     "timestamp-query"
+    ]
+   },
+   "adapter_class": "hardware",
+   "corpus_sha256": "052fc0c1e0f98ea3a344abab4572df08f80fa6988e6e3b3a4a649f7f6d9d13b0",
+   "flags": [
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-sync",
+    "--disable-background-networking",
+    "--proxy-server=http://127.0.0.1:9",
+    "--proxy-bypass-list=<-loopback>;127.0.0.1",
+    "--user-data-dir=<fresh private profile>",
+    "--enable-unsafe-webgpu",
+    "--ignore-gpu-blocklist",
+    "--enable-features=Vulkan",
+    "--use-angle=vulkan",
+    "--disable-vulkan-surface",
+    "--no-sandbox"
+   ],
+   "features": [
+    "core-features-and-limits",
+    "shader-f16"
+   ],
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+   "hardware_claim_eligible": true,
+   "operations": [
+    {
+     "id": "sin.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 56,
+     "differing_from_correctly_rounded": 328,
+     "violations": 0,
+     "max_abs_error": 2.656991887457716e-07,
+     "max_ulp_error": 16776813.0,
+     "bound": "absolute error at most 2^-11",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "cos.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 197,
+     "differing_from_correctly_rounded": 187,
+     "violations": 0,
+     "max_abs_error": 3.4743059801712503e-07,
+     "max_ulp_error": 12303662.482764624,
+     "bound": "absolute error at most 2^-11",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "exp.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 134,
+     "differing_from_correctly_rounded": 250,
+     "violations": 0,
+     "max_abs_error": 3.031219311741641e+32,
+     "max_ulp_error": 54.457902333431,
+     "bound": "3 + 2 * |x| ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "log.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 145,
+     "differing_from_correctly_rounded": 239,
+     "violations": 0,
+     "max_abs_error": 7.752225236020925e-06,
+     "max_ulp_error": 10471342.99999992,
+     "bound": "absolute error at most 2^-21 on [0.5, 2.0], otherwise 3 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "inverseSqrt.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 308,
+     "differing_from_correctly_rounded": 76,
+     "violations": 0,
+     "max_abs_error": 147577343304.90872,
+     "max_ulp_error": 1.2030314441111383,
+     "bound": "2 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "sqrt.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 306,
+     "differing_from_correctly_rounded": 78,
+     "violations": 0,
+     "max_abs_error": 549755805695.99976,
+     "max_ulp_error": 0.8295360399131129,
+     "bound": "inherited from 1.0 / inverseSqrt(x): inverseSqrt within 2 ULP, then division within 2.5 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "fma.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 3880721995266674.0,
+     "max_ulp_error": 0.5,
+     "bound": "inherited from x * y + z: any value between the fused and the separately rounded evaluation",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "atan2.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 296,
+     "differing_from_correctly_rounded": 88,
+     "violations": 0,
+     "max_abs_error": 2.0468921169768387e-07,
+     "max_ulp_error": 1.4692942994902978,
+     "bound": "4096 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "sin.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 129,
+     "differing_from_correctly_rounded": 127,
+     "violations": 0,
+     "max_abs_error": 0.0011498569026721867,
+     "max_ulp_error": 2029.316344449135,
+     "bound": "absolute error at most 2^-7",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "cos.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 73,
+     "differing_from_correctly_rounded": 183,
+     "violations": 0,
+     "max_abs_error": 0.00099864622306368,
+     "max_ulp_error": 2029.3165819688331,
+     "bound": "absolute error at most 2^-7",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "exp.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 82,
+     "differing_from_correctly_rounded": 174,
+     "violations": 0,
+     "max_abs_error": 138.5419203349791,
+     "max_ulp_error": 8.658870020936194,
+     "bound": "1 + 2 * |x| ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "log.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 184,
+     "differing_from_correctly_rounded": 72,
+     "violations": 0,
+     "max_abs_error": 0.005264763314683913,
+     "max_ulp_error": 1.165285299158175,
+     "bound": "absolute error at most 2^-7 on [0.5, 2.0], otherwise 3 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "inverseSqrt.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 143,
+     "differing_from_correctly_rounded": 113,
+     "violations": 0,
+     "max_abs_error": 0.05902528057878914,
+     "max_ulp_error": 0.9875535277117773,
+     "bound": "2 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "sqrt.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 127,
+     "differing_from_correctly_rounded": 129,
+     "violations": 0,
+     "max_abs_error": 0.12193324945052221,
+     "max_ulp_error": 0.9960861019279359,
+     "bound": "inherited from 1.0 / inverseSqrt(x): inverseSqrt within 2 ULP, then division within 2.5 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "fma.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 256,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 0.02392578125,
+     "max_ulp_error": 0.5,
+     "bound": "inherited from x * y + z: any value between the fused and the separately rounded evaluation",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "atan2.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 256,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 0.0009648989130821913,
+     "max_ulp_error": 0.49972965705712274,
+     "bound": "5 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    }
+   ],
+   "divergence_list": [
+    {
+     "test_id": "numeric-selftest@v1/sin.f32",
+     "id": "sin.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 328,
+     "violations": 0,
+     "max_abs_error": 2.656991887457716e-07,
+     "max_ulp_error": 16776813.0,
+     "bound": "absolute error at most 2^-11",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/cos.f32",
+     "id": "cos.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 187,
+     "violations": 0,
+     "max_abs_error": 3.4743059801712503e-07,
+     "max_ulp_error": 12303662.482764624,
+     "bound": "absolute error at most 2^-11",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/exp.f32",
+     "id": "exp.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 250,
+     "violations": 0,
+     "max_abs_error": 3.031219311741641e+32,
+     "max_ulp_error": 54.457902333431,
+     "bound": "3 + 2 * |x| ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/log.f32",
+     "id": "log.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 239,
+     "violations": 0,
+     "max_abs_error": 7.752225236020925e-06,
+     "max_ulp_error": 10471342.99999992,
+     "bound": "absolute error at most 2^-21 on [0.5, 2.0], otherwise 3 ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/inverseSqrt.f32",
+     "id": "inverseSqrt.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 76,
+     "violations": 0,
+     "max_abs_error": 147577343304.90872,
+     "max_ulp_error": 1.2030314441111383,
+     "bound": "2 ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/sqrt.f32",
+     "id": "sqrt.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 78,
+     "violations": 0,
+     "max_abs_error": 549755805695.99976,
+     "max_ulp_error": 0.8295360399131129,
+     "bound": "inherited from 1.0 / inverseSqrt(x): inverseSqrt within 2 ULP, then division within 2.5 ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/atan2.f32",
+     "id": "atan2.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 88,
+     "violations": 0,
+     "max_abs_error": 2.0468921169768387e-07,
+     "max_ulp_error": 1.4692942994902978,
+     "bound": "4096 ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/sin.f16",
+     "id": "sin.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 127,
+     "violations": 0,
+     "max_abs_error": 0.0011498569026721867,
+     "max_ulp_error": 2029.316344449135,
+     "bound": "absolute error at most 2^-7",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/cos.f16",
+     "id": "cos.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 183,
+     "violations": 0,
+     "max_abs_error": 0.00099864622306368,
+     "max_ulp_error": 2029.3165819688331,
+     "bound": "absolute error at most 2^-7",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/exp.f16",
+     "id": "exp.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 174,
+     "violations": 0,
+     "max_abs_error": 138.5419203349791,
+     "max_ulp_error": 8.658870020936194,
+     "bound": "1 + 2 * |x| ULP",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/log.f16",
+     "id": "log.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 72,
+     "violations": 0,
+     "max_abs_error": 0.005264763314683913,
+     "max_ulp_error": 1.165285299158175,
+     "bound": "absolute error at most 2^-7 on [0.5, 2.0], otherwise 3 ULP",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/inverseSqrt.f16",
+     "id": "inverseSqrt.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 113,
+     "violations": 0,
+     "max_abs_error": 0.05902528057878914,
+     "max_ulp_error": 0.9875535277117773,
+     "bound": "2 ULP",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/sqrt.f16",
+     "id": "sqrt.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 129,
+     "violations": 0,
+     "max_abs_error": 0.12193324945052221,
+     "max_ulp_error": 0.9960861019279359,
+     "bound": "inherited from 1.0 / inverseSqrt(x): inverseSqrt within 2 ULP, then division within 2.5 ULP",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    }
+   ],
+   "blocks_qualification": false
+  },
+  {
+   "raw_file": "numeric-selftest/system-edge.numeric-hardware.raw.json",
+   "raw_sha256": "dde9a5c60f1ca0e8ca75f40077870223d366139c3bf2399df3a91dfd118db744",
+   "profile_id": "system-edge",
+   "status": "analyzed",
+   "requested_adapter_mode": "hardware",
+   "kind": "khan-numeric-selftest-raw",
+   "engine": {
+    "family": "chromium",
+    "source": "system package (Microsoft Edge for Linux)",
+    "executable": "/usr/bin/microsoft-edge",
+    "version_output": "Microsoft Edge 157.0.4341.46",
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+   },
+   "adapter": {
+    "available": true,
+    "requestOptions": null,
+    "isFallbackAdapter": false,
+    "vendor": "nvidia",
+    "architecture": "blackwell",
+    "device": "",
+    "description": "",
+    "subgroupMinSize": 32,
+    "subgroupMaxSize": 32,
+    "features": [
+     "atomic-vec2u-min-max",
+     "bgra8unorm-storage",
+     "chromium-experimental-multi-draw-indirect",
+     "chromium-experimental-sampling-resource-table",
+     "chromium-experimental-subgroup-matrix",
+     "chromium-experimental-timestamp-query-inside-passes",
+     "clip-distances",
+     "core-features-and-limits",
+     "depth-clip-control",
+     "depth32float-stencil8",
+     "dual-source-blending",
+     "float32-blendable",
+     "float32-filterable",
+     "indirect-first-instance",
+     "primitive-index",
+     "rg11b10ufloat-renderable",
+     "shader-f16",
+     "subgroup-size-control",
+     "subgroups",
+     "texture-component-swizzle",
+     "texture-compression-bc",
+     "texture-compression-bc-sliced-3d",
+     "texture-compression-unaligned",
+     "texture-formats-tier1",
+     "texture-formats-tier2",
+     "timestamp-query"
+    ]
+   },
+   "adapter_class": "hardware",
+   "corpus_sha256": "052fc0c1e0f98ea3a344abab4572df08f80fa6988e6e3b3a4a649f7f6d9d13b0",
+   "flags": [
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-sync",
+    "--disable-background-networking",
+    "--proxy-server=http://127.0.0.1:9",
+    "--proxy-bypass-list=<-loopback>;127.0.0.1",
+    "--user-data-dir=<fresh private profile>",
+    "--enable-unsafe-webgpu",
+    "--ignore-gpu-blocklist",
+    "--enable-features=Vulkan",
+    "--use-angle=vulkan",
+    "--disable-vulkan-surface",
+    "--no-sandbox"
+   ],
+   "features": [
+    "core-features-and-limits",
+    "shader-f16"
+   ],
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+   "hardware_claim_eligible": true,
+   "operations": [
+    {
+     "id": "sin.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 56,
+     "differing_from_correctly_rounded": 328,
+     "violations": 0,
+     "max_abs_error": 2.656991887457716e-07,
+     "max_ulp_error": 16776813.0,
+     "bound": "absolute error at most 2^-11",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "cos.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 197,
+     "differing_from_correctly_rounded": 187,
+     "violations": 0,
+     "max_abs_error": 3.4743059801712503e-07,
+     "max_ulp_error": 12303662.482764624,
+     "bound": "absolute error at most 2^-11",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "exp.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 134,
+     "differing_from_correctly_rounded": 250,
+     "violations": 0,
+     "max_abs_error": 3.031219311741641e+32,
+     "max_ulp_error": 54.457902333431,
+     "bound": "3 + 2 * |x| ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "log.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 145,
+     "differing_from_correctly_rounded": 239,
+     "violations": 0,
+     "max_abs_error": 7.752225236020925e-06,
+     "max_ulp_error": 10471342.99999992,
+     "bound": "absolute error at most 2^-21 on [0.5, 2.0], otherwise 3 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "inverseSqrt.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 308,
+     "differing_from_correctly_rounded": 76,
+     "violations": 0,
+     "max_abs_error": 147577343304.90872,
+     "max_ulp_error": 1.2030314441111383,
+     "bound": "2 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "sqrt.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 306,
+     "differing_from_correctly_rounded": 78,
+     "violations": 0,
+     "max_abs_error": 549755805695.99976,
+     "max_ulp_error": 0.8295360399131129,
+     "bound": "inherited from 1.0 / inverseSqrt(x): inverseSqrt within 2 ULP, then division within 2.5 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "fma.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 3880721995266674.0,
+     "max_ulp_error": 0.5,
+     "bound": "inherited from x * y + z: any value between the fused and the separately rounded evaluation",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "atan2.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 296,
+     "differing_from_correctly_rounded": 88,
+     "violations": 0,
+     "max_abs_error": 2.0468921169768387e-07,
+     "max_ulp_error": 1.4692942994902978,
+     "bound": "4096 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "sin.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 129,
+     "differing_from_correctly_rounded": 127,
+     "violations": 0,
+     "max_abs_error": 0.0011498569026721867,
+     "max_ulp_error": 2029.316344449135,
+     "bound": "absolute error at most 2^-7",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "cos.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 73,
+     "differing_from_correctly_rounded": 183,
+     "violations": 0,
+     "max_abs_error": 0.00099864622306368,
+     "max_ulp_error": 2029.3165819688331,
+     "bound": "absolute error at most 2^-7",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "exp.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 82,
+     "differing_from_correctly_rounded": 174,
+     "violations": 0,
+     "max_abs_error": 138.5419203349791,
+     "max_ulp_error": 8.658870020936194,
+     "bound": "1 + 2 * |x| ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "log.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 184,
+     "differing_from_correctly_rounded": 72,
+     "violations": 0,
+     "max_abs_error": 0.005264763314683913,
+     "max_ulp_error": 1.165285299158175,
+     "bound": "absolute error at most 2^-7 on [0.5, 2.0], otherwise 3 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "inverseSqrt.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 143,
+     "differing_from_correctly_rounded": 113,
+     "violations": 0,
+     "max_abs_error": 0.05902528057878914,
+     "max_ulp_error": 0.9875535277117773,
+     "bound": "2 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "sqrt.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 127,
+     "differing_from_correctly_rounded": 129,
+     "violations": 0,
+     "max_abs_error": 0.12193324945052221,
+     "max_ulp_error": 0.9960861019279359,
+     "bound": "inherited from 1.0 / inverseSqrt(x): inverseSqrt within 2 ULP, then division within 2.5 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "fma.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 256,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 0.02392578125,
+     "max_ulp_error": 0.5,
+     "bound": "inherited from x * y + z: any value between the fused and the separately rounded evaluation",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "atan2.f16",
+     "format": "f16",
+     "samples": 256,
+     "exact_matches": 256,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 0.0009648989130821913,
+     "max_ulp_error": 0.49972965705712274,
+     "bound": "5 ULP",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    }
+   ],
+   "divergence_list": [
+    {
+     "test_id": "numeric-selftest@v1/sin.f32",
+     "id": "sin.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 328,
+     "violations": 0,
+     "max_abs_error": 2.656991887457716e-07,
+     "max_ulp_error": 16776813.0,
+     "bound": "absolute error at most 2^-11",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/cos.f32",
+     "id": "cos.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 187,
+     "violations": 0,
+     "max_abs_error": 3.4743059801712503e-07,
+     "max_ulp_error": 12303662.482764624,
+     "bound": "absolute error at most 2^-11",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/exp.f32",
+     "id": "exp.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 250,
+     "violations": 0,
+     "max_abs_error": 3.031219311741641e+32,
+     "max_ulp_error": 54.457902333431,
+     "bound": "3 + 2 * |x| ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/log.f32",
+     "id": "log.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 239,
+     "violations": 0,
+     "max_abs_error": 7.752225236020925e-06,
+     "max_ulp_error": 10471342.99999992,
+     "bound": "absolute error at most 2^-21 on [0.5, 2.0], otherwise 3 ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/inverseSqrt.f32",
+     "id": "inverseSqrt.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 76,
+     "violations": 0,
+     "max_abs_error": 147577343304.90872,
+     "max_ulp_error": 1.2030314441111383,
+     "bound": "2 ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/sqrt.f32",
+     "id": "sqrt.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 78,
+     "violations": 0,
+     "max_abs_error": 549755805695.99976,
+     "max_ulp_error": 0.8295360399131129,
+     "bound": "inherited from 1.0 / inverseSqrt(x): inverseSqrt within 2 ULP, then division within 2.5 ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/atan2.f32",
+     "id": "atan2.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 88,
+     "violations": 0,
+     "max_abs_error": 2.0468921169768387e-07,
+     "max_ulp_error": 1.4692942994902978,
+     "bound": "4096 ULP",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/sin.f16",
+     "id": "sin.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 127,
+     "violations": 0,
+     "max_abs_error": 0.0011498569026721867,
+     "max_ulp_error": 2029.316344449135,
+     "bound": "absolute error at most 2^-7",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/cos.f16",
+     "id": "cos.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 183,
+     "violations": 0,
+     "max_abs_error": 0.00099864622306368,
+     "max_ulp_error": 2029.3165819688331,
+     "bound": "absolute error at most 2^-7",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/exp.f16",
+     "id": "exp.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 174,
+     "violations": 0,
+     "max_abs_error": 138.5419203349791,
+     "max_ulp_error": 8.658870020936194,
+     "bound": "1 + 2 * |x| ULP",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/log.f16",
+     "id": "log.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 72,
+     "violations": 0,
+     "max_abs_error": 0.005264763314683913,
+     "max_ulp_error": 1.165285299158175,
+     "bound": "absolute error at most 2^-7 on [0.5, 2.0], otherwise 3 ULP",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/inverseSqrt.f16",
+     "id": "inverseSqrt.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 113,
+     "violations": 0,
+     "max_abs_error": 0.05902528057878914,
+     "max_ulp_error": 0.9875535277117773,
+     "bound": "2 ULP",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    },
+    {
+     "test_id": "numeric-selftest@v1/sqrt.f16",
+     "id": "sqrt.f16",
+     "format": "f16",
+     "differing_from_correctly_rounded": 129,
+     "violations": 0,
+     "max_abs_error": 0.12193324945052221,
+     "max_ulp_error": 0.9960861019279359,
+     "bound": "inherited from 1.0 / inverseSqrt(x): inverseSqrt within 2 ULP, then division within 2.5 ULP",
+     "status": "within-spec",
+     "samples": 256,
+     "first_violations": []
+    }
+   ],
+   "blocks_qualification": false
+  },
+  {
+   "raw_file": "numeric-selftest/system-epiphany.numeric-hardware.raw.json",
+   "raw_sha256": "5cbdb88ffa28b7eeab68b27891a4bcc8896f93a5c72b0b62b4fe1e66d5c03a72",
+   "profile_id": "system-epiphany",
+   "status": "unmeasured",
+   "reason": "no usable WebGPU adapter: navigator.gpu is undefined",
+   "requested_adapter_mode": "hardware"
+  },
+  {
+   "raw_file": "numeric-selftest/system-firefox.numeric-hardware.raw.json",
+   "raw_sha256": "1f66a5d57405e662e368c9ebd1d3b0f5d34c778e3c0fd720688cb17e4f5cda2f",
+   "profile_id": "system-firefox",
+   "status": "unmeasured",
+   "reason": "no usable WebGPU adapter: navigator.gpu is undefined",
+   "requested_adapter_mode": "hardware"
+  }
+ ],
+ "webgpu_cts": [
+  {
+   "file": "webgpu-cts/playwright-chromium-1254.cts-hardware.json",
+   "sha256": "e6763578f1fc2a6a4f35eec2719467254ff2e8bbfade629b626a96dbb29f6386",
+   "profile_id": "playwright-chromium-1254",
+   "requested_adapter_mode": "hardware",
+   "status": "observed-all-passed",
+   "adapter_label": "hardware",
+   "counts": {
+    "discovered": 256,
+    "executed": 256,
+    "pass": 256,
+    "fail": 0,
+    "warn": 0,
+    "skip": 0,
+    "other": 0
+   },
+   "reason": null,
+   "pinned_cts_commit": "e18f9fbfea25ff9419b5fa8355c68a61592c915c",
+   "queries_sha256": "cc1cfd4ef31dc53529fc73071420eab80a344b75aa6986273a890f7364cca061"
+  },
+  {
+   "file": "webgpu-cts/playwright-firefox-1572.cts-hardware.json",
+   "sha256": "3f195854cf5ab89f7fb50c0781625e2a45e9dff3e3d8539756b42b77f7f655e6",
+   "profile_id": "playwright-firefox-1572",
+   "requested_adapter_mode": "hardware",
+   "status": "unmeasured",
+   "adapter_label": "unavailable",
+   "counts": {
+    "discovered": 0,
+    "executed": 0,
+    "pass": 0,
+    "fail": 0,
+    "warn": 0,
+    "skip": 0,
+    "other": 0
+   },
+   "reason": "no usable WebGPU adapter: navigator.gpu is undefined",
+   "pinned_cts_commit": "e18f9fbfea25ff9419b5fa8355c68a61592c915c",
+   "queries_sha256": "cc1cfd4ef31dc53529fc73071420eab80a344b75aa6986273a890f7364cca061"
+  },
+  {
+   "file": "webgpu-cts/playwright-webkit-2370.cts-hardware.json",
+   "sha256": "c733d85947e75a855e58bcb329e8352aaa5fbfdc325a5809a6f713ca7cc189cf",
+   "profile_id": "playwright-webkit-2370",
+   "requested_adapter_mode": "hardware",
+   "status": "unmeasured",
+   "adapter_label": null,
+   "counts": null,
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "pinned_cts_commit": "e18f9fbfea25ff9419b5fa8355c68a61592c915c",
+   "queries_sha256": "cc1cfd4ef31dc53529fc73071420eab80a344b75aa6986273a890f7364cca061"
+  },
+  {
+   "file": "webgpu-cts/system-chrome.cts-fallback-software.json",
+   "sha256": "27b6c70c9f0a79dd9084a5b8026ee642836089b1d1becff6acea8fc1f6f610c1",
+   "profile_id": "system-chrome",
+   "requested_adapter_mode": "fallback-software",
+   "status": "observed-with-warnings-or-skips",
+   "adapter_label": "fallback-software",
+   "counts": {
+    "discovered": 256,
+    "executed": 256,
+    "pass": 128,
+    "fail": 0,
+    "warn": 0,
+    "skip": 128,
+    "other": 0
+   },
+   "reason": null,
+   "pinned_cts_commit": "e18f9fbfea25ff9419b5fa8355c68a61592c915c",
+   "queries_sha256": "cc1cfd4ef31dc53529fc73071420eab80a344b75aa6986273a890f7364cca061"
+  },
+  {
+   "file": "webgpu-cts/system-chrome.cts-hardware.json",
+   "sha256": "83973941c83599c4d3f3cc36a252ba3f027d94908343118313d55a862fe066f1",
+   "profile_id": "system-chrome",
+   "requested_adapter_mode": "hardware",
+   "status": "observed-all-passed",
+   "adapter_label": "hardware",
+   "counts": {
+    "discovered": 256,
+    "executed": 256,
+    "pass": 256,
+    "fail": 0,
+    "warn": 0,
+    "skip": 0,
+    "other": 0
+   },
+   "reason": null,
+   "pinned_cts_commit": "e18f9fbfea25ff9419b5fa8355c68a61592c915c",
+   "queries_sha256": "cc1cfd4ef31dc53529fc73071420eab80a344b75aa6986273a890f7364cca061"
+  },
+  {
+   "file": "webgpu-cts/system-edge.cts-hardware.json",
+   "sha256": "a914160ad1a204b0fc2bed08c158909b23ed39692a4ee7a05d0b7d7dec2eaf38",
+   "profile_id": "system-edge",
+   "requested_adapter_mode": "hardware",
+   "status": "observed-all-passed",
+   "adapter_label": "hardware",
+   "counts": {
+    "discovered": 256,
+    "executed": 256,
+    "pass": 256,
+    "fail": 0,
+    "warn": 0,
+    "skip": 0,
+    "other": 0
+   },
+   "reason": null,
+   "pinned_cts_commit": "e18f9fbfea25ff9419b5fa8355c68a61592c915c",
+   "queries_sha256": "cc1cfd4ef31dc53529fc73071420eab80a344b75aa6986273a890f7364cca061"
+  },
+  {
+   "file": "webgpu-cts/system-epiphany.cts-hardware.json",
+   "sha256": "ea5f512f9d38fd52e88fa800d8697dccdd07f2caa9777a9763aa09afa32c6fbb",
+   "profile_id": "system-epiphany",
+   "requested_adapter_mode": "hardware",
+   "status": "unmeasured",
+   "adapter_label": "unavailable",
+   "counts": {
+    "discovered": 0,
+    "executed": 0,
+    "pass": 0,
+    "fail": 0,
+    "warn": 0,
+    "skip": 0,
+    "other": 0
+   },
+   "reason": "no usable WebGPU adapter: navigator.gpu is undefined",
+   "pinned_cts_commit": "e18f9fbfea25ff9419b5fa8355c68a61592c915c",
+   "queries_sha256": "cc1cfd4ef31dc53529fc73071420eab80a344b75aa6986273a890f7364cca061"
+  },
+  {
+   "file": "webgpu-cts/system-firefox.cts-hardware.json",
+   "sha256": "33ffef5ba2c8fef8a94a7942883d074127710f4d047f8519ecb4258305213afd",
+   "profile_id": "system-firefox",
+   "requested_adapter_mode": "hardware",
+   "status": "unmeasured",
+   "adapter_label": "unavailable",
+   "counts": {
+    "discovered": 0,
+    "executed": 0,
+    "pass": 0,
+    "fail": 0,
+    "warn": 0,
+    "skip": 0,
+    "other": 0
+   },
+   "reason": "no usable WebGPU adapter: navigator.gpu is undefined",
+   "pinned_cts_commit": "e18f9fbfea25ff9419b5fa8355c68a61592c915c",
+   "queries_sha256": "cc1cfd4ef31dc53529fc73071420eab80a344b75aa6986273a890f7364cca061"
+  }
+ ],
+ "language_numeric_divergences": {
+  "file": "wasm-spec/wasm-spec-numeric-observations.json.gz",
+  "sha256": "66332fd7f32597f68bf1e899d77621e9dda626b2aed088b8b5418191551bf156",
+  "status": "observed",
+  "pins": {
+   "wasm_spec_testsuite": {
+    "repository": "https://github.com/WebAssembly/testsuite",
+    "commit": "92a3d806c7d70f5b63f125e6155b8d76304509f1",
+    "archive_sha256": "f06810ed049df0a51bafe867bcd5f6cd7716764b3e6f9ce15886b62b36c2ab69"
+   },
+   "verified_file_sha256": {
+    "i32.wast": "f3b7e8fd641893ea0989a8ab801fce0654d276d27b5cad9cf482291a422cffe8",
+    "i64.wast": "7d0e27a617565e0685aef56cee01b2b4890084068e3989168c41d14c56b1945e",
+    "f32.wast": "91c9e9edf5500659040c6b7657fbaa942ad6c0526d80d2ea558e406257a8674f",
+    "f64.wast": "b8b85a753f13ae27d20ca8cb97ab58b30606854deb4fb829caac93785a90b0f7",
+    "f32_cmp.wast": "dc16e4361250dbf9ef2b91481e25964d6c31f9f593f2e31f08d5b4f5028a376f",
+    "f64_cmp.wast": "aabcd2c5af0670a9f7ce2cfd19befd3142c300fa5091575fad21a3726dcfb8c0",
+    "f32_bitwise.wast": "8a514cd0c6c34cccbcd4deda8b3f1898cab2985a360d0ec10a4b1725027f0b64",
+    "f64_bitwise.wast": "efd4e70d58ee853b4509352292058841b775ccea4cfd3060ddd350b8ccd4db32",
+    "conversions.wast": "70eeec77b5c5c4fa6c9547f97ac56c1e21ebd5e2a10e7318f2e22100d5f6f056"
+   }
+  },
+  "khan_cli_sha256": "3de8ac74e1c6b54fd5973944abbd6915835d15aaaf8ff5cf3f31e03372352180",
+  "harness_sha256": "01610a1e9b61cfc1c937d8876b8526088cb90deb742b3d0c0dc2ce403cf2e010",
+  "denominator": {
+   "assertion_cases": 11871,
+   "executable_cases": 7138,
+   "status_counts": {
+    "executed": 7138,
+    "no_khan_operation": 3201,
+    "inexpressible_input": 1532
+   },
+   "per_environment_status_counts": {
+    "reference": {
+     "passed": 6467,
+     "trap_match": 36,
+     "diverged_trapped": 43,
+     "nan_class_only": 592
+    },
+    "native": {
+     "passed": 6467,
+     "trap_match": 36,
+     "diverged_trapped": 43,
+     "nan_class_only": 592
+    },
+    "wasm": {
+     "passed": 6467,
+     "trap_match": 36,
+     "diverged_trapped": 43,
+     "nan_class_only": 592
+    }
+   },
+   "not_executed_form_counts": {
+    "conversions:assert_invalid": 25,
+    "f32:assert_invalid": 11,
+    "f32:assert_malformed": 2,
+    "f32_bitwise:assert_invalid": 3,
+    "f32_cmp:assert_invalid": 6,
+    "f64:assert_invalid": 11,
+    "f64:assert_malformed": 2,
+    "f64_bitwise:assert_invalid": 3,
+    "f64_cmp:assert_invalid": 6,
+    "i32:assert_invalid": 83,
+    "i32:assert_malformed": 2,
+    "i64:assert_invalid": 29,
+    "i64:assert_malformed": 2
+   }
+  },
+  "environment_agreement": {
+   "compared_environments": [
+    "reference",
+    "native",
+    "wasm"
+   ],
+   "programs": 135,
+   "identical_programs": 135,
+   "differing_programs": []
+  },
+  "divergence_list": [
+   {
+    "operation": "f32.demote_f64",
+    "status": "diverged_trapped",
+    "environment": "native",
+    "khan_word": "f32.cast",
+    "case_count": 4,
+    "case_ids": [
+     "conversions.wast:583",
+     "conversions.wast:584",
+     "conversions.wast:585",
+     "conversions.wast:586"
+    ],
+    "examples": [
+     {
+      "id": "conversions.wast:583",
+      "spec": [
+       "f64.const 0x1.fffffefffffffp+127"
+      ],
+      "expected": {
+       "bits": 2139095039
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:584",
+      "spec": [
+       "f64.const -0x1.fffffefffffffp+127"
+      ],
+      "expected": {
+       "bits": 4286578687
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:585",
+      "spec": [
+       "f64.const 0x1.ffffffp+127"
+      ],
+      "expected": {
+       "bits": 2139095040
+      },
+      "observed": "R004"
+     }
+    ]
+   },
+   {
+    "operation": "f32.demote_f64",
+    "status": "diverged_trapped",
+    "environment": "reference",
+    "khan_word": "f32.cast",
+    "case_count": 4,
+    "case_ids": [
+     "conversions.wast:583",
+     "conversions.wast:584",
+     "conversions.wast:585",
+     "conversions.wast:586"
+    ],
+    "examples": [
+     {
+      "id": "conversions.wast:583",
+      "spec": [
+       "f64.const 0x1.fffffefffffffp+127"
+      ],
+      "expected": {
+       "bits": 2139095039
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:584",
+      "spec": [
+       "f64.const -0x1.fffffefffffffp+127"
+      ],
+      "expected": {
+       "bits": 4286578687
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:585",
+      "spec": [
+       "f64.const 0x1.ffffffp+127"
+      ],
+      "expected": {
+       "bits": 2139095040
+      },
+      "observed": "R004"
+     }
+    ]
+   },
+   {
+    "operation": "f32.demote_f64",
+    "status": "diverged_trapped",
+    "environment": "wasm",
+    "khan_word": "f32.cast",
+    "case_count": 4,
+    "case_ids": [
+     "conversions.wast:583",
+     "conversions.wast:584",
+     "conversions.wast:585",
+     "conversions.wast:586"
+    ],
+    "examples": [
+     {
+      "id": "conversions.wast:583",
+      "spec": [
+       "f64.const 0x1.fffffefffffffp+127"
+      ],
+      "expected": {
+       "bits": 2139095039
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:584",
+      "spec": [
+       "f64.const -0x1.fffffefffffffp+127"
+      ],
+      "expected": {
+       "bits": 4286578687
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:585",
+      "spec": [
+       "f64.const 0x1.ffffffp+127"
+      ],
+      "expected": {
+       "bits": 2139095040
+      },
+      "observed": "R004"
+     }
+    ]
+   },
+   {
+    "operation": "i32.rem_s",
+    "status": "diverged_trapped",
+    "environment": "native",
+    "khan_word": "%",
+    "case_count": 1,
+    "case_ids": [
+     "i32.wast:109"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:109",
+      "spec": [
+       "i32.const 0x80000000",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R002"
+     }
+    ]
+   },
+   {
+    "operation": "i32.rem_s",
+    "status": "diverged_trapped",
+    "environment": "reference",
+    "khan_word": "%",
+    "case_count": 1,
+    "case_ids": [
+     "i32.wast:109"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:109",
+      "spec": [
+       "i32.const 0x80000000",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R002"
+     }
+    ]
+   },
+   {
+    "operation": "i32.rem_s",
+    "status": "diverged_trapped",
+    "environment": "wasm",
+    "khan_word": "%",
+    "case_count": 1,
+    "case_ids": [
+     "i32.wast:109"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:109",
+      "spec": [
+       "i32.const 0x80000000",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R002"
+     }
+    ]
+   },
+   {
+    "operation": "i32.shl",
+    "status": "diverged_trapped",
+    "environment": "native",
+    "khan_word": "<<",
+    "case_count": 4,
+    "case_ids": [
+     "i32.wast:176",
+     "i32.wast:177",
+     "i32.wast:178",
+     "i32.wast:179"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:176",
+      "spec": [
+       "i32.const 1",
+       "i32.const 32"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:177",
+      "spec": [
+       "i32.const 1",
+       "i32.const 33"
+      ],
+      "expected": {
+       "int": 2
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:178",
+      "spec": [
+       "i32.const 1",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": -2147483648
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i32.shl",
+    "status": "diverged_trapped",
+    "environment": "reference",
+    "khan_word": "<<",
+    "case_count": 4,
+    "case_ids": [
+     "i32.wast:176",
+     "i32.wast:177",
+     "i32.wast:178",
+     "i32.wast:179"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:176",
+      "spec": [
+       "i32.const 1",
+       "i32.const 32"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:177",
+      "spec": [
+       "i32.const 1",
+       "i32.const 33"
+      ],
+      "expected": {
+       "int": 2
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:178",
+      "spec": [
+       "i32.const 1",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": -2147483648
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i32.shl",
+    "status": "diverged_trapped",
+    "environment": "wasm",
+    "khan_word": "<<",
+    "case_count": 4,
+    "case_ids": [
+     "i32.wast:176",
+     "i32.wast:177",
+     "i32.wast:178",
+     "i32.wast:179"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:176",
+      "spec": [
+       "i32.const 1",
+       "i32.const 32"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:177",
+      "spec": [
+       "i32.const 1",
+       "i32.const 33"
+      ],
+      "expected": {
+       "int": 2
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:178",
+      "spec": [
+       "i32.const 1",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": -2147483648
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i32.shr_s",
+    "status": "diverged_trapped",
+    "environment": "native",
+    "khan_word": ">>",
+    "case_count": 10,
+    "case_ids": [
+     "i32.wast:187",
+     "i32.wast:188",
+     "i32.wast:189",
+     "i32.wast:190",
+     "i32.wast:191",
+     "i32.wast:193",
+     "i32.wast:194",
+     "i32.wast:195",
+     "i32.wast:196",
+     "i32.wast:197"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:187",
+      "spec": [
+       "i32.const 1",
+       "i32.const 32"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:188",
+      "spec": [
+       "i32.const 1",
+       "i32.const 33"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:189",
+      "spec": [
+       "i32.const 1",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i32.shr_s",
+    "status": "diverged_trapped",
+    "environment": "reference",
+    "khan_word": ">>",
+    "case_count": 10,
+    "case_ids": [
+     "i32.wast:187",
+     "i32.wast:188",
+     "i32.wast:189",
+     "i32.wast:190",
+     "i32.wast:191",
+     "i32.wast:193",
+     "i32.wast:194",
+     "i32.wast:195",
+     "i32.wast:196",
+     "i32.wast:197"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:187",
+      "spec": [
+       "i32.const 1",
+       "i32.const 32"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:188",
+      "spec": [
+       "i32.const 1",
+       "i32.const 33"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:189",
+      "spec": [
+       "i32.const 1",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i32.shr_s",
+    "status": "diverged_trapped",
+    "environment": "wasm",
+    "khan_word": ">>",
+    "case_count": 10,
+    "case_ids": [
+     "i32.wast:187",
+     "i32.wast:188",
+     "i32.wast:189",
+     "i32.wast:190",
+     "i32.wast:191",
+     "i32.wast:193",
+     "i32.wast:194",
+     "i32.wast:195",
+     "i32.wast:196",
+     "i32.wast:197"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:187",
+      "spec": [
+       "i32.const 1",
+       "i32.const 32"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:188",
+      "spec": [
+       "i32.const 1",
+       "i32.const 33"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:189",
+      "spec": [
+       "i32.const 1",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i32.wrap_i64",
+    "status": "diverged_trapped",
+    "environment": "native",
+    "khan_word": "i32.cast",
+    "case_count": 9,
+    "case_ids": [
+     "conversions.wast:53",
+     "conversions.wast:54",
+     "conversions.wast:55",
+     "conversions.wast:56",
+     "conversions.wast:57",
+     "conversions.wast:59",
+     "conversions.wast:60",
+     "conversions.wast:61",
+     "conversions.wast:62"
+    ],
+    "examples": [
+     {
+      "id": "conversions.wast:53",
+      "spec": [
+       "i64.const 0x80000000"
+      ],
+      "expected": {
+       "int": -2147483648
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:54",
+      "spec": [
+       "i64.const 0xffffffff7fffffff"
+      ],
+      "expected": {
+       "int": 2147483647
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:55",
+      "spec": [
+       "i64.const 0xffffffff00000000"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R004"
+     }
+    ]
+   },
+   {
+    "operation": "i32.wrap_i64",
+    "status": "diverged_trapped",
+    "environment": "reference",
+    "khan_word": "i32.cast",
+    "case_count": 9,
+    "case_ids": [
+     "conversions.wast:53",
+     "conversions.wast:54",
+     "conversions.wast:55",
+     "conversions.wast:56",
+     "conversions.wast:57",
+     "conversions.wast:59",
+     "conversions.wast:60",
+     "conversions.wast:61",
+     "conversions.wast:62"
+    ],
+    "examples": [
+     {
+      "id": "conversions.wast:53",
+      "spec": [
+       "i64.const 0x80000000"
+      ],
+      "expected": {
+       "int": -2147483648
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:54",
+      "spec": [
+       "i64.const 0xffffffff7fffffff"
+      ],
+      "expected": {
+       "int": 2147483647
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:55",
+      "spec": [
+       "i64.const 0xffffffff00000000"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R004"
+     }
+    ]
+   },
+   {
+    "operation": "i32.wrap_i64",
+    "status": "diverged_trapped",
+    "environment": "wasm",
+    "khan_word": "i32.cast",
+    "case_count": 9,
+    "case_ids": [
+     "conversions.wast:53",
+     "conversions.wast:54",
+     "conversions.wast:55",
+     "conversions.wast:56",
+     "conversions.wast:57",
+     "conversions.wast:59",
+     "conversions.wast:60",
+     "conversions.wast:61",
+     "conversions.wast:62"
+    ],
+    "examples": [
+     {
+      "id": "conversions.wast:53",
+      "spec": [
+       "i64.const 0x80000000"
+      ],
+      "expected": {
+       "int": -2147483648
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:54",
+      "spec": [
+       "i64.const 0xffffffff7fffffff"
+      ],
+      "expected": {
+       "int": 2147483647
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:55",
+      "spec": [
+       "i64.const 0xffffffff00000000"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R004"
+     }
+    ]
+   },
+   {
+    "operation": "i64.rem_s",
+    "status": "diverged_trapped",
+    "environment": "native",
+    "khan_word": "%",
+    "case_count": 1,
+    "case_ids": [
+     "i64.wast:110"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:110",
+      "spec": [
+       "i64.const 0x8000000000000000",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R002"
+     }
+    ]
+   },
+   {
+    "operation": "i64.rem_s",
+    "status": "diverged_trapped",
+    "environment": "reference",
+    "khan_word": "%",
+    "case_count": 1,
+    "case_ids": [
+     "i64.wast:110"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:110",
+      "spec": [
+       "i64.const 0x8000000000000000",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R002"
+     }
+    ]
+   },
+   {
+    "operation": "i64.rem_s",
+    "status": "diverged_trapped",
+    "environment": "wasm",
+    "khan_word": "%",
+    "case_count": 1,
+    "case_ids": [
+     "i64.wast:110"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:110",
+      "spec": [
+       "i64.const 0x8000000000000000",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R002"
+     }
+    ]
+   },
+   {
+    "operation": "i64.shl",
+    "status": "diverged_trapped",
+    "environment": "native",
+    "khan_word": "<<",
+    "case_count": 4,
+    "case_ids": [
+     "i64.wast:177",
+     "i64.wast:178",
+     "i64.wast:179",
+     "i64.wast:180"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:177",
+      "spec": [
+       "i64.const 1",
+       "i64.const 64"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:178",
+      "spec": [
+       "i64.const 1",
+       "i64.const 65"
+      ],
+      "expected": {
+       "int": 2
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:179",
+      "spec": [
+       "i64.const 1",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": -9223372036854775808
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i64.shl",
+    "status": "diverged_trapped",
+    "environment": "reference",
+    "khan_word": "<<",
+    "case_count": 4,
+    "case_ids": [
+     "i64.wast:177",
+     "i64.wast:178",
+     "i64.wast:179",
+     "i64.wast:180"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:177",
+      "spec": [
+       "i64.const 1",
+       "i64.const 64"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:178",
+      "spec": [
+       "i64.const 1",
+       "i64.const 65"
+      ],
+      "expected": {
+       "int": 2
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:179",
+      "spec": [
+       "i64.const 1",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": -9223372036854775808
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i64.shl",
+    "status": "diverged_trapped",
+    "environment": "wasm",
+    "khan_word": "<<",
+    "case_count": 4,
+    "case_ids": [
+     "i64.wast:177",
+     "i64.wast:178",
+     "i64.wast:179",
+     "i64.wast:180"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:177",
+      "spec": [
+       "i64.const 1",
+       "i64.const 64"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:178",
+      "spec": [
+       "i64.const 1",
+       "i64.const 65"
+      ],
+      "expected": {
+       "int": 2
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:179",
+      "spec": [
+       "i64.const 1",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": -9223372036854775808
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i64.shr_s",
+    "status": "diverged_trapped",
+    "environment": "native",
+    "khan_word": ">>",
+    "case_count": 10,
+    "case_ids": [
+     "i64.wast:188",
+     "i64.wast:189",
+     "i64.wast:190",
+     "i64.wast:191",
+     "i64.wast:192",
+     "i64.wast:194",
+     "i64.wast:195",
+     "i64.wast:196",
+     "i64.wast:197",
+     "i64.wast:198"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:188",
+      "spec": [
+       "i64.const 1",
+       "i64.const 64"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:189",
+      "spec": [
+       "i64.const 1",
+       "i64.const 65"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:190",
+      "spec": [
+       "i64.const 1",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i64.shr_s",
+    "status": "diverged_trapped",
+    "environment": "reference",
+    "khan_word": ">>",
+    "case_count": 10,
+    "case_ids": [
+     "i64.wast:188",
+     "i64.wast:189",
+     "i64.wast:190",
+     "i64.wast:191",
+     "i64.wast:192",
+     "i64.wast:194",
+     "i64.wast:195",
+     "i64.wast:196",
+     "i64.wast:197",
+     "i64.wast:198"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:188",
+      "spec": [
+       "i64.const 1",
+       "i64.const 64"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:189",
+      "spec": [
+       "i64.const 1",
+       "i64.const 65"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:190",
+      "spec": [
+       "i64.const 1",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i64.shr_s",
+    "status": "diverged_trapped",
+    "environment": "wasm",
+    "khan_word": ">>",
+    "case_count": 10,
+    "case_ids": [
+     "i64.wast:188",
+     "i64.wast:189",
+     "i64.wast:190",
+     "i64.wast:191",
+     "i64.wast:192",
+     "i64.wast:194",
+     "i64.wast:195",
+     "i64.wast:196",
+     "i64.wast:197",
+     "i64.wast:198"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:188",
+      "spec": [
+       "i64.const 1",
+       "i64.const 64"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:189",
+      "spec": [
+       "i64.const 1",
+       "i64.const 65"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:190",
+      "spec": [
+       "i64.const 1",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     }
+    ]
+   }
+  ],
+  "browser_merge": {
+   "file": "wasm-spec/browser-merge.json",
+   "sha256": "ba63abe3c802dc351f0b8590a3764f52d91ade9d55ed216bae62f41dceb1a348",
+   "profiles": [
+    {
+     "profile_id": "playwright-chromium-1254",
+     "status": "collected",
+     "reason": null,
+     "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+     "status_counts": {
+      "passed": 6467,
+      "trap_match": 36,
+      "diverged_trapped": 43,
+      "nan_class_only": 592
+     },
+     "artifact_digest_mismatches": [],
+     "programs_with_trap_differing_from_node_wasm": []
+    },
+    {
+     "profile_id": "playwright-firefox-1572",
+     "status": "collected",
+     "reason": null,
+     "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0",
+     "status_counts": {
+      "passed": 6467,
+      "trap_match": 36,
+      "diverged_trapped": 43,
+      "nan_class_only": 592
+     },
+     "artifact_digest_mismatches": [],
+     "programs_with_trap_differing_from_node_wasm": []
+    },
+    {
+     "profile_id": "playwright-webkit-2370",
+     "status": "unmeasured",
+     "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+     "user_agent": null,
+     "status_counts": null,
+     "artifact_digest_mismatches": null,
+     "programs_with_trap_differing_from_node_wasm": null
+    },
+    {
+     "profile_id": "system-chrome",
+     "status": "collected",
+     "reason": null,
+     "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+     "status_counts": {
+      "passed": 6467,
+      "trap_match": 36,
+      "diverged_trapped": 43,
+      "nan_class_only": 592
+     },
+     "artifact_digest_mismatches": [],
+     "programs_with_trap_differing_from_node_wasm": []
+    },
+    {
+     "profile_id": "system-edge",
+     "status": "collected",
+     "reason": null,
+     "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+     "status_counts": {
+      "passed": 6467,
+      "trap_match": 36,
+      "diverged_trapped": 43,
+      "nan_class_only": 592
+     },
+     "artifact_digest_mismatches": [],
+     "programs_with_trap_differing_from_node_wasm": []
+    },
+    {
+     "profile_id": "system-epiphany",
+     "status": "collected",
+     "reason": null,
+     "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+     "status_counts": {
+      "passed": 6467,
+      "trap_match": 36,
+      "diverged_trapped": 43,
+      "nan_class_only": 592
+     },
+     "artifact_digest_mismatches": [],
+     "programs_with_trap_differing_from_node_wasm": []
+    },
+    {
+     "profile_id": "system-firefox",
+     "status": "collected",
+     "reason": null,
+     "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0",
+     "status_counts": {
+      "passed": 6467,
+      "trap_match": 36,
+      "diverged_trapped": 43,
+      "nan_class_only": 592
+     },
+     "artifact_digest_mismatches": [],
+     "programs_with_trap_differing_from_node_wasm": []
+    }
+   ]
+  }
+ },
+ "unmeasured": [
+  "Safari and mobile profiles (no WebGPU in the local WebKit/Gecko builds)",
+  "non-NVIDIA hardware adapters",
+  "Khan-emitted WGSL numeric kernels (no transcendental words exist in the scalar profile)",
+  "timing-independence claims (K029-AC08 measured-claim clause is not exercised here)"
+ ]
+}

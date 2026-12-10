@@ -1,0 +1,118 @@
+module {
+  llvm.func @khan_fail(i32) attributes {sym_visibility = "private"}
+  llvm.func @khan_print_i64(i64, i8) attributes {sym_visibility = "private"}
+  llvm.func @khan_print_i32(i32, i8) attributes {sym_visibility = "private"}
+  llvm.func @khan_print_bool(i8, i8) attributes {sym_visibility = "private"}
+  llvm.func @khan_print_f32(f32, i8) attributes {sym_visibility = "private"}
+  llvm.func @khan_print_f64(f64, i8) attributes {sym_visibility = "private"}
+  llvm.func @khan_buffer_new(i64) -> i64 attributes {sym_visibility = "private"}
+  llvm.func @khan_buffer_move(i64) -> i64 attributes {sym_visibility = "private"}
+  llvm.func @khan_buffer_len(i64) -> i64 attributes {sym_visibility = "private"}
+  llvm.func @khan_buffer_get(i64, i64) -> i64 attributes {sym_visibility = "private"}
+  llvm.func @khan_buffer_set(i64, i64, i64) attributes {sym_visibility = "private"}
+  llvm.func @khan_buffer_drop(i64, i8) attributes {sym_visibility = "private"}
+  llvm.func @khan_6d61696e() {
+    llvm.br ^bb1
+  ^bb1:  // pred: ^bb0
+    %0 = llvm.mlir.constant(1 : i32) : i32
+    %1 = llvm.mlir.constant(31 : i32) : i32
+    %2 = llvm.call @khan_checked_shl_i32(%0, %1) : (i32, i32) -> i32
+    %3 = llvm.mlir.constant(1 : i8) : i8
+    llvm.call @khan_print_i32(%2, %3) : (i32, i8) -> ()
+    %4 = llvm.mlir.constant(-8 : i32) : i32
+    %5 = llvm.mlir.constant(1 : i32) : i32
+    %6 = llvm.call @khan_checked_shr_i32(%4, %5) : (i32, i32) -> i32
+    %7 = llvm.mlir.constant(1 : i8) : i8
+    llvm.call @khan_print_i32(%6, %7) : (i32, i8) -> ()
+    %8 = llvm.mlir.constant(1 : i64) : i64
+    %9 = llvm.mlir.constant(63 : i64) : i64
+    %10 = llvm.call @khan_checked_shl_i64(%8, %9) : (i64, i64) -> i64
+    %11 = llvm.mlir.constant(1 : i8) : i8
+    llvm.call @khan_print_i64(%10, %11) : (i64, i8) -> ()
+    %12 = llvm.mlir.constant(-1 : i64) : i64
+    %13 = llvm.mlir.constant(63 : i64) : i64
+    %14 = llvm.call @khan_checked_shr_i64(%12, %13) : (i64, i64) -> i64
+    %15 = llvm.mlir.constant(1 : i8) : i8
+    llvm.call @khan_print_i64(%14, %15) : (i64, i8) -> ()
+    %16 = llvm.mlir.constant(1 : i64) : i64
+    %17 = llvm.mlir.constant(0 : i64) : i64
+    %18 = llvm.call @khan_checked_shl_i64(%16, %17) : (i64, i64) -> i64
+    %19 = llvm.mlir.constant(1 : i8) : i8
+    llvm.call @khan_print_i64(%18, %19) : (i64, i8) -> ()
+    %20 = llvm.mlir.constant(2147483647 : i32) : i32
+    %21 = llvm.mlir.constant(1 : i32) : i32
+    %22 = llvm.call @khan_checked_shl_i32(%20, %21) : (i32, i32) -> i32
+    %23 = llvm.mlir.constant(1 : i8) : i8
+    llvm.call @khan_print_i32(%22, %23) : (i32, i8) -> ()
+    %24 = llvm.mlir.constant(12 : i64) : i64
+    %25 = llvm.mlir.constant(10 : i64) : i64
+    %26 = llvm.mlir.constant(8 : i64) : i64
+    %27 = llvm.mlir.constant(1 : i8) : i8
+    llvm.call @khan_print_i64(%26, %27) : (i64, i8) -> ()
+    %28 = llvm.mlir.constant(12 : i64) : i64
+    %29 = llvm.mlir.constant(10 : i64) : i64
+    %30 = llvm.mlir.constant(14 : i64) : i64
+    %31 = llvm.mlir.constant(1 : i8) : i8
+    llvm.call @khan_print_i64(%30, %31) : (i64, i8) -> ()
+    %32 = llvm.mlir.constant(12 : i64) : i64
+    %33 = llvm.mlir.constant(10 : i64) : i64
+    %34 = llvm.mlir.constant(6 : i64) : i64
+    %35 = llvm.mlir.constant(1 : i8) : i8
+    llvm.call @khan_print_i64(%34, %35) : (i64, i8) -> ()
+    %36 = llvm.mlir.constant(-1 : i64) : i64
+    %37 = llvm.mlir.constant(5 : i64) : i64
+    %38 = llvm.mlir.constant(-6 : i64) : i64
+    %39 = llvm.mlir.constant(1 : i8) : i8
+    llvm.call @khan_print_i64(%38, %39) : (i64, i8) -> ()
+    llvm.return
+  }
+  llvm.func @khan_checked_shl_i32(%arg0: i32, %arg1: i32) -> i32 attributes {sym_visibility = "private"} {
+    %0 = llvm.mlir.constant(32 : i32) : i32
+    %1 = llvm.icmp "uge" %arg1, %0 : i32
+    llvm.cond_br %1, ^bb1, ^bb2
+  ^bb1:  // 2 preds: ^bb0, ^bb1
+    %2 = llvm.mlir.constant(3 : i32) : i32
+    llvm.call @khan_fail(%2) : (i32) -> ()
+    llvm.br ^bb1
+  ^bb2:  // pred: ^bb0
+    %3 = llvm.shl %arg0, %arg1 : i32
+    llvm.return %3 : i32
+  }
+  llvm.func @khan_checked_shl_i64(%arg0: i64, %arg1: i64) -> i64 attributes {sym_visibility = "private"} {
+    %0 = llvm.mlir.constant(64 : i64) : i64
+    %1 = llvm.icmp "uge" %arg1, %0 : i64
+    llvm.cond_br %1, ^bb1, ^bb2
+  ^bb1:  // 2 preds: ^bb0, ^bb1
+    %2 = llvm.mlir.constant(3 : i32) : i32
+    llvm.call @khan_fail(%2) : (i32) -> ()
+    llvm.br ^bb1
+  ^bb2:  // pred: ^bb0
+    %3 = llvm.shl %arg0, %arg1 : i64
+    llvm.return %3 : i64
+  }
+  llvm.func @khan_checked_shr_i32(%arg0: i32, %arg1: i32) -> i32 attributes {sym_visibility = "private"} {
+    %0 = llvm.mlir.constant(32 : i32) : i32
+    %1 = llvm.icmp "uge" %arg1, %0 : i32
+    llvm.cond_br %1, ^bb1, ^bb2
+  ^bb1:  // 2 preds: ^bb0, ^bb1
+    %2 = llvm.mlir.constant(3 : i32) : i32
+    llvm.call @khan_fail(%2) : (i32) -> ()
+    llvm.br ^bb1
+  ^bb2:  // pred: ^bb0
+    %3 = llvm.ashr %arg0, %arg1 : i32
+    llvm.return %3 : i32
+  }
+  llvm.func @khan_checked_shr_i64(%arg0: i64, %arg1: i64) -> i64 attributes {sym_visibility = "private"} {
+    %0 = llvm.mlir.constant(64 : i64) : i64
+    %1 = llvm.icmp "uge" %arg1, %0 : i64
+    llvm.cond_br %1, ^bb1, ^bb2
+  ^bb1:  // 2 preds: ^bb0, ^bb1
+    %2 = llvm.mlir.constant(3 : i32) : i32
+    llvm.call @khan_fail(%2) : (i32) -> ()
+    llvm.br ^bb1
+  ^bb2:  // pred: ^bb0
+    %3 = llvm.ashr %arg0, %arg1 : i64
+    llvm.return %3 : i64
+  }
+}
+

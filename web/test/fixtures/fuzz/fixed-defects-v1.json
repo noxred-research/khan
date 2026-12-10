@@ -1,0 +1,67 @@
+{
+ "schema_version": 1,
+ "kind": "khan-web-validator-fixed-defects",
+ "note": "The five defects registered in corpus-v1.json before 8831e6a, retained as exact reproducers. Each must now be a typed refusal.",
+ "entries": [
+  {
+   "target": "authority-manifest",
+   "former_signature": "defect:TypeError:a.every is not a function",
+   "input_kind": "json",
+   "input": "{\"schema_version\":1,\"kind\":\"khan-web-manifest\",\"experimental\":true,\"profile\":\"release\",\"build\":{\"build_id\":\"6f740e88fb58d08cae397aae0ac94bcb46781c0e6f6ed38ecdaafea33de0f2d7\",\"compiler\":{\"name\":\"khan\",\"version\":\"0.0.0-fixture\",\"target\":\"wasm32-web\"},\"toolchain\":{\"clang\":\"fixture\"}},\"files\":[{\"path\":\"wasm/fuzzseed.ec34571a112f.wasm\",\"sha256\":\"ec34571a112ff59e7c8205469079ff6e6caf99abacbd9985f402071fad7e5e73\",\"size\":1264,\"media_type\":\"application/wasm\",\"role\":\"wasm\"},{\"path\":\"js/loader.8e609bb71c20.mjs\",\"sha256\":\"8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881\",\"size\":11,\"media_type\":\"text/javascript\",\"role\":\"loader\",\"abi_versions\":[\"khan-web-host-v1\"]}],\"package\":{\"name\":\"fuzzseed\",\"world\":\"khan-web-host-v1\",\"abi_version\":\"khan-web-host-v1\",\"abi_schema_version\":1,\"entry_points\":[],\"modules\":[{\"feature_set\":\"mvp\",\"file\":\"wasm/fuzzseed.ec34571a112f.wasm\",\"abi\":null}],\"loader\":\"js/loader.8e609bb71c20.mjs\",\"workers\":[]},\"features\":{\"baseline\":\"mvp\",\"entries\":[{\"feature_set\":\"mvp\",\"requires\":[],\"observed_features\":[],\"module\":\"wasm/fuzzseed.ec34571a112f.wasm\"}]},\"fallbacks\":{\"terminal\":\"mvp\",\"preference\":[\"mvp\"],\"entries\":[],\"implementations\":[]},\"scheduler\":{\"modes\":[{\"name\":\"main-realm\",\"requires\":\"\"}],\"default\":\"main-realm\",\"fallbacks\":[],\"isolation\":null,\"shared_memory_scheduler\":false},\"authorities\":{\"target\":\"cpu-only\",\"granted\":[],\"approved_imports\":[]},\"resources\":{\"memory\":{\"profiles\":[{\"id\":\"wasm32-web-default\",\"max_memory_bytes\":16777216}],\"default_profile\":\"wasm32-web-default\"},\"resource_ceilings\":{\"max_resource_bytes\":null,\"max_resource_handles\":null,\"max_output_bytes\":null},\"host_limits\":{\"max_steps\":100000,\"timeout_ms\":10000,\"max_pending\":4}},\"custom_sections\":{\"allowlist\":[\"khan.abi\",\"target_features\",\"name\"]},\"gpu\":null}",
+   "input_sha256": "1d9b5233c189c8a341efbd8d51ef3cd076cd3288a448c45d2c1daaeb9f10c673",
+   "expected_refusal": {
+    "error": "WebManifestError",
+    "code": "M019"
+   },
+   "fixed_by": "8831e6aa1a5e308625752c50ea4846e095ad45e0"
+  },
+  {
+   "target": "host-package-imports",
+   "former_signature": "defect:TypeError:The encoded data was not valid for encoding utf-#",
+   "input_kind": "bytes",
+   "input": "AGFzbQEAAAABGAVgAn5/AGABfwBgAABgAX4BfmACf38BfwImAgNlbnYOa2hhbl9wcmludF9pNjQAABDVdglraGFuX2ZhaWwAAQMH",
+   "input_sha256": "2f15fd2be49473615f1ef0593690b3b600cb55ec8c25068b0228b8a8bc6096b1",
+   "expected_refusal": {
+    "error": "HostAuthorityError",
+    "code": "H005"
+   },
+   "fixed_by": "8831e6aa1a5e308625752c50ea4846e095ad45e0"
+  },
+  {
+   "target": "wasm-feature-inspector",
+   "former_signature": "defect:TypeError:The encoded data was not valid for encoding utf-#",
+   "input_kind": "bytes",
+   "input": "AGFzbQEAAAABGAVgAn5/AGABfwBgAABgAX4BfmACf38BfwImAgNlbnYOa2hhbl9wcmludF9pNjQAAANlbnYJawUFAQEggAIGSXI=",
+   "input_sha256": "6366b8148b68e7555907b1462698aa92b241e7b2c7aeb1d4dd4d71711cda800a",
+   "expected_refusal": {
+    "error": "Error",
+    "message_prefix": "F013: invalid UTF-8 name"
+   },
+   "fixed_by": "8831e6aa1a5e308625752c50ea4846e095ad45e0"
+  },
+  {
+   "target": "wasm-import-reader",
+   "former_signature": "defect:TypeError:The encoded data was not valid for encoding utf-#",
+   "input_kind": "bytes",
+   "input": "AGFzbQEAAAABGAVgAn5/AGABfwBgAABgAX4BfmACf38BfwImAgPr6DQAAANlbnYJa2hhbl+ZhLH4ZN/kZmFpbAABAwcGAgMCBAQ=",
+   "input_sha256": "93e640775748c3c1187cc377dc93bdeec7eb199e78b9e88141d8caff9852fbcd",
+   "expected_refusal": {
+    "error": "HostAuthorityError",
+    "code": "H005"
+   },
+   "fixed_by": "8831e6aa1a5e308625752c50ea4846e095ad45e0"
+  },
+  {
+   "target": "web-manifest",
+   "former_signature": "defect:TypeError:a.every is not a function",
+   "input_kind": "json",
+   "input": "{\"schema_version\":1,\"kind\":\"khan-web-manifest\",\"experimental\":true,\"profile\":\"release\",\"build\":{\"build_id\":\"6f740e88fb58d08cae397aae0ac94bcb46781c0e6f6ed38ecdaafea33de0f2d7\",\"compiler\":{\"name\":\"khan\",\"version\":\"0.0.0-fixture\",\"target\":\"wasm32-web\"},\"toolchain\":{\"clang\":\"fixture\"}},\"files\":[{\"path\":\"wasm/fuzzseed.ec34571a112f.wasm\",\"sha256\":\"ec34571a112ff59e7c8205469079ff6e6caf99abacbd9985f402071fad7e5e73\",\"size\":1264,\"media_type\":\"application/wasm\",\"role\":\"wasm\"},{\"path\":\"js/loader.8e609bb71c20.mjs\",\"sha256\":\"8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881\",\"size\":11,\"media_type\":\"text/javascript\",\"role\":\"loader\",\"abi_versions\":[\"khan-web-host-v1\"]}],\"package\":{\"name\":\"fuzzseed\",\"world\":\"khan-web-host-v1\",\"abi_version\":\"khan-web-host-v1\",\"abi_schema_version\":1,\"entry_points\":[],\"modules\":[{\"feature_set\":\"mvp\",\"file\":\"wasm/fuzzseed.ec34571a112f.wasm\",\"abi\":null}],\"loader\":\"js/loader.8e609bb71c20.mjs\",\"workers\":[]},\"features\":{\"baseline\":\"mvp\",\"entries\":[{\"feature_set\":\"mvp\",\"requires\":[],\"observed_features\":[],\"module\":\"wasm/fuzzseed.ec34571a112f.wasm\"}]},\"fallbacks\":{\"terminal\":\"mvp\",\"preference\":[\"mvp\"],\"entries\":[],\"implementations\":[]},\"scheduler\":{\"modes\":[{\"name\":\"main-realm\",\"requires\":\"\"}],\"default\":\"main-realm\",\"fallbacks\":[],\"isolation\":null,\"shared_memory_scheduler\":false},\"authorities\":{\"target\":{\"value\":\"cpu-only\"},\"granted\":[],\"approved_imports\":[]},\"resources\":\"[object Object]\",\"custom_sections\":{\"allowlist\":[\"khan.abi\",\"name\",\"target_features\"]},\"gpu\":null}",
+   "input_sha256": "a11bc47a77cb422fdc67ecdc0ced06830b1c5978ff763a444a51889f982c4e06",
+   "expected_refusal": {
+    "error": "WebManifestError",
+    "code": "M019"
+   },
+   "fixed_by": "8831e6aa1a5e308625752c50ea4846e095ad45e0"
+  }
+ ]
+}

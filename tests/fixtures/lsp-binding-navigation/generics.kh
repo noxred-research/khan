@@ -1,0 +1,4 @@
+# 😀 original generic templates
+word dup2 generic [T] where [T Copy] [T -- T T] effects []{dup}
+word twice generic [T] where [T Copy] [T -- T T] effects []{generic.call dup2 [T]}
+fn main() effects []{21 generic.call twice [i64] + generic.call dup2 [i64] + drop}

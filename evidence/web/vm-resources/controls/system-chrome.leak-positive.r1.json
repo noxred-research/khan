@@ -1,0 +1,878 @@
+{
+ "schema_version": 1,
+ "kind": "khan-vm-resources-receipt",
+ "mode": "leak-positive",
+ "profile_id": "system-chrome",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "CPU VM (common32-wasm-v1) in module Workers: process-group PSS and CPU time at stage markers around sixty create/run/dispose sessions, one real engine, loopback http, shared noisy host",
+ "measured_at_utc": "2026-11-14T22:31:45.685Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "chromium",
+  "source": "system package",
+  "executable": "/usr/bin/google-chrome",
+  "version_output": "Google Chrome 157.0.8103.78",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
+ },
+ "inputs": {
+  "module_sha256": "50e5a2d4486527a3f5e6127f4b47109b3c5de1595abea9e4f08de852d83a6a33",
+  "corpus_sha256": "f337c8d172c45149c4c3e5af79d5584abae741a33b3fee6cce244c604b40930f",
+  "budgets_sha256": "8b1771fb844b625a7dddf8f9da6da854261b299e8541a1cd2df9bcf368f23661",
+  "harness_file_sha256": {
+   "khan/vm/web/vm-resources-run.mjs": "ace8e504cbc8090939e809c18b3f2ff1ee66ae5077c4b28d479a94812aa58665",
+   "khan/vm/web/vm-resources-page.mjs": "885aceb8be42001090580e26d4c9886c0076e02c00de207ff45b45ccbc752f92",
+   "khan/vm/web/vm-resources-attribution.mjs": "f605455727abac4adfbeece51d3d012e58f5b14d0c74a832a8d15503c85f7350",
+   "khan/vm/web/loader.mjs": "e951e3e2b24ae20b16a7a730371ce54386d2d5ae5977be0d257924f4c24c7f1b",
+   "khan/vm/web/worker-host.mjs": "fb6199efcf4e692f1c3717c632c9760b18f70b94ed4ea9eaf799fc5627da75d1",
+   "khan/vm/web/worker.mjs": "fd2b6c034b83e428c0aa0f5ec08d1045ef8df1b684c54edf43934fd03c6f21c9",
+   "khan/vm/web/contract.mjs": "be100666d49411eaa8992c1e920a0213ec4cb1de65c30023ecce63e01559b9bc"
+  },
+  "clk_tck": 100
+ },
+ "flags": [
+  "--headless=new",
+  "--disable-gpu",
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--disable-extensions",
+  "--disable-sync",
+  "--disable-background-networking",
+  "--proxy-server=http://127.0.0.1:9",
+  "--proxy-bypass-list=<-loopback>;127.0.0.1",
+  "--user-data-dir=<fresh private profile>"
+ ],
+ "page": {
+  "sessions": 60,
+  "matching_native": 60,
+  "warm_matches_native": true,
+  "cycles_wall_ms": 791,
+  "workers_alive_after_cycles": 0,
+  "workers_alive_after_idle": 0
+ },
+ "stages": {
+  "baseline": {
+   "pss_kb": 297812,
+   "processes": 15,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "cat": 2,
+    "chrome": 13
+   },
+   "by_pid": [
+    {
+     "pid": 3456048,
+     "ppid": 3456028,
+     "comm": "chrome",
+     "role": "browser",
+     "pss_kb": 94470,
+     "cpu_ms": 240
+    },
+    {
+     "pid": 3456052,
+     "ppid": 3456048,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 143,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456053,
+     "ppid": 3456048,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 145,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456064,
+     "ppid": 3456048,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 16246,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3456065,
+     "ppid": 3456048,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 9791,
+     "cpu_ms": 10
+    },
+    {
+     "pid": 3456067,
+     "ppid": 3456065,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 2314,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456092,
+     "ppid": 3456064,
+     "comm": "chrome",
+     "role": "gpu-process",
+     "pss_kb": 24219,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3456094,
+     "ppid": 3456048,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 30639,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3456134,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 5613,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456148,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 32807,
+     "cpu_ms": 60
+    },
+    {
+     "pid": 3456159,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 11178,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456160,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 21080,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3456198,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 16036,
+     "cpu_ms": 10
+    },
+    {
+     "pid": 3456199,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 15974,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456200,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 17157,
+     "cpu_ms": 0
+    }
+   ],
+   "cpu_ms": 410,
+   "cpu_processes": 15
+  },
+  "warm-done": {
+   "pss_kb": 307340,
+   "processes": 15,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "cat": 2,
+    "chrome": 13
+   },
+   "by_pid": [
+    {
+     "pid": 3456048,
+     "ppid": 3456028,
+     "comm": "chrome",
+     "role": "browser",
+     "pss_kb": 94307,
+     "cpu_ms": 260
+    },
+    {
+     "pid": 3456052,
+     "ppid": 3456048,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 143,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456053,
+     "ppid": 3456048,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 145,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456064,
+     "ppid": 3456048,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 16246,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3456065,
+     "ppid": 3456048,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 9789,
+     "cpu_ms": 10
+    },
+    {
+     "pid": 3456067,
+     "ppid": 3456065,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 2314,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456092,
+     "ppid": 3456064,
+     "comm": "chrome",
+     "role": "gpu-process",
+     "pss_kb": 24192,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3456094,
+     "ppid": 3456048,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 30700,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3456134,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 5612,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456148,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 32433,
+     "cpu_ms": 60
+    },
+    {
+     "pid": 3456159,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 11171,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456160,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 31287,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3456198,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 15985,
+     "cpu_ms": 10
+    },
+    {
+     "pid": 3456199,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 15925,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456200,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 17091,
+     "cpu_ms": 0
+    }
+   ],
+   "cpu_ms": 440,
+   "cpu_processes": 15
+  },
+  "cycles-begin": {
+   "pss_kb": 307364,
+   "processes": 15,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "cat": 2,
+    "chrome": 13
+   },
+   "by_pid": [
+    {
+     "pid": 3456048,
+     "ppid": 3456028,
+     "comm": "chrome",
+     "role": "browser",
+     "pss_kb": 94307,
+     "cpu_ms": 260
+    },
+    {
+     "pid": 3456052,
+     "ppid": 3456048,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 143,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456053,
+     "ppid": 3456048,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 145,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456064,
+     "ppid": 3456048,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 16246,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3456065,
+     "ppid": 3456048,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 9789,
+     "cpu_ms": 10
+    },
+    {
+     "pid": 3456067,
+     "ppid": 3456065,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 2314,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456092,
+     "ppid": 3456064,
+     "comm": "chrome",
+     "role": "gpu-process",
+     "pss_kb": 24192,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3456094,
+     "ppid": 3456048,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 30704,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3456134,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 5612,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456148,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 32433,
+     "cpu_ms": 60
+    },
+    {
+     "pid": 3456159,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 11171,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456160,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 31307,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3456198,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 15985,
+     "cpu_ms": 10
+    },
+    {
+     "pid": 3456199,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 15925,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456200,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 17091,
+     "cpu_ms": 0
+    }
+   ],
+   "cpu_ms": 450,
+   "cpu_processes": 15
+  },
+  "cycles-end": {
+   "pss_kb": 566271,
+   "processes": 15,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "cat": 2,
+    "chrome": 13
+   },
+   "by_pid": [
+    {
+     "pid": 3456048,
+     "ppid": 3456028,
+     "comm": "chrome",
+     "role": "browser",
+     "pss_kb": 94295,
+     "cpu_ms": 420
+    },
+    {
+     "pid": 3456052,
+     "ppid": 3456048,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 143,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456053,
+     "ppid": 3456048,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 145,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456064,
+     "ppid": 3456048,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 16241,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3456065,
+     "ppid": 3456048,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 9784,
+     "cpu_ms": 10
+    },
+    {
+     "pid": 3456067,
+     "ppid": 3456065,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 2314,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456092,
+     "ppid": 3456064,
+     "comm": "chrome",
+     "role": "gpu-process",
+     "pss_kb": 24133,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3456094,
+     "ppid": 3456048,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 31274,
+     "cpu_ms": 130
+    },
+    {
+     "pid": 3456134,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 5607,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456148,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 32086,
+     "cpu_ms": 60
+    },
+    {
+     "pid": 3456159,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 11165,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456160,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 290135,
+     "cpu_ms": 910
+    },
+    {
+     "pid": 3456198,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 15968,
+     "cpu_ms": 10
+    },
+    {
+     "pid": 3456199,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 15908,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456200,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 17073,
+     "cpu_ms": 0
+    }
+   ],
+   "cpu_ms": 1580,
+   "cpu_processes": 15
+  },
+  "idle-end": {
+   "pss_kb": 567117,
+   "processes": 15,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "cat": 2,
+    "chrome": 13
+   },
+   "by_pid": [
+    {
+     "pid": 3456048,
+     "ppid": 3456028,
+     "comm": "chrome",
+     "role": "browser",
+     "pss_kb": 95163,
+     "cpu_ms": 440
+    },
+    {
+     "pid": 3456052,
+     "ppid": 3456048,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 143,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456053,
+     "ppid": 3456048,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 145,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456064,
+     "ppid": 3456048,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 16240,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3456065,
+     "ppid": 3456048,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 9784,
+     "cpu_ms": 10
+    },
+    {
+     "pid": 3456067,
+     "ppid": 3456065,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 2314,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456092,
+     "ppid": 3456064,
+     "comm": "chrome",
+     "role": "gpu-process",
+     "pss_kb": 24114,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3456094,
+     "ppid": 3456048,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 31283,
+     "cpu_ms": 140
+    },
+    {
+     "pid": 3456134,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 5607,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456148,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 32085,
+     "cpu_ms": 60
+    },
+    {
+     "pid": 3456159,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 11165,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456160,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 290135,
+     "cpu_ms": 920
+    },
+    {
+     "pid": 3456198,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 15964,
+     "cpu_ms": 10
+    },
+    {
+     "pid": 3456199,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 15907,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456200,
+     "ppid": 3456067,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 17068,
+     "cpu_ms": 0
+    }
+   ],
+   "cpu_ms": 1620,
+   "cpu_processes": 15
+  }
+ },
+ "attribution": {
+  "interval": {
+   "from": "warm-done",
+   "to": "idle-end"
+  },
+  "split": {
+   "group_growth_kb": 259777,
+   "persisting_growth_kb": 259777,
+   "spawned_kb": 0,
+   "exited_kb": 0,
+   "by_role": {
+    "browser": {
+     "persisting_growth_kb": 856,
+     "persisting": 3,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "gpu-process": {
+     "persisting_growth_kb": -78,
+     "persisting": 1,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "renderer": {
+     "persisting_growth_kb": 258432,
+     "persisting": 6,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "utility": {
+     "persisting_growth_kb": 578,
+     "persisting": 2,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "zygote": {
+     "persisting_growth_kb": -11,
+     "persisting": 3,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    }
+   }
+  },
+  "host": {
+   "pid": 3456160,
+   "role": "renderer",
+   "cycle_cpu_ms": 880,
+   "next_cpu_ms": 0,
+   "candidates": [
+    {
+     "pid": 3456160,
+     "cpu_ms": 880
+    },
+    {
+     "pid": 3456148,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456159,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456198,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456199,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3456200,
+     "cpu_ms": 0
+    }
+   ],
+   "pss_kb": {
+    "warm-done": 31287,
+    "cycles-begin": 31307,
+    "cycles-end": 290135,
+    "idle-end": 290135
+   },
+   "growth_kb": 258848
+  }
+ },
+ "rows": [
+  {
+   "id": "vm.pss_growth_after_cycles_kb",
+   "metric": "Summed process-tree PSS (kB) after the 60 Worker cycles and a 3 s idle minus summed PSS after the warm-up",
+   "unit": "kB",
+   "direction": "max",
+   "threshold": 131072,
+   "observed": 259777,
+   "verdict": "over-budget"
+  },
+  {
+   "id": "vm.cpu_ms_per_session",
+   "metric": "Browser process-group CPU time (utime + stime, ms) during the cycle stage divided by the 60 sessions",
+   "unit": "ms",
+   "direction": "max",
+   "threshold": 400,
+   "observed": 18.833333333333332,
+   "verdict": "within-budget"
+  },
+  {
+   "id": "vm.workers_alive_after_cycles",
+   "metric": "Worker objects constructed by the page and not terminated when the cycle stage ends",
+   "unit": "workers",
+   "direction": "max",
+   "threshold": 0,
+   "observed": 0,
+   "verdict": "within-budget"
+  },
+  {
+   "id": "vm.sessions_matching_native",
+   "metric": "Sessions (of 60) whose every observation equals the native CPU session recorded in the corpus",
+   "unit": "sessions",
+   "direction": "min",
+   "threshold": 60,
+   "observed": 60,
+   "verdict": "within-budget"
+  },
+  {
+   "id": "vm.host_process_pss_growth_kb",
+   "metric": "PSS (kB) of the single content process that hosted the page's Workers after the 60 Worker cycles and a 3 s idle minus its PSS after the warm-up",
+   "unit": "kB",
+   "direction": "max",
+   "threshold": 131072,
+   "observed": 258848,
+   "verdict": "over-budget",
+   "note": "host process 3456160 (renderer)"
+  }
+ ],
+ "counts": {
+  "budgets": 5,
+  "within": 3,
+  "over": 2,
+  "unmeasured": 0
+ },
+ "status": "observed-with-over-budget"
+}

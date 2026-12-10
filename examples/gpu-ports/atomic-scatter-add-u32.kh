@@ -1,0 +1,6 @@
+# P004-T05 / K008-AC01: colliding scatter-add, elementwise-atomic-add-0 (Proposed).
+# out[indices[i]] += values[i] modulo 2^32; colliding destinations are resolved by atomics.
+# Out-of-range indices fault with the minimum failing invocation index. NVIDIA native only.
+kernel atomic_scatter_add_u32(in indices Buffer<u32>, in values Buffer<u32>, inout out Buffer<u32>) {
+    out indices gpu.index gpu.load values gpu.index gpu.load gpu.atomic.add
+}

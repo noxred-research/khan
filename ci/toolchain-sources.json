@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "khan-private-toolchain-sources",
+  "publication_authorized": false,
+  "python": {
+    "version": "3.14.11",
+    "source_url": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz",
+    "source_sha256": "f5ef0f2eee3292c1f4bc08318f5325fa1fbb050d1f1182ec44f261492281a1c4",
+    "source_sha256_cross_check": "the SHA256 recorded for CPython in the python.org SPDX document Python-3.14.11.tgz.spdx.json is the same value",
+    "signature_verification": "cosign verify-blob with the python.org sigstore bundle (Python-3.14.11.tgz.sigstore), certificate identity hugo@python.org, issuer https://github.com/login/oauth: Verified OK on 2026-12-10",
+    "build": "./configure --prefix=<private toolchains>/python-3.14.11/prefix && make -j8 && make install (no --enable-optimizations); 5 optional extension modules missing (_dbm, _gdbm, _tkinter, _uuid, readline), 0 failed imports",
+    "install_prefix": "/buildspace/workspace/khan-offline-toolchains-2026-12-10/python-3.14.11/prefix",
+    "interpreter_sha256": "e96886e6dec74b5ff223cb8b43b1228c184a7922f87fc9908c177ae432d78eb9"
+  },
+  "inspect_receipt": {
+    "path": "evidence/ci/inspect-2026-12-10.json",
+    "sha256": "48fa9c69088e9f887b4043a597bc9b86750874fdf024ae43245a57e268cb08ab"
+  }
+}

@@ -1,0 +1,113 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-launch-receipt",
+ "profile_id": "playwright-webkit-2370",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "one decision record per launch (execution plan + structured-task scheduler prediction vs observation) of the real tasks web-dist under nine deployments, loopback http, one Linux host",
+ "measured_at_utc": "2026-11-14T21:52:12.373Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "xvfb (headed)"
+ },
+ "engine": {
+  "family": "webkit",
+  "source": "Playwright cache webkit-2370 (WebKitGTK MiniBrowser)",
+  "executable": "~/.cache/ms-playwright/webkit-2370/minibrowser-gtk/MiniBrowser",
+  "missing_shared_libraries": [
+   "libicudata.so.74",
+   "libicui18n.so.74",
+   "libicuuc.so.74",
+   "libjpeg.so.8"
+  ]
+ },
+ "inputs": {
+  "compiler_sha256": "379afa17a2b3e5d289e6d16220c728fa0ad21518a28552881b633a86f1149a7c",
+  "dist": {
+   "name": "tasks",
+   "manifest_sha256": "8c2f6bf61a1bb7f6ca739d0f61b36888a4c1e7ff22366799bac49a384baebe33",
+   "build_id": "d072ebccabee47db0b6fb7622f66d5fe603fad2879acf804bf39460a27f0afce"
+  },
+  "scheduler_declaration": {
+   "default": "dedicated-worker",
+   "fallbacks": [
+    {
+     "equivalent_for": [
+      "parallel-map",
+      "ordered-reduce"
+     ],
+     "from": "shared-memory-workers",
+     "reasons": [
+      "not-cross-origin-isolated",
+      "shared-memory-unavailable"
+     ],
+     "to": "dedicated-worker"
+    },
+    {
+     "equivalent_for": [
+      "parallel-map",
+      "ordered-reduce"
+     ],
+     "from": "shared-memory-workers",
+     "reasons": [
+      "worker-create-failed",
+      "worker-csp-denied"
+     ],
+     "to": "main-realm"
+    },
+    {
+     "equivalent_for": [
+      "parallel-map",
+      "ordered-reduce"
+     ],
+     "from": "dedicated-worker",
+     "reasons": [
+      "worker-create-failed",
+      "worker-csp-denied"
+     ],
+     "to": "main-realm"
+    }
+   ],
+   "isolation": {
+    "coep": "require-corp",
+    "coop": "same-origin"
+   },
+   "modes": [
+    {
+     "name": "main-realm",
+     "requires": []
+    },
+    {
+     "name": "dedicated-worker",
+     "requires": [
+      "worker"
+     ]
+    },
+    {
+     "name": "shared-memory-workers",
+     "requires": [
+      "worker",
+      "shared-memory"
+     ]
+    }
+   ],
+   "shared_memory_scheduler": true
+  },
+  "variants": [
+   "isolated",
+   "non-isolated",
+   "isolated-worker-src-none",
+   "non-isolated-worker-src-none",
+   "isolated-worker-constructor-fails",
+   "isolated-no-worker-src",
+   "isolated-child-src-none",
+   "isolated-worker-src-blob-only",
+   "isolated-worker-src-explicit-origin"
+  ]
+ },
+ "status": "unmeasured",
+ "reason": "no remote-control protocol is wired for WebKit in this runner",
+ "variants": []
+}

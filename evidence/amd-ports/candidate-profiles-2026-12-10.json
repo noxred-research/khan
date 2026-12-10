@@ -1,0 +1,327 @@
+{
+  "conclusion": "no AMD device is present on this host; every AMD profile stays unsupported and not-qualified, and each lists the hardware it still needs",
+  "date": "2026-12-10",
+  "hostProbe": {
+    "hipRuntimeLibrary": {
+      "bytes": 26965064,
+      "path": "/usr/lib64/libamdhip64.so.7.1.52802",
+      "sha256": "ca52b4a46787650e7b1e900041cd96c28802eabf5b663a8b94e874a7cba9413d"
+    },
+    "hsaRuntimeLibrary": {
+      "bytes": 3436008,
+      "path": "/usr/lib64/libhsa-runtime64.so.1.18.0",
+      "sha256": "7ad2ba98b5740b4657e5fe6dfb38cf7fe06b2b05e74a705128feb290cccc309b"
+    },
+    "observations": [
+      {
+        "command": "ls /dev/kfd",
+        "exitCode": 2,
+        "stderr": "ls: cannot access '/dev/kfd': No such file or directory",
+        "stdout": ""
+      },
+      {
+        "command": "ls /dev/dri",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": "by-path\ncard0\nrenderD128"
+      },
+      {
+        "command": "rocm-smi",
+        "exitCode": 0,
+        "stderr": "ERROR:root:Driver not initialized (amdgpu not found in modules)",
+        "stdout": ""
+      },
+      {
+        "command": "amdgpu-arch",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      {
+        "command": "offload-arch",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": "sm_120"
+      },
+      {
+        "command": "lspci -nn -d ::0300",
+        "exitCode": 0,
+        "stderr": "",
+        "stdout": "01:00.0 VGA compatible controller [0300]: NVIDIA Corporation GB203 [GeForce RTX 5080] [10de:2c02] (rev a1)"
+      }
+    ],
+    "uname": {
+      "command": "uname -srm",
+      "exitCode": 0,
+      "stderr": "",
+      "stdout": "Linux 7.3.7-200.fc44.x86_64 x86_64"
+    }
+  },
+  "kind": "khan-amdgpu-candidate-environment-profiles",
+  "profiles": [
+    {
+      "acceptanceOnArrival": [
+        "KHAN_REQUIRE_HIP_DEVICE=1 cargo test --manifest-path khan/Cargo.toml --test hip real_system_runtime_probe_and_supported_device_dispatch -- --nocapture",
+        "KHAN_REQUIRE_HIP_DEVICE=1 cargo test --manifest-path khan/Cargo.toml --test hip real_system_runtime_probe_and_supported_device_program_dispatch -- --nocapture"
+      ],
+      "acquisitionGap": {
+        "missing": "a physical board reporting gcnArchName gfx900 (base target exactly gfx900), a host with /dev/kfd and the amdgpu kernel driver, and ROCm 7.1.x",
+        "ownerRole": "B-AMD2 hardware farm owner (hardware) with C-GOVERNANCE (support ledger); no individual owner is named in this repository",
+        "status": "not acquired"
+      },
+      "architectureFamily": "GCN5 (Vega 10)",
+      "device": null,
+      "environment": {
+        "hostAbi": "x86_64-linux-gnu",
+        "kernelDriver": "amdgpu with /dev/kfd present",
+        "os": "Linux x86_64 (the Fedora 44 development host class)",
+        "runtime": "HIP 7.1.x on ROCm 7.1.1 (libamdhip64.so.7)",
+        "toolchain": "pinned LLVM 23.1.7 llc and ld.lld for sealed images; ROCm clang 20 hipcc for independent inspection"
+      },
+      "hardwareRowsRequired": [
+        "HIP module load of every sealed corpus code object (hipModuleLoadData and function lookup)",
+        "execution and bit-exact result of the portable corpus (histogram, reduce, scan, transpose, tiled matmul, elementwise ports) against the CPU reference",
+        "workgroup barrier and LDS visibility, subgroup/wavefront behavior, masked tails",
+        "relaxed system-scope atomic and fault-word ordering",
+        "XNACK and SRAMECC modes as reported by the device against the sealed image's feature bits",
+        "retained-resource and quarantine behavior on the real runtime (the fake-driver tests are protocol evidence only)"
+      ],
+      "id": "amd-gfx900-hip-rocm-linux",
+      "isaFamily": "gfx9",
+      "matrixUnit": "none",
+      "offlineEvidence": [
+        "khan/evidence/amd-ports/environment-2026-11-14.json",
+        "khan/evidence/amd-ports/isa-2026-12-10.json",
+        "khan/evidence/amd-ports/code-objects-2026-12-10.json"
+      ],
+      "qualification": "not-qualified",
+      "sealedTargetId": "amdgcn-amd-amdhsa--gfx900:xnack-",
+      "supportState": "unsupported",
+      "target": "gfx900",
+      "typicalBoards": "Radeon Instinct MI25, Radeon RX Vega 56/64",
+      "wavefrontSize": 64
+    },
+    {
+      "acceptanceOnArrival": [
+        "KHAN_REQUIRE_HIP_DEVICE=1 cargo test --manifest-path khan/Cargo.toml --test hip real_system_runtime_probe_and_supported_device_dispatch -- --nocapture",
+        "KHAN_REQUIRE_HIP_DEVICE=1 cargo test --manifest-path khan/Cargo.toml --test hip real_system_runtime_probe_and_supported_device_program_dispatch -- --nocapture"
+      ],
+      "acquisitionGap": {
+        "missing": "a physical board reporting gcnArchName gfx90a (base target exactly gfx90a), a host with /dev/kfd and the amdgpu kernel driver, and ROCm 7.1.x",
+        "ownerRole": "B-AMD2 hardware farm owner (hardware) with C-GOVERNANCE (support ledger); no individual owner is named in this repository",
+        "status": "not acquired"
+      },
+      "architectureFamily": "CDNA2",
+      "device": null,
+      "environment": {
+        "hostAbi": "x86_64-linux-gnu",
+        "kernelDriver": "amdgpu with /dev/kfd present",
+        "os": "Linux x86_64 (the Fedora 44 development host class)",
+        "runtime": "HIP 7.1.x on ROCm 7.1.1 (libamdhip64.so.7)",
+        "toolchain": "pinned LLVM 23.1.7 llc and ld.lld for sealed images; ROCm clang 20 hipcc for independent inspection"
+      },
+      "hardwareRowsRequired": [
+        "HIP module load of every sealed corpus code object (hipModuleLoadData and function lookup)",
+        "execution and bit-exact result of the portable corpus (histogram, reduce, scan, transpose, tiled matmul, elementwise ports) against the CPU reference",
+        "workgroup barrier and LDS visibility, subgroup/wavefront behavior, masked tails",
+        "relaxed system-scope atomic and fault-word ordering",
+        "XNACK and SRAMECC modes as reported by the device against the sealed image's feature bits",
+        "retained-resource and quarantine behavior on the real runtime (the fake-driver tests are protocol evidence only)"
+      ],
+      "id": "amd-gfx90a-hip-rocm-linux",
+      "isaFamily": "gfx9",
+      "matrixUnit": "mfma",
+      "offlineEvidence": [
+        "khan/evidence/amd-ports/environment-2026-11-14.json",
+        "khan/evidence/amd-ports/isa-2026-12-10.json",
+        "khan/evidence/amd-ports/code-objects-2026-12-10.json"
+      ],
+      "qualification": "not-qualified",
+      "sealedTargetId": "amdgcn-amd-amdhsa--gfx90a",
+      "supportState": "unsupported",
+      "target": "gfx90a",
+      "typicalBoards": "Instinct MI210, MI250, MI250X",
+      "wavefrontSize": 64
+    },
+    {
+      "acceptanceOnArrival": [
+        "KHAN_REQUIRE_HIP_DEVICE=1 cargo test --manifest-path khan/Cargo.toml --test hip real_system_runtime_probe_and_supported_device_dispatch -- --nocapture",
+        "KHAN_REQUIRE_HIP_DEVICE=1 cargo test --manifest-path khan/Cargo.toml --test hip real_system_runtime_probe_and_supported_device_program_dispatch -- --nocapture"
+      ],
+      "acquisitionGap": {
+        "missing": "a physical board reporting gcnArchName gfx942 (base target exactly gfx942), a host with /dev/kfd and the amdgpu kernel driver, and ROCm 7.1.x",
+        "ownerRole": "B-AMD2 hardware farm owner (hardware) with C-GOVERNANCE (support ledger); no individual owner is named in this repository",
+        "status": "not acquired"
+      },
+      "architectureFamily": "CDNA3",
+      "device": null,
+      "environment": {
+        "hostAbi": "x86_64-linux-gnu",
+        "kernelDriver": "amdgpu with /dev/kfd present",
+        "os": "Linux x86_64 (the Fedora 44 development host class)",
+        "runtime": "HIP 7.1.x on ROCm 7.1.1 (libamdhip64.so.7)",
+        "toolchain": "pinned LLVM 23.1.7 llc and ld.lld for sealed images; ROCm clang 20 hipcc for independent inspection"
+      },
+      "hardwareRowsRequired": [
+        "HIP module load of every sealed corpus code object (hipModuleLoadData and function lookup)",
+        "execution and bit-exact result of the portable corpus (histogram, reduce, scan, transpose, tiled matmul, elementwise ports) against the CPU reference",
+        "workgroup barrier and LDS visibility, subgroup/wavefront behavior, masked tails",
+        "relaxed system-scope atomic and fault-word ordering",
+        "XNACK and SRAMECC modes as reported by the device against the sealed image's feature bits",
+        "retained-resource and quarantine behavior on the real runtime (the fake-driver tests are protocol evidence only)"
+      ],
+      "id": "amd-gfx942-hip-rocm-linux",
+      "isaFamily": "gfx9",
+      "matrixUnit": "mfma",
+      "offlineEvidence": [
+        "khan/evidence/amd-ports/environment-2026-11-14.json",
+        "khan/evidence/amd-ports/isa-2026-12-10.json",
+        "khan/evidence/amd-ports/code-objects-2026-12-10.json"
+      ],
+      "qualification": "not-qualified",
+      "sealedTargetId": "amdgcn-amd-amdhsa--gfx942",
+      "supportState": "unsupported",
+      "target": "gfx942",
+      "typicalBoards": "Instinct MI300A, MI300X",
+      "wavefrontSize": 64
+    },
+    {
+      "acceptanceOnArrival": [
+        "KHAN_REQUIRE_HIP_DEVICE=1 cargo test --manifest-path khan/Cargo.toml --test hip real_system_runtime_probe_and_supported_device_dispatch -- --nocapture",
+        "KHAN_REQUIRE_HIP_DEVICE=1 cargo test --manifest-path khan/Cargo.toml --test hip real_system_runtime_probe_and_supported_device_program_dispatch -- --nocapture"
+      ],
+      "acquisitionGap": {
+        "missing": "a physical board reporting gcnArchName gfx1030 (base target exactly gfx1030), a host with /dev/kfd and the amdgpu kernel driver, and ROCm 7.1.x",
+        "ownerRole": "B-AMD2 hardware farm owner (hardware) with C-GOVERNANCE (support ledger); no individual owner is named in this repository",
+        "status": "not acquired"
+      },
+      "architectureFamily": "RDNA2",
+      "device": null,
+      "environment": {
+        "hostAbi": "x86_64-linux-gnu",
+        "kernelDriver": "amdgpu with /dev/kfd present",
+        "os": "Linux x86_64 (the Fedora 44 development host class)",
+        "runtime": "HIP 7.1.x on ROCm 7.1.1 (libamdhip64.so.7)",
+        "toolchain": "pinned LLVM 23.1.7 llc and ld.lld for sealed images; ROCm clang 20 hipcc for independent inspection"
+      },
+      "hardwareRowsRequired": [
+        "HIP module load of every sealed corpus code object (hipModuleLoadData and function lookup)",
+        "execution and bit-exact result of the portable corpus (histogram, reduce, scan, transpose, tiled matmul, elementwise ports) against the CPU reference",
+        "workgroup barrier and LDS visibility, subgroup/wavefront behavior, masked tails",
+        "relaxed system-scope atomic and fault-word ordering",
+        "XNACK and SRAMECC modes as reported by the device against the sealed image's feature bits",
+        "retained-resource and quarantine behavior on the real runtime (the fake-driver tests are protocol evidence only)"
+      ],
+      "id": "amd-gfx1030-hip-rocm-linux",
+      "isaFamily": "gfx10",
+      "matrixUnit": "none",
+      "offlineEvidence": [
+        "khan/evidence/amd-ports/environment-2026-11-14.json",
+        "khan/evidence/amd-ports/isa-2026-12-10.json",
+        "khan/evidence/amd-ports/code-objects-2026-12-10.json"
+      ],
+      "qualification": "not-qualified",
+      "sealedTargetId": "amdgcn-amd-amdhsa--gfx1030",
+      "supportState": "unsupported",
+      "target": "gfx1030",
+      "typicalBoards": "Radeon RX 6800, 6800 XT, 6900 XT, 6950 XT",
+      "wavefrontSize": 32
+    },
+    {
+      "acceptanceOnArrival": [
+        "KHAN_REQUIRE_HIP_DEVICE=1 cargo test --manifest-path khan/Cargo.toml --test hip real_system_runtime_probe_and_supported_device_dispatch -- --nocapture",
+        "KHAN_REQUIRE_HIP_DEVICE=1 cargo test --manifest-path khan/Cargo.toml --test hip real_system_runtime_probe_and_supported_device_program_dispatch -- --nocapture"
+      ],
+      "acquisitionGap": {
+        "missing": "a physical board reporting gcnArchName gfx1100 (base target exactly gfx1100), a host with /dev/kfd and the amdgpu kernel driver, and ROCm 7.1.x",
+        "ownerRole": "B-AMD2 hardware farm owner (hardware) with C-GOVERNANCE (support ledger); no individual owner is named in this repository",
+        "status": "not acquired"
+      },
+      "architectureFamily": "RDNA3",
+      "device": null,
+      "environment": {
+        "hostAbi": "x86_64-linux-gnu",
+        "kernelDriver": "amdgpu with /dev/kfd present",
+        "os": "Linux x86_64 (the Fedora 44 development host class)",
+        "runtime": "HIP 7.1.x on ROCm 7.1.1 (libamdhip64.so.7)",
+        "toolchain": "pinned LLVM 23.1.7 llc and ld.lld for sealed images; ROCm clang 20 hipcc for independent inspection"
+      },
+      "hardwareRowsRequired": [
+        "HIP module load of every sealed corpus code object (hipModuleLoadData and function lookup)",
+        "execution and bit-exact result of the portable corpus (histogram, reduce, scan, transpose, tiled matmul, elementwise ports) against the CPU reference",
+        "workgroup barrier and LDS visibility, subgroup/wavefront behavior, masked tails",
+        "relaxed system-scope atomic and fault-word ordering",
+        "XNACK and SRAMECC modes as reported by the device against the sealed image's feature bits",
+        "retained-resource and quarantine behavior on the real runtime (the fake-driver tests are protocol evidence only)"
+      ],
+      "id": "amd-gfx1100-hip-rocm-linux",
+      "isaFamily": "gfx11",
+      "matrixUnit": "wmma",
+      "offlineEvidence": [
+        "khan/evidence/amd-ports/environment-2026-11-14.json",
+        "khan/evidence/amd-ports/isa-2026-12-10.json",
+        "khan/evidence/amd-ports/code-objects-2026-12-10.json"
+      ],
+      "qualification": "not-qualified",
+      "sealedTargetId": "amdgcn-amd-amdhsa--gfx1100",
+      "supportState": "unsupported",
+      "target": "gfx1100",
+      "typicalBoards": "Radeon RX 7900 XT, 7900 XTX",
+      "wavefrontSize": 32
+    },
+    {
+      "acceptanceOnArrival": [
+        "KHAN_REQUIRE_HIP_DEVICE=1 cargo test --manifest-path khan/Cargo.toml --test hip real_system_runtime_probe_and_supported_device_dispatch -- --nocapture",
+        "KHAN_REQUIRE_HIP_DEVICE=1 cargo test --manifest-path khan/Cargo.toml --test hip real_system_runtime_probe_and_supported_device_program_dispatch -- --nocapture"
+      ],
+      "acquisitionGap": {
+        "missing": "a physical board reporting gcnArchName gfx1201 (base target exactly gfx1201), a host with /dev/kfd and the amdgpu kernel driver, and ROCm 7.1.x",
+        "ownerRole": "B-AMD2 hardware farm owner (hardware) with C-GOVERNANCE (support ledger); no individual owner is named in this repository",
+        "status": "not acquired"
+      },
+      "architectureFamily": "RDNA4",
+      "device": null,
+      "environment": {
+        "hostAbi": "x86_64-linux-gnu",
+        "kernelDriver": "amdgpu with /dev/kfd present",
+        "os": "Linux x86_64 (the Fedora 44 development host class)",
+        "runtime": "HIP 7.1.x on ROCm 7.1.1 (libamdhip64.so.7)",
+        "toolchain": "pinned LLVM 23.1.7 llc and ld.lld for sealed images; ROCm clang 20 hipcc for independent inspection"
+      },
+      "hardwareRowsRequired": [
+        "HIP module load of every sealed corpus code object (hipModuleLoadData and function lookup)",
+        "execution and bit-exact result of the portable corpus (histogram, reduce, scan, transpose, tiled matmul, elementwise ports) against the CPU reference",
+        "workgroup barrier and LDS visibility, subgroup/wavefront behavior, masked tails",
+        "relaxed system-scope atomic and fault-word ordering",
+        "XNACK and SRAMECC modes as reported by the device against the sealed image's feature bits",
+        "retained-resource and quarantine behavior on the real runtime (the fake-driver tests are protocol evidence only)"
+      ],
+      "id": "amd-gfx1201-hip-rocm-linux",
+      "isaFamily": "gfx12",
+      "matrixUnit": "wmma",
+      "offlineEvidence": [
+        "khan/evidence/amd-ports/environment-2026-11-14.json",
+        "khan/evidence/amd-ports/isa-2026-12-10.json",
+        "khan/evidence/amd-ports/code-objects-2026-12-10.json"
+      ],
+      "qualification": "not-qualified",
+      "sealedTargetId": "amdgcn-amd-amdhsa--gfx1201",
+      "supportState": "unsupported",
+      "target": "gfx1201",
+      "typicalBoards": "Radeon RX 9070, 9070 XT",
+      "wavefrontSize": 32
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": {
+    "decision": "none recorded; P005-G03 scope narrowing needs an owner decision",
+    "nvidiaNote": "only an sm_120 RTX 5090 (compute capability 12.0) is present; no NVIDIA profile is qualified either, and other majors compile only",
+    "nvidiaQualifiedComputeCapabilityMajors": [],
+    "planGate": "P005-G03",
+    "qualifiedAmdFamilies": 0,
+    "requiredQualifiedAmdFamilies": 2,
+    "requiredQualifiedNvidiaComputeCapabilityMajors": 2,
+    "rule": "unqualified targets stay unsupported or experimental; no generic AMD support label"
+  },
+  "task": "P005-T06"
+}

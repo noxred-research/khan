@@ -1,0 +1,8 @@
+# One invocation squares x[i] (wrapping u32) into y[i]; the host sums y.
+kernel square(in x Buffer<u32>, inout y Buffer<u32>) {
+    y gpu.index
+    x gpu.index gpu.load
+    x gpu.index gpu.load
+    gpu.mul.wrap
+    gpu.store
+}

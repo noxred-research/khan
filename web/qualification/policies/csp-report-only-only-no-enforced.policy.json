@@ -1,0 +1,62 @@
+{
+ "description": "The strict policy is served only as Content-Security-Policy-Report-Only, with no enforced Content-Security-Policy: nothing is enforced (eval is allowed), so the policy is CSP_MISSING for the linter and every document and Worker operation succeeds.",
+ "expect": {
+  "doc.add": "42",
+  "doc.eval": "allowed",
+  "doc.load": "ok",
+  "doc.loader_import": "ok",
+  "doc.manifest_fetch": "ok",
+  "doc.raw_compile": "ok",
+  "doc.streaming_compile": "ok",
+  "isolation.cross_origin_isolated": "false",
+  "violation.refused_has_event": "false",
+  "violation.report_only_event": "false",
+  "worker.add": "42",
+  "worker.load": "ok"
+ },
+ "expect_weakens": {
+  "document": [
+   "CSP_WEAKENS_CSP_MISSING"
+  ],
+  "worker": [
+   "CSP_WEAKENS_CSP_MISSING"
+  ]
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy-report-only": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+   "x-content-type-options": "nosniff"
+  },
+  "worker": {
+   "content-security-policy-report-only": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "csp-report-only-only-no-enforced",
+ "lint": {
+  "document": {
+   "expect_codes": [
+    "CSP_MISSING"
+   ],
+   "expect_ok": false,
+   "role": "compute-document"
+  },
+  "worker": {
+   "expect_codes": [
+    "CSP_MISSING"
+   ],
+   "expect_ok": false,
+   "role": "compute-worker"
+  }
+ },
+ "required": "csp-strict-compute-document",
+ "role": "compute-document+compute-worker",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {}
+ }
+}

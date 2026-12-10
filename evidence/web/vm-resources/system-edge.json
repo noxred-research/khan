@@ -1,0 +1,1018 @@
+{
+ "schema_version": 1,
+ "kind": "khan-vm-resources-receipt",
+ "mode": "sessions",
+ "profile_id": "system-edge",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "CPU VM (common32-wasm-v1) in module Workers: process-group PSS and CPU time at stage markers around sixty create/run/dispose sessions, one real engine, loopback http, shared noisy host",
+ "measured_at_utc": "2026-11-14T22:28:04.464Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "chromium",
+  "source": "system package (Microsoft Edge for Linux)",
+  "executable": "/usr/bin/microsoft-edge",
+  "version_output": "Microsoft Edge 157.0.4341.46",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+ },
+ "inputs": {
+  "module_sha256": "50e5a2d4486527a3f5e6127f4b47109b3c5de1595abea9e4f08de852d83a6a33",
+  "corpus_sha256": "f337c8d172c45149c4c3e5af79d5584abae741a33b3fee6cce244c604b40930f",
+  "budgets_sha256": "8b1771fb844b625a7dddf8f9da6da854261b299e8541a1cd2df9bcf368f23661",
+  "harness_file_sha256": {
+   "khan/vm/web/vm-resources-run.mjs": "ace8e504cbc8090939e809c18b3f2ff1ee66ae5077c4b28d479a94812aa58665",
+   "khan/vm/web/vm-resources-page.mjs": "885aceb8be42001090580e26d4c9886c0076e02c00de207ff45b45ccbc752f92",
+   "khan/vm/web/vm-resources-attribution.mjs": "f605455727abac4adfbeece51d3d012e58f5b14d0c74a832a8d15503c85f7350",
+   "khan/vm/web/loader.mjs": "e951e3e2b24ae20b16a7a730371ce54386d2d5ae5977be0d257924f4c24c7f1b",
+   "khan/vm/web/worker-host.mjs": "fb6199efcf4e692f1c3717c632c9760b18f70b94ed4ea9eaf799fc5627da75d1",
+   "khan/vm/web/worker.mjs": "fd2b6c034b83e428c0aa0f5ec08d1045ef8df1b684c54edf43934fd03c6f21c9",
+   "khan/vm/web/contract.mjs": "be100666d49411eaa8992c1e920a0213ec4cb1de65c30023ecce63e01559b9bc"
+  },
+  "clk_tck": 100
+ },
+ "flags": [
+  "--headless=new",
+  "--disable-gpu",
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--disable-extensions",
+  "--disable-sync",
+  "--disable-background-networking",
+  "--proxy-server=http://127.0.0.1:9",
+  "--proxy-bypass-list=<-loopback>;127.0.0.1",
+  "--user-data-dir=<fresh private profile>"
+ ],
+ "page": {
+  "sessions": 60,
+  "matching_native": 60,
+  "warm_matches_native": true,
+  "cycles_wall_ms": 848,
+  "workers_alive_after_cycles": 0,
+  "workers_alive_after_idle": 0
+ },
+ "stages": {
+  "baseline": {
+   "pss_kb": 489784,
+   "processes": 18,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "cat": 2,
+    "msedge": 16
+   },
+   "by_pid": [
+    {
+     "pid": 3382330,
+     "ppid": 3380201,
+     "comm": "msedge",
+     "role": "browser",
+     "pss_kb": 184267,
+     "cpu_ms": 520
+    },
+    {
+     "pid": 3382339,
+     "ppid": 3382330,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 148,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3382340,
+     "ppid": 3382330,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 147,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3382439,
+     "ppid": 3382330,
+     "comm": "msedge",
+     "role": "zygote",
+     "pss_kb": 21524,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3382442,
+     "ppid": 3382330,
+     "comm": "msedge",
+     "role": "zygote",
+     "pss_kb": 13314,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3382528,
+     "ppid": 3382442,
+     "comm": "msedge",
+     "role": "zygote",
+     "pss_kb": 2327,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3382644,
+     "ppid": 3382439,
+     "comm": "msedge",
+     "role": "gpu-process",
+     "pss_kb": 30240,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3382651,
+     "ppid": 3382330,
+     "comm": "msedge",
+     "role": "utility",
+     "pss_kb": 42749,
+     "cpu_ms": 60
+    },
+    {
+     "pid": 3382734,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "utility",
+     "pss_kb": 6401,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3382882,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 29902,
+     "cpu_ms": 60
+    },
+    {
+     "pid": 3383002,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 22507,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383037,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 20481,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3383075,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 20476,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383080,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 13230,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3383102,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 23762,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3383199,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 18279,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383208,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 21877,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383212,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 18153,
+     "cpu_ms": 20
+    }
+   ],
+   "cpu_ms": 980,
+   "cpu_processes": 18
+  },
+  "warm-done": {
+   "pss_kb": 495765,
+   "processes": 18,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "cat": 2,
+    "msedge": 16
+   },
+   "by_pid": [
+    {
+     "pid": 3382330,
+     "ppid": 3380201,
+     "comm": "msedge",
+     "role": "browser",
+     "pss_kb": 184150,
+     "cpu_ms": 530
+    },
+    {
+     "pid": 3382339,
+     "ppid": 3382330,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 148,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3382340,
+     "ppid": 3382330,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 147,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3382439,
+     "ppid": 3382330,
+     "comm": "msedge",
+     "role": "zygote",
+     "pss_kb": 21521,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3382442,
+     "ppid": 3382330,
+     "comm": "msedge",
+     "role": "zygote",
+     "pss_kb": 13312,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3382528,
+     "ppid": 3382442,
+     "comm": "msedge",
+     "role": "zygote",
+     "pss_kb": 2327,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3382644,
+     "ppid": 3382439,
+     "comm": "msedge",
+     "role": "gpu-process",
+     "pss_kb": 30219,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3382651,
+     "ppid": 3382330,
+     "comm": "msedge",
+     "role": "utility",
+     "pss_kb": 42894,
+     "cpu_ms": 60
+    },
+    {
+     "pid": 3382734,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "utility",
+     "pss_kb": 6399,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3382882,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 36544,
+     "cpu_ms": 80
+    },
+    {
+     "pid": 3383002,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 22272,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383037,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 20483,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3383075,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 20482,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383080,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 13228,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3383102,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 23702,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3383199,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 18234,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383208,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 21582,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383212,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 18121,
+     "cpu_ms": 20
+    }
+   ],
+   "cpu_ms": 1010,
+   "cpu_processes": 18
+  },
+  "cycles-begin": {
+   "pss_kb": 495853,
+   "processes": 18,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "cat": 2,
+    "msedge": 16
+   },
+   "by_pid": [
+    {
+     "pid": 3382330,
+     "ppid": 3380201,
+     "comm": "msedge",
+     "role": "browser",
+     "pss_kb": 184214,
+     "cpu_ms": 530
+    },
+    {
+     "pid": 3382339,
+     "ppid": 3382330,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 148,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3382340,
+     "ppid": 3382330,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 147,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3382439,
+     "ppid": 3382330,
+     "comm": "msedge",
+     "role": "zygote",
+     "pss_kb": 21521,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3382442,
+     "ppid": 3382330,
+     "comm": "msedge",
+     "role": "zygote",
+     "pss_kb": 13312,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3382528,
+     "ppid": 3382442,
+     "comm": "msedge",
+     "role": "zygote",
+     "pss_kb": 2327,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3382644,
+     "ppid": 3382439,
+     "comm": "msedge",
+     "role": "gpu-process",
+     "pss_kb": 30219,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3382651,
+     "ppid": 3382330,
+     "comm": "msedge",
+     "role": "utility",
+     "pss_kb": 42894,
+     "cpu_ms": 60
+    },
+    {
+     "pid": 3382734,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "utility",
+     "pss_kb": 6399,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3382882,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 36568,
+     "cpu_ms": 80
+    },
+    {
+     "pid": 3383002,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 22272,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383037,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 20483,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3383075,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 20482,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383080,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 13228,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3383102,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 23702,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3383199,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 18234,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383208,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 21582,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383212,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 18121,
+     "cpu_ms": 20
+    }
+   ],
+   "cpu_ms": 1010,
+   "cpu_processes": 18
+  },
+  "cycles-end": {
+   "pss_kb": 519538,
+   "processes": 18,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "cat": 2,
+    "msedge": 16
+   },
+   "by_pid": [
+    {
+     "pid": 3382330,
+     "ppid": 3380201,
+     "comm": "msedge",
+     "role": "browser",
+     "pss_kb": 186071,
+     "cpu_ms": 740
+    },
+    {
+     "pid": 3382339,
+     "ppid": 3382330,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 148,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3382340,
+     "ppid": 3382330,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 147,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3382439,
+     "ppid": 3382330,
+     "comm": "msedge",
+     "role": "zygote",
+     "pss_kb": 21521,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3382442,
+     "ppid": 3382330,
+     "comm": "msedge",
+     "role": "zygote",
+     "pss_kb": 13312,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3382528,
+     "ppid": 3382442,
+     "comm": "msedge",
+     "role": "zygote",
+     "pss_kb": 2327,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3382644,
+     "ppid": 3382439,
+     "comm": "msedge",
+     "role": "gpu-process",
+     "pss_kb": 30181,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3382651,
+     "ppid": 3382330,
+     "comm": "msedge",
+     "role": "utility",
+     "pss_kb": 45169,
+     "cpu_ms": 190
+    },
+    {
+     "pid": 3382734,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "utility",
+     "pss_kb": 6395,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3382882,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 56195,
+     "cpu_ms": 1030
+    },
+    {
+     "pid": 3383002,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 22272,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383037,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 20483,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3383075,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 20482,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383080,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 13228,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3383102,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 23670,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3383199,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 18234,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383208,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 21582,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383212,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 18121,
+     "cpu_ms": 20
+    }
+   ],
+   "cpu_ms": 2300,
+   "cpu_processes": 18
+  },
+  "idle-end": {
+   "pss_kb": 527027,
+   "processes": 19,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "cat": 2,
+    "msedge": 17
+   },
+   "by_pid": [
+    {
+     "pid": 3382330,
+     "ppid": 3380201,
+     "comm": "msedge",
+     "role": "browser",
+     "pss_kb": 191568,
+     "cpu_ms": 820
+    },
+    {
+     "pid": 3382339,
+     "ppid": 3382330,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 147,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3382340,
+     "ppid": 3382330,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 147,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3382439,
+     "ppid": 3382330,
+     "comm": "msedge",
+     "role": "zygote",
+     "pss_kb": 21462,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3382442,
+     "ppid": 3382330,
+     "comm": "msedge",
+     "role": "zygote",
+     "pss_kb": 13091,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3382528,
+     "ppid": 3382442,
+     "comm": "msedge",
+     "role": "zygote",
+     "pss_kb": 2167,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3382644,
+     "ppid": 3382439,
+     "comm": "msedge",
+     "role": "gpu-process",
+     "pss_kb": 30064,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3382651,
+     "ppid": 3382330,
+     "comm": "msedge",
+     "role": "utility",
+     "pss_kb": 45035,
+     "cpu_ms": 200
+    },
+    {
+     "pid": 3382734,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "utility",
+     "pss_kb": 6057,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3382882,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 56034,
+     "cpu_ms": 1030
+    },
+    {
+     "pid": 3383002,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 22014,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383037,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 20226,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3383075,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 20224,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383080,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 12992,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3383102,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 23408,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3383199,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 17995,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383208,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 21345,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3383212,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "renderer",
+     "pss_kb": 17914,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3385629,
+     "ppid": 3382528,
+     "comm": "msedge",
+     "role": "utility",
+     "pss_kb": 5137,
+     "cpu_ms": 0
+    }
+   ],
+   "cpu_ms": 2390,
+   "cpu_processes": 19
+  }
+ },
+ "attribution": {
+  "interval": {
+   "from": "warm-done",
+   "to": "idle-end"
+  },
+  "split": {
+   "group_growth_kb": 31262,
+   "persisting_growth_kb": 26125,
+   "spawned_kb": 5137,
+   "exited_kb": 0,
+   "by_role": {
+    "browser": {
+     "persisting_growth_kb": 7417,
+     "persisting": 3,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "gpu-process": {
+     "persisting_growth_kb": -155,
+     "persisting": 1,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "renderer": {
+     "persisting_growth_kb": 17504,
+     "persisting": 9,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "utility": {
+     "persisting_growth_kb": 1799,
+     "persisting": 2,
+     "spawned_kb": 5137,
+     "spawned": 1,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "zygote": {
+     "persisting_growth_kb": -440,
+     "persisting": 3,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    }
+   }
+  },
+  "host": {
+   "pid": 3382882,
+   "role": "renderer",
+   "cycle_cpu_ms": 950,
+   "next_cpu_ms": 0,
+   "candidates": [
+    {
+     "pid": 3382882,
+     "cpu_ms": 950
+    },
+    {
+     "pid": 3383002,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3383037,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3383075,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3383080,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3383102,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3383199,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3383208,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3383212,
+     "cpu_ms": 0
+    }
+   ],
+   "pss_kb": {
+    "warm-done": 36544,
+    "cycles-begin": 36568,
+    "cycles-end": 56195,
+    "idle-end": 56034
+   },
+   "growth_kb": 19490
+  }
+ },
+ "rows": [
+  {
+   "id": "vm.pss_growth_after_cycles_kb",
+   "metric": "Summed process-tree PSS (kB) after the 60 Worker cycles and a 3 s idle minus summed PSS after the warm-up",
+   "unit": "kB",
+   "direction": "max",
+   "threshold": 131072,
+   "observed": 31262,
+   "verdict": "within-budget"
+  },
+  {
+   "id": "vm.cpu_ms_per_session",
+   "metric": "Browser process-group CPU time (utime + stime, ms) during the cycle stage divided by the 60 sessions",
+   "unit": "ms",
+   "direction": "max",
+   "threshold": 400,
+   "observed": 21.5,
+   "verdict": "within-budget"
+  },
+  {
+   "id": "vm.workers_alive_after_cycles",
+   "metric": "Worker objects constructed by the page and not terminated when the cycle stage ends",
+   "unit": "workers",
+   "direction": "max",
+   "threshold": 0,
+   "observed": 0,
+   "verdict": "within-budget"
+  },
+  {
+   "id": "vm.sessions_matching_native",
+   "metric": "Sessions (of 60) whose every observation equals the native CPU session recorded in the corpus",
+   "unit": "sessions",
+   "direction": "min",
+   "threshold": 60,
+   "observed": 60,
+   "verdict": "within-budget"
+  },
+  {
+   "id": "vm.host_process_pss_growth_kb",
+   "metric": "PSS (kB) of the single content process that hosted the page's Workers after the 60 Worker cycles and a 3 s idle minus its PSS after the warm-up",
+   "unit": "kB",
+   "direction": "max",
+   "threshold": 131072,
+   "observed": 19490,
+   "verdict": "within-budget",
+   "note": "host process 3382882 (renderer)"
+  }
+ ],
+ "counts": {
+  "budgets": 5,
+  "within": 5,
+  "over": 0,
+  "unmeasured": 0
+ },
+ "status": "observed-all-within-budget"
+}

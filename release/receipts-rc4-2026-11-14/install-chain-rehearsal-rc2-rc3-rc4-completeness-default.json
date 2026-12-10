@@ -1,0 +1,264 @@
+{
+ "all_as_expected": true,
+ "bytes_only_for": [
+  "khan-0.1.0-rc2-ccb9706",
+  "khan-0.1.0-rc3-5e3b55d"
+ ],
+ "chain": [
+  "khan-0.1.0-rc2-ccb9706",
+  "khan-0.1.0-rc3-5e3b55d",
+  "khan-0.1.0-rc4-15d7a96"
+ ],
+ "isolation": "each step ran under unshare --user --net --map-root-user (no network interface)",
+ "kind": "khan-release-chain-rehearsal",
+ "schema_version": 1,
+ "scope": "a rehearsal into scratch prefixes; no qualification, no publication, no deployment",
+ "steps": [
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "state_unchanged": true,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"error\": \"nothing is installed; use install, not upgrade\"}",
+   "step": "upgrade to khan-0.1.0-rc3-5e3b55d before anything is installed is refused"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "state_unchanged": true,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"error\": \"release khan-0.1.0-rc4-15d7a96 declares previous release khan-0.1.0-rc3-5e3b55d, which is not installed\"}",
+   "step": "install khan-0.1.0-rc4-15d7a96 before its previous releases is refused"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "state_unchanged": true,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"error\": \"release verification failed: completeness: releases/khan-0.1.0-rc2-ccb9706/meta/license-bundle.json is missing; completeness: docs example report is not a khan-doc-example-run schema 2 report (older reports never recorded declared modes)\"}",
+   "step": "install khan-0.1.0-rc2-ccb9706 without --bytes-only is refused as incomplete"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "expect_ok": true,
+   "stderr": "WARNING: --bytes-only: khan-0.1.0-rc2-ccb9706 was installed without completeness checks; 2 completeness failure(s) were bypassed",
+   "stdout": "{\"operation\": \"install\", \"release_id\": \"khan-0.1.0-rc2-ccb9706\", \"previous\": null, \"verification_report_sha256\": \"28d90fef5aba93d51b8fa23c3aa1dba6fd08ef5ae89a6730d198ecc5e7ed9704\", \"bytes_only\": true, \"completeness_failures\": [\"completeness: releases/khan-0.1.0-rc2-ccb9706/meta/license-bundle.json is missing\", \"completeness: docs example report is not a khan-doc-example-run schema 2 report (older reports never recorded declared modes)\"]}",
+   "step": "install khan-0.1.0-rc2-ccb9706 with --bytes-only (historical candidate)"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "stdout": "3816",
+   "step": "run installed khan-0.1.0-rc2-ccb9706"
+  },
+  {
+   "as_expected": true,
+   "current": "khan-0.1.0-rc2-ccb9706",
+   "step": "current release is khan-0.1.0-rc2-ccb9706 after: install first"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "state_unchanged": true,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"error\": \"upgrade chain broken: khan-0.1.0-rc4-15d7a96 declares previous release 'khan-0.1.0-rc3-5e3b55d' but 'khan-0.1.0-rc2-ccb9706' is current\"}",
+   "step": "upgrade to khan-0.1.0-rc4-15d7a96 skipping khan-0.1.0-rc3-5e3b55d is refused"
+  },
+  {
+   "as_expected": true,
+   "current": "khan-0.1.0-rc2-ccb9706",
+   "step": "current release is khan-0.1.0-rc2-ccb9706 after: skipped upgrade"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "state_unchanged": true,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"error\": \"release verification failed: completeness: releases/khan-0.1.0-rc3-5e3b55d/meta/license-bundle.json is missing; completeness: docs example report is not a khan-doc-example-run schema 2 report (older reports never recorded declared modes)\"}",
+   "step": "upgrade to khan-0.1.0-rc3-5e3b55d without --bytes-only is refused as incomplete"
+  },
+  {
+   "as_expected": true,
+   "current": "khan-0.1.0-rc2-ccb9706",
+   "step": "current release is khan-0.1.0-rc2-ccb9706 after: refused incomplete upgrade"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "expect_ok": true,
+   "stderr": "WARNING: --bytes-only: khan-0.1.0-rc3-5e3b55d was installed without completeness checks; 2 completeness failure(s) were bypassed",
+   "stdout": "{\"operation\": \"upgrade\", \"release_id\": \"khan-0.1.0-rc3-5e3b55d\", \"previous\": \"khan-0.1.0-rc2-ccb9706\", \"verification_report_sha256\": \"9b9579df3d36a8a056634b5f838844a2602464c7d333bb6e0864d39a18008437\", \"bytes_only\": true, \"completeness_failures\": [\"completeness: releases/khan-0.1.0-rc3-5e3b55d/meta/license-bundle.json is missing\", \"completeness: docs example report is not a khan-doc-example-run schema 2 report (older reports never recorded declared modes)\"]}",
+   "step": "upgrade to khan-0.1.0-rc3-5e3b55d with --bytes-only (historical candidate)"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "stdout": "3816",
+   "step": "run installed khan-0.1.0-rc3-5e3b55d"
+  },
+  {
+   "as_expected": true,
+   "current": "khan-0.1.0-rc3-5e3b55d",
+   "step": "current release is khan-0.1.0-rc3-5e3b55d after: upgrade to second"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "expect_ok": true,
+   "stderr": "",
+   "stdout": "{\"operation\": \"upgrade\", \"release_id\": \"khan-0.1.0-rc4-15d7a96\", \"previous\": \"khan-0.1.0-rc3-5e3b55d\", \"verification_report_sha256\": \"6d0185984438defe565cbcd7bd15fdc37075d9a74fa7f1f25eb89b37c5be241b\", \"bytes_only\": false}",
+   "step": "upgrade to khan-0.1.0-rc4-15d7a96"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "stdout": "3816",
+   "step": "run installed khan-0.1.0-rc4-15d7a96"
+  },
+  {
+   "as_expected": true,
+   "current": "khan-0.1.0-rc4-15d7a96",
+   "step": "current release is khan-0.1.0-rc4-15d7a96 after: upgrade to third"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "expect_ok": true,
+   "stderr": "",
+   "stdout": "{\"ok\": true, \"current\": \"khan-0.1.0-rc4-15d7a96\", \"problems\": []}",
+   "step": "doctor on the full chain"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "state_unchanged": true,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"error\": \"release khan-0.1.0-rc4-15d7a96 is already installed\"}",
+   "step": "re-install of the current khan-0.1.0-rc4-15d7a96 is refused"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "expect_ok": true,
+   "stderr": "",
+   "stdout": "{\"operation\": \"rollback\", \"release_id\": \"khan-0.1.0-rc3-5e3b55d\", \"from\": \"khan-0.1.0-rc4-15d7a96\"}",
+   "step": "rollback to khan-0.1.0-rc3-5e3b55d"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "stdout": "3816",
+   "step": "run installed khan-0.1.0-rc3-5e3b55d after rollback"
+  },
+  {
+   "as_expected": true,
+   "current": "khan-0.1.0-rc3-5e3b55d",
+   "step": "current release is khan-0.1.0-rc3-5e3b55d after: first rollback"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "expect_ok": true,
+   "stderr": "",
+   "stdout": "{\"operation\": \"rollback\", \"release_id\": \"khan-0.1.0-rc2-ccb9706\", \"from\": \"khan-0.1.0-rc3-5e3b55d\"}",
+   "step": "rollback to khan-0.1.0-rc2-ccb9706"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "stdout": "3816",
+   "step": "run installed khan-0.1.0-rc2-ccb9706 after rollback"
+  },
+  {
+   "as_expected": true,
+   "current": "khan-0.1.0-rc2-ccb9706",
+   "step": "current release is khan-0.1.0-rc2-ccb9706 after: second rollback"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "state_unchanged": true,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"error\": \"nothing to roll back to\"}",
+   "step": "rollback with nothing older is refused"
+  },
+  {
+   "as_expected": true,
+   "current": "khan-0.1.0-rc2-ccb9706",
+   "step": "current release is khan-0.1.0-rc2-ccb9706 after: rollback with nothing older"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "state_unchanged": true,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"error\": \"release khan-0.1.0-rc3-5e3b55d is already installed\"}",
+   "step": "upgrade to the already installed khan-0.1.0-rc3-5e3b55d after a rollback is refused"
+  },
+  {
+   "as_expected": true,
+   "current": "khan-0.1.0-rc2-ccb9706",
+   "step": "current release is khan-0.1.0-rc2-ccb9706 after: refused roll-forward"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "expect_ok": true,
+   "stderr": "",
+   "stdout": "{\"operation\": \"uninstall\", \"release_id\": \"khan-0.1.0-rc4-15d7a96\"}",
+   "step": "uninstall khan-0.1.0-rc4-15d7a96, which is not current"
+  },
+  {
+   "as_expected": true,
+   "current": "khan-0.1.0-rc2-ccb9706",
+   "step": "current release is khan-0.1.0-rc2-ccb9706 after: uninstall non-current"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "state_unchanged": true,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"error\": \"invalid signature\"}",
+   "step": "install under a trust store without the signing key is refused"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "state_unchanged": true,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"error\": \"release verification failed: artifact khan: digest mismatch\"}",
+   "step": "install with a tampered artifact is refused"
+  },
+  {
+   "as_expected": true,
+   "exit": 1,
+   "expect_ok": false,
+   "stderr": "",
+   "stdout": "{\"ok\": false, \"current\": \"khan-0.1.0-rc2-ccb9706\", \"problems\": [\"installed file releases/khan-0.1.0-rc3-5e3b55d/bin/khan of khan-0.1.0-rc3-5e3b55d does not match its recorded digest\"]}",
+   "step": "doctor after a modified installed file is refused"
+  },
+  {
+   "as_expected": true,
+   "exit": 0,
+   "expect_ok": true,
+   "stderr": "",
+   "stdout": "{\"operation\": \"uninstall\", \"removed_releases\": [\"khan-0.1.0-rc2-ccb9706\", \"khan-0.1.0-rc3-5e3b55d\"]}",
+   "step": "uninstall everything"
+  },
+  {
+   "as_expected": true,
+   "step": "prefix empty after uninstall"
+  }
+ ]
+}

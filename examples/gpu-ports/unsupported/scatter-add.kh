@@ -1,0 +1,6 @@
+# K008-AC01 colliding scatter-add. Unsupported gate: indirect storage addressing is not provable here.
+kernel scatter_add(in indices Buffer<u32>, in values Buffer<u32>, inout out Buffer<u32>) {
+    out indices gpu.index gpu.load
+    out indices gpu.index gpu.load gpu.load values gpu.index gpu.load gpu.add.wrap
+    gpu.store
+}

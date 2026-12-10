@@ -1,0 +1,209 @@
+{
+ "dispatch": "ceil(n / 64) workgroups in X for every arm",
+ "kernels": {
+  "saxpy-relu-f32": {
+   "hand": {
+    "entry_point": "main",
+    "source_sha256": "98a11358ce9461ca7fcb7e653ac9f75470c109ba1b3fb0be7b723ebbb0c97c72",
+    "wgsl": "gpu-hand-saxpy-relu-f32.wgsl",
+    "wgsl_sha256": "98a11358ce9461ca7fcb7e653ac9f75470c109ba1b3fb0be7b723ebbb0c97c72",
+    "workgroup_size": [
+     64,
+     1,
+     1
+    ]
+   },
+   "khan": {
+    "entry_point": "khan_kernel_73617870795f72656c75",
+    "numeric_contract": {
+     "comparison": "algorithm-declared-tolerance",
+     "domainProof": "not-proved",
+     "finiteDomain": [
+      "inputs",
+      "intermediates",
+      "outputs"
+     ],
+     "floatMode": "portable-finite-f32",
+     "integerMode": "explicit-wrapping",
+     "requiresFloatDomain": true,
+     "shaderFaultCoverage": "bounds-only",
+     "signedZero": "numeric-equivalence"
+    },
+    "reflection": "gpu-khan-saxpy-relu-f32.reflect.json",
+    "reflection_sha256": "00f0f7ea9bf9c94a60bb061a36ce54fb18e4562fc36f67c2f4ce4913c151b46b",
+    "required_features": [],
+    "required_limits": {
+     "maxBindingsPerBindGroup": 4,
+     "maxComputeInvocationsPerWorkgroup": 64,
+     "maxComputeWorkgroupSizeX": 64,
+     "maxStorageBuffersPerShaderStage": 3,
+     "maxUniformBufferBindingSize": 16,
+     "maxUniformBuffersPerShaderStage": 1
+    },
+    "source_sha256": "154b6aac8b5cc0b87c51fb2c42cdd6e85a3fdc7d1e2666135fe9e78660b73c30",
+    "wgsl": "gpu-khan-saxpy-relu-f32.wgsl",
+    "wgsl_sha256": "5c963735af4bdf0105c0c7bfe3a671f87aae32bd793f4d96c97843a119dc5b97",
+    "workgroup_size": [
+     64,
+     1,
+     1
+    ]
+   },
+   "layout": {
+    "data_buffers": [
+     "x",
+     "y"
+    ],
+    "element_type": "f32",
+    "output_index": 1
+   },
+   "scalar": 3.0
+  },
+  "vector-add-f32": {
+   "hand": {
+    "entry_point": "main",
+    "source_sha256": "dccff16ad9cc01c9cccfecc0d03e724bba526a86c0b60ed548618fb5a6e306db",
+    "wgsl": "gpu-hand-vector-add-f32.wgsl",
+    "wgsl_sha256": "dccff16ad9cc01c9cccfecc0d03e724bba526a86c0b60ed548618fb5a6e306db",
+    "workgroup_size": [
+     64,
+     1,
+     1
+    ]
+   },
+   "khan": {
+    "entry_point": "khan_kernel_766563746f725f6164645f663332",
+    "numeric_contract": {
+     "comparison": "algorithm-declared-tolerance",
+     "domainProof": "not-proved",
+     "finiteDomain": [
+      "inputs",
+      "intermediates",
+      "outputs"
+     ],
+     "floatMode": "portable-finite-f32",
+     "integerMode": "explicit-wrapping",
+     "requiresFloatDomain": true,
+     "shaderFaultCoverage": "bounds-only",
+     "signedZero": "numeric-equivalence"
+    },
+    "reflection": "gpu-khan-vector-add-f32.reflect.json",
+    "reflection_sha256": "da672c89749899c133dcd7583126e032fc37702c9c3275cee450008784070e52",
+    "required_features": [],
+    "required_limits": {
+     "maxBindingsPerBindGroup": 5,
+     "maxComputeInvocationsPerWorkgroup": 64,
+     "maxComputeWorkgroupSizeX": 64,
+     "maxStorageBuffersPerShaderStage": 4,
+     "maxUniformBufferBindingSize": 16,
+     "maxUniformBuffersPerShaderStage": 1
+    },
+    "source_sha256": "db862bd335f70b4c5a4b3de35969bfeb0e3b3e642ec1b2e5d54932a40a1f5b0d",
+    "wgsl": "gpu-khan-vector-add-f32.wgsl",
+    "wgsl_sha256": "476e42e7d8dbc4d9fa302c5cef0604acebc143ba5ac755feff891956cc2eb25a",
+    "workgroup_size": [
+     64,
+     1,
+     1
+    ]
+   },
+   "layout": {
+    "data_buffers": [
+     "a",
+     "b",
+     "c"
+    ],
+    "element_type": "f32",
+    "output_index": 2
+   },
+   "scalar": null
+  },
+  "vector-add-u32": {
+   "hand": {
+    "entry_point": "main",
+    "source_sha256": "591d83a43ae71ab81fada844dbad0365e27c0b62765271fe72c72fa9733c4723",
+    "wgsl": "gpu-hand-vector-add-u32.wgsl",
+    "wgsl_sha256": "591d83a43ae71ab81fada844dbad0365e27c0b62765271fe72c72fa9733c4723",
+    "workgroup_size": [
+     64,
+     1,
+     1
+    ]
+   },
+   "khan": {
+    "entry_point": "khan_kernel_766563746f725f6164645f753332",
+    "numeric_contract": {
+     "comparison": "algorithm-declared-tolerance",
+     "domainProof": "not-proved",
+     "finiteDomain": [
+      "inputs",
+      "intermediates",
+      "outputs"
+     ],
+     "floatMode": "portable-finite-f32",
+     "integerMode": "explicit-wrapping",
+     "requiresFloatDomain": false,
+     "shaderFaultCoverage": "bounds-only",
+     "signedZero": "numeric-equivalence"
+    },
+    "reflection": "gpu-khan-vector-add-u32.reflect.json",
+    "reflection_sha256": "5008d2094a4ce5762e9a7fe7f326d9b0f3e83653f6d1cdc94a650bf54c3acd3a",
+    "required_features": [],
+    "required_limits": {
+     "maxBindingsPerBindGroup": 5,
+     "maxComputeInvocationsPerWorkgroup": 64,
+     "maxComputeWorkgroupSizeX": 64,
+     "maxStorageBuffersPerShaderStage": 4,
+     "maxUniformBufferBindingSize": 16,
+     "maxUniformBuffersPerShaderStage": 1
+    },
+    "source_sha256": "63cac6bae6d844b35bd38a7a48558125f861eb5c2e24a8458631eccc758797d5",
+    "wgsl": "gpu-khan-vector-add-u32.wgsl",
+    "wgsl_sha256": "61b0f6aa4c8ee569b59109d4a34bba8e3333febe27008846677669c69fade108",
+    "workgroup_size": [
+     64,
+     1,
+     1
+    ]
+   },
+   "layout": {
+    "data_buffers": [
+     "a",
+     "b",
+     "c"
+    ],
+    "element_type": "u32",
+    "output_index": 2
+   },
+   "scalar": null
+  }
+ },
+ "kind": "khan-web-bench-gpu-manifest",
+ "schema_version": 1,
+ "workloads": {
+  "saxpy-relu-f32@4194240": {
+   "kernel": "saxpy-relu-f32",
+   "n": 4194240
+  },
+  "saxpy-relu-f32@65536": {
+   "kernel": "saxpy-relu-f32",
+   "n": 65536
+  },
+  "vector-add-f32@4194240": {
+   "kernel": "vector-add-f32",
+   "n": 4194240
+  },
+  "vector-add-f32@65536": {
+   "kernel": "vector-add-f32",
+   "n": 65536
+  },
+  "vector-add-u32@4194240": {
+   "kernel": "vector-add-u32",
+   "n": 4194240
+  },
+  "vector-add-u32@65536": {
+   "kernel": "vector-add-u32",
+   "n": 65536
+  }
+ }
+}

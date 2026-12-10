@@ -1,0 +1,13 @@
+# Direct calls, multiple results, recursion and forward references.
+fn divmod(a i64, b i64) -> (i64, i64) { a b / a b % }
+fn fib(n i64) -> i64 { n 2 < if { n } else { n 1 - fib n 2 - fib + } }
+fn is_even(n i64) -> bool { n 0 == if { true } else { n 1 - is_odd } }
+fn is_odd(n i64) -> bool { n 0 == if { false } else { n 1 - is_even } }
+fn main() {
+    -7 2 divmod println println
+    17 5 divmod println println
+    15 fib println
+    10 is_even println
+    7 is_even println
+    7 is_odd println
+}

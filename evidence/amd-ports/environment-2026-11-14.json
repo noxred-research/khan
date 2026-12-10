@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "khan-amdgpu-environment-profile",
+  "date": "2026-11-14",
+  "task": "P005-T06",
+  "conclusion": "no AMD device is present on this host; every AMDGPU hardware gate (execution, memory-model, subgroup, barrier, atomic, performance, loader) is unmeasured",
+  "host": {
+    "os": "Fedora Linux 44",
+    "kernel": "Linux 7.3.3-200.fc44.x86_64 x86_64",
+    "displayAdapters": ["NVIDIA Corporation GB202 [GeForce RTX 5090] (rev a1)"]
+  },
+  "observations": [
+    {"command": "ls /dev/kfd", "result": "ls: cannot access '/dev/kfd': No such file or directory"},
+    {"command": "ls /dev/dri", "result": "card0 (root:video), renderD128 (root:render); the only PCI display adapter is the NVIDIA RTX 5090"},
+    {"command": "rocm-smi", "result": "ERROR:root:Driver not initialized (amdgpu not found in modules)"},
+    {"command": "amdgpu-arch", "result": "exit 0, no AMD architecture listed"},
+    {"command": "offload-arch", "result": "sm_120 (NVIDIA only)"},
+    {"command": "dlopen libamdhip64.so.7 then hipGetDeviceCount", "result": "library loads; return code 100 (no device), count 0"}
+  ],
+  "toolchain": {
+    "llc": "LLVM version 22.1.8 with the amdgcn target (pinned private SDK first on PATH)",
+    "ld.lld": "LLD 22.1.8",
+    "llvm-objdump": "LLVM version 22.1.8",
+    "clang": "clang version 22.1.8 (Fedora 22.1.8-4.fc44)",
+    "hipcc": "HIP version 7.1.52802-9999, clang version 20.0.0.rocm",
+    "hipRuntimeLibrary": "libamdhip64.so.7 (7.1.52802), libhsa-runtime64.so.1 (1.18.0) installed; no device to bind"
+  },
+  "profiles": [
+    {"target": "gfx900", "matrixUnit": "none", "wavefront": 64, "device": null, "executed": false, "status": "unmeasured"},
+    {"target": "gfx90a", "matrixUnit": "mfma", "wavefront": 64, "device": null, "executed": false, "status": "unmeasured"},
+    {"target": "gfx942", "matrixUnit": "mfma", "wavefront": 64, "device": null, "executed": false, "status": "unmeasured"},
+    {"target": "gfx1030", "matrixUnit": "none", "wavefront": 32, "device": null, "executed": false, "status": "unmeasured"},
+    {"target": "gfx1100", "matrixUnit": "wmma", "wavefront": 32, "device": null, "executed": false, "status": "unmeasured"},
+    {"target": "gfx1201", "matrixUnit": "wmma", "wavefront": 32, "device": null, "executed": false, "status": "unmeasured"}
+  ],
+  "unmeasuredGates": [
+    "subgroup size and subgroup operation behavior on hardware",
+    "workgroup barrier and LDS visibility on hardware (the wave64 targets execute the 64-lane workgroups as one wavefront; the backend removes every barrier there)",
+    "memory scope and atomic ordering of the relaxed system-scope atomics on hardware",
+    "masked-tail and fault-word behavior on hardware",
+    "code-object loading through HIP module APIs on a real runtime",
+    "performance, occupancy and register pressure on a device",
+    "target feature modes (XNACK, SRAMECC) as reported by real devices"
+  ],
+  "claim": "compile, ELF/HSA metadata and static ISA inspection only; none of this is AMD support"
+}

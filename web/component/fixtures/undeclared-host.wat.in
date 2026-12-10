@@ -1,0 +1,9 @@
+(component
+  (import "khan:host/secret@0.1.0" (instance $secret (export "read-secret" (func (result s32)))))
+  @KHAN_CORE@
+  (core instance $k (instantiate $khan))
+  (alias core export $k "@KHAN_EXPORT@" (core func $f))
+  (func $add (param "a" s64) (param "b" s64) (result s64) (canon lift (core func $f)))
+  (instance $ops (export "add" (func $add)))
+  (export "khan:scalar/ops@0.1.0" (instance $ops))
+)

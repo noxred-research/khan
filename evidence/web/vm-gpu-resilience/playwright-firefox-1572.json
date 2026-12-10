@@ -1,0 +1,73 @@
+{
+ "schema_version": 1,
+ "kind": "khan-gpu-vm-resilience-receipt",
+ "profile_id": "playwright-firefox-1572",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "Device loss (GPUDevice.destroy at creation, between quanta, mid-dispatch and during creation, then GpuRuntime.recover and a from-scratch rerun compared with the native CPU oracle, 25 loss/recovery cycles) and memory pressure (runtime budget, resource-handle bound, pending-allocation bound, an injected out-of-memory scope report) for both common32 GPU VM dispatch forms through the production host in one real engine on one shared host; every GPUBuffer the runtime creates is recorded and must be destroyed.",
+ "measured_at_utc": "2026-11-14T22:55:26.751Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "gecko",
+  "source": "Playwright cache firefox-1572",
+  "executable": "~/.cache/ms-playwright/firefox-1572/firefox/firefox",
+  "version_output": "Mozilla Firefox 159.0",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0"
+ },
+ "inputs": {
+  "harness_sha256": {
+   "khan/vm/web/gpu-resilience-run.mjs": "53324832698bc39bf9053bb427c7cdfbb4d622959eb5cfc5eafd5bd5b6211b60",
+   "khan/vm/web/gpu-resilience-page.mjs": "583025272f1cc3c36d9bc09adc9555bdbe8d4bba50a502c85726261179423732",
+   "khan/vm/web/gpu-resilience-lib.mjs": "901a4c04042500afc46984cb6365654bbb4bdd90f7e1eb2cb85ab67b205ef56b",
+   "khan/vm/web/gpu-qualification-lib.mjs": "e0f4f24988a9b1812ff8277e85820f2b096d037e2d19dcc7940246f5429a79c5",
+   "khan/vm/web/gpu-host.mjs": "4ed74878cac5b44e76b13bd47edd25d8cd343912773b640e5108828533a3682c",
+   "khan/vm/web/gpu-package.mjs": "91b1d9e6452f588820cdd2552118b4d8643446c40a265a92cfccd50cb1808200",
+   "khan/vm/web/contract.mjs": "be100666d49411eaa8992c1e920a0213ec4cb1de65c30023ecce63e01559b9bc",
+   "khan/vm/examples/gpu_qualification_corpus.rs": "3b8bddf0f0f09d62ac13210c5a374ed3916db629da3eb9f01afc84b36f7d9736",
+   "khan/vm/src/wgsl.rs": "f0fd377a994a561a2320e5a198c3550d76b13c81600523a88a904c822cd6e61d",
+   "khan/vm/generated/vm-switch.wgsl": "e16aea7f6d2d1163b86043b645e444c491025759b2a7213174e34acef0081fd4",
+   "khan/vm/generated/vm-select.wgsl": "d7545bee1c28b6edf13cfc1a4c64e9ed022074cfb95266bcfb881d020ae6322e",
+   "khan/vm/generated/gpu-contract.mjs": "3369a2933e6f962b6d90460179985364ca3b2f71234b1e4016faaa2515a2fcce",
+   "khan/web/runtime.mjs": "873796e840a68f2f9944f85e9c6182d73e5440f4ee55b76896114cdef9dd1869",
+   "khan/web/qualification/engines.mjs": "bb16e5fc895083d657c183731329d17e840a5f541e3a9170169f91d972a7e6d3",
+   "khan/web/qualification/measure-lib.mjs": "dd69416b4c610e5dcf20ddf209ac9155bc698bad43fa3f21389a9443ca368747",
+   "khan/web/qualification/run-webgpu.mjs": "c38628eec386ebb07ef75fbd40abcadb1e6f7d23431df4aaa4a6606f06662659"
+  },
+  "qualification_corpus": {
+   "manifest_sha256": "61c7a0431ba49aac6534d1d5e46f16b0fc733f2d381ba6d5bf08b07dee570365",
+   "cases": 21,
+   "claim_class": "production-cpu-independent-reference-oracle-not-device-evidence"
+  },
+  "pss_budget_kb": 262144
+ },
+ "launch_attempts": [
+  {
+   "attempt": 1,
+   "outcome": "report",
+   "launch_failure": null,
+   "seconds": 1
+  }
+ ],
+ "flags": [
+  "--headless",
+  "--no-remote",
+  "--profile",
+  "<fresh private profile>"
+ ],
+ "experimental": false,
+ "display": "headless",
+ "adapter": {
+  "available": false,
+  "reason": "navigator.gpu is undefined"
+ },
+ "adapter_kind": "unavailable",
+ "status": "adapter-unavailable",
+ "reason": "navigator.gpu is undefined",
+ "rows": [],
+ "counts": {}
+}

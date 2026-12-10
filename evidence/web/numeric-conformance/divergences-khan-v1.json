@@ -1,0 +1,2005 @@
+{
+ "schema_version": 1,
+ "kind": "khan-numeric-divergence-list",
+ "version": "khan-v1",
+ "qualification": false,
+ "publication_authorized": false,
+ "corpus": {
+  "id": "numeric-selftest-khan-wgsl@v1",
+  "sha256": "3c0568a9d9840747bca006e11f8b75636f540dbe70d57de2d7bc02df8220192c",
+  "specification": {
+   "pin": "wgsl_specification",
+   "repository": "https://github.com/gpuweb/gpuweb",
+   "commit": "10be35c70d7bfc37e0557f2d0e38ec42742aba63",
+   "file_sha256": "839281f70fe12031e179a27b4a82439eb54462545b651af93a7516a49a2127c6",
+   "section": "Floating Point Accuracy {#floating-point-accuracy}, line 14434"
+  },
+  "absent_operations": {
+   "div": "the kernel profile rejects `/` (E0503); WGSL x / y is 2.5 ULP in the pinned table",
+   "neg": "rejects `neg` (E0503)",
+   "sqrt": "no kernel word exists",
+   "fma": "no kernel word exists; muladd is the nearest emitted form",
+   "sin/cos/exp/log/inverseSqrt/atan2": "no kernel word exists (examples/gpu-ports/unsupported/softmax.kh records exp as unsupported)"
+  }
+ },
+ "scope": "Arithmetic words the shipped Khan WGSL path can emit today (f32 add, sub, mul and multiply-add) measured against the pinned WGSL accuracy table, plus the Wasm-spec differential of the shipped scalar words, both with the clean-checkout CLI recorded in each raw file. Not a qualification of any profile.",
+ "profiles": [
+  {
+   "raw_file": "numeric-selftest-khan/playwright-chromium-1254.numeric-hardware.raw.json",
+   "raw_sha256": "577b99f72a82e72361e72a27f4745a6aed684d0b7cb2cdadf553f3737768e433",
+   "profile_id": "playwright-chromium-1254",
+   "status": "analyzed",
+   "requested_adapter_mode": "hardware",
+   "kind": "khan-numeric-selftest-raw",
+   "engine": {
+    "family": "chromium",
+    "source": "Playwright cache chromium-1254",
+    "executable": "~/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome",
+    "version_output": "Google Chrome for Testing 158.0.8127.18",
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+   },
+   "adapter": {
+    "available": true,
+    "requestOptions": null,
+    "isFallbackAdapter": false,
+    "vendor": "nvidia",
+    "architecture": "blackwell",
+    "device": "",
+    "description": "",
+    "subgroupMinSize": 32,
+    "subgroupMaxSize": 32,
+    "features": [
+     "atomic-vec2u-min-max",
+     "bgra8unorm-storage",
+     "chromium-experimental-multi-draw-indirect",
+     "chromium-experimental-sampling-resource-table",
+     "chromium-experimental-subgroup-matrix",
+     "chromium-experimental-timestamp-query-inside-passes",
+     "clip-distances",
+     "core-features-and-limits",
+     "depth-clip-control",
+     "depth32float-stencil8",
+     "dual-source-blending",
+     "float32-blendable",
+     "float32-filterable",
+     "indirect-first-instance",
+     "primitive-index",
+     "rg11b10ufloat-renderable",
+     "shader-f16",
+     "subgroup-size-control",
+     "subgroups",
+     "texture-component-swizzle",
+     "texture-compression-bc",
+     "texture-compression-bc-sliced-3d",
+     "texture-compression-unaligned",
+     "texture-formats-tier1",
+     "texture-formats-tier2",
+     "timestamp-query"
+    ]
+   },
+   "adapter_class": "hardware",
+   "corpus_sha256": "3c0568a9d9840747bca006e11f8b75636f540dbe70d57de2d7bc02df8220192c",
+   "flags": [
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-sync",
+    "--disable-background-networking",
+    "--proxy-server=http://127.0.0.1:9",
+    "--proxy-bypass-list=<-loopback>;127.0.0.1",
+    "--user-data-dir=<fresh private profile>",
+    "--enable-unsafe-webgpu",
+    "--ignore-gpu-blocklist",
+    "--enable-features=Vulkan",
+    "--use-angle=vulkan",
+    "--disable-vulkan-surface",
+    "--no-sandbox"
+   ],
+   "features": [
+    "core-features-and-limits",
+    "shader-f16"
+   ],
+   "khan_wgsl": {
+    "khan_binary_sha256": "e04b7e9833c578c51afafc090a9ab729cf48ba1df3eb93b5b1c364c82485d819",
+    "khan_binary": "/buildspace/workspace/khan-offline-toolchains-2026-10-14/bundle-build-a/target/release/khan",
+    "kernels": {
+     "khan.add.f32": {
+      "wgsl_sha256": "dbbd184c15907bbe777a82c84b255fcd0cc6247b0c456882eaa0cd75186f5181",
+      "reflection_sha256": "90e88a7fd86b77cde845eee1694c5f902dd40e1cf1aef1409e428a6fec9f6b82",
+      "kernel_source_sha256": "45d9ad9908a637a8289fae7a0e28acdc0f06fe4c3f30b12912002d3f8de26789"
+     },
+     "khan.sub.f32": {
+      "wgsl_sha256": "2e63ed31706c34737dfe49b8583bfbf5f33252872987a1645654ce6a0c8316c9",
+      "reflection_sha256": "42675c5ec16b9dce65e6d21882573c1d792d2ff4ac39fc39a7aa90907b850135",
+      "kernel_source_sha256": "6e9f2a8967337841ca6f3eeadbc4be945eb2618f8df6da7aaa01da2e2cc434f6"
+     },
+     "khan.mul.f32": {
+      "wgsl_sha256": "29d2ec175a3468c4eda5bc9868071bdb151fc2c705d5679e8220acbab5781a79",
+      "reflection_sha256": "d06514aab21f74f20d395d18ed5d3c30a73b88a49e3acd34faa103fafcdc10bc",
+      "kernel_source_sha256": "61dcb3720b66c34c3cec2b7ba8c6ea540c6de694a0c22a362e8b90081978046e"
+     },
+     "khan.muladd.f32": {
+      "wgsl_sha256": "a57dd436bfe36cff271b3401a259436801b347de4df8043b14feb2d23637b3bd",
+      "reflection_sha256": "00ecc29616c02d214ffcc99783fc82f13b2b49e11d436fcca5676e227df2e06b",
+      "kernel_source_sha256": "10b7e3ced086f11706db4ed11e20f5d557762b5089ffd70a1baa0c4ccd489c9d"
+     }
+    }
+   },
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+   "hardware_claim_eligible": true,
+   "operations": [
+    {
+     "id": "khan.add.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 34359738368.0,
+     "max_ulp_error": 0.5,
+     "bound": "correctly rounded (WGSL concrete-expression table: x + y, x - y, x * y)",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "khan.sub.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 6442450944.0,
+     "max_ulp_error": 0.5,
+     "bound": "correctly rounded (WGSL concrete-expression table: x + y, x - y, x * y)",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "khan.mul.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 1.376208568720562e+27,
+     "max_ulp_error": 0.4997519850730896,
+     "bound": "correctly rounded (WGSL concrete-expression table: x + y, x - y, x * y)",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "khan.muladd.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 7769893904949248.0,
+     "max_ulp_error": 0.5,
+     "bound": "x * y + z may be fused or not: any value between the fused and the separately rounded evaluation",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    }
+   ],
+   "divergence_list": [],
+   "blocks_qualification": false
+  },
+  {
+   "raw_file": "numeric-selftest-khan/playwright-firefox-1572.numeric-hardware.raw.json",
+   "raw_sha256": "0e4733582d038c42eb2304a2261bc5d417a80ccf3e6d46d9cffb352128532b44",
+   "profile_id": "playwright-firefox-1572",
+   "status": "unmeasured",
+   "reason": "no usable WebGPU adapter: navigator.gpu is undefined",
+   "requested_adapter_mode": "hardware"
+  },
+  {
+   "raw_file": "numeric-selftest-khan/playwright-webkit-2370.numeric-hardware.raw.json",
+   "raw_sha256": "eec5201fe754d8e0e7222e048ad87ecbdaa22c80a3b41c3bdaaf6708c840b228",
+   "profile_id": "playwright-webkit-2370",
+   "status": "unmeasured",
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "requested_adapter_mode": "hardware"
+  },
+  {
+   "raw_file": "numeric-selftest-khan/system-chrome.numeric-fallback-software.raw.json",
+   "raw_sha256": "bdd99bf2dfef33ea8c4bae397bf0baa41d5355c742fe1fa798456fced9024a91",
+   "profile_id": "system-chrome",
+   "status": "analyzed",
+   "requested_adapter_mode": "fallback-software",
+   "kind": "khan-numeric-selftest-raw",
+   "engine": {
+    "family": "chromium",
+    "source": "system package",
+    "executable": "/usr/bin/google-chrome",
+    "version_output": "Google Chrome 157.0.8103.78",
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+   },
+   "adapter": {
+    "available": true,
+    "requestOptions": {
+     "forceFallbackAdapter": true
+    },
+    "isFallbackAdapter": true,
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "device": "",
+    "description": "",
+    "subgroupMinSize": 4,
+    "subgroupMaxSize": 4,
+    "features": [
+     "bgra8unorm-storage",
+     "chromium-experimental-sampling-resource-table",
+     "chromium-experimental-timestamp-query-inside-passes",
+     "clip-distances",
+     "core-features-and-limits",
+     "depth-clip-control",
+     "depth32float-stencil8",
+     "float32-blendable",
+     "float32-filterable",
+     "indirect-first-instance",
+     "rg11b10ufloat-renderable",
+     "subgroup-size-control",
+     "subgroups",
+     "texture-component-swizzle",
+     "texture-compression-astc",
+     "texture-compression-astc-sliced-3d",
+     "texture-compression-bc",
+     "texture-compression-bc-sliced-3d",
+     "texture-compression-etc2",
+     "texture-compression-unaligned",
+     "timestamp-query"
+    ]
+   },
+   "adapter_class": "fallback-software",
+   "corpus_sha256": "3c0568a9d9840747bca006e11f8b75636f540dbe70d57de2d7bc02df8220192c",
+   "flags": [
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-sync",
+    "--disable-background-networking",
+    "--proxy-server=http://127.0.0.1:9",
+    "--proxy-bypass-list=<-loopback>;127.0.0.1",
+    "--user-data-dir=<fresh private profile>",
+    "--enable-unsafe-webgpu",
+    "--ignore-gpu-blocklist",
+    "--use-webgpu-adapter=swiftshader",
+    "--use-angle=swiftshader",
+    "--enable-features=Vulkan",
+    "--no-sandbox"
+   ],
+   "features": [
+    "core-features-and-limits"
+   ],
+   "khan_wgsl": {
+    "khan_binary_sha256": "e04b7e9833c578c51afafc090a9ab729cf48ba1df3eb93b5b1c364c82485d819",
+    "khan_binary": "/buildspace/workspace/khan-offline-toolchains-2026-10-14/bundle-build-a/target/release/khan",
+    "kernels": {
+     "khan.add.f32": {
+      "wgsl_sha256": "dbbd184c15907bbe777a82c84b255fcd0cc6247b0c456882eaa0cd75186f5181",
+      "reflection_sha256": "90e88a7fd86b77cde845eee1694c5f902dd40e1cf1aef1409e428a6fec9f6b82",
+      "kernel_source_sha256": "45d9ad9908a637a8289fae7a0e28acdc0f06fe4c3f30b12912002d3f8de26789"
+     },
+     "khan.sub.f32": {
+      "wgsl_sha256": "2e63ed31706c34737dfe49b8583bfbf5f33252872987a1645654ce6a0c8316c9",
+      "reflection_sha256": "42675c5ec16b9dce65e6d21882573c1d792d2ff4ac39fc39a7aa90907b850135",
+      "kernel_source_sha256": "6e9f2a8967337841ca6f3eeadbc4be945eb2618f8df6da7aaa01da2e2cc434f6"
+     },
+     "khan.mul.f32": {
+      "wgsl_sha256": "29d2ec175a3468c4eda5bc9868071bdb151fc2c705d5679e8220acbab5781a79",
+      "reflection_sha256": "d06514aab21f74f20d395d18ed5d3c30a73b88a49e3acd34faa103fafcdc10bc",
+      "kernel_source_sha256": "61dcb3720b66c34c3cec2b7ba8c6ea540c6de694a0c22a362e8b90081978046e"
+     },
+     "khan.muladd.f32": {
+      "wgsl_sha256": "a57dd436bfe36cff271b3401a259436801b347de4df8043b14feb2d23637b3bd",
+      "reflection_sha256": "00ecc29616c02d214ffcc99783fc82f13b2b49e11d436fcca5676e227df2e06b",
+      "kernel_source_sha256": "10b7e3ced086f11706db4ed11e20f5d557762b5089ffd70a1baa0c4ccd489c9d"
+     }
+    }
+   },
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+   "hardware_claim_eligible": false,
+   "operations": [
+    {
+     "id": "khan.add.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 34359738368.0,
+     "max_ulp_error": 0.5,
+     "bound": "correctly rounded (WGSL concrete-expression table: x + y, x - y, x * y)",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "khan.sub.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 6442450944.0,
+     "max_ulp_error": 0.5,
+     "bound": "correctly rounded (WGSL concrete-expression table: x + y, x - y, x * y)",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "khan.mul.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 1.376208568720562e+27,
+     "max_ulp_error": 0.4997519850730896,
+     "bound": "correctly rounded (WGSL concrete-expression table: x + y, x - y, x * y)",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "khan.muladd.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 275,
+     "differing_from_correctly_rounded": 109,
+     "violations": 0,
+     "max_abs_error": 7769893904949248.0,
+     "max_ulp_error": 16777216.0,
+     "bound": "x * y + z may be fused or not: any value between the fused and the separately rounded evaluation",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    }
+   ],
+   "divergence_list": [
+    {
+     "test_id": "numeric-selftest@v1/khan.muladd.f32",
+     "id": "khan.muladd.f32",
+     "format": "f32",
+     "differing_from_correctly_rounded": 109,
+     "violations": 0,
+     "max_abs_error": 7769893904949248.0,
+     "max_ulp_error": 16777216.0,
+     "bound": "x * y + z may be fused or not: any value between the fused and the separately rounded evaluation",
+     "status": "within-spec",
+     "samples": 384,
+     "first_violations": []
+    }
+   ],
+   "blocks_qualification": false
+  },
+  {
+   "raw_file": "numeric-selftest-khan/system-chrome.numeric-hardware.raw.json",
+   "raw_sha256": "be5b71115370cd0a9a4b5ae2262e6cd2a1ed80b9cb3137046144d76fdddf09d2",
+   "profile_id": "system-chrome",
+   "status": "analyzed",
+   "requested_adapter_mode": "hardware",
+   "kind": "khan-numeric-selftest-raw",
+   "engine": {
+    "family": "chromium",
+    "source": "system package",
+    "executable": "/usr/bin/google-chrome",
+    "version_output": "Google Chrome 157.0.8103.78",
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+   },
+   "adapter": {
+    "available": true,
+    "requestOptions": null,
+    "isFallbackAdapter": false,
+    "vendor": "nvidia",
+    "architecture": "blackwell",
+    "device": "",
+    "description": "",
+    "subgroupMinSize": 32,
+    "subgroupMaxSize": 32,
+    "features": [
+     "atomic-vec2u-min-max",
+     "bgra8unorm-storage",
+     "chromium-experimental-multi-draw-indirect",
+     "chromium-experimental-sampling-resource-table",
+     "chromium-experimental-subgroup-matrix",
+     "chromium-experimental-timestamp-query-inside-passes",
+     "clip-distances",
+     "core-features-and-limits",
+     "depth-clip-control",
+     "depth32float-stencil8",
+     "dual-source-blending",
+     "float32-blendable",
+     "float32-filterable",
+     "indirect-first-instance",
+     "primitive-index",
+     "rg11b10ufloat-renderable",
+     "shader-f16",
+     "subgroup-size-control",
+     "subgroups",
+     "texture-component-swizzle",
+     "texture-compression-bc",
+     "texture-compression-bc-sliced-3d",
+     "texture-compression-unaligned",
+     "texture-formats-tier1",
+     "texture-formats-tier2",
+     "timestamp-query"
+    ]
+   },
+   "adapter_class": "hardware",
+   "corpus_sha256": "3c0568a9d9840747bca006e11f8b75636f540dbe70d57de2d7bc02df8220192c",
+   "flags": [
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-sync",
+    "--disable-background-networking",
+    "--proxy-server=http://127.0.0.1:9",
+    "--proxy-bypass-list=<-loopback>;127.0.0.1",
+    "--user-data-dir=<fresh private profile>",
+    "--enable-unsafe-webgpu",
+    "--ignore-gpu-blocklist",
+    "--enable-features=Vulkan",
+    "--use-angle=vulkan",
+    "--disable-vulkan-surface",
+    "--no-sandbox"
+   ],
+   "features": [
+    "core-features-and-limits",
+    "shader-f16"
+   ],
+   "khan_wgsl": {
+    "khan_binary_sha256": "e04b7e9833c578c51afafc090a9ab729cf48ba1df3eb93b5b1c364c82485d819",
+    "khan_binary": "/buildspace/workspace/khan-offline-toolchains-2026-10-14/bundle-build-a/target/release/khan",
+    "kernels": {
+     "khan.add.f32": {
+      "wgsl_sha256": "dbbd184c15907bbe777a82c84b255fcd0cc6247b0c456882eaa0cd75186f5181",
+      "reflection_sha256": "90e88a7fd86b77cde845eee1694c5f902dd40e1cf1aef1409e428a6fec9f6b82",
+      "kernel_source_sha256": "45d9ad9908a637a8289fae7a0e28acdc0f06fe4c3f30b12912002d3f8de26789"
+     },
+     "khan.sub.f32": {
+      "wgsl_sha256": "2e63ed31706c34737dfe49b8583bfbf5f33252872987a1645654ce6a0c8316c9",
+      "reflection_sha256": "42675c5ec16b9dce65e6d21882573c1d792d2ff4ac39fc39a7aa90907b850135",
+      "kernel_source_sha256": "6e9f2a8967337841ca6f3eeadbc4be945eb2618f8df6da7aaa01da2e2cc434f6"
+     },
+     "khan.mul.f32": {
+      "wgsl_sha256": "29d2ec175a3468c4eda5bc9868071bdb151fc2c705d5679e8220acbab5781a79",
+      "reflection_sha256": "d06514aab21f74f20d395d18ed5d3c30a73b88a49e3acd34faa103fafcdc10bc",
+      "kernel_source_sha256": "61dcb3720b66c34c3cec2b7ba8c6ea540c6de694a0c22a362e8b90081978046e"
+     },
+     "khan.muladd.f32": {
+      "wgsl_sha256": "a57dd436bfe36cff271b3401a259436801b347de4df8043b14feb2d23637b3bd",
+      "reflection_sha256": "00ecc29616c02d214ffcc99783fc82f13b2b49e11d436fcca5676e227df2e06b",
+      "kernel_source_sha256": "10b7e3ced086f11706db4ed11e20f5d557762b5089ffd70a1baa0c4ccd489c9d"
+     }
+    }
+   },
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
+   "hardware_claim_eligible": true,
+   "operations": [
+    {
+     "id": "khan.add.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 34359738368.0,
+     "max_ulp_error": 0.5,
+     "bound": "correctly rounded (WGSL concrete-expression table: x + y, x - y, x * y)",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "khan.sub.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 6442450944.0,
+     "max_ulp_error": 0.5,
+     "bound": "correctly rounded (WGSL concrete-expression table: x + y, x - y, x * y)",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "khan.mul.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 1.376208568720562e+27,
+     "max_ulp_error": 0.4997519850730896,
+     "bound": "correctly rounded (WGSL concrete-expression table: x + y, x - y, x * y)",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "khan.muladd.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 7769893904949248.0,
+     "max_ulp_error": 0.5,
+     "bound": "x * y + z may be fused or not: any value between the fused and the separately rounded evaluation",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    }
+   ],
+   "divergence_list": [],
+   "blocks_qualification": false
+  },
+  {
+   "raw_file": "numeric-selftest-khan/system-edge.numeric-hardware.raw.json",
+   "raw_sha256": "667cb05d6b122b06c9a8e20543947164f521700a77e1b6c04df1654f1a2985f4",
+   "profile_id": "system-edge",
+   "status": "analyzed",
+   "requested_adapter_mode": "hardware",
+   "kind": "khan-numeric-selftest-raw",
+   "engine": {
+    "family": "chromium",
+    "source": "system package (Microsoft Edge for Linux)",
+    "executable": "/usr/bin/microsoft-edge",
+    "version_output": "Microsoft Edge 157.0.4341.46",
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+   },
+   "adapter": {
+    "available": true,
+    "requestOptions": null,
+    "isFallbackAdapter": false,
+    "vendor": "nvidia",
+    "architecture": "blackwell",
+    "device": "",
+    "description": "",
+    "subgroupMinSize": 32,
+    "subgroupMaxSize": 32,
+    "features": [
+     "atomic-vec2u-min-max",
+     "bgra8unorm-storage",
+     "chromium-experimental-multi-draw-indirect",
+     "chromium-experimental-sampling-resource-table",
+     "chromium-experimental-subgroup-matrix",
+     "chromium-experimental-timestamp-query-inside-passes",
+     "clip-distances",
+     "core-features-and-limits",
+     "depth-clip-control",
+     "depth32float-stencil8",
+     "dual-source-blending",
+     "float32-blendable",
+     "float32-filterable",
+     "indirect-first-instance",
+     "primitive-index",
+     "rg11b10ufloat-renderable",
+     "shader-f16",
+     "subgroup-size-control",
+     "subgroups",
+     "texture-component-swizzle",
+     "texture-compression-bc",
+     "texture-compression-bc-sliced-3d",
+     "texture-compression-unaligned",
+     "texture-formats-tier1",
+     "texture-formats-tier2",
+     "timestamp-query"
+    ]
+   },
+   "adapter_class": "hardware",
+   "corpus_sha256": "3c0568a9d9840747bca006e11f8b75636f540dbe70d57de2d7bc02df8220192c",
+   "flags": [
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-sync",
+    "--disable-background-networking",
+    "--proxy-server=http://127.0.0.1:9",
+    "--proxy-bypass-list=<-loopback>;127.0.0.1",
+    "--user-data-dir=<fresh private profile>",
+    "--enable-unsafe-webgpu",
+    "--ignore-gpu-blocklist",
+    "--enable-features=Vulkan",
+    "--use-angle=vulkan",
+    "--disable-vulkan-surface",
+    "--no-sandbox"
+   ],
+   "features": [
+    "core-features-and-limits",
+    "shader-f16"
+   ],
+   "khan_wgsl": {
+    "khan_binary_sha256": "e04b7e9833c578c51afafc090a9ab729cf48ba1df3eb93b5b1c364c82485d819",
+    "khan_binary": "/buildspace/workspace/khan-offline-toolchains-2026-10-14/bundle-build-a/target/release/khan",
+    "kernels": {
+     "khan.add.f32": {
+      "wgsl_sha256": "dbbd184c15907bbe777a82c84b255fcd0cc6247b0c456882eaa0cd75186f5181",
+      "reflection_sha256": "90e88a7fd86b77cde845eee1694c5f902dd40e1cf1aef1409e428a6fec9f6b82",
+      "kernel_source_sha256": "45d9ad9908a637a8289fae7a0e28acdc0f06fe4c3f30b12912002d3f8de26789"
+     },
+     "khan.sub.f32": {
+      "wgsl_sha256": "2e63ed31706c34737dfe49b8583bfbf5f33252872987a1645654ce6a0c8316c9",
+      "reflection_sha256": "42675c5ec16b9dce65e6d21882573c1d792d2ff4ac39fc39a7aa90907b850135",
+      "kernel_source_sha256": "6e9f2a8967337841ca6f3eeadbc4be945eb2618f8df6da7aaa01da2e2cc434f6"
+     },
+     "khan.mul.f32": {
+      "wgsl_sha256": "29d2ec175a3468c4eda5bc9868071bdb151fc2c705d5679e8220acbab5781a79",
+      "reflection_sha256": "d06514aab21f74f20d395d18ed5d3c30a73b88a49e3acd34faa103fafcdc10bc",
+      "kernel_source_sha256": "61dcb3720b66c34c3cec2b7ba8c6ea540c6de694a0c22a362e8b90081978046e"
+     },
+     "khan.muladd.f32": {
+      "wgsl_sha256": "a57dd436bfe36cff271b3401a259436801b347de4df8043b14feb2d23637b3bd",
+      "reflection_sha256": "00ecc29616c02d214ffcc99783fc82f13b2b49e11d436fcca5676e227df2e06b",
+      "kernel_source_sha256": "10b7e3ced086f11706db4ed11e20f5d557762b5089ffd70a1baa0c4ccd489c9d"
+     }
+    }
+   },
+   "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+   "hardware_claim_eligible": true,
+   "operations": [
+    {
+     "id": "khan.add.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 34359738368.0,
+     "max_ulp_error": 0.5,
+     "bound": "correctly rounded (WGSL concrete-expression table: x + y, x - y, x * y)",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "khan.sub.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 6442450944.0,
+     "max_ulp_error": 0.5,
+     "bound": "correctly rounded (WGSL concrete-expression table: x + y, x - y, x * y)",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "khan.mul.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 1.376208568720562e+27,
+     "max_ulp_error": 0.4997519850730896,
+     "bound": "correctly rounded (WGSL concrete-expression table: x + y, x - y, x * y)",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    },
+    {
+     "id": "khan.muladd.f32",
+     "format": "f32",
+     "samples": 384,
+     "exact_matches": 384,
+     "differing_from_correctly_rounded": 0,
+     "violations": 0,
+     "max_abs_error": 7769893904949248.0,
+     "max_ulp_error": 0.5,
+     "bound": "x * y + z may be fused or not: any value between the fused and the separately rounded evaluation",
+     "status": "within-spec",
+     "stability": {
+      "runs_total": 15,
+      "runs_differing_from_first_within_session": 0,
+      "sessions_differing_from_first": 0,
+      "stable": true
+     }
+    }
+   ],
+   "divergence_list": [],
+   "blocks_qualification": false
+  },
+  {
+   "raw_file": "numeric-selftest-khan/system-epiphany.numeric-hardware.raw.json",
+   "raw_sha256": "d2c8184dcb9ac3cd5cf778bfe1fcfbee57273bb7b50211d936ad5764b359d3be",
+   "profile_id": "system-epiphany",
+   "status": "unmeasured",
+   "reason": "no usable WebGPU adapter: navigator.gpu is undefined",
+   "requested_adapter_mode": "hardware"
+  },
+  {
+   "raw_file": "numeric-selftest-khan/system-firefox.numeric-hardware.raw.json",
+   "raw_sha256": "97974abe1af5cdcf0dbc4c0ebdbaa58585b9ad33a588fa53ca51721b3ee1db50",
+   "profile_id": "system-firefox",
+   "status": "unmeasured",
+   "reason": "no usable WebGPU adapter: navigator.gpu is undefined",
+   "requested_adapter_mode": "hardware"
+  }
+ ],
+ "language_numeric_divergences": {
+  "file": "wasm-spec-bundle/wasm-spec-numeric-observations.json.gz",
+  "sha256": "86dfa828ffbb93ff54174932ca45587677fc6c89d7af98b958cef90854c04b3a",
+  "status": "observed",
+  "pins": {
+   "wasm_spec_testsuite": {
+    "repository": "https://github.com/WebAssembly/testsuite",
+    "commit": "92a3d806c7d70f5b63f125e6155b8d76304509f1",
+    "archive_sha256": "f06810ed049df0a51bafe867bcd5f6cd7716764b3e6f9ce15886b62b36c2ab69"
+   },
+   "verified_file_sha256": {
+    "i32.wast": "f3b7e8fd641893ea0989a8ab801fce0654d276d27b5cad9cf482291a422cffe8",
+    "i64.wast": "7d0e27a617565e0685aef56cee01b2b4890084068e3989168c41d14c56b1945e",
+    "f32.wast": "91c9e9edf5500659040c6b7657fbaa942ad6c0526d80d2ea558e406257a8674f",
+    "f64.wast": "b8b85a753f13ae27d20ca8cb97ab58b30606854deb4fb829caac93785a90b0f7",
+    "f32_cmp.wast": "dc16e4361250dbf9ef2b91481e25964d6c31f9f593f2e31f08d5b4f5028a376f",
+    "f64_cmp.wast": "aabcd2c5af0670a9f7ce2cfd19befd3142c300fa5091575fad21a3726dcfb8c0",
+    "f32_bitwise.wast": "8a514cd0c6c34cccbcd4deda8b3f1898cab2985a360d0ec10a4b1725027f0b64",
+    "f64_bitwise.wast": "efd4e70d58ee853b4509352292058841b775ccea4cfd3060ddd350b8ccd4db32",
+    "conversions.wast": "70eeec77b5c5c4fa6c9547f97ac56c1e21ebd5e2a10e7318f2e22100d5f6f056"
+   }
+  },
+  "khan_cli_sha256": "e04b7e9833c578c51afafc090a9ab729cf48ba1df3eb93b5b1c364c82485d819",
+  "harness_sha256": "235ff44553a164bbd01ac62515e8a011c15b5ce01a913f3ee79ec43be64b33df",
+  "denominator": {
+   "assertion_cases": 11871,
+   "executable_cases": 7138,
+   "status_counts": {
+    "executed": 7138,
+    "no_khan_operation": 3201,
+    "inexpressible_input": 1532
+   },
+   "per_environment_status_counts": {
+    "reference": {
+     "passed": 6467,
+     "trap_match": 36,
+     "diverged_trapped": 43,
+     "nan_class_only": 592
+    },
+    "native": {
+     "passed": 6467,
+     "trap_match": 36,
+     "diverged_trapped": 43,
+     "nan_class_only": 592
+    },
+    "wasm": {
+     "passed": 6467,
+     "trap_match": 36,
+     "diverged_trapped": 43,
+     "nan_class_only": 592
+    }
+   },
+   "not_executed_form_counts": {
+    "conversions:assert_invalid": 25,
+    "f32:assert_invalid": 11,
+    "f32:assert_malformed": 2,
+    "f32_bitwise:assert_invalid": 3,
+    "f32_cmp:assert_invalid": 6,
+    "f64:assert_invalid": 11,
+    "f64:assert_malformed": 2,
+    "f64_bitwise:assert_invalid": 3,
+    "f64_cmp:assert_invalid": 6,
+    "i32:assert_invalid": 83,
+    "i32:assert_malformed": 2,
+    "i64:assert_invalid": 29,
+    "i64:assert_malformed": 2
+   }
+  },
+  "environment_agreement": {
+   "compared_environments": [
+    "reference",
+    "native",
+    "wasm"
+   ],
+   "programs": 135,
+   "identical_programs": 135,
+   "differing_programs": []
+  },
+  "divergence_list": [
+   {
+    "operation": "f32.demote_f64",
+    "status": "diverged_trapped",
+    "environment": "native",
+    "khan_word": "f32.cast",
+    "case_count": 4,
+    "case_ids": [
+     "conversions.wast:583",
+     "conversions.wast:584",
+     "conversions.wast:585",
+     "conversions.wast:586"
+    ],
+    "examples": [
+     {
+      "id": "conversions.wast:583",
+      "spec": [
+       "f64.const 0x1.fffffefffffffp+127"
+      ],
+      "expected": {
+       "bits": 2139095039
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:584",
+      "spec": [
+       "f64.const -0x1.fffffefffffffp+127"
+      ],
+      "expected": {
+       "bits": 4286578687
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:585",
+      "spec": [
+       "f64.const 0x1.ffffffp+127"
+      ],
+      "expected": {
+       "bits": 2139095040
+      },
+      "observed": "R004"
+     }
+    ]
+   },
+   {
+    "operation": "f32.demote_f64",
+    "status": "diverged_trapped",
+    "environment": "reference",
+    "khan_word": "f32.cast",
+    "case_count": 4,
+    "case_ids": [
+     "conversions.wast:583",
+     "conversions.wast:584",
+     "conversions.wast:585",
+     "conversions.wast:586"
+    ],
+    "examples": [
+     {
+      "id": "conversions.wast:583",
+      "spec": [
+       "f64.const 0x1.fffffefffffffp+127"
+      ],
+      "expected": {
+       "bits": 2139095039
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:584",
+      "spec": [
+       "f64.const -0x1.fffffefffffffp+127"
+      ],
+      "expected": {
+       "bits": 4286578687
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:585",
+      "spec": [
+       "f64.const 0x1.ffffffp+127"
+      ],
+      "expected": {
+       "bits": 2139095040
+      },
+      "observed": "R004"
+     }
+    ]
+   },
+   {
+    "operation": "f32.demote_f64",
+    "status": "diverged_trapped",
+    "environment": "wasm",
+    "khan_word": "f32.cast",
+    "case_count": 4,
+    "case_ids": [
+     "conversions.wast:583",
+     "conversions.wast:584",
+     "conversions.wast:585",
+     "conversions.wast:586"
+    ],
+    "examples": [
+     {
+      "id": "conversions.wast:583",
+      "spec": [
+       "f64.const 0x1.fffffefffffffp+127"
+      ],
+      "expected": {
+       "bits": 2139095039
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:584",
+      "spec": [
+       "f64.const -0x1.fffffefffffffp+127"
+      ],
+      "expected": {
+       "bits": 4286578687
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:585",
+      "spec": [
+       "f64.const 0x1.ffffffp+127"
+      ],
+      "expected": {
+       "bits": 2139095040
+      },
+      "observed": "R004"
+     }
+    ]
+   },
+   {
+    "operation": "i32.rem_s",
+    "status": "diverged_trapped",
+    "environment": "native",
+    "khan_word": "%",
+    "case_count": 1,
+    "case_ids": [
+     "i32.wast:109"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:109",
+      "spec": [
+       "i32.const 0x80000000",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R002"
+     }
+    ]
+   },
+   {
+    "operation": "i32.rem_s",
+    "status": "diverged_trapped",
+    "environment": "reference",
+    "khan_word": "%",
+    "case_count": 1,
+    "case_ids": [
+     "i32.wast:109"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:109",
+      "spec": [
+       "i32.const 0x80000000",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R002"
+     }
+    ]
+   },
+   {
+    "operation": "i32.rem_s",
+    "status": "diverged_trapped",
+    "environment": "wasm",
+    "khan_word": "%",
+    "case_count": 1,
+    "case_ids": [
+     "i32.wast:109"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:109",
+      "spec": [
+       "i32.const 0x80000000",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R002"
+     }
+    ]
+   },
+   {
+    "operation": "i32.shl",
+    "status": "diverged_trapped",
+    "environment": "native",
+    "khan_word": "<<",
+    "case_count": 4,
+    "case_ids": [
+     "i32.wast:176",
+     "i32.wast:177",
+     "i32.wast:178",
+     "i32.wast:179"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:176",
+      "spec": [
+       "i32.const 1",
+       "i32.const 32"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:177",
+      "spec": [
+       "i32.const 1",
+       "i32.const 33"
+      ],
+      "expected": {
+       "int": 2
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:178",
+      "spec": [
+       "i32.const 1",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": -2147483648
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i32.shl",
+    "status": "diverged_trapped",
+    "environment": "reference",
+    "khan_word": "<<",
+    "case_count": 4,
+    "case_ids": [
+     "i32.wast:176",
+     "i32.wast:177",
+     "i32.wast:178",
+     "i32.wast:179"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:176",
+      "spec": [
+       "i32.const 1",
+       "i32.const 32"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:177",
+      "spec": [
+       "i32.const 1",
+       "i32.const 33"
+      ],
+      "expected": {
+       "int": 2
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:178",
+      "spec": [
+       "i32.const 1",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": -2147483648
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i32.shl",
+    "status": "diverged_trapped",
+    "environment": "wasm",
+    "khan_word": "<<",
+    "case_count": 4,
+    "case_ids": [
+     "i32.wast:176",
+     "i32.wast:177",
+     "i32.wast:178",
+     "i32.wast:179"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:176",
+      "spec": [
+       "i32.const 1",
+       "i32.const 32"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:177",
+      "spec": [
+       "i32.const 1",
+       "i32.const 33"
+      ],
+      "expected": {
+       "int": 2
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:178",
+      "spec": [
+       "i32.const 1",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": -2147483648
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i32.shr_s",
+    "status": "diverged_trapped",
+    "environment": "native",
+    "khan_word": ">>",
+    "case_count": 10,
+    "case_ids": [
+     "i32.wast:187",
+     "i32.wast:188",
+     "i32.wast:189",
+     "i32.wast:190",
+     "i32.wast:191",
+     "i32.wast:193",
+     "i32.wast:194",
+     "i32.wast:195",
+     "i32.wast:196",
+     "i32.wast:197"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:187",
+      "spec": [
+       "i32.const 1",
+       "i32.const 32"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:188",
+      "spec": [
+       "i32.const 1",
+       "i32.const 33"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:189",
+      "spec": [
+       "i32.const 1",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i32.shr_s",
+    "status": "diverged_trapped",
+    "environment": "reference",
+    "khan_word": ">>",
+    "case_count": 10,
+    "case_ids": [
+     "i32.wast:187",
+     "i32.wast:188",
+     "i32.wast:189",
+     "i32.wast:190",
+     "i32.wast:191",
+     "i32.wast:193",
+     "i32.wast:194",
+     "i32.wast:195",
+     "i32.wast:196",
+     "i32.wast:197"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:187",
+      "spec": [
+       "i32.const 1",
+       "i32.const 32"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:188",
+      "spec": [
+       "i32.const 1",
+       "i32.const 33"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:189",
+      "spec": [
+       "i32.const 1",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i32.shr_s",
+    "status": "diverged_trapped",
+    "environment": "wasm",
+    "khan_word": ">>",
+    "case_count": 10,
+    "case_ids": [
+     "i32.wast:187",
+     "i32.wast:188",
+     "i32.wast:189",
+     "i32.wast:190",
+     "i32.wast:191",
+     "i32.wast:193",
+     "i32.wast:194",
+     "i32.wast:195",
+     "i32.wast:196",
+     "i32.wast:197"
+    ],
+    "examples": [
+     {
+      "id": "i32.wast:187",
+      "spec": [
+       "i32.const 1",
+       "i32.const 32"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:188",
+      "spec": [
+       "i32.const 1",
+       "i32.const 33"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i32.wast:189",
+      "spec": [
+       "i32.const 1",
+       "i32.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i32.wrap_i64",
+    "status": "diverged_trapped",
+    "environment": "native",
+    "khan_word": "i32.cast",
+    "case_count": 9,
+    "case_ids": [
+     "conversions.wast:53",
+     "conversions.wast:54",
+     "conversions.wast:55",
+     "conversions.wast:56",
+     "conversions.wast:57",
+     "conversions.wast:59",
+     "conversions.wast:60",
+     "conversions.wast:61",
+     "conversions.wast:62"
+    ],
+    "examples": [
+     {
+      "id": "conversions.wast:53",
+      "spec": [
+       "i64.const 0x80000000"
+      ],
+      "expected": {
+       "int": -2147483648
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:54",
+      "spec": [
+       "i64.const 0xffffffff7fffffff"
+      ],
+      "expected": {
+       "int": 2147483647
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:55",
+      "spec": [
+       "i64.const 0xffffffff00000000"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R004"
+     }
+    ]
+   },
+   {
+    "operation": "i32.wrap_i64",
+    "status": "diverged_trapped",
+    "environment": "reference",
+    "khan_word": "i32.cast",
+    "case_count": 9,
+    "case_ids": [
+     "conversions.wast:53",
+     "conversions.wast:54",
+     "conversions.wast:55",
+     "conversions.wast:56",
+     "conversions.wast:57",
+     "conversions.wast:59",
+     "conversions.wast:60",
+     "conversions.wast:61",
+     "conversions.wast:62"
+    ],
+    "examples": [
+     {
+      "id": "conversions.wast:53",
+      "spec": [
+       "i64.const 0x80000000"
+      ],
+      "expected": {
+       "int": -2147483648
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:54",
+      "spec": [
+       "i64.const 0xffffffff7fffffff"
+      ],
+      "expected": {
+       "int": 2147483647
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:55",
+      "spec": [
+       "i64.const 0xffffffff00000000"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R004"
+     }
+    ]
+   },
+   {
+    "operation": "i32.wrap_i64",
+    "status": "diverged_trapped",
+    "environment": "wasm",
+    "khan_word": "i32.cast",
+    "case_count": 9,
+    "case_ids": [
+     "conversions.wast:53",
+     "conversions.wast:54",
+     "conversions.wast:55",
+     "conversions.wast:56",
+     "conversions.wast:57",
+     "conversions.wast:59",
+     "conversions.wast:60",
+     "conversions.wast:61",
+     "conversions.wast:62"
+    ],
+    "examples": [
+     {
+      "id": "conversions.wast:53",
+      "spec": [
+       "i64.const 0x80000000"
+      ],
+      "expected": {
+       "int": -2147483648
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:54",
+      "spec": [
+       "i64.const 0xffffffff7fffffff"
+      ],
+      "expected": {
+       "int": 2147483647
+      },
+      "observed": "R004"
+     },
+     {
+      "id": "conversions.wast:55",
+      "spec": [
+       "i64.const 0xffffffff00000000"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R004"
+     }
+    ]
+   },
+   {
+    "operation": "i64.rem_s",
+    "status": "diverged_trapped",
+    "environment": "native",
+    "khan_word": "%",
+    "case_count": 1,
+    "case_ids": [
+     "i64.wast:110"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:110",
+      "spec": [
+       "i64.const 0x8000000000000000",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R002"
+     }
+    ]
+   },
+   {
+    "operation": "i64.rem_s",
+    "status": "diverged_trapped",
+    "environment": "reference",
+    "khan_word": "%",
+    "case_count": 1,
+    "case_ids": [
+     "i64.wast:110"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:110",
+      "spec": [
+       "i64.const 0x8000000000000000",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R002"
+     }
+    ]
+   },
+   {
+    "operation": "i64.rem_s",
+    "status": "diverged_trapped",
+    "environment": "wasm",
+    "khan_word": "%",
+    "case_count": 1,
+    "case_ids": [
+     "i64.wast:110"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:110",
+      "spec": [
+       "i64.const 0x8000000000000000",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R002"
+     }
+    ]
+   },
+   {
+    "operation": "i64.shl",
+    "status": "diverged_trapped",
+    "environment": "native",
+    "khan_word": "<<",
+    "case_count": 4,
+    "case_ids": [
+     "i64.wast:177",
+     "i64.wast:178",
+     "i64.wast:179",
+     "i64.wast:180"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:177",
+      "spec": [
+       "i64.const 1",
+       "i64.const 64"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:178",
+      "spec": [
+       "i64.const 1",
+       "i64.const 65"
+      ],
+      "expected": {
+       "int": 2
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:179",
+      "spec": [
+       "i64.const 1",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": -9223372036854775808
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i64.shl",
+    "status": "diverged_trapped",
+    "environment": "reference",
+    "khan_word": "<<",
+    "case_count": 4,
+    "case_ids": [
+     "i64.wast:177",
+     "i64.wast:178",
+     "i64.wast:179",
+     "i64.wast:180"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:177",
+      "spec": [
+       "i64.const 1",
+       "i64.const 64"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:178",
+      "spec": [
+       "i64.const 1",
+       "i64.const 65"
+      ],
+      "expected": {
+       "int": 2
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:179",
+      "spec": [
+       "i64.const 1",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": -9223372036854775808
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i64.shl",
+    "status": "diverged_trapped",
+    "environment": "wasm",
+    "khan_word": "<<",
+    "case_count": 4,
+    "case_ids": [
+     "i64.wast:177",
+     "i64.wast:178",
+     "i64.wast:179",
+     "i64.wast:180"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:177",
+      "spec": [
+       "i64.const 1",
+       "i64.const 64"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:178",
+      "spec": [
+       "i64.const 1",
+       "i64.const 65"
+      ],
+      "expected": {
+       "int": 2
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:179",
+      "spec": [
+       "i64.const 1",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": -9223372036854775808
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i64.shr_s",
+    "status": "diverged_trapped",
+    "environment": "native",
+    "khan_word": ">>",
+    "case_count": 10,
+    "case_ids": [
+     "i64.wast:188",
+     "i64.wast:189",
+     "i64.wast:190",
+     "i64.wast:191",
+     "i64.wast:192",
+     "i64.wast:194",
+     "i64.wast:195",
+     "i64.wast:196",
+     "i64.wast:197",
+     "i64.wast:198"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:188",
+      "spec": [
+       "i64.const 1",
+       "i64.const 64"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:189",
+      "spec": [
+       "i64.const 1",
+       "i64.const 65"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:190",
+      "spec": [
+       "i64.const 1",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i64.shr_s",
+    "status": "diverged_trapped",
+    "environment": "reference",
+    "khan_word": ">>",
+    "case_count": 10,
+    "case_ids": [
+     "i64.wast:188",
+     "i64.wast:189",
+     "i64.wast:190",
+     "i64.wast:191",
+     "i64.wast:192",
+     "i64.wast:194",
+     "i64.wast:195",
+     "i64.wast:196",
+     "i64.wast:197",
+     "i64.wast:198"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:188",
+      "spec": [
+       "i64.const 1",
+       "i64.const 64"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:189",
+      "spec": [
+       "i64.const 1",
+       "i64.const 65"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:190",
+      "spec": [
+       "i64.const 1",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     }
+    ]
+   },
+   {
+    "operation": "i64.shr_s",
+    "status": "diverged_trapped",
+    "environment": "wasm",
+    "khan_word": ">>",
+    "case_count": 10,
+    "case_ids": [
+     "i64.wast:188",
+     "i64.wast:189",
+     "i64.wast:190",
+     "i64.wast:191",
+     "i64.wast:192",
+     "i64.wast:194",
+     "i64.wast:195",
+     "i64.wast:196",
+     "i64.wast:197",
+     "i64.wast:198"
+    ],
+    "examples": [
+     {
+      "id": "i64.wast:188",
+      "spec": [
+       "i64.const 1",
+       "i64.const 64"
+      ],
+      "expected": {
+       "int": 1
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:189",
+      "spec": [
+       "i64.const 1",
+       "i64.const 65"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     },
+     {
+      "id": "i64.wast:190",
+      "spec": [
+       "i64.const 1",
+       "i64.const -1"
+      ],
+      "expected": {
+       "int": 0
+      },
+      "observed": "R003"
+     }
+    ]
+   }
+  ],
+  "browser_merge": {
+   "file": "wasm-spec-bundle/browser-merge.json",
+   "sha256": "f079c68dd8b2794ca19d4a309dc4b25a6ca42cfed078f868a4e33df333e25c11",
+   "profiles": [
+    {
+     "profile_id": "playwright-chromium-1254",
+     "status": "collected",
+     "reason": null,
+     "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+     "status_counts": {
+      "passed": 6467,
+      "trap_match": 36,
+      "diverged_trapped": 43,
+      "nan_class_only": 592
+     },
+     "artifact_digest_mismatches": [],
+     "programs_with_trap_differing_from_node_wasm": []
+    },
+    {
+     "profile_id": "playwright-firefox-1572",
+     "status": "collected",
+     "reason": null,
+     "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0",
+     "status_counts": {
+      "passed": 6467,
+      "trap_match": 36,
+      "diverged_trapped": 43,
+      "nan_class_only": 592
+     },
+     "artifact_digest_mismatches": [],
+     "programs_with_trap_differing_from_node_wasm": []
+    },
+    {
+     "profile_id": "playwright-webkit-2370",
+     "status": "unmeasured",
+     "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+     "user_agent": null,
+     "status_counts": null,
+     "artifact_digest_mismatches": null,
+     "programs_with_trap_differing_from_node_wasm": null
+    },
+    {
+     "profile_id": "system-chrome",
+     "status": "collected",
+     "reason": null,
+     "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+     "status_counts": {
+      "passed": 6467,
+      "trap_match": 36,
+      "diverged_trapped": 43,
+      "nan_class_only": 592
+     },
+     "artifact_digest_mismatches": [],
+     "programs_with_trap_differing_from_node_wasm": []
+    },
+    {
+     "profile_id": "system-edge",
+     "status": "collected",
+     "reason": null,
+     "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+     "status_counts": {
+      "passed": 6467,
+      "trap_match": 36,
+      "diverged_trapped": 43,
+      "nan_class_only": 592
+     },
+     "artifact_digest_mismatches": [],
+     "programs_with_trap_differing_from_node_wasm": []
+    },
+    {
+     "profile_id": "system-epiphany",
+     "status": "collected",
+     "reason": null,
+     "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+     "status_counts": {
+      "passed": 6467,
+      "trap_match": 36,
+      "diverged_trapped": 43,
+      "nan_class_only": 592
+     },
+     "artifact_digest_mismatches": [],
+     "programs_with_trap_differing_from_node_wasm": []
+    },
+    {
+     "profile_id": "system-firefox",
+     "status": "collected",
+     "reason": null,
+     "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0",
+     "status_counts": {
+      "passed": 6467,
+      "trap_match": 36,
+      "diverged_trapped": 43,
+      "nan_class_only": 592
+     },
+     "artifact_digest_mismatches": [],
+     "programs_with_trap_differing_from_node_wasm": []
+    }
+   ]
+  }
+ }
+}

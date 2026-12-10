@@ -1,0 +1,46 @@
+{
+ "acceptance": "K012-AC01 (local check)",
+ "aot_binary_sha256": "d772cd9e838025379dcda58a613641237cfe3e9fef62c81adcc0eb7ed47dd03e",
+ "container_run": {
+  "capabilities": "none",
+  "equal": true,
+  "exit": 0,
+  "network": "none",
+  "reference_stdout": "3816\n",
+  "root": "read-only",
+  "stdout": "3816\n"
+ },
+ "fixture": "khan/benchmarks/cases/gcd-sum.kh",
+ "forbidden_pattern": "llvm|mlir|libLLVM|khan|orc|libclang|libMLIR",
+ "image_bytes": 10293760,
+ "image_file_list": [
+  "app/fixture",
+  "lib64/libm.so.6",
+  "lib64/libgcc_s.so.1",
+  "lib64/libc.so.6",
+  "lib64/ld-linux-x86-64.so.2"
+ ],
+ "image_import_id": "sha256:2c3f969cfa30561d8d49edab829adaadc9c74f908918e3a5ab19bbfcc1017628",
+ "khan_sha256": "f175fa1cf7136c81be41165a3dc86179d4f4a4a1261099632a3edc15206b5d59",
+ "kind": "khan-clean-container-run",
+ "ldd_libraries": [
+  "/lib64/libm.so.6",
+  "/lib64/libgcc_s.so.1",
+  "/lib64/libc.so.6",
+  "/lib64/ld-linux-x86-64.so.2"
+ ],
+ "limits": [
+  "Local Docker import of host glibc files; not a distribution base image.",
+  "Checks one fixture on one platform profile (x86_64 glibc).",
+  "The container runtime was Docker as installed on this host."
+ ],
+ "loader_trace_inside_container": [
+  "linux-vdso.so.1 (0x00007fbfc5d77000)",
+  "\tlibm.so.6 => /lib64/libm.so.6 (0x00007fbfc5c58000)",
+  "\tlibgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x00007fbfc5c2b000)",
+  "\tlibc.so.6 => /lib64/libc.so.6 (0x00007fbfc5a32000)",
+  "\t/lib64/ld-linux-x86-64.so.2 (0x00007fbfc5d79000)"
+ ],
+ "ok": true,
+ "schema_version": 1
+}

@@ -1,0 +1,127 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-web-bundler-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "note": "Local observations of bundler relocation fixtures on one headless Linux host. No environment here is a support-ledger qualified state.",
+ "compiler_sha256": "cdbc67f12f89b69914b8a1a1838c7d1223c7cf1f62f1ff5e6ce3265629834472",
+ "bundlers": {
+  "esbuild": "0.28.2",
+  "webpack": "5.112.2",
+  "vite": "8.3.8"
+ },
+ "package_lock_sha256": "ed4713419aa11c01ff06ef91af66eeac9acab0eeeaa8a51a64fec3d00f0aae33",
+ "receipts": [
+  {
+   "file": "playwright-chromium-1254.json",
+   "profile_id": "playwright-chromium-1254",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome for Testing 158.0.8127.18"
+  },
+  {
+   "file": "playwright-firefox-1572.json",
+   "profile_id": "playwright-firefox-1572",
+   "status": "observed-all-passed",
+   "engine": "Mozilla Firefox 159.0"
+  },
+  {
+   "file": "playwright-webkit-2370.json",
+   "profile_id": "playwright-webkit-2370",
+   "status": "unmeasured",
+   "engine": "Playwright cache webkit-2370 (WebKitGTK MiniBrowser)"
+  },
+  {
+   "file": "system-chrome.json",
+   "profile_id": "system-chrome",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome 157.0.8103.78"
+  },
+  {
+   "file": "system-edge.json",
+   "profile_id": "system-edge",
+   "status": "observed-all-passed",
+   "engine": "Microsoft Edge 157.0.4341.46"
+  },
+  {
+   "file": "system-epiphany.json",
+   "profile_id": "system-epiphany",
+   "status": "observed-all-passed",
+   "engine": "Web 50.6"
+  },
+  {
+   "file": "system-firefox.json",
+   "profile_id": "system-firefox",
+   "status": "observed-all-passed",
+   "engine": "Mozilla Firefox 160.0"
+  }
+ ],
+ "unmeasured_gates": [
+  {
+   "id": "playwright-webkit-2370",
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "missing_shared_libraries": [
+    "libicudata.so.74",
+    "libicui18n.so.74",
+    "libicuuc.so.74",
+    "libjpeg.so.8"
+   ],
+   "kind": "installed-but-not-runnable"
+  },
+  {
+   "id": "safari-macos",
+   "reason": "no macOS host; Safari was not run, and WebKitGTK builds are not Safari"
+  },
+  {
+   "id": "safari-ios-and-other-ios-browsers",
+   "reason": "no iOS device or simulator; every iOS browser uses WebKit and was not run"
+  },
+  {
+   "id": "chrome-android",
+   "reason": "no Android device or emulator was driven"
+  },
+  {
+   "id": "mobile-firefox-and-other-mobile-browsers",
+   "reason": "no mobile device was driven"
+  },
+  {
+   "id": "windows-hosts",
+   "reason": "no Windows host; Chrome, Edge and Firefox on Windows were not run"
+  },
+  {
+   "id": "macos-hosts-chrome-firefox-edge",
+   "reason": "no macOS host"
+  },
+  {
+   "id": "older-and-beta-channels",
+   "reason": "only the single installed build of each channel was run; no minimum-version claim follows"
+  },
+  {
+   "id": "production-cdn-and-deployment",
+   "reason": "only a plain loopback origin with and without COOP/COEP was served; no CDN, production origin, cache header or deployment pipeline was exercised"
+  },
+  {
+   "id": "bundler-ecosystem-breadth",
+   "reason": "only one version each of esbuild, webpack 5 and Vite (production build) ran; Rollup, Parcel, Next.js, Turbopack, webpack 4, other plugins and other configurations were not run"
+  },
+  {
+   "id": "bundler-dev-server-and-hmr",
+   "reason": "only production builds were exercised; no webpack-dev-server, Vite dev server, esbuild serve or HMR mode ran"
+  },
+  {
+   "id": "browser-hash-or-sri-of-the-es-module-graph",
+   "reason": "the browser does not hash-check the dist's ES module graph (loader, runtime modules, Worker file) before executing it; the loader verifies Wasm and data assets only, and the module graph rests on content-hashed names plus the manifest listing"
+  },
+  {
+   "id": "bundled-loader-integrity-after-minification",
+   "reason": "a bundler rewrites the loader it bundles, so the manifest digest of js/loader.<sha12>.mjs does not cover the bundled copy; the dist's own loader file and Worker file are verified only when listed assets are fetched, not when the bundle runs"
+  },
+  {
+   "id": "gpu-and-webgpu-adapters",
+   "reason": "out of scope: no GPU, adapter or WebGPU probe"
+  },
+  {
+   "id": "performance-and-memory-pressure",
+   "reason": "no timing, bundle-size budget or memory measurement"
+  }
+ ]
+}

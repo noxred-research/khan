@@ -1,0 +1,1288 @@
+	.target	sm_120
+
+	.elftype	@"ET_EXEC"
+
+
+//--------------------- .text.khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2 --------------------------
+	.section	.text.khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2,"ax",@progbits
+	.align	128
+        .global         khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2
+        .type           khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2,@function
+        .size           khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2,(.L_x_3 - khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2)
+        .other          khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2,@"STO_CUDA_ENTRY STV_DEFAULT"
+khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2:
+.text.khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2:
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1
+        /*0000*/                   LDC R1, c[0x0][0x37c] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 15
+        /*0010*/                   S2R R24, SR_TID.X ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 25
+        /*0020*/                   LDCU.64 UR12, c[0x0][0x3b0] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 18
+        /*0030*/                   S2UR UR18, SR_CTAID.Z ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 40
+        /*0040*/                   MOV R49, 0xffffffff ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 16
+        /*0050*/                   S2R R13, SR_CTAID.X ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 40
+        /*0060*/                   CS2R R16, SRZ ;
+        /*0070*/                   CS2R R18, SRZ ;
+        /*0080*/                   CS2R R20, SRZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 17
+        /*0090*/                   S2R R14, SR_CTAID.Y ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 40
+        /*00a0*/                   CS2R R22, SRZ ;
+        /*00b0*/                   LDCU.64 UR16, c[0x0][0x358] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 37
+        /*00c0*/                   UIADD3 UR4, UPT, UPT, UR13, 0xf, URZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 38
+        /*00d0*/                   USHF.R.U32.HI UR8, URZ, 0x4, UR4 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 25
+        /*00e0*/                   UIMAD.WIDE.U32 UR14, UR18, UR12, URZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 39
+        /*00f0*/                   UISETP.NE.U32.AND UP0, UPT, UR8, URZ, UPT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 32
+        /*0100*/                   SHF.R.U32.HI R8, RZ, 0x2, R24.reuse ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 34
+        /*0110*/                   SHF.R.U32.HI R0, RZ, 0x2, R24.reuse ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 32
+        /*0120*/                   SGXT.U32 R8, R8, 0x3 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 34
+        /*0130*/                   LOP3.LUT R3, R0, 0xf0, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 35
+        /*0140*/                   SHF.R.U32.HI R9, RZ, 0x1, R24 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 33
+        /*0150*/                   LOP3.LUT R15, R24, 0x3, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 35
+        /*0160*/                   LOP3.LUT R9, R9, 0x10, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 39
+        /*0170*/                   IADD3 R0, PT, PT, R8, R3, RZ ;
+        /*0180*/                   BRA.U !UP0, `(.L_x_0) ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 63
+        /*0190*/                   IADD3 R21, PT, PT, R24.reuse, 0x80, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 132
+        /*01a0*/                   LDCU UR9, c[0x0][0x3b8] ;
+        /*01b0*/                   SHF.R.U32.HI R2, RZ, 0x5, R24 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 139
+        /*01c0*/                   S2R R12, SR_CTAID.Z ;
+        /*01d0*/                   LOP3.LUT R20, R24, 0x1f, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 50
+        /*01e0*/                   CS2R R52, SRZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 64
+        /*01f0*/                   SHF.R.U32.HI R55, RZ, 0x4, R21 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 58
+        /*0200*/                   LDCU.64 UR10, c[0x0][0x380] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 65
+        /*0210*/                   LOP3.LUT R70, R21, 0xf, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 130
+        /*0220*/                   IMAD R32, R13, 0x20, R20 ;
+        /*0230*/                   R2UR UR6, R2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 66
+        /*0240*/                   IMAD R30, R14, 0x20, R55 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 71
+        /*0250*/                   MOV R31, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 68
+        /*0260*/                   ISETP.GE.U32.AND P0, PT, R30.reuse, UR12, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 76
+        /*0270*/                   IADD.64 R22, R30, UR14 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 132
+        /*0280*/                   ISETP.GE.U32.AND P3, PT, R32, UR9, PT ;
+        /*0290*/                   ISETP.GE.U32.OR P0, PT, R70, UR13, P0 ;
+        /*02a0*/                   MOV R6, UR6 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 78
+        /*02b0*/                   IMAD R57, R23, UR13, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 148
+        /*02c0*/                   SHF.R.U32.HI R26, RZ, 0x5, R21 ;
+        /*02d0*/                   ISETP.GE.U32.OR P2, PT, R6, UR13, P3 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 79
+        /*02e0*/              @!P0 LDC.64 R4, c[0x0][0x380] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 78
+        /*02f0*/              @!P0 MOV R71, RZ ;
+        /*0300*/              @!P0 IMAD.WIDE.U32 R2, R22, UR13, R70 ;
+        /*0310*/                   ISETP.GE.U32.OR P4, PT, R26, UR13, P3 ;
+        /*0320*/              @!P0 IADD3 R3, PT, PT, R3, R57, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 43
+        /*0330*/                   SHF.R.U32.HI R61, RZ, 0x4, R24 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 84
+        /*0340*/                   IADD3 R23, PT, PT, R24, 0x100, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 79
+        /*0350*/              @!P0 LEA R4, P1, R2, R4, 0x2 ;
+        /*0360*/              @!P0 LEA.HI.X R5, R2, R5, R3, 0x2, P1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 45
+        /*0370*/                   IMAD R34, R14, 0x20, R61 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 50
+        /*0380*/                   MOV R35, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 105
+        /*0390*/                   IADD3 R18, PT, PT, R24, 0x180, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 85
+        /*03a0*/                   SHF.R.U32.HI R29, RZ, 0x4, R23 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 79
+        /*03b0*/              @!P0 LDG.E R53, desc[UR16][R4.64] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 139
+        /*03c0*/                   MOV R16, UR6 ;
+        /*03d0*/              @!P2 MOV R17, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 55
+        /*03e0*/                   IADD.64 R10, R34, UR14 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 163
+        /*03f0*/              @!P4 LDC.64 R2, c[0x0][0x390] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 106
+        /*0400*/                   SHF.R.U32.HI R19, RZ, 0x4, R18 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 87
+        /*0410*/                   IMAD R36, R14, 0x20, R29 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 139
+        /*0420*/              @!P2 MOV R7, RZ ;
+        /*0430*/              @!P2 IMAD.WIDE.U32 R16, R12, UR13, R16 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 160
+        /*0440*/              @!P4 MOV R27, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 86
+        /*0450*/                   LOP3.LUT R68, R23, 0xf, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 142
+        /*0460*/              @!P2 LDC.64 R4, c[0x0][0x390] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 108
+        /*0470*/                   IMAD R38, R14, 0x20, R19 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 89
+        /*0480*/                   ISETP.GE.U32.AND P0, PT, R36, UR12, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 57
+        /*0490*/                   IMAD R25, R11, UR13, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 139
+        /*04a0*/              @!P2 IADD3 R11, PT, PT, R17, R7, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 44
+        /*04b0*/                   LOP3.LUT R40, R24, 0xf, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 160
+        /*04c0*/              @!P4 IMAD.WIDE.U32 R6, R12, UR13, R26 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 57
+        /*04d0*/                   MOV R41, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 141
+        /*04e0*/                   MOV R33, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 160
+        /*04f0*/              @!P4 MOV R37, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 107
+        /*0500*/                   LOP3.LUT R66, R18, 0xf, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 141
+        /*0510*/              @!P2 IMAD R27, R11, UR9, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 110
+        /*0520*/                   ISETP.GE.U32.AND P1, PT, R38, UR12, PT ;
+        /*0530*/                   ISETP.GE.U32.OR P0, PT, R68, UR13, P0 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 57
+        /*0540*/                   IMAD.WIDE.U32 R44, R10, UR13, R40 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 160
+        /*0550*/              @!P4 IADD3 R11, PT, PT, R37, R7, RZ ;
+        /*0560*/                   ISETP.GE.U32.OR P1, PT, R66, UR13, P1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 141
+        /*0570*/              @!P2 IMAD.WIDE.U32 R16, R16, UR9, R32.reuse ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 57
+        /*0580*/                   IADD3 R25, PT, PT, R45, R25, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 58
+        /*0590*/                   LEA R42, P5, R44, UR10, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 162
+        /*05a0*/              @!P4 IMAD.WIDE.U32 R6, R6, UR9, R32 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 141
+        /*05b0*/              @!P2 IADD3 R17, PT, PT, R17, R27, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 142
+        /*05c0*/              @!P2 LEA R46, P6, R16, R4, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 162
+        /*05d0*/              @!P4 IMAD R11, R11, UR9, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 58
+        /*05e0*/                   LEA.HI.X R43, R44, UR11, R25, 0x2, P5 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 142
+        /*05f0*/              @!P2 LEA.HI.X R47, R16, R5, R17, 0x2, P6 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 162
+        /*0600*/              @!P4 IADD3 R7, PT, PT, R7, R11, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 100
+        /*0610*/              @!P0 LDC.64 R4, c[0x0][0x380] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 163
+        /*0620*/              @!P4 LEA R58, P5, R6.reuse, R2, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 92
+        /*0630*/                   MOV R37, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 134
+        /*0640*/                   MOV R17, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 163
+        /*0650*/              @!P4 LEA.HI.X R59, R6, R3, R7, 0x2, P5 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 121
+        /*0660*/              @!P1 LDC.64 R2, c[0x0][0x380] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 113
+        /*0670*/                   MOV R39, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 97
+        /*0680*/                   IADD.64 R48, R36, UR14 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 99
+        /*0690*/              @!P0 MOV R69, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 142
+        /*06a0*/              @!P2 LDG.E R17, desc[UR16][R46.64] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 134
+        /*06b0*/                   MOV R54, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 118
+        /*06c0*/                   IADD.64 R6, R38, UR14 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 99
+        /*06d0*/                   IMAD R51, R49, UR13, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 169
+        /*06e0*/                   SHF.R.U32.HI R44, RZ, 0x5, R23 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 99
+        /*06f0*/              @!P0 IMAD.WIDE.U32 R64, R48, UR13, R68 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 120
+        /*0700*/              @!P1 MOV R67, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 163
+        /*0710*/              @!P4 LDG.E R54, desc[UR16][R58.64] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 47
+        /*0720*/                   ISETP.GE.U32.AND P2, PT, R34, UR12, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 190
+        /*0730*/                   SHF.R.U32.HI R46, RZ, 0x5, R18 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 120
+        /*0740*/                   IMAD R16, R7, UR13, RZ ;
+        /*0750*/                   ISETP.GE.U32.OR P4, PT, R44, UR13, P3 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 99
+        /*0760*/              @!P0 IADD3 R7, PT, PT, R65, R51, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 100
+        /*0770*/              @!P0 LEA R62, P6, R64, R4, 0x2 ;
+        /*0780*/                   ISETP.GE.U32.OR P5, PT, R46, UR13, P3 ;
+        /*0790*/                   ISETP.GE.U32.OR P2, PT, R40, UR13, P2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 120
+        /*07a0*/              @!P1 IMAD.WIDE.U32 R58, R6, UR13, R66 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 100
+        /*07b0*/              @!P0 LEA.HI.X R63, R64, R5, R7, 0x2, P6 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 92
+        /*07c0*/                   MOV R27, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 120
+        /*07d0*/              @!P1 IADD3 R4, PT, PT, R59, R16, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 121
+        /*07e0*/              @!P1 LEA R64, P6, R58.reuse, R2, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 50
+        /*07f0*/                   MOV R56, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 181
+        /*0800*/              @!P4 MOV R45, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 121
+        /*0810*/              @!P1 LEA.HI.X R65, R58, R3, R4, 0x2, P6 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 100
+        /*0820*/              @!P0 LDG.E R27, desc[UR16][R62.64] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 205
+        /*0830*/              @!P5 LDC.64 R2, c[0x0][0x390] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 202
+        /*0840*/              @!P5 MOV R47, RZ ;
+        /*0850*/              @!P5 MOV R7, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 58
+        /*0860*/              @!P2 LDG.E R56, desc[UR16][R42.64] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 184
+        /*0870*/              @!P4 LDC.64 R4, c[0x0][0x390] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 202
+        /*0880*/              @!P5 IMAD.WIDE.U32 R58, R12.reuse, UR13, R46 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 181
+        /*0890*/              @!P4 MOV R11, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 121
+        /*08a0*/              @!P1 LDG.E R52, desc[UR16][R64.64] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 181
+        /*08b0*/              @!P4 IMAD.WIDE.U32 R62, R12, UR13, R44 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 202
+        /*08c0*/              @!P5 IADD3 R7, PT, PT, R7, R59, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 181
+        /*08d0*/              @!P4 IADD3 R11, PT, PT, R11, R63, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 204
+        /*08e0*/              @!P5 IMAD.WIDE.U32 R58, R58, UR9, R32 ;
+        /*08f0*/              @!P5 IMAD R7, R7, UR9, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 183
+        /*0900*/              @!P4 IMAD.WIDE.U32 R62, R62, UR9, R32 ;
+        /*0910*/              @!P4 IMAD R11, R11, UR9, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 204
+        /*0920*/              @!P5 IADD3 R50, PT, PT, R59, R7, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 205
+        /*0930*/              @!P5 LEA R2, P1, R58, R2, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 184
+        /*0940*/              @!P4 LEA R4, P0, R62, R4, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 183
+        /*0950*/              @!P4 IADD3 R28, PT, PT, R63, R11, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 205
+        /*0960*/              @!P5 LEA.HI.X R3, R58, R3, R50, 0x2, P1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 176
+        /*0970*/                   MOV R25, RZ ;
+        /*0980*/                   MOV R50, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 184
+        /*0990*/              @!P4 LEA.HI.X R5, R62, R5, R28, 0x2, P0 ;
+        /*09a0*/              @!P4 LDG.E R25, desc[UR16][R4.64] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 205
+        /*09b0*/              @!P5 LDG.E R50, desc[UR16][R2.64] ;
+        /*09c0*/                   LOP3.LUT R21, R21, 0x1f, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 678
+        /*09d0*/                   IADD3 R7, PT, PT, R0, 0x8, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 404
+        /*09e0*/                   LOP3.LUT R28, R21, 0x4, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 399
+        /*09f0*/                   SHF.R.U32.HI R11, RZ, 0x1, R26 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 191
+        /*0a00*/                   LOP3.LUT R18, R18, 0x1f, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 406
+        /*0a10*/                   LEA.HI R59, R21.reuse, R28, RZ, 0x1d ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 408
+        /*0a20*/                   IMAD.SHL.U32 R21, R21, 0x8, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 696
+        /*0a30*/                   SHF.R.U32.HI R58, RZ, 0x3, R7 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 399
+        /*0a40*/                   SGXT.U32 R4, R11, 0x3 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 472
+        /*0a50*/                   LOP3.LUT R5, R18, 0x4, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 696
+        /*0a60*/                   SGXT.U32 R58, R58, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 467
+        /*0a70*/                   SHF.R.U32.HI R45, RZ, 0x1, R46 ;
+        /*0a80*/                   LOP3.LUT R23, R23, 0x1f, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 410
+        /*0a90*/                   LOP3.LUT R59, R21, R4, R59, 0xf6, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 474
+        /*0aa0*/                   LEA.HI R4, R18.reuse, R5, RZ, 0x1d ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 476
+        /*0ab0*/                   IMAD.SHL.U32 R18, R18, 0x8, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 697
+        /*0ac0*/                   LOP3.LUT R3, R58, 0x4, R7, 0xf8, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 467
+        /*0ad0*/                   SGXT.U32 R45, R45, 0x3 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 438
+        /*0ae0*/                   LOP3.LUT R58, R23.reuse, 0x4, RZ, 0xc0, !PT ;
+        /*0af0*/                   UIMAD.WIDE.U32 UR4, UR14, UR9, URZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 433
+        /*0b00*/                   SHF.R.U32.HI R2, RZ, 0x1, R44 ;
+        /*0b10*/                   UIMAD UR7, UR15, UR9, URZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 478
+        /*0b20*/                   LOP3.LUT R45, R18, R45, R4, 0xf6, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 440
+        /*0b30*/                   LEA.HI R58, R23.reuse, R58, RZ, 0x1d ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 442
+        /*0b40*/                   IMAD.SHL.U32 R23, R23, 0x8, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 232
+        /*0b50*/                   SHF.R.U32.HI R4, RZ, 0x3, R61 ;
+        /*0b60*/                   UIADD3 UR5, UPT, UPT, UR5, UR7, URZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 433
+        /*0b70*/                   SGXT.U32 R2, R2, 0x3 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 232
+        /*0b80*/                   SGXT.U32 R4, R4, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 365
+        /*0b90*/                   USHF.R.U32.HI UR7, URZ, 0x1, UR6 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 444
+        /*0ba0*/                   LOP3.LUT R58, R23, R2, R58, 0xf6, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 370
+        /*0bb0*/                   IMAD.SHL.U32 R2, R8, 0x4, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 233
+        /*0bc0*/                   LOP3.LUT R7, R4, 0x4, R61, 0xf8, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 356
+        /*0bd0*/                   IADD.64 R4, R32, UR4 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 365
+        /*0be0*/                   USGXT.U32 UR7, UR7, 0x3 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 371
+        /*0bf0*/                   SHF.R.U32.HI R18, RZ, 0x1, R8 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 370
+        /*0c00*/                   LOP3.LUT R5, R2, 0x4, RZ, 0xe2, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 683
+        /*0c10*/                   SHF.R.U32.HI R2, RZ, 0x3, R0 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 373
+        /*0c20*/                   LOP3.LUT R18, R5, UR7, R18, 0x36, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 683
+        /*0c30*/                   SGXT.U32 R5, R2, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 732
+        /*0c40*/                   IADD3 R47, PT, PT, R8, R9, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 684
+        /*0c50*/                   LOP3.LUT R5, R5, 0x4, R0, 0xf8, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 374
+        /*0c60*/                   IMAD.SHL.U32 R63, R20, 0x8, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 226
+        /*0c70*/                   SHF.R.U32.HI R62, RZ, 0x1, R40 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 252
+        /*0c80*/                   IMAD R9, R22, UR9, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 287
+        /*0c90*/                   IMAD R8, R48, UR9, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 486
+        /*0ca0*/                   IMAD.WIDE.U32 R22, R22, UR13, R40 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 760
+        /*0cb0*/                   IADD3 R28, PT, PT, R47, 0x8, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 486
+        /*0cc0*/                   IMAD.WIDE.U32 R48, R48, UR13, R40 ;
+        /*0cd0*/                   IMAD.WIDE.U32 R20, R6, UR13, R40 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 685
+        /*0ce0*/                   LOP3.LUT R41, R5.reuse, 0x3, R24, 0x78, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 302
+        /*0cf0*/                   SHF.R.U32.HI R72, RZ, 0x3, R29 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 686
+        /*0d00*/                   IMAD.SHL.U32 R2, R0, 0x8, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 737
+        /*0d10*/                   SHF.R.U32.HI R0, RZ, 0x3, R47 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 217
+        /*0d20*/                   IMAD R11, R10, UR9, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 711
+        /*0d30*/                   LOP3.LUT R5, R5, 0x4, R15, 0x1e, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 267
+        /*0d40*/                   SHF.R.U32.HI R74, RZ, 0x3, R55 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 337
+        /*0d50*/                   SHF.R.U32.HI R64, RZ, 0x3, R19 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 238
+        /*0d60*/                   IMAD.SHL.U32 R61, R61, 0x10, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 234
+        /*0d70*/                   LOP3.LUT R62, R62, R7, RZ, 0x3c, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 322
+        /*0d80*/                   IMAD R7, R6, UR9, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 737
+        /*0d90*/                   SGXT.U32 R0, R0, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 243
+        /*0da0*/                   UMOV UR4, 0x400 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 376
+        /*0db0*/                   LOP3.LUT R18, R63, R18, RZ, 0xfc, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 486
+        /*0dc0*/                   IADD.64 R42, R42, 0x40 ;
+        /*0dd0*/                   IADD3 R57, PT, PT, R57, R23, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 687
+        /*0de0*/                   LOP3.LUT R6, R2.reuse, R41, RZ, 0xfc, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 511
+        /*0df0*/                   LDCU.64 UR12, c[0x0][0x3b0] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 713
+        /*0e00*/                   LOP3.LUT R5, R2.reuse, R5, RZ, 0xfc, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 699
+        /*0e10*/                   IADD3 R2, PT, PT, R2, 0x40, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 698
+        /*0e20*/                   LOP3.LUT R63, R3, 0x3, R24, 0x78, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 765
+        /*0e30*/                   SHF.R.U32.HI R41, RZ, 0x3, R28 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 724
+        /*0e40*/                   LOP3.LUT R3, R3, 0x4, R15, 0x1e, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 738
+        /*0e50*/                   LOP3.LUT R0, R0, 0x4, R47, 0xf8, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 356
+        /*0e60*/                   MOV R10, R4 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 765
+        /*0e70*/                   SGXT.U32 R41, R41, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 740
+        /*0e80*/                   IMAD.SHL.U32 R47, R47, 0x8, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 700
+        /*0e90*/                   LOP3.LUT R4, R2.reuse, R63, RZ, 0xfc, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 726
+        /*0ea0*/                   LOP3.LUT R3, R2, R3, RZ, 0xfc, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 739
+        /*0eb0*/                   LOP3.LUT R2, R0, 0x3, R24, 0x78, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 752
+        /*0ec0*/                   LOP3.LUT R0, R0, 0x4, R15, 0x1e, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 766
+        /*0ed0*/                   LOP3.LUT R41, R41, 0x4, R28, 0xf8, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 302
+        /*0ee0*/                   SGXT.U32 R72, R72, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 267
+        /*0ef0*/                   SGXT.U32 R74, R74, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 741
+        /*0f00*/                   LOP3.LUT R2, R47.reuse, R2, RZ, 0xfc, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 754
+        /*0f10*/                   LOP3.LUT R0, R47, R0, RZ, 0xfc, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 767
+        /*0f20*/                   LOP3.LUT R60, R41.reuse, 0x3, R24, 0x78, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 780
+        /*0f30*/                   LOP3.LUT R15, R41, 0x4, R15, 0x1e, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 303
+        /*0f40*/                   LOP3.LUT R47, R72, 0x4, R29, 0xf8, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 268
+        /*0f50*/                   LOP3.LUT R24, R74, 0x4, R55, 0xf8, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 261
+        /*0f60*/                   SHF.R.U32.HI R41, RZ, 0x1, R70 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 296
+        /*0f70*/                   SHF.R.U32.HI R72, RZ, 0x1, R68 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 337
+        /*0f80*/                   SGXT.U32 R64, R64, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 269
+        /*0f90*/                   LOP3.LUT R24, R41, R24, RZ, 0x3c, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 304
+        /*0fa0*/                   LOP3.LUT R47, R72, R47, RZ, 0x3c, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 486
+        /*0fb0*/                   IADD3 R21, PT, PT, R16, R21, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 338
+        /*0fc0*/                   LOP3.LUT R41, R64, 0x4, R19, 0xf8, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 486
+        /*0fd0*/                   LEA R72, P1, R20, UR10, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 331
+        /*0fe0*/                   SHF.R.U32.HI R64, RZ, 0x1, R66 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 243
+        /*0ff0*/                   S2UR UR9, SR_CgaCtaId ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 486
+        /*1000*/                   LEA.HI.X R73, R20, UR11, R21, 0x2, P1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 308
+        /*1010*/                   IMAD.SHL.U32 R20, R29, 0x10, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 339
+        /*1020*/                   LOP3.LUT R41, R64, R41, RZ, 0x3c, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 308
+        /*1030*/                   IMAD.SHL.U32 R21, R47, 0x2, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 400
+        /*1040*/                   LOP3.LUT R64, R26, 0x1, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 308
+        /*1050*/                   LOP3.LUT R21, R20, R21, RZ, 0xfc, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 412
+        /*1060*/                   IMAD R59, R59, 0x2, R64 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 486
+        /*1070*/                   LEA R64, P0, R22, UR10, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 238
+        /*1080*/                   IMAD.SHL.U32 R62, R62, 0x2, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 309
+        /*1090*/                   LOP3.LUT R68, R21, 0x1, R68, 0xf8, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 486
+        /*10a0*/                   LEA.HI.X R65, R22, UR11, R57, 0x2, P0 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 343
+        /*10b0*/                   IMAD.SHL.U32 R22, R19, 0x10, RZ ;
+        /*10c0*/                   IMAD.SHL.U32 R19, R41, 0x2, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 434
+        /*10d0*/                   LOP3.LUT R63, R44, 0x1, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 273
+        /*10e0*/                   IMAD.SHL.U32 R55, R55, 0x10, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 238
+        /*10f0*/                   LOP3.LUT R61, R61, R62, RZ, 0xfc, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 273
+        /*1100*/                   IMAD.SHL.U32 R24, R24, 0x2, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 343
+        /*1110*/                   LOP3.LUT R19, R22, R19, RZ, 0xfc, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 468
+        /*1120*/                   LOP3.LUT R62, R46, 0x1, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 446
+        /*1130*/                   IMAD R58, R58, 0x2, R63 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 344
+        /*1140*/                   LOP3.LUT R66, R19, 0x1, R66, 0xf8, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 768
+        /*1150*/                   IMAD.SHL.U32 R63, R28, 0x8, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 273
+        /*1160*/                   LOP3.LUT R55, R55, R24, RZ, 0xfc, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 480
+        /*1170*/                   IMAD R45, R45, 0x2, R62 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 486
+        /*1180*/                   IADD3 R51, PT, PT, R51, R49, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 243
+        /*1190*/                   ULEA UR9, UR9, UR4, 0x18 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 486
+        /*11a0*/                   LEA R62, P0, R48, UR10, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 239
+        /*11b0*/                   LOP3.LUT R61, R61, 0x1, R40, 0xf8, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 274
+        /*11c0*/                   LOP3.LUT R70, R55, 0x1, R70, 0xf8, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 769
+        /*11d0*/                   LOP3.LUT R28, R63.reuse, R60, RZ, 0xfc, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 782
+        /*11e0*/                   LOP3.LUT R15, R63, R15, RZ, 0xfc, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 486
+        /*11f0*/                   LEA.HI.X R63, R48, UR11, R51, 0x2, P0 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 243
+        /*1200*/                   LEA R23, R61, UR9, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 278
+        /*1210*/                   LEA R22, R70, UR9, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 84
+        /*1220*/                   F2FP.F16.F32.PACK_AB R53, R53, R56 ;
+        /*1230*/                   PRMT R16, R53, 0x7610, R16 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 213
+        /*1240*/                   LOP3.LUT R20, R16, 0x7c00, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 84
+        /*1250*/                   PRMT R53, R53, 0x7632, R53 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 214
+        /*1260*/                   ISETP.NE.U32.AND P4, PT, R20, 0x7c00, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 248
+        /*1270*/                   LOP3.LUT R21, R53, 0x7c00, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 130
+        /*1280*/                   F2FP.F16.F32.PACK_AB R27, R52, R27 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 222
+        /*1290*/                   SEL R20, R16, RZ, P4 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 169
+        /*12a0*/                   F2FP.F16.F32.PACK_AB R16, R54, R17 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 249
+        /*12b0*/                   ISETP.NE.U32.AND P5, PT, R21, 0x7c00, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 130
+        /*12c0*/                   PRMT R21, R27, 0x7610, R21 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 169
+        /*12d0*/                   PRMT R17, R16, 0x7632, R17 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 283
+        /*12e0*/                   LOP3.LUT R19, R21, 0x7c00, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 257
+        /*12f0*/                   SEL R53, R53, RZ, P5 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 284
+        /*1300*/                   ISETP.NE.U32.AND P2, PT, R19, 0x7c00, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 130
+        /*1310*/                   PRMT R27, R27, 0x7632, R27 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 244
+        /*1320*/                   STS.U16 [R23], R20 ;
+        /*1330*/                   F2FP.F16.F32.PACK_AB R50, R50, R25 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 387
+        /*1340*/                   LOP3.LUT R25, R17, 0x7c00, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 388
+        /*1350*/                   ISETP.NE.U32.AND P0, PT, R25, 0x7c00, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 221
+        /*1360*/                   SEL R25, R11, 0xffffffff, !P4 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 279
+        /*1370*/                   STS.U16 [R22], R53 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 255
+        /*1380*/              @!P5 VIMNMX.U32 R25, R25, R9, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 292
+        /*1390*/                   SEL R21, R21, RZ, P2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 318
+        /*13a0*/                   LOP3.LUT R22, R27, 0x7c00, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 290
+        /*13b0*/              @!P2 VIMNMX.U32 R25, R25, R8, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 353
+        /*13c0*/                   LOP3.LUT R24, R16, 0x7c00, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 319
+        /*13d0*/                   ISETP.NE.U32.AND P2, PT, R22, 0x7c00, PT ;
+        /*13e0*/                   PRMT R19, R50, 0x7610, R19 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 354
+        /*13f0*/                   ISETP.NE.U32.AND P1, PT, R24, 0x7c00, PT ;
+        /*1400*/                   PRMT R20, R50, 0x7632, R20 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 421
+        /*1410*/                   LOP3.LUT R23, R19, 0x7c00, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 366
+        /*1420*/                   ULOP3.LUT UR4, UR6, 0x1, URZ, 0xc0, !UPT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 455
+        /*1430*/                   LOP3.LUT R24, R20, 0x7c00, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 422
+        /*1440*/                   ISETP.NE.U32.AND P4, PT, R23, 0x7c00, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 325
+        /*1450*/              @!P2 VIMNMX.U32 R25, R25, R7, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 378
+        /*1460*/                   LEA R29, R18, UR4, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 456
+        /*1470*/                   ISETP.NE.U32.AND P5, PT, R24, 0x7c00, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 359
+        /*1480*/              @!P1 VIMNMX.U32 R25, R25, R10, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 381
+        /*1490*/                   IADD3 R29, PT, PT, R29, 0x420, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 415
+        /*14a0*/                   IADD3 R59, PT, PT, R59, 0x420, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 393
+        /*14b0*/              @!P0 VIMNMX.U32 R25, R10, R25, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 449
+        /*14c0*/                   IADD3 R58, PT, PT, R58, 0x420, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 313
+        /*14d0*/                   LEA R18, R68, UR9, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 483
+        /*14e0*/                   IADD3 R45, PT, PT, R45, 0x420, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 348
+        /*14f0*/                   LEA R22, R66, UR9, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 327
+        /*1500*/                   SEL R27, R27, RZ, P2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 427
+        /*1510*/              @!P4 VIMNMX.U32 R25, R10, R25, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 382
+        /*1520*/                   LEA R24, R29, UR9, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 361
+        /*1530*/                   SEL R23, R16, RZ, P1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 416
+        /*1540*/                   LEA R48, R59, UR9, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 395
+        /*1550*/                   SEL R41, R17, RZ, P0 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 450
+        /*1560*/                   LEA R50, R58, UR9, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 314
+        /*1570*/                   STS.U16 [R18], R21 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 429
+        /*1580*/                   SEL R47, R19, RZ, P4 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 484
+        /*1590*/                   LEA R52, R45, UR9, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 463
+        /*15a0*/                   SEL R49, R20, RZ, P5 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 349
+        /*15b0*/                   STS.U16 [R22], R27 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 461
+        /*15c0*/              @!P5 VIMNMX.U32 R25, R10, R25, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 486
+        /*15d0*/                   IADD.64 R64, R64, 0x40 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 383
+        /*15e0*/                   STS.U16 [R24], R23 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 486
+        /*15f0*/                   IADD.64 R62, R62, 0x40 ;
+        /*1600*/                   IADD.64 R72, R72, 0x40 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 417
+        /*1610*/                   STS.U16 [R48], R41 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 486
+        /*1620*/                   MOV R16, RZ ;
+        /*1630*/                   MOV R17, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 451
+        /*1640*/                   STS.U16 [R50], R47 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 486
+        /*1650*/                   CS2R R18, SRZ ;
+        /*1660*/                   CS2R R20, SRZ ;
+        /*1670*/                   CS2R R22, SRZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 485
+        /*1680*/                   STS.U16 [R52], R49 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 486
+        /*1690*/                   IADD3 R46, PT, PT, R46, 0x10, RZ ;
+        /*16a0*/                   IADD3 R44, PT, PT, R44, 0x10, RZ ;
+        /*16b0*/                   IADD3 R48, PT, PT, R26, 0x10, RZ ;
+        /*16c0*/                   LOP3.LUT R47, R40, 0x10, RZ, 0xfc, !PT ;
+        /*16d0*/                   UIADD3 UR10, UPT, UPT, UR6, 0x10, URZ ;
+        /*16e0*/                   MOV R49, R25 ;
+        /*16f0*/                   UMOV UR4, URZ ;
+        /*1700*/                   UMOV UR5, URZ ;
+.L_x_1:
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 615
+        /*1710*/                   IADD3 R50, PT, PT, R48, UR4, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 594
+        /*1720*/                   UIADD3 UR6, UPT, UPT, UR10, UR4, URZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 636
+        /*1730*/                   IADD3 R56, PT, PT, R44, UR4, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 499
+        /*1740*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 657
+        /*1750*/                   IADD3 R54, PT, PT, R46, UR4, RZ ;
+        /*1760*/                   ISETP.GE.U32.OR P0, PT, R50, UR13, P3 ;
+        /*1770*/                   MOV R24, UR6 ;
+        /*1780*/                   ISETP.GE.U32.OR P2, PT, R56, UR13, P3 ;
+        /*1790*/                   ISETP.GE.U32.OR P4, PT, R24, UR13, P3 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 625
+        /*17a0*/              @!P0 LDC R53, c[0x0][0x3b8] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 623
+        /*17b0*/              @!P0 MOV R51, RZ ;
+        /*17c0*/              @!P0 MOV R41, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 625
+        /*17d0*/              @!P0 MOV R40, R32 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 644
+        /*17e0*/              @!P2 MOV R57, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 623
+        /*17f0*/              @!P0 IMAD.WIDE.U32 R50, R12.reuse, UR13, R50 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 602
+        /*1800*/                   VOTEU.ALL UP0, P4 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 626
+        /*1810*/              @!P0 LDC.64 R24, c[0x0][0x390] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 644
+        /*1820*/              @!P2 IMAD.WIDE.U32 R56, R12, UR13, R56 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 623
+        /*1830*/              @!P0 IADD3 R52, PT, PT, R41, R51, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 604
+        /*1840*/                   @!UP0 LDCU UR11, c[0x0][0x3b8] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 625
+        /*1850*/              @!P0 MOV R41, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 605
+        /*1860*/              @!P4 LDC.64 R26, c[0x0][0x390] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 602
+        /*1870*/                   @!UP0 UMOV UR7, URZ ;
+        /*1880*/                   @!UP0 UIMAD.WIDE.U32 UR6, UR18, UR13, UR6 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 625
+        /*1890*/              @!P0 IMAD.WIDE.U32 R40, R50, R53, R40 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 604
+        /*18a0*/                   MOV R55, UR6 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 602
+        /*18b0*/                   @!UP0 UMOV UR6, URZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 618
+        /*18c0*/                   MOV R50, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 625
+        /*18d0*/              @!P0 IMAD R51, R52, R53, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 602
+        /*18e0*/                   @!UP0 UIADD3 UR6, UPT, UPT, UR6, UR7, URZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 604
+        /*18f0*/              @!P4 MOV R52, R32 ;
+        /*1900*/              @!P4 MOV R53, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 626
+        /*1910*/              @!P0 LEA R74, P1, R40.reuse, R24, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 604
+        /*1920*/                   @!UP0 UIMAD UR6, UR6, UR11, URZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 625
+        /*1930*/              @!P0 IADD3 R41, PT, PT, R41, R51, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 604
+        /*1940*/              @!P4 IMAD.WIDE.U32 R52, R55, UR11, R52 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 646
+        /*1950*/              @!P2 LDC R51, c[0x0][0x3b8] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 626
+        /*1960*/              @!P0 LEA.HI.X R75, R40, R25, R41, 0x2, P1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 604
+        /*1970*/              @!P4 IADD3 R24, PT, PT, R53, UR6, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 605
+        /*1980*/              @!P4 LEA R40, P1, R52.reuse, R26, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 626
+        /*1990*/              @!P0 LDG.E R50, desc[UR16][R74.64] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 605
+        /*19a0*/              @!P4 LEA.HI.X R41, R52, R27, R24, 0x2, P1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 647
+        /*19b0*/              @!P2 LDC.64 R24, c[0x0][0x390] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 644
+        /*19c0*/              @!P2 MOV R27, RZ ;
+        /*19d0*/                   ISETP.GE.U32.OR P1, PT, R54, UR13, P3 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 646
+        /*19e0*/              @!P2 MOV R52, R32 ;
+        /*19f0*/              @!P2 MOV R53, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 644
+        /*1a00*/              @!P2 IADD3 R26, PT, PT, R27, R57, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 511
+        /*1a10*/                   IADD3 R27, PT, PT, R47, UR4, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 646
+        /*1a20*/              @!P2 IMAD.WIDE.U32 R56, R56, R51, R52 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 511
+        /*1a30*/                   ISETP.GE.U32.AND P0, PT, R27, UR13, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 667
+        /*1a40*/              @!P1 LDC R52, c[0x0][0x3b8] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 646
+        /*1a50*/              @!P2 IMAD R51, R26, R51, RZ ;
+        /*1a60*/              @!P2 IADD3 R51, PT, PT, R57, R51, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 647
+        /*1a70*/              @!P2 LEA R26, P5, R56, R24, 0x2 ;
+        /*1a80*/              @!P2 LEA.HI.X R27, R56, R25, R51, 0x2, P5 ;
+        /*1a90*/                   ISETP.GE.U32.OR P5, PT, R34, UR12, P0 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 665
+        /*1aa0*/              @!P1 MOV R55, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 668
+        /*1ab0*/              @!P1 LDC.64 R24, c[0x0][0x390] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 513
+        /*1ac0*/                   MOV R51, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 665
+        /*1ad0*/              @!P1 MOV R53, RZ ;
+        /*1ae0*/              @!P1 IMAD.WIDE.U32 R56, R12, UR13, R54 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 667
+        /*1af0*/              @!P1 MOV R54, R32 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 665
+        /*1b00*/              @!P1 IADD3 R53, PT, PT, R53, R57, RZ ;
+        /*1b10*/              @!P5 LDG.E R51, desc[UR16][R42.64] ;
+        /*1b20*/                   ISETP.GE.U32.OR P5, PT, R30, UR12, P0 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 667
+        /*1b30*/              @!P1 IMAD.WIDE.U32 R54, R56, R52, R54 ;
+        /*1b40*/              @!P1 IMAD R53, R53, R52, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 534
+        /*1b50*/                   MOV R52, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 667
+        /*1b60*/              @!P1 IADD3 R53, PT, PT, R55, R53, RZ ;
+        /*1b70*/              @!P5 LDG.E R52, desc[UR16][R64.64] ;
+        /*1b80*/                   ISETP.GE.U32.OR P5, PT, R36, UR12, P0 ;
+        /*1b90*/                   ISETP.GE.U32.OR P0, PT, R38, UR12, P0 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 668
+        /*1ba0*/              @!P1 LEA R24, P6, R54, R24, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 576
+        /*1bb0*/                   MOV R55, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 668
+        /*1bc0*/              @!P1 LEA.HI.X R25, R54, R25, R53, 0x2, P6 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 534
+        /*1bd0*/                   MOV R54, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 576
+        /*1be0*/                   MOV R53, RZ ;
+        /*1bf0*/              @!P5 LDG.E R54, desc[UR16][R62.64] ;
+        /*1c00*/              @!P0 LDG.E R55, desc[UR16][R72.64] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 605
+        /*1c10*/              @!P4 LDG.E R53, desc[UR16][R40.64] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 618
+        /*1c20*/                   MOV R56, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 660
+        /*1c30*/                   MOV R57, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 647
+        /*1c40*/              @!P2 LDG.E R56, desc[UR16][R26.64] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 668
+        /*1c50*/              @!P1 LDG.E R57, desc[UR16][R24.64] ;
+        /*1c60*/                   ULOP3.LUT UR7, UR5, 0x1, URZ, 0xc0, !UPT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 675
+        /*1c70*/                   UMOV UR6, 0x108 ;
+        /*1c80*/                   UIMAD UR6, UR7, UR6, 0x210 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 702
+        /*1c90*/                   MOV R41, UR7 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 715
+        /*1ca0*/                   MOV R40, UR7 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 689
+        /*1cb0*/                   MOV R67, UR7 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 728
+        /*1cc0*/                   MOV R74, UR7 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 702
+        /*1cd0*/                   IMAD R60, R41, 0x108, R4 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 756
+        /*1ce0*/                   IADD3 R41, PT, PT, R0, UR6, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 715
+        /*1cf0*/                   IMAD R26, R40, 0x108, R5 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 743
+        /*1d00*/                   IADD3 R40, PT, PT, R2, UR6, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 689
+        /*1d10*/                   IMAD R67, R67, 0x108, R6 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 728
+        /*1d20*/                   IMAD R27, R74, 0x108, R3 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 757
+        /*1d30*/                   LEA R41, R41, UR9, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 690
+        /*1d40*/                   LEA R24, R67, UR9, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 744
+        /*1d50*/                   LEA R40, R40, UR9, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 703
+        /*1d60*/                   LEA R25, R60, UR9, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 792
+        /*1d70*/                   LDS R41, [R41] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 716
+        /*1d80*/                   LEA R26, R26, UR9, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 729
+        /*1d90*/                   LEA R27, R27, UR9, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 791
+        /*1da0*/                   LDS R40, [R40] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 787
+        /*1db0*/                   LDS R24, [R24] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 788
+        /*1dc0*/                   LDS R25, [R25] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 789
+        /*1dd0*/                   LDS R26, [R26] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 790
+        /*1de0*/                   LDS R27, [R27] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 771
+        /*1df0*/                   IADD3 R67, PT, PT, R28, UR6, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 784
+        /*1e00*/                   IADD3 R60, PT, PT, R15, UR6, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 772
+        /*1e10*/                   LEA R67, R67, UR9, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 785
+        /*1e20*/                   LEA R60, R60, UR9, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 793
+        /*1e30*/                   HMMA.16816.F32 R16, R24, R40, R16 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 802
+        /*1e40*/                   LDS R40, [R67] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 803
+        /*1e50*/                   LDS R41, [R60] ;
+        /*1e60*/                   ULOP3.LUT UR7, UR7, 0x1, URZ, 0x3c, !UPT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 804
+        /*1e70*/                   HMMA.16816.F32 R20, R24, R40, R20 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1082
+        /*1e80*/                   MOV R60, UR7 ;
+        /*1e90*/                   UIADD3 UR5, UPT, UPT, UR5, 0x1, URZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 504
+        /*1ea0*/                   UISETP.GE.U32.AND UP0, UPT, UR5, UR8, UPT ;
+        /*1eb0*/                   IADD.64 R42, R42, 0x40 ;
+        /*1ec0*/                   IADD.64 R64, R64, 0x40 ;
+        /*1ed0*/                   IADD.64 R62, R62, 0x40 ;
+        /*1ee0*/                   IADD.64 R72, R72, 0x40 ;
+        /*1ef0*/                   UIADD3 UR4, UPT, UPT, UR4, 0x10, URZ ;
+        /*1f00*/                   F2FP.F16.F32.PACK_AB R40, R52, R51 ;
+        /*1f10*/                   PRMT R24, R40.reuse, 0x7632, R24 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 812
+        /*1f20*/                   LOP3.LUT R25, R40, 0x7c00, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 840
+        /*1f30*/                   MOV R52, UR7 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 847
+        /*1f40*/                   LOP3.LUT R26, R24, 0x7c00, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 813
+        /*1f50*/                   ISETP.NE.U32.AND P6, PT, R25, 0x7c00, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 848
+        /*1f60*/                   ISETP.NE.U32.AND P0, PT, R26, 0x7c00, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 594
+        /*1f70*/                   F2FP.F16.F32.PACK_AB R27, R55, R54 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 636
+        /*1f80*/                   F2FP.F16.F32.PACK_AB R25, R50, R53 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 840
+        /*1f90*/                   IMAD R50, R52, 0x210, R61 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 594
+        /*1fa0*/                   PRMT R26, R27.reuse, 0x7632, R26 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 882
+        /*1fb0*/                   LOP3.LUT R52, R27, 0x7c00, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 842
+        /*1fc0*/                   LEA R51, R50, UR9, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 917
+        /*1fd0*/                   LOP3.LUT R53, R26, 0x7c00, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 821
+        /*1fe0*/                   SEL R50, R40, RZ, P6 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 636
+        /*1ff0*/                   PRMT R40, R25.reuse, 0x7632, R40 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 883
+        /*2000*/                   ISETP.NE.U32.AND P1, PT, R52, 0x7c00, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 952
+        /*2010*/                   LOP3.LUT R54, R25, 0x7c00, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 918
+        /*2020*/                   ISETP.NE.U32.AND P2, PT, R53, 0x7c00, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 986
+        /*2030*/                   LOP3.LUT R52, R40, 0x7c00, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 875
+        /*2040*/                   MOV R53, UR7 ;
+        /*2050*/                   F2FP.F16.F32.PACK_AB R41, R57, R56 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 910
+        /*2060*/                   MOV R55, UR7 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 953
+        /*2070*/                   ISETP.NE.U32.AND P4, PT, R54, 0x7c00, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 987
+        /*2080*/                   ISETP.NE.U32.AND P5, PT, R52, 0x7c00, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1020
+        /*2090*/                   LOP3.LUT R54, R41, 0x7c00, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 875
+        /*20a0*/                   IMAD R52, R53, 0x210, R70 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 910
+        /*20b0*/                   IMAD R53, R55, 0x210, R68 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 843
+        /*20c0*/                   STS.U16 [R51], R50 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 819
+        /*20d0*/              @!P6 VIMNMX.U32 R49, R49, R11, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1021
+        /*20e0*/                   ISETP.NE.U32.AND P6, PT, R54, 0x7c00, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 912
+        /*20f0*/                   LEA R54, R53, UR9, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 856
+        /*2100*/                   SEL R53, R24, RZ, P0 ;
+        /*2110*/                   PRMT R50, R41, 0x7632, R50 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 945
+        /*2120*/                   MOV R51, UR7 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 980
+        /*2130*/                   MOV R24, UR7 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1054
+        /*2140*/                   LOP3.LUT R55, R50, 0x7c00, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 877
+        /*2150*/                   LEA R52, R52, UR9, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1014
+        /*2160*/                   MOV R56, UR7 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 891
+        /*2170*/                   SEL R27, R27, RZ, P1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1048
+        /*2180*/                   MOV R57, UR7 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 854
+        /*2190*/              @!P0 VIMNMX.U32 R49, R49, R9, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 945
+        /*21a0*/                   IMAD R51, R51, 0x210, R66 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1055
+        /*21b0*/                   ISETP.NE.U32.AND P0, PT, R55, 0x7c00, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 980
+        /*21c0*/                   IMAD R24, R24, 0x210, R29 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 878
+        /*21d0*/                   STS.U16 [R52], R53 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1014
+        /*21e0*/                   IMAD R55, R56, 0x210, R59 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 947
+        /*21f0*/                   LEA R51, R51, UR9, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 913
+        /*2200*/                   STS.U16 [R54], R27 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 926
+        /*2210*/                   SEL R26, R26, RZ, P2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 981
+        /*2220*/                   LEA R24, R24, UR9, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1048
+        /*2230*/                   IMAD R52, R57, 0x210, R58 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 960
+        /*2240*/                   SEL R25, R25, RZ, P4 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1082
+        /*2250*/                   IMAD R27, R60, 0x210, R45 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1015
+        /*2260*/                   LEA R55, R55, UR9, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 994
+        /*2270*/                   SEL R40, R40, RZ, P5 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1049
+        /*2280*/                   LEA R52, R52, UR9, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1028
+        /*2290*/                   SEL R41, R41, RZ, P6 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 889
+        /*22a0*/              @!P1 VIMNMX.U32 R49, R49, R8, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1083
+        /*22b0*/                   LEA R27, R27, UR9, 0x1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 948
+        /*22c0*/                   STS.U16 [R51], R26 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1062
+        /*22d0*/                   SEL R50, R50, RZ, P0 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 982
+        /*22e0*/                   STS.U16 [R24], R25 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 924
+        /*22f0*/              @!P2 VIMNMX.U32 R49, R49, R7, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1016
+        /*2300*/                   STS.U16 [R55], R40 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1050
+        /*2310*/                   STS.U16 [R52], R41 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1084
+        /*2320*/                   STS.U16 [R27], R50 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 958
+        /*2330*/              @!P4 VIMNMX.U32 R49, R10, R49, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 992
+        /*2340*/              @!P5 VIMNMX.U32 R49, R10, R49, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1026
+        /*2350*/              @!P6 VIMNMX.U32 R49, R10, R49, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1060
+        /*2360*/              @!P0 VIMNMX.U32 R49, R10, R49, PT ;
+        /*2370*/                   BRA.U !UP0, `(.L_x_1) ;
+.L_x_0:
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 15
+        /*2380*/                   S2R R0, SR_TID.X ;
+        /*2390*/                   LDCU UR6, c[0x0][0x3b8] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1110
+        /*23a0*/                   MOV R15, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1168
+        /*23b0*/                   MOV R25, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1136
+        /*23c0*/                   LOP3.LUT R11, R17, 0x7f800000, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1118
+        /*23d0*/                   LDCU.64 UR4, c[0x0][0x3a0] ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1137
+        /*23e0*/                   ISETP.NE.U32.AND P4, PT, R11, 0x7f800000, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 32
+        /*23f0*/                   SHF.R.U32.HI R2, RZ, 0x2, R0 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 34
+        /*2400*/                   SHF.R.U32.HI R3, RZ, 0x2, R0.reuse ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 32
+        /*2410*/                   SGXT.U32 R2, R2, 0x3 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 34
+        /*2420*/                   LOP3.LUT R3, R3, 0xf0, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 35
+        /*2430*/                   SHF.R.U32.HI R4, RZ, 0x1, R0 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 33
+        /*2440*/                   LOP3.LUT R0, R0, 0x3, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 39
+        /*2450*/                   IADD3 R3, PT, PT, R2, R3, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 35
+        /*2460*/                   LOP3.LUT R7, R4, 0x10, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1101
+        /*2470*/                   IMAD R14, R14, 0x20, R3 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1112
+        /*2480*/                   IADD.64 R2, R14, UR14 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1159
+        /*2490*/                   IADD3 R24, PT, PT, R14.reuse, 0x8, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1103
+        /*24a0*/                   ISETP.GE.U32.AND P2, PT, R14, UR12, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1252
+        /*24b0*/                   LOP3.LUT R15, R21, 0x7f800000, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1113
+        /*24c0*/                   IMAD R3, R3, UR6, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1170
+        /*24d0*/                   IADD.64 R8, R24, UR14 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1113
+        /*24e0*/                   IMAD.WIDE.U32 R4, R2, UR6, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1100
+        /*24f0*/                   IMAD R2, R0, 0x2, R7 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1107
+        /*2500*/                   LOP3.LUT R0, R16, 0x7f800000, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1171
+        /*2510*/                   IMAD R9, R9, UR6, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1113
+        /*2520*/                   IADD3 R5, PT, PT, R5, R3, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1102
+        /*2530*/                   IMAD R2, R13, 0x20, R2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1111
+        /*2540*/                   MOV R3, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1108
+        /*2550*/                   ISETP.NE.U32.AND P0, PT, R0, 0x7f800000, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1131
+        /*2560*/                   IADD3 R10, PT, PT, R2.reuse, 0x1, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1114
+        /*2570*/                   IADD.64 R6, R2, R4 ;
+        /*2580*/                   ISETP.LT.U32.AND P5, PT, R2, UR6, !P2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1133
+        /*2590*/                   ISETP.GE.U32.AND P1, PT, R10, UR6, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1171
+        /*25a0*/                   IMAD.WIDE.U32 R10, R8, UR6, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1117
+        /*25b0*/                   VIMNMX.U32 R0, R6, R49, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1165
+        /*25c0*/                   LOP3.LUT R8, R18, 0x7f800000, RZ, 0xc0, !PT ;
+        /*25d0*/                   ISETP.LT.U32.AND P3, PT, R14, UR12, !P1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1171
+        /*25e0*/                   IADD3 R11, PT, PT, R11, R9, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1118
+        /*25f0*/              @!P0 SEL R49, R0, R49, P5 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1144
+        /*2600*/                   IADD3 R0, PT, PT, R6, 0x1, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1166
+        /*2610*/                   ISETP.NE.U32.AND P6, PT, R8, 0x7f800000, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1161
+        /*2620*/                   ISETP.GE.U32.AND P0, PT, R24, UR12, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1172
+        /*2630*/                   IADD.64 R12, R2, R10 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1146
+        /*2640*/                   VIMNMX.U32 R0, R49, R0, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1194
+        /*2650*/                   LOP3.LUT R3, R19, 0x7f800000, RZ, 0xc0, !PT ;
+        /*2660*/                   ISETP.LT.U32.AND P1, PT, R24, UR12, !P1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1147
+        /*2670*/              @!P4 SEL R49, R0, R49, P3 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1118
+        /*2680*/                   LEA R8, P4, R6, UR4, 0x2 ;
+        /*2690*/                   LEA.HI.X R9, R6, UR5, R7, 0x2, P4 ;
+        /*26a0*/                   ISETP.LT.U32.AND P4, PT, R2.reuse, UR6, !P0 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1175
+        /*26b0*/                   VIMNMX.U32 R0, R49, R12, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1218
+        /*26c0*/                   IADD3 R6, PT, PT, R2, 0x8, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1227
+        /*26d0*/                   MOV R7, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1122
+        /*26e0*/               @P5 STG.E desc[UR16][R8.64], R16 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1176
+        /*26f0*/              @!P6 SEL R49, R0, R49, P4 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1195
+        /*2700*/                   ISETP.NE.U32.AND P6, PT, R3, 0x7f800000, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1202
+        /*2710*/                   IADD3 R0, PT, PT, R12, 0x1, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1223
+        /*2720*/                   LOP3.LUT R3, R20, 0x7f800000, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1230
+        /*2730*/                   IADD.64 R4, R4, R6 ;
+        /*2740*/                   ISETP.LT.U32.AND P2, PT, R6, UR6, !P2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1204
+        /*2750*/                   VIMNMX.U32 R0, R49, R0, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1224
+        /*2760*/                   ISETP.NE.U32.AND P5, PT, R3, 0x7f800000, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1247
+        /*2770*/                   IADD3 R3, PT, PT, R2, 0x9, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1151
+        /*2780*/               @P3 STG.E desc[UR16][R8.64+0x4], R17 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1288
+        /*2790*/                   IADD.64 R10, R10, R6 ;
+        /*27a0*/                   ISETP.LT.U32.AND P0, PT, R6, UR6, !P0 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1205
+        /*27b0*/              @!P6 SEL R49, R0, R49, P1 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1176
+        /*27c0*/                   LEA R2, P6, R12, UR4, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1249
+        /*27d0*/                   ISETP.GE.U32.AND P3, PT, R3, UR6, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1233
+        /*27e0*/                   VIMNMX.U32 R0, R49, R4, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1176
+        /*27f0*/                   LEA.HI.X R3, R12, UR5, R13, 0x2, P6 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1253
+        /*2800*/                   ISETP.NE.U32.AND P6, PT, R15, 0x7f800000, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1234
+        /*2810*/              @!P5 SEL R49, R0, R49, P2 ;
+        /*2820*/                   LEA R12, P5, R4.reuse, UR4, 0x2 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1209
+        /*2830*/               @P1 STG.E desc[UR16][R2.64+0x4], R19 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1260
+        /*2840*/                   IADD3 R0, PT, PT, R4.reuse, 0x1, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1234
+        /*2850*/                   LEA.HI.X R13, R4, UR5, R5, 0x2, P5 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1180
+        /*2860*/               @P4 STG.E desc[UR16][R2.64], R18 ;
+        /*2870*/                   ISETP.LT.U32.AND P5, PT, R14, UR12, !P3 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1262
+        /*2880*/                   VIMNMX.U32 R0, R49, R0, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1281
+        /*2890*/                   LOP3.LUT R4, R22, 0x7f800000, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1238
+        /*28a0*/               @P2 STG.E desc[UR16][R12.64], R20 ;
+        /*28b0*/                   ISETP.LT.U32.AND P3, PT, R24, UR12, !P3 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1263
+        /*28c0*/              @!P6 SEL R49, R0, R49, P5 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1282
+        /*28d0*/                   ISETP.NE.U32.AND P6, PT, R4, 0x7f800000, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1291
+        /*28e0*/                   VIMNMX.U32 R0, R49, R10, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1267
+        /*28f0*/               @P5 STG.E desc[UR16][R12.64+0x4], R21 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1292
+        /*2900*/              @!P6 SEL R49, R0, R49, P0 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1310
+        /*2910*/                   LOP3.LUT R0, R23, 0x7f800000, RZ, 0xc0, !PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1292
+        /*2920*/                   LEA R4, P6, R10, UR4, 0x2 ;
+        /*2930*/                   LEA.HI.X R5, R10, UR5, R11, 0x2, P6 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1311
+        /*2940*/                   ISETP.NE.U32.AND P6, PT, R0, 0x7f800000, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1318
+        /*2950*/                   IADD3 R10, PT, PT, R10, 0x1, RZ ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1296
+        /*2960*/               @P0 STG.E desc[UR16][R4.64], R22 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1320
+        /*2970*/                   VIMNMX.U32 R10, R49, R10, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1325
+        /*2980*/               @P3 STG.E desc[UR16][R4.64+0x4], R23 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1321
+        /*2990*/              @!P6 SEL R49, R10, R49, P3 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1328
+        /*29a0*/                   ISETP.NE.U32.AND P1, PT, R49, -0x1, PT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1329
+        /*29b0*/              @!P1 EXIT ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1331
+        /*29c0*/                   S2R R0, SR_LANEID ;
+        /*29d0*/                   REDUX.MIN UR5, R49 ;
+        /*29e0*/                   VOTEU.ANY UR4, UPT, PT ;
+        /*29f0*/                   LDC.64 R2, c[0x0][0x3c0] ;
+        /*2a00*/                   UFLO.U32 UR4, UR4 ;
+        /*2a10*/                   MOV R5, UR5 ;
+        /*2a20*/                   ISETP.EQ.U32.AND P0, PT, R0, UR4, PT ;
+        /*2a30*/               @P0 REDG.E.MIN.STRONG.GPU desc[UR16][R2.64], R5 ;
+	//## File "./khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll", line 1334
+        /*2a40*/                   EXIT ;
+.L_x_2:
+        /*2a50*/                   BRA `(.L_x_2);
+        /*2a60*/                   NOP;
+        /*2a70*/                   NOP;
+        /*2a80*/                   NOP;
+        /*2a90*/                   NOP;
+        /*2aa0*/                   NOP;
+        /*2ab0*/                   NOP;
+        /*2ac0*/                   NOP;
+        /*2ad0*/                   NOP;
+        /*2ae0*/                   NOP;
+        /*2af0*/                   NOP;
+.L_x_3:
+
+
+//--------------------- SYMBOLS --------------------------
+
+	.type		.nv.reservedSmem.offset0,@object
+	.size		.nv.reservedSmem.offset0,0x4
+	.type		.nv.reservedSmem.cap,@object
+	.size		.nv.reservedSmem.cap,0x4

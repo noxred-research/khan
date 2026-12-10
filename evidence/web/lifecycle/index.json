@@ -1,0 +1,104 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-lifecycle-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "receipts": [
+  {
+   "file": "system-chrome.json",
+   "profile_id": "system-chrome",
+   "status": "observed-all-passed",
+   "counts": {
+    "scenarios": 16,
+    "passed": 16,
+    "failed": 0,
+    "unmeasured": 0,
+    "checks": 122,
+    "checks_passed": 122
+   }
+  },
+  {
+   "file": "system-edge.json",
+   "profile_id": "system-edge",
+   "status": "observed-all-passed",
+   "counts": {
+    "scenarios": 16,
+    "passed": 16,
+    "failed": 0,
+    "unmeasured": 0,
+    "checks": 122,
+    "checks_passed": 122
+   }
+  },
+  {
+   "file": "system-epiphany.json",
+   "profile_id": "system-epiphany",
+   "status": "unmeasured",
+   "reason": "no remote-control protocol is wired for WebKit in this runner (quota, multi-tab, freeze and lifecycle were not driven)"
+  },
+  {
+   "file": "system-firefox.json",
+   "profile_id": "system-firefox",
+   "status": "observed-all-passed-some-unmeasured",
+   "counts": {
+    "scenarios": 16,
+    "passed": 14,
+    "failed": 0,
+    "unmeasured": 2,
+    "checks": 112,
+    "checks_passed": 112
+   }
+  },
+  {
+   "file": "playwright-chromium-1254.json",
+   "profile_id": "playwright-chromium-1254",
+   "status": "observed-all-passed",
+   "counts": {
+    "scenarios": 16,
+    "passed": 16,
+    "failed": 0,
+    "unmeasured": 0,
+    "checks": 122,
+    "checks_passed": 122
+   }
+  },
+  {
+   "file": "playwright-firefox-1572.json",
+   "profile_id": "playwright-firefox-1572",
+   "status": "unmeasured",
+   "reason": "pass failed: browsingContext.create timed out after 90 s | pass failed: Error: browsingContext.create timed out after 90 s"
+  },
+  {
+   "file": "playwright-webkit-2370.json",
+   "profile_id": "playwright-webkit-2370",
+   "status": "unmeasured",
+   "reason": "no remote-control protocol is wired for WebKit in this runner (quota, multi-tab, freeze and lifecycle were not driven)"
+  }
+ ],
+ "unmeasured_gates": [
+  {
+   "id": "tab-discard",
+   "reason": "No engine here exposes an automatable tab-discard (chrome://discards and the Firefox tab-unloader are internal UI). A closed-and-reopened tab is a new document, not a discard; discarded-tab restoration was not exercised."
+  },
+  {
+   "id": "browser-initiated-eviction-under-real-disk-pressure",
+   "reason": "Eviction was simulated by deleting caches or by DevTools Storage.clearDataForOrigin; no browser-initiated eviction under real disk or storage pressure was induced."
+  },
+  {
+   "id": "persistent-storage-mode",
+   "reason": "navigator.storage.persist() was not requested; all runs use best-effort (default) storage."
+  },
+  {
+   "id": "webkit-engines",
+   "reason": "No remote-control protocol is wired for WebKitGTK/Epiphany in this runner; hidden-tab, freeze, quota and multi-tab behaviour of WebKit were not driven."
+  },
+  {
+   "id": "mobile-and-desktop-os-lifecycle",
+   "reason": "Android/iOS background kill and OS memory-warning delivery, macOS and Windows hosts were not run."
+  },
+  {
+   "id": "os-level-memory-pressure",
+   "reason": "Memory pressure is the engine's own notification (CDP Memory.simulatePressureNotification); no cgroup or OS memory exhaustion was applied."
+  }
+ ]
+}

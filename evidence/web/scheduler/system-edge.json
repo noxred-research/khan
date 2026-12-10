@@ -1,0 +1,4170 @@
+{
+ "browser": {
+  "flags": [
+   "--headless=new",
+   "--disable-gpu",
+   "--no-first-run",
+   "--no-default-browser-check",
+   "--disable-extensions",
+   "--disable-sync",
+   "--disable-background-networking",
+   "--proxy-server=http://127.0.0.1:PORT",
+   "--proxy-bypass-list=<-loopback>;127.0.0.1",
+   "--user-data-dir=<temp-profile>"
+  ]
+ },
+ "counts": {
+  "fail": 0,
+  "no-report": 0,
+  "observed-divergence": 0,
+  "pass": 5,
+  "variants": 5
+ },
+ "engine": {
+  "executable": "/usr/bin/microsoft-edge",
+  "family": "chromium",
+  "source": "system package (Microsoft Edge for Linux)",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+  "version_output": "Microsoft Edge 157.0.4341.46"
+ },
+ "host": {
+  "arch": "x64",
+  "display": "headless",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "os": "Fedora Linux 44 (i3)"
+ },
+ "inputs": {
+  "budgets": {
+   "max_event_loop_gap_ms": 250,
+   "note": "declared before measurement; a loopback headless page is not a user-device budget"
+  },
+  "compiler_sha256": "fbae82b1804b898e51fa5fe142a777b09fbce5d48b91424edfa367be178bedfb",
+  "dist": {
+   "build_id": "d072ebccabee47db0b6fb7622f66d5fe603fad2879acf804bf39460a27f0afce",
+   "feature_sets": [
+    "mvp",
+    "simd128",
+    "threads"
+   ],
+   "files": 28,
+   "manifest_sha256": "8c2f6bf61a1bb7f6ca739d0f61b36888a4c1e7ff22366799bac49a384baebe33",
+   "name": "tasks"
+  },
+  "scheduler_declaration": {
+   "default": "dedicated-worker",
+   "fallbacks": [
+    {
+     "equivalent_for": [
+      "parallel-map",
+      "ordered-reduce"
+     ],
+     "from": "shared-memory-workers",
+     "reasons": [
+      "not-cross-origin-isolated",
+      "shared-memory-unavailable"
+     ],
+     "to": "dedicated-worker"
+    },
+    {
+     "equivalent_for": [
+      "parallel-map",
+      "ordered-reduce"
+     ],
+     "from": "shared-memory-workers",
+     "reasons": [
+      "worker-create-failed",
+      "worker-csp-denied"
+     ],
+     "to": "main-realm"
+    },
+    {
+     "equivalent_for": [
+      "parallel-map",
+      "ordered-reduce"
+     ],
+     "from": "dedicated-worker",
+     "reasons": [
+      "worker-create-failed",
+      "worker-csp-denied"
+     ],
+     "to": "main-realm"
+    }
+   ],
+   "isolation": {
+    "coep": "require-corp",
+    "coop": "same-origin"
+   },
+   "modes": [
+    {
+     "name": "main-realm",
+     "requires": []
+    },
+    {
+     "name": "dedicated-worker",
+     "requires": [
+      "worker"
+     ]
+    },
+    {
+     "name": "shared-memory-workers",
+     "requires": [
+      "worker",
+      "shared-memory"
+     ]
+    }
+   ],
+   "shared_memory_scheduler": true
+  },
+  "variants": [
+   {
+    "id": "isolated",
+    "policy_hash": "15a77e3f90257018cf6be4450afcea1e243be3711a80018cc7feedbd362e43ce"
+   },
+   {
+    "id": "non-isolated",
+    "policy_hash": "3c71a7bf425ba2659cb83c6eeb7baf4916776067b051090cb17bc0f742468047"
+   },
+   {
+    "id": "isolated-worker-src-none",
+    "policy_hash": "98f48bf37c83f5a44cf0d51ce248720d21dc31b68390f8d7ecc50f587f9fe704"
+   },
+   {
+    "id": "non-isolated-worker-src-none",
+    "policy_hash": "bae48bdc8c01762561910b6d6c411e5f0420a87b31e7b07359b23c5a6fcb6891"
+   },
+   {
+    "id": "isolated-worker-constructor-fails",
+    "policy_hash": "36069b4e602d6551721d4f44ade46a1d7227b7ce86d59ab1531dad425058bb56"
+   }
+  ]
+ },
+ "kind": "khan-browser-scheduler-receipt",
+ "measured_at_utc": "2026-11-14T06:12:33.675Z",
+ "profile_id": "system-edge",
+ "publication_authorized": false,
+ "qualification": "not-qualified",
+ "schema_version": 1,
+ "scope": "structured-task scheduler equivalence (shared-memory / message-passing / single-thread), Worker-creation and CSP worker-src fallback, typed thread-required failure, cancellation, deadlines and disposal, per deployment, on one local engine; K025-AC01..AC04 observations, not qualification",
+ "status": "observed-all-passed",
+ "variants": [
+  {
+   "declared": {
+    "default": "dedicated-worker",
+    "fallbacks": [
+     "shared-memory-workers->dedicated-worker:not-cross-origin-isolated|shared-memory-unavailable:parallel-map|ordered-reduce",
+     "shared-memory-workers->main-realm:worker-create-failed|worker-csp-denied:parallel-map|ordered-reduce",
+     "dedicated-worker->main-realm:worker-create-failed|worker-csp-denied:parallel-map|ordered-reduce"
+    ],
+    "isolation": {
+     "coep": "require-corp",
+     "coop": "same-origin"
+    },
+    "modes": [
+     "main-realm",
+     "dedicated-worker",
+     "shared-memory-workers"
+    ],
+    "shared_memory_scheduler": true
+   },
+   "defaults": [
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 27,
+     "name": "map.square",
+     "requested": "default",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 28,
+     "name": "reduce.addi",
+     "requested": "default",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    }
+   ],
+   "description": "COOP same-origin + COEP require-corp; worker-src self: every mode can run",
+   "divergences": [],
+   "env": {
+    "cross_origin_isolated": "true",
+    "feature_set": "threads",
+    "secure_context": "true",
+    "shared_array_buffer": "function",
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+    "worker": "function"
+   },
+   "expectation": {
+    "dedicated": "dedicated-worker",
+    "default": "dedicated-worker",
+    "main": "main-realm",
+    "shared": "shared-memory-workers",
+    "shared_map": "success",
+    "shared_reason": null,
+    "worker_reason": null
+   },
+   "headers_served": {
+    "data": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "document": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+      "cross-origin-embedder-policy": "require-corp",
+      "cross-origin-opener-policy": "same-origin",
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "loader": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "manifest": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "module": {
+     "count": 1618,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "page-script": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "wasm": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "worker": {
+     "count": 84,
+     "equals_policy": true,
+     "headers": {
+      "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+      "cross-origin-embedder-policy": "require-corp",
+      "x-content-type-options": "nosniff"
+     }
+    }
+   },
+   "id": "isolated",
+   "invariant_failures": [],
+   "lifecycle": {
+    "dedicated-worker": {
+     "calibration": {
+      "heavy_items": 356,
+      "probe_ms": 27
+     },
+     "cancel": {
+      "cancel_won": false,
+      "max_event_loop_gap_ms": 4,
+      "status": "success"
+     },
+     "deadline": {
+      "status": "success"
+     },
+     "full_run": {
+      "attempts": [
+       {
+        "mode": "dedicated-worker",
+        "outcome": "selected",
+        "reason": null
+       }
+      ],
+      "declared_mode": "dedicated-worker",
+      "matches_reference": true,
+      "max_event_loop_gap_ms": 4,
+      "ms": 54,
+      "status": "success",
+      "ticks": 13
+     }
+    },
+    "dispose": {
+     "live_workers_after_dispose": 0,
+     "scheduler_state": "disposed",
+     "status": "terminated"
+    },
+    "main-realm": {
+     "calibration": {
+      "heavy_items": 1067,
+      "probe_ms": 9
+     },
+     "cancel": {
+      "cancel_won": true,
+      "max_event_loop_gap_ms": 6,
+      "status": "cancelled"
+     },
+     "deadline": {
+      "status": "timed_out"
+     },
+     "full_run": {
+      "attempts": [
+       {
+        "mode": "main-realm",
+        "outcome": "selected",
+        "reason": null
+       }
+      ],
+      "declared_mode": "main-realm",
+      "matches_reference": true,
+      "max_event_loop_gap_ms": 5,
+      "ms": 143,
+      "status": "success",
+      "ticks": 35
+     }
+    },
+    "shared-memory-workers": {
+     "calibration": {
+      "heavy_items": 369,
+      "probe_ms": 26
+     },
+     "cancel": {
+      "cancel_won": false,
+      "max_event_loop_gap_ms": 4,
+      "status": "success"
+     },
+     "deadline": {
+      "status": "success"
+     },
+     "full_run": {
+      "attempts": [
+       {
+        "mode": "shared-memory-workers",
+        "outcome": "selected",
+        "reason": null
+       }
+      ],
+      "declared_mode": "shared-memory-workers",
+      "matches_reference": true,
+      "max_event_loop_gap_ms": 4,
+      "ms": 46,
+      "status": "success",
+      "ticks": 11
+     }
+    }
+   },
+   "matrix": [
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "shared-memory-workers",
+     "matches_reference": true,
+     "ms": 31,
+     "name": "map.square",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "shared-memory",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 30,
+     "name": "map.square",
+     "requested": "dedicated-worker",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 13,
+     "name": "map.square",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "shared-memory-workers",
+     "matches_reference": true,
+     "ms": 28,
+     "name": "map.scale",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "shared-memory",
+     "status": "success",
+     "value_digest": "2eb0204319488b9db960e44be3f72d2adda8a56be718a848fdca2b71f5430942"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 31,
+     "name": "map.scale",
+     "requested": "dedicated-worker",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "2eb0204319488b9db960e44be3f72d2adda8a56be718a848fdca2b71f5430942"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 11,
+     "name": "map.scale",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2eb0204319488b9db960e44be3f72d2adda8a56be718a848fdca2b71f5430942"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "shared-memory-workers",
+     "matches_reference": true,
+     "ms": 28,
+     "name": "map.is_even",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "shared-memory",
+     "status": "success",
+     "value_digest": "2402c5646c835943494c470ebef56dfebe1f1d5c2c87b9ca2e7058a20b1d83ad"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 24,
+     "name": "map.is_even",
+     "requested": "dedicated-worker",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "2402c5646c835943494c470ebef56dfebe1f1d5c2c87b9ca2e7058a20b1d83ad"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 9,
+     "name": "map.is_even",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2402c5646c835943494c470ebef56dfebe1f1d5c2c87b9ca2e7058a20b1d83ad"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "shared-memory-workers",
+     "matches_reference": true,
+     "ms": 23,
+     "name": "map.ident32",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "shared-memory",
+     "status": "success",
+     "value_digest": "e2b02bc12614a8c3c0e9a034406e7c3794fb541459b47b07b45102e448a3d2ac"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 22,
+     "name": "map.ident32",
+     "requested": "dedicated-worker",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "e2b02bc12614a8c3c0e9a034406e7c3794fb541459b47b07b45102e448a3d2ac"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 5,
+     "name": "map.ident32",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "e2b02bc12614a8c3c0e9a034406e7c3794fb541459b47b07b45102e448a3d2ac"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "shared-memory-workers",
+     "matches_reference": true,
+     "ms": 26,
+     "name": "reduce.addi",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "shared-memory",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 26,
+     "name": "reduce.addi",
+     "requested": "dedicated-worker",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 11,
+     "name": "reduce.addi",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "shared-memory-workers",
+     "matches_reference": true,
+     "ms": 24,
+     "name": "reduce.addf",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "shared-memory",
+     "status": "success",
+     "value_digest": "69830ad275e1be2dd1f6e02e6d94c7a0d49ecda1838dc371388d827ca5584117"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 23,
+     "name": "reduce.addf",
+     "requested": "dedicated-worker",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "69830ad275e1be2dd1f6e02e6d94c7a0d49ecda1838dc371388d827ca5584117"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 5,
+     "name": "reduce.addf",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "69830ad275e1be2dd1f6e02e6d94c7a0d49ecda1838dc371388d827ca5584117"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "shared-memory-workers",
+     "error": {
+      "code": "R001",
+      "message": "R001: Khan defined failure",
+      "name": "Error"
+     },
+     "failed_index": 50,
+     "matches_failure": true,
+     "ms": 22,
+     "name": "failure.guard",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "shared-memory",
+     "status": "failed"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "error": {
+      "code": "R001",
+      "message": "R001: Khan defined failure",
+      "name": "Error"
+     },
+     "failed_index": 50,
+     "matches_failure": true,
+     "ms": 28,
+     "name": "failure.guard",
+     "requested": "dedicated-worker",
+     "runtime_mode": "message-passing",
+     "status": "failed"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "error": {
+      "code": "R001",
+      "message": "R001: Khan defined failure",
+      "name": "Error"
+     },
+     "failed_index": 50,
+     "matches_failure": true,
+     "ms": 4,
+     "name": "failure.guard",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "failed"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "shared-memory-workers",
+     "matches_reference": true,
+     "ms": 21,
+     "name": "print.noisy",
+     "output_equals_reference": true,
+     "requested": "shared-memory-workers",
+     "runtime_mode": "shared-memory",
+     "status": "success",
+     "value_digest": "f887f6862d76323f9b510d889d46990c4421df391f072dd33d51d8f4a84692e4"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 22,
+     "name": "print.noisy",
+     "output_equals_reference": true,
+     "requested": "dedicated-worker",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "f887f6862d76323f9b510d889d46990c4421df391f072dd33d51d8f4a84692e4"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 3,
+     "name": "print.noisy",
+     "output_equals_reference": true,
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "f887f6862d76323f9b510d889d46990c4421df391f072dd33d51d8f4a84692e4"
+    }
+   ],
+   "policy_hash": "15a77e3f90257018cf6be4450afcea1e243be3711a80018cc7feedbd362e43ce",
+   "served_headers_match_policy": true,
+   "shared_map": {
+    "attempts": [
+     {
+      "mode": "shared-memory-workers",
+      "outcome": "selected",
+      "reason": null
+     }
+    ],
+    "declared_mode": "shared-memory-workers",
+    "matches_reference": true,
+    "ms": 25,
+    "name": "shared-map.steps",
+    "requested": "default",
+    "runtime_mode": "shared-memory",
+    "status": "success",
+    "value_digest": "542a18f8cabb11cb8bce16c4fc3706deb1d0ceed6f92979921dc71b2f4e83186",
+    "worker_constructions": 3
+   },
+   "status": "pass",
+   "violations": [],
+   "worker_spy": {
+    "attempts": 84,
+    "created": 84,
+    "induced_failures": 0,
+    "live_after_run": 0,
+    "terminated": 84
+   }
+  },
+  {
+   "declared": {
+    "default": "dedicated-worker",
+    "fallbacks": [
+     "shared-memory-workers->dedicated-worker:not-cross-origin-isolated|shared-memory-unavailable:parallel-map|ordered-reduce",
+     "shared-memory-workers->main-realm:worker-create-failed|worker-csp-denied:parallel-map|ordered-reduce",
+     "dedicated-worker->main-realm:worker-create-failed|worker-csp-denied:parallel-map|ordered-reduce"
+    ],
+    "isolation": {
+     "coep": "require-corp",
+     "coop": "same-origin"
+    },
+    "modes": [
+     "main-realm",
+     "dedicated-worker",
+     "shared-memory-workers"
+    ],
+    "shared_memory_scheduler": true
+   },
+   "defaults": [
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 29,
+     "name": "map.square",
+     "requested": "default",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 33,
+     "name": "reduce.addi",
+     "requested": "default",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    }
+   ],
+   "description": "no COOP/COEP; worker-src self: shared memory is unavailable, message passing runs",
+   "divergences": [],
+   "env": {
+    "cross_origin_isolated": "false",
+    "feature_set": "simd128",
+    "secure_context": "true",
+    "shared_array_buffer": "undefined",
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+    "worker": "function"
+   },
+   "expectation": {
+    "dedicated": "dedicated-worker",
+    "default": "dedicated-worker",
+    "main": "main-realm",
+    "shared": "dedicated-worker",
+    "shared_map": "W010",
+    "shared_reason": "not-cross-origin-isolated",
+    "worker_reason": null
+   },
+   "headers_served": {
+    "data": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "document": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "loader": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "manifest": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "module": {
+     "count": 1561,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "page-script": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "wasm": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "worker": {
+     "count": 81,
+     "equals_policy": true,
+     "headers": {
+      "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+      "x-content-type-options": "nosniff"
+     }
+    }
+   },
+   "id": "non-isolated",
+   "invariant_failures": [],
+   "lifecycle": {
+    "dedicated-worker": {
+     "calibration": {
+      "heavy_items": 267,
+      "probe_ms": 36
+     },
+     "cancel": {
+      "cancel_won": false,
+      "max_event_loop_gap_ms": 4,
+      "status": "success"
+     },
+     "deadline": {
+      "status": "success"
+     },
+     "full_run": {
+      "attempts": [
+       {
+        "mode": "dedicated-worker",
+        "outcome": "selected",
+        "reason": null
+       }
+      ],
+      "declared_mode": "dedicated-worker",
+      "matches_reference": true,
+      "max_event_loop_gap_ms": 4,
+      "ms": 59,
+      "status": "success",
+      "ticks": 14
+     }
+    },
+    "dispose": {
+     "live_workers_after_dispose": 0,
+     "scheduler_state": "disposed",
+     "status": "terminated"
+    },
+    "main-realm": {
+     "calibration": {
+      "heavy_items": 1067,
+      "probe_ms": 9
+     },
+     "cancel": {
+      "cancel_won": true,
+      "max_event_loop_gap_ms": 6,
+      "status": "cancelled"
+     },
+     "deadline": {
+      "status": "timed_out"
+     },
+     "full_run": {
+      "attempts": [
+       {
+        "mode": "main-realm",
+        "outcome": "selected",
+        "reason": null
+       }
+      ],
+      "declared_mode": "main-realm",
+      "matches_reference": true,
+      "max_event_loop_gap_ms": 7,
+      "ms": 150,
+      "status": "success",
+      "ticks": 37
+     }
+    },
+    "shared-memory-workers": {
+     "calibration": {
+      "heavy_items": 369,
+      "probe_ms": 26
+     },
+     "cancel": {
+      "cancel_won": false,
+      "max_event_loop_gap_ms": 4,
+      "status": "success"
+     },
+     "deadline": {
+      "status": "success"
+     },
+     "full_run": {
+      "attempts": [
+       {
+        "mode": "shared-memory-workers",
+        "outcome": "unavailable",
+        "reason": "not-cross-origin-isolated"
+       },
+       {
+        "mode": "dedicated-worker",
+        "outcome": "selected",
+        "reason": null
+       }
+      ],
+      "declared_mode": "dedicated-worker",
+      "matches_reference": true,
+      "max_event_loop_gap_ms": 4,
+      "ms": 58,
+      "status": "success",
+      "ticks": 14
+     }
+    }
+   },
+   "matrix": [
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "not-cross-origin-isolated"
+      },
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 31,
+     "name": "map.square",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 34,
+     "name": "map.square",
+     "requested": "dedicated-worker",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 15,
+     "name": "map.square",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "not-cross-origin-isolated"
+      },
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 32,
+     "name": "map.scale",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "2eb0204319488b9db960e44be3f72d2adda8a56be718a848fdca2b71f5430942"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 28,
+     "name": "map.scale",
+     "requested": "dedicated-worker",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "2eb0204319488b9db960e44be3f72d2adda8a56be718a848fdca2b71f5430942"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 9,
+     "name": "map.scale",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2eb0204319488b9db960e44be3f72d2adda8a56be718a848fdca2b71f5430942"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "not-cross-origin-isolated"
+      },
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 30,
+     "name": "map.is_even",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "2402c5646c835943494c470ebef56dfebe1f1d5c2c87b9ca2e7058a20b1d83ad"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 31,
+     "name": "map.is_even",
+     "requested": "dedicated-worker",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "2402c5646c835943494c470ebef56dfebe1f1d5c2c87b9ca2e7058a20b1d83ad"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 9,
+     "name": "map.is_even",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2402c5646c835943494c470ebef56dfebe1f1d5c2c87b9ca2e7058a20b1d83ad"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "not-cross-origin-isolated"
+      },
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 28,
+     "name": "map.ident32",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "e2b02bc12614a8c3c0e9a034406e7c3794fb541459b47b07b45102e448a3d2ac"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 30,
+     "name": "map.ident32",
+     "requested": "dedicated-worker",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "e2b02bc12614a8c3c0e9a034406e7c3794fb541459b47b07b45102e448a3d2ac"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 6,
+     "name": "map.ident32",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "e2b02bc12614a8c3c0e9a034406e7c3794fb541459b47b07b45102e448a3d2ac"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "not-cross-origin-isolated"
+      },
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 41,
+     "name": "reduce.addi",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 32,
+     "name": "reduce.addi",
+     "requested": "dedicated-worker",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 12,
+     "name": "reduce.addi",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "not-cross-origin-isolated"
+      },
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 27,
+     "name": "reduce.addf",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "69830ad275e1be2dd1f6e02e6d94c7a0d49ecda1838dc371388d827ca5584117"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 27,
+     "name": "reduce.addf",
+     "requested": "dedicated-worker",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "69830ad275e1be2dd1f6e02e6d94c7a0d49ecda1838dc371388d827ca5584117"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 6,
+     "name": "reduce.addf",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "69830ad275e1be2dd1f6e02e6d94c7a0d49ecda1838dc371388d827ca5584117"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "not-cross-origin-isolated"
+      },
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "error": {
+      "code": "R001",
+      "message": "R001: Khan defined failure",
+      "name": "Error"
+     },
+     "failed_index": 50,
+     "matches_failure": true,
+     "ms": 29,
+     "name": "failure.guard",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "message-passing",
+     "status": "failed"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "error": {
+      "code": "R001",
+      "message": "R001: Khan defined failure",
+      "name": "Error"
+     },
+     "failed_index": 50,
+     "matches_failure": true,
+     "ms": 29,
+     "name": "failure.guard",
+     "requested": "dedicated-worker",
+     "runtime_mode": "message-passing",
+     "status": "failed"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "error": {
+      "code": "R001",
+      "message": "R001: Khan defined failure",
+      "name": "Error"
+     },
+     "failed_index": 50,
+     "matches_failure": true,
+     "ms": 4,
+     "name": "failure.guard",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "failed"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "not-cross-origin-isolated"
+      },
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 24,
+     "name": "print.noisy",
+     "output_equals_reference": true,
+     "requested": "shared-memory-workers",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "f887f6862d76323f9b510d889d46990c4421df391f072dd33d51d8f4a84692e4"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "dedicated-worker",
+     "matches_reference": true,
+     "ms": 29,
+     "name": "print.noisy",
+     "output_equals_reference": true,
+     "requested": "dedicated-worker",
+     "runtime_mode": "message-passing",
+     "status": "success",
+     "value_digest": "f887f6862d76323f9b510d889d46990c4421df391f072dd33d51d8f4a84692e4"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 3,
+     "name": "print.noisy",
+     "output_equals_reference": true,
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "f887f6862d76323f9b510d889d46990c4421df391f072dd33d51d8f4a84692e4"
+    }
+   ],
+   "policy_hash": "3c71a7bf425ba2659cb83c6eeb7baf4916776067b051090cb17bc0f742468047",
+   "served_headers_match_policy": true,
+   "shared_map": {
+    "attempts": [
+     {
+      "mode": "shared-memory-workers",
+      "outcome": "unavailable",
+      "reason": "not-cross-origin-isolated"
+     }
+    ],
+    "declared_mode": null,
+    "error": {
+     "code": "W010",
+     "message": "W010: shared-map cannot run in shared-memory-workers (not-cross-origin-isolated): the declared fallback shared-memory-workers -> dedicated-worker is not marked equivalent for shared-map",
+     "name": "ThreadRequiredError"
+    },
+    "ms": 2,
+    "name": "shared-map.steps",
+    "requested": "default",
+    "runtime_mode": null,
+    "status": "failed",
+    "worker_constructions": 0
+   },
+   "status": "pass",
+   "violations": [],
+   "worker_spy": {
+    "attempts": 81,
+    "created": 81,
+    "induced_failures": 0,
+    "live_after_run": 0,
+    "terminated": 81
+   }
+  },
+  {
+   "declared": {
+    "default": "dedicated-worker",
+    "fallbacks": [
+     "shared-memory-workers->dedicated-worker:not-cross-origin-isolated|shared-memory-unavailable:parallel-map|ordered-reduce",
+     "shared-memory-workers->main-realm:worker-create-failed|worker-csp-denied:parallel-map|ordered-reduce",
+     "dedicated-worker->main-realm:worker-create-failed|worker-csp-denied:parallel-map|ordered-reduce"
+    ],
+    "isolation": {
+     "coep": "require-corp",
+     "coop": "same-origin"
+    },
+    "modes": [
+     "main-realm",
+     "dedicated-worker",
+     "shared-memory-workers"
+    ],
+    "shared_memory_scheduler": true
+   },
+   "defaults": [
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 36,
+     "name": "map.square",
+     "requested": "default",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 35,
+     "name": "reduce.addi",
+     "requested": "default",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    }
+   ],
+   "description": "isolated, but worker-src 'none': Worker creation is denied by CSP; only single-thread can run",
+   "divergences": [],
+   "env": {
+    "cross_origin_isolated": "true",
+    "feature_set": "threads",
+    "secure_context": "true",
+    "shared_array_buffer": "function",
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+    "worker": "function"
+   },
+   "expectation": {
+    "dedicated": "main-realm",
+    "default": "main-realm",
+    "main": "main-realm",
+    "shared": "main-realm",
+    "shared_map": "W010",
+    "shared_reason": "worker-csp-denied",
+    "worker_reason": "worker-csp-denied"
+   },
+   "headers_served": {
+    "data": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "document": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+      "cross-origin-embedder-policy": "require-corp",
+      "cross-origin-opener-policy": "same-origin",
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "loader": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "manifest": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "module": {
+     "count": 22,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "page-script": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "wasm": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    }
+   },
+   "id": "isolated-worker-src-none",
+   "invariant_failures": [],
+   "lifecycle": {
+    "dedicated-worker": {
+     "calibration": {
+      "heavy_items": 331,
+      "probe_ms": 29
+     },
+     "cancel": {
+      "cancel_won": false,
+      "max_event_loop_gap_ms": 5,
+      "status": "success"
+     },
+     "deadline": {
+      "status": "success"
+     },
+     "full_run": {
+      "attempts": [
+       {
+        "mode": "dedicated-worker",
+        "outcome": "unavailable",
+        "reason": "worker-csp-denied"
+       },
+       {
+        "mode": "main-realm",
+        "outcome": "selected",
+        "reason": null
+       }
+      ],
+      "declared_mode": "main-realm",
+      "matches_reference": true,
+      "max_event_loop_gap_ms": 5,
+      "ms": 65,
+      "status": "success",
+      "ticks": 16
+     }
+    },
+    "dispose": {
+     "live_workers_after_dispose": 0,
+     "scheduler_state": "disposed",
+     "status": "terminated"
+    },
+    "main-realm": {
+     "calibration": {
+      "heavy_items": 3000,
+      "probe_ms": 2
+     },
+     "cancel": {
+      "cancel_won": true,
+      "max_event_loop_gap_ms": 6,
+      "status": "cancelled"
+     },
+     "deadline": {
+      "status": "timed_out"
+     },
+     "full_run": {
+      "attempts": [
+       {
+        "mode": "main-realm",
+        "outcome": "selected",
+        "reason": null
+       }
+      ],
+      "declared_mode": "main-realm",
+      "matches_reference": true,
+      "max_event_loop_gap_ms": 8,
+      "ms": 315,
+      "status": "success",
+      "ticks": 78
+     }
+    },
+    "shared-memory-workers": {
+     "calibration": {
+      "heavy_items": 331,
+      "probe_ms": 29
+     },
+     "cancel": {
+      "cancel_won": false,
+      "max_event_loop_gap_ms": 4,
+      "status": "success"
+     },
+     "deadline": {
+      "status": "success"
+     },
+     "full_run": {
+      "attempts": [
+       {
+        "mode": "shared-memory-workers",
+        "outcome": "unavailable",
+        "reason": "worker-csp-denied"
+       },
+       {
+        "mode": "main-realm",
+        "outcome": "selected",
+        "reason": null
+       }
+      ],
+      "declared_mode": "main-realm",
+      "matches_reference": true,
+      "max_event_loop_gap_ms": 4,
+      "ms": 61,
+      "status": "success",
+      "ticks": 15
+     }
+    }
+   },
+   "matrix": [
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 41,
+     "name": "map.square",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 41,
+     "name": "map.square",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 13,
+     "name": "map.square",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 29,
+     "name": "map.scale",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2eb0204319488b9db960e44be3f72d2adda8a56be718a848fdca2b71f5430942"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 30,
+     "name": "map.scale",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2eb0204319488b9db960e44be3f72d2adda8a56be718a848fdca2b71f5430942"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 6,
+     "name": "map.scale",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2eb0204319488b9db960e44be3f72d2adda8a56be718a848fdca2b71f5430942"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 33,
+     "name": "map.is_even",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2402c5646c835943494c470ebef56dfebe1f1d5c2c87b9ca2e7058a20b1d83ad"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 34,
+     "name": "map.is_even",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2402c5646c835943494c470ebef56dfebe1f1d5c2c87b9ca2e7058a20b1d83ad"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 7,
+     "name": "map.is_even",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2402c5646c835943494c470ebef56dfebe1f1d5c2c87b9ca2e7058a20b1d83ad"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 30,
+     "name": "map.ident32",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "e2b02bc12614a8c3c0e9a034406e7c3794fb541459b47b07b45102e448a3d2ac"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 30,
+     "name": "map.ident32",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "e2b02bc12614a8c3c0e9a034406e7c3794fb541459b47b07b45102e448a3d2ac"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 2,
+     "name": "map.ident32",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "e2b02bc12614a8c3c0e9a034406e7c3794fb541459b47b07b45102e448a3d2ac"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 42,
+     "name": "reduce.addi",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 40,
+     "name": "reduce.addi",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 19,
+     "name": "reduce.addi",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 33,
+     "name": "reduce.addf",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "69830ad275e1be2dd1f6e02e6d94c7a0d49ecda1838dc371388d827ca5584117"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 42,
+     "name": "reduce.addf",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "69830ad275e1be2dd1f6e02e6d94c7a0d49ecda1838dc371388d827ca5584117"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 8,
+     "name": "reduce.addf",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "69830ad275e1be2dd1f6e02e6d94c7a0d49ecda1838dc371388d827ca5584117"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "error": {
+      "code": "R001",
+      "message": "R001: Khan defined failure",
+      "name": "Error"
+     },
+     "failed_index": 50,
+     "matches_failure": true,
+     "ms": 30,
+     "name": "failure.guard",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "failed"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "error": {
+      "code": "R001",
+      "message": "R001: Khan defined failure",
+      "name": "Error"
+     },
+     "failed_index": 50,
+     "matches_failure": true,
+     "ms": 30,
+     "name": "failure.guard",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "failed"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "error": {
+      "code": "R001",
+      "message": "R001: Khan defined failure",
+      "name": "Error"
+     },
+     "failed_index": 50,
+     "matches_failure": true,
+     "ms": 4,
+     "name": "failure.guard",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "failed"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 28,
+     "name": "print.noisy",
+     "output_equals_reference": true,
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "f887f6862d76323f9b510d889d46990c4421df391f072dd33d51d8f4a84692e4"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 29,
+     "name": "print.noisy",
+     "output_equals_reference": true,
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "f887f6862d76323f9b510d889d46990c4421df391f072dd33d51d8f4a84692e4"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 2,
+     "name": "print.noisy",
+     "output_equals_reference": true,
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "f887f6862d76323f9b510d889d46990c4421df391f072dd33d51d8f4a84692e4"
+    }
+   ],
+   "policy_hash": "98f48bf37c83f5a44cf0d51ce248720d21dc31b68390f8d7ecc50f587f9fe704",
+   "served_headers_match_policy": true,
+   "shared_map": {
+    "attempts": [
+     {
+      "mode": "shared-memory-workers",
+      "outcome": "unavailable",
+      "reason": "worker-csp-denied"
+     }
+    ],
+    "declared_mode": null,
+    "error": {
+     "code": "W010",
+     "message": "W010: shared-map cannot run in shared-memory-workers (worker-csp-denied): the declared fallback shared-memory-workers -> main-realm is not marked equivalent for shared-map",
+     "name": "ThreadRequiredError"
+    },
+    "ms": 27,
+    "name": "shared-map.steps",
+    "requested": "default",
+    "runtime_mode": null,
+    "status": "failed",
+    "worker_constructions": 3
+   },
+   "status": "pass",
+   "violations": [
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    }
+   ],
+   "worker_spy": {
+    "attempts": 84,
+    "created": 84,
+    "induced_failures": 0,
+    "live_after_run": 0,
+    "terminated": 84
+   }
+  },
+  {
+   "declared": {
+    "default": "dedicated-worker",
+    "fallbacks": [
+     "shared-memory-workers->dedicated-worker:not-cross-origin-isolated|shared-memory-unavailable:parallel-map|ordered-reduce",
+     "shared-memory-workers->main-realm:worker-create-failed|worker-csp-denied:parallel-map|ordered-reduce",
+     "dedicated-worker->main-realm:worker-create-failed|worker-csp-denied:parallel-map|ordered-reduce"
+    ],
+    "isolation": {
+     "coep": "require-corp",
+     "coop": "same-origin"
+    },
+    "modes": [
+     "main-realm",
+     "dedicated-worker",
+     "shared-memory-workers"
+    ],
+    "shared_memory_scheduler": true
+   },
+   "defaults": [
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 39,
+     "name": "map.square",
+     "requested": "default",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 39,
+     "name": "reduce.addi",
+     "requested": "default",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    }
+   ],
+   "description": "not isolated and worker-src 'none': two fallbacks in a row, ending in single-thread",
+   "divergences": [],
+   "env": {
+    "cross_origin_isolated": "false",
+    "feature_set": "simd128",
+    "secure_context": "true",
+    "shared_array_buffer": "undefined",
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+    "worker": "function"
+   },
+   "expectation": {
+    "dedicated": "main-realm",
+    "default": "main-realm",
+    "main": "main-realm",
+    "shared": "main-realm",
+    "shared_map": "W010",
+    "shared_reason": "not-cross-origin-isolated",
+    "worker_reason": "worker-csp-denied"
+   },
+   "headers_served": {
+    "data": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "document": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "loader": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "manifest": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "module": {
+     "count": 22,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "page-script": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "wasm": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    }
+   },
+   "id": "non-isolated-worker-src-none",
+   "invariant_failures": [],
+   "lifecycle": {
+    "dedicated-worker": {
+     "calibration": {
+      "heavy_items": 320,
+      "probe_ms": 30
+     },
+     "cancel": {
+      "cancel_won": true,
+      "max_event_loop_gap_ms": 5,
+      "status": "cancelled"
+     },
+     "deadline": {
+      "status": "success"
+     },
+     "full_run": {
+      "attempts": [
+       {
+        "mode": "dedicated-worker",
+        "outcome": "unavailable",
+        "reason": "worker-csp-denied"
+       },
+       {
+        "mode": "main-realm",
+        "outcome": "selected",
+        "reason": null
+       }
+      ],
+      "declared_mode": "main-realm",
+      "matches_reference": true,
+      "max_event_loop_gap_ms": 6,
+      "ms": 80,
+      "status": "success",
+      "ticks": 19
+     }
+    },
+    "dispose": {
+     "live_workers_after_dispose": 0,
+     "scheduler_state": "disposed",
+     "status": "terminated"
+    },
+    "main-realm": {
+     "calibration": {
+      "heavy_items": 1920,
+      "probe_ms": 5
+     },
+     "cancel": {
+      "cancel_won": true,
+      "max_event_loop_gap_ms": 10,
+      "status": "cancelled"
+     },
+     "deadline": {
+      "status": "timed_out"
+     },
+     "full_run": {
+      "attempts": [
+       {
+        "mode": "main-realm",
+        "outcome": "selected",
+        "reason": null
+       }
+      ],
+      "declared_mode": "main-realm",
+      "matches_reference": true,
+      "max_event_loop_gap_ms": 5,
+      "ms": 300,
+      "status": "success",
+      "ticks": 74
+     }
+    },
+    "shared-memory-workers": {
+     "calibration": {
+      "heavy_items": 310,
+      "probe_ms": 31
+     },
+     "cancel": {
+      "cancel_won": true,
+      "max_event_loop_gap_ms": 8,
+      "status": "cancelled"
+     },
+     "deadline": {
+      "status": "success"
+     },
+     "full_run": {
+      "attempts": [
+       {
+        "mode": "shared-memory-workers",
+        "outcome": "unavailable",
+        "reason": "not-cross-origin-isolated"
+       },
+       {
+        "mode": "dedicated-worker",
+        "outcome": "unavailable",
+        "reason": "worker-csp-denied"
+       },
+       {
+        "mode": "main-realm",
+        "outcome": "selected",
+        "reason": null
+       }
+      ],
+      "declared_mode": "main-realm",
+      "matches_reference": true,
+      "max_event_loop_gap_ms": 5,
+      "ms": 78,
+      "status": "success",
+      "ticks": 19
+     }
+    }
+   },
+   "matrix": [
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "not-cross-origin-isolated"
+      },
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 47,
+     "name": "map.square",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 47,
+     "name": "map.square",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 17,
+     "name": "map.square",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "not-cross-origin-isolated"
+      },
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 33,
+     "name": "map.scale",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2eb0204319488b9db960e44be3f72d2adda8a56be718a848fdca2b71f5430942"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 34,
+     "name": "map.scale",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2eb0204319488b9db960e44be3f72d2adda8a56be718a848fdca2b71f5430942"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 5,
+     "name": "map.scale",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2eb0204319488b9db960e44be3f72d2adda8a56be718a848fdca2b71f5430942"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "not-cross-origin-isolated"
+      },
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 34,
+     "name": "map.is_even",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2402c5646c835943494c470ebef56dfebe1f1d5c2c87b9ca2e7058a20b1d83ad"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 37,
+     "name": "map.is_even",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2402c5646c835943494c470ebef56dfebe1f1d5c2c87b9ca2e7058a20b1d83ad"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 8,
+     "name": "map.is_even",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2402c5646c835943494c470ebef56dfebe1f1d5c2c87b9ca2e7058a20b1d83ad"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "not-cross-origin-isolated"
+      },
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 30,
+     "name": "map.ident32",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "e2b02bc12614a8c3c0e9a034406e7c3794fb541459b47b07b45102e448a3d2ac"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 30,
+     "name": "map.ident32",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "e2b02bc12614a8c3c0e9a034406e7c3794fb541459b47b07b45102e448a3d2ac"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 3,
+     "name": "map.ident32",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "e2b02bc12614a8c3c0e9a034406e7c3794fb541459b47b07b45102e448a3d2ac"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "not-cross-origin-isolated"
+      },
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 40,
+     "name": "reduce.addi",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 40,
+     "name": "reduce.addi",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 16,
+     "name": "reduce.addi",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "not-cross-origin-isolated"
+      },
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 33,
+     "name": "reduce.addf",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "69830ad275e1be2dd1f6e02e6d94c7a0d49ecda1838dc371388d827ca5584117"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 31,
+     "name": "reduce.addf",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "69830ad275e1be2dd1f6e02e6d94c7a0d49ecda1838dc371388d827ca5584117"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 6,
+     "name": "reduce.addf",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "69830ad275e1be2dd1f6e02e6d94c7a0d49ecda1838dc371388d827ca5584117"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "not-cross-origin-isolated"
+      },
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "error": {
+      "code": "R001",
+      "message": "R001: Khan defined failure",
+      "name": "Error"
+     },
+     "failed_index": 50,
+     "matches_failure": true,
+     "ms": 31,
+     "name": "failure.guard",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "failed"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "error": {
+      "code": "R001",
+      "message": "R001: Khan defined failure",
+      "name": "Error"
+     },
+     "failed_index": 50,
+     "matches_failure": true,
+     "ms": 31,
+     "name": "failure.guard",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "failed"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "error": {
+      "code": "R001",
+      "message": "R001: Khan defined failure",
+      "name": "Error"
+     },
+     "failed_index": 50,
+     "matches_failure": true,
+     "ms": 3,
+     "name": "failure.guard",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "failed"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "not-cross-origin-isolated"
+      },
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 29,
+     "name": "print.noisy",
+     "output_equals_reference": true,
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "f887f6862d76323f9b510d889d46990c4421df391f072dd33d51d8f4a84692e4"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-csp-denied"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 29,
+     "name": "print.noisy",
+     "output_equals_reference": true,
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "f887f6862d76323f9b510d889d46990c4421df391f072dd33d51d8f4a84692e4"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 3,
+     "name": "print.noisy",
+     "output_equals_reference": true,
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "f887f6862d76323f9b510d889d46990c4421df391f072dd33d51d8f4a84692e4"
+    }
+   ],
+   "policy_hash": "bae48bdc8c01762561910b6d6c411e5f0420a87b31e7b07359b23c5a6fcb6891",
+   "served_headers_match_policy": true,
+   "shared_map": {
+    "attempts": [
+     {
+      "mode": "shared-memory-workers",
+      "outcome": "unavailable",
+      "reason": "not-cross-origin-isolated"
+     }
+    ],
+    "declared_mode": null,
+    "error": {
+     "code": "W010",
+     "message": "W010: shared-map cannot run in shared-memory-workers (not-cross-origin-isolated): the declared fallback shared-memory-workers -> dedicated-worker is not marked equivalent for shared-map",
+     "name": "ThreadRequiredError"
+    },
+    "ms": 2,
+    "name": "shared-map.steps",
+    "requested": "default",
+    "runtime_mode": null,
+    "status": "failed",
+    "worker_constructions": 0
+   },
+   "status": "pass",
+   "violations": [
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    },
+    {
+     "disposition": "enforce",
+     "effective_directive": "worker-src"
+    }
+   ],
+   "worker_spy": {
+    "attempts": 81,
+    "created": 81,
+    "induced_failures": 0,
+    "live_after_run": 0,
+    "terminated": 81
+   }
+  },
+  {
+   "declared": {
+    "default": "dedicated-worker",
+    "fallbacks": [
+     "shared-memory-workers->dedicated-worker:not-cross-origin-isolated|shared-memory-unavailable:parallel-map|ordered-reduce",
+     "shared-memory-workers->main-realm:worker-create-failed|worker-csp-denied:parallel-map|ordered-reduce",
+     "dedicated-worker->main-realm:worker-create-failed|worker-csp-denied:parallel-map|ordered-reduce"
+    ],
+    "isolation": {
+     "coep": "require-corp",
+     "coop": "same-origin"
+    },
+    "modes": [
+     "main-realm",
+     "dedicated-worker",
+     "shared-memory-workers"
+    ],
+    "shared_memory_scheduler": true
+   },
+   "defaults": [
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 49,
+     "name": "map.square",
+     "requested": "default",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 48,
+     "name": "reduce.addi",
+     "requested": "default",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    }
+   ],
+   "description": "isolated and CSP-clean, but the Worker constructor is made to throw in the page (induced creation failure)",
+   "divergences": [],
+   "env": {
+    "cross_origin_isolated": "true",
+    "feature_set": "threads",
+    "secure_context": "true",
+    "shared_array_buffer": "function",
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+    "worker": "function"
+   },
+   "expectation": {
+    "dedicated": "main-realm",
+    "default": "main-realm",
+    "main": "main-realm",
+    "shared": "main-realm",
+    "shared_map": "W010",
+    "shared_reason": "worker-create-failed",
+    "worker_reason": "worker-create-failed"
+   },
+   "headers_served": {
+    "data": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "document": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+      "cross-origin-embedder-policy": "require-corp",
+      "cross-origin-opener-policy": "same-origin",
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "loader": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "manifest": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "module": {
+     "count": 22,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "page-script": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    },
+    "wasm": {
+     "count": 1,
+     "equals_policy": true,
+     "headers": {
+      "x-content-type-options": "nosniff"
+     }
+    }
+   },
+   "id": "isolated-worker-constructor-fails",
+   "invariant_failures": [],
+   "lifecycle": {
+    "dedicated-worker": {
+     "calibration": {
+      "heavy_items": 310,
+      "probe_ms": 31
+     },
+     "cancel": {
+      "cancel_won": true,
+      "max_event_loop_gap_ms": 5,
+      "status": "cancelled"
+     },
+     "deadline": {
+      "status": "success"
+     },
+     "full_run": {
+      "attempts": [
+       {
+        "mode": "dedicated-worker",
+        "outcome": "unavailable",
+        "reason": "worker-create-failed"
+       },
+       {
+        "mode": "main-realm",
+        "outcome": "selected",
+        "reason": null
+       }
+      ],
+      "declared_mode": "main-realm",
+      "matches_reference": true,
+      "max_event_loop_gap_ms": 5,
+      "ms": 109,
+      "status": "success",
+      "ticks": 27
+     }
+    },
+    "dispose": {
+     "live_workers_after_dispose": 0,
+     "scheduler_state": "disposed",
+     "status": "terminated"
+    },
+    "main-realm": {
+     "calibration": {
+      "heavy_items": 1920,
+      "probe_ms": 5
+     },
+     "cancel": {
+      "cancel_won": true,
+      "max_event_loop_gap_ms": 8,
+      "status": "cancelled"
+     },
+     "deadline": {
+      "status": "timed_out"
+     },
+     "full_run": {
+      "attempts": [
+       {
+        "mode": "main-realm",
+        "outcome": "selected",
+        "reason": null
+       }
+      ],
+      "declared_mode": "main-realm",
+      "matches_reference": true,
+      "max_event_loop_gap_ms": 8,
+      "ms": 319,
+      "status": "success",
+      "ticks": 78
+     }
+    },
+    "shared-memory-workers": {
+     "calibration": {
+      "heavy_items": 234,
+      "probe_ms": 41
+     },
+     "cancel": {
+      "cancel_won": true,
+      "max_event_loop_gap_ms": 6,
+      "status": "cancelled"
+     },
+     "deadline": {
+      "status": "timed_out"
+     },
+     "full_run": {
+      "attempts": [
+       {
+        "mode": "shared-memory-workers",
+        "outcome": "unavailable",
+        "reason": "worker-create-failed"
+       },
+       {
+        "mode": "main-realm",
+        "outcome": "selected",
+        "reason": null
+       }
+      ],
+      "declared_mode": "main-realm",
+      "matches_reference": true,
+      "max_event_loop_gap_ms": 7,
+      "ms": 115,
+      "status": "success",
+      "ticks": 28
+     }
+    }
+   },
+   "matrix": [
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 45,
+     "name": "map.square",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 45,
+     "name": "map.square",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 16,
+     "name": "map.square",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "a6735e1cfb08c0f60e1bb66b542c6290184d407b3b2f6d441063420ef624731f"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 43,
+     "name": "map.scale",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2eb0204319488b9db960e44be3f72d2adda8a56be718a848fdca2b71f5430942"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 37,
+     "name": "map.scale",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2eb0204319488b9db960e44be3f72d2adda8a56be718a848fdca2b71f5430942"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 11,
+     "name": "map.scale",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2eb0204319488b9db960e44be3f72d2adda8a56be718a848fdca2b71f5430942"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 44,
+     "name": "map.is_even",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2402c5646c835943494c470ebef56dfebe1f1d5c2c87b9ca2e7058a20b1d83ad"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 57,
+     "name": "map.is_even",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2402c5646c835943494c470ebef56dfebe1f1d5c2c87b9ca2e7058a20b1d83ad"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 23,
+     "name": "map.is_even",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "2402c5646c835943494c470ebef56dfebe1f1d5c2c87b9ca2e7058a20b1d83ad"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 32,
+     "name": "map.ident32",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "e2b02bc12614a8c3c0e9a034406e7c3794fb541459b47b07b45102e448a3d2ac"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 30,
+     "name": "map.ident32",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "e2b02bc12614a8c3c0e9a034406e7c3794fb541459b47b07b45102e448a3d2ac"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 7,
+     "name": "map.ident32",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "e2b02bc12614a8c3c0e9a034406e7c3794fb541459b47b07b45102e448a3d2ac"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 50,
+     "name": "reduce.addi",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 53,
+     "name": "reduce.addi",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 27,
+     "name": "reduce.addi",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "0125f2289be73603b1c09a5f6f80d7963d2ef25ba7c1049ca7cbb126e0b6df6d"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 37,
+     "name": "reduce.addf",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "69830ad275e1be2dd1f6e02e6d94c7a0d49ecda1838dc371388d827ca5584117"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 35,
+     "name": "reduce.addf",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "69830ad275e1be2dd1f6e02e6d94c7a0d49ecda1838dc371388d827ca5584117"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 7,
+     "name": "reduce.addf",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "69830ad275e1be2dd1f6e02e6d94c7a0d49ecda1838dc371388d827ca5584117"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "error": {
+      "code": "R001",
+      "message": "R001: Khan defined failure",
+      "name": "Error"
+     },
+     "failed_index": 50,
+     "matches_failure": true,
+     "ms": 33,
+     "name": "failure.guard",
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "failed"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "error": {
+      "code": "R001",
+      "message": "R001: Khan defined failure",
+      "name": "Error"
+     },
+     "failed_index": 50,
+     "matches_failure": true,
+     "ms": 39,
+     "name": "failure.guard",
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "failed"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "error": {
+      "code": "R001",
+      "message": "R001: Khan defined failure",
+      "name": "Error"
+     },
+     "failed_index": 50,
+     "matches_failure": true,
+     "ms": 8,
+     "name": "failure.guard",
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "failed"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "shared-memory-workers",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 33,
+     "name": "print.noisy",
+     "output_equals_reference": true,
+     "requested": "shared-memory-workers",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "f887f6862d76323f9b510d889d46990c4421df391f072dd33d51d8f4a84692e4"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "dedicated-worker",
+       "outcome": "unavailable",
+       "reason": "worker-create-failed"
+      },
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 34,
+     "name": "print.noisy",
+     "output_equals_reference": true,
+     "requested": "dedicated-worker",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "f887f6862d76323f9b510d889d46990c4421df391f072dd33d51d8f4a84692e4"
+    },
+    {
+     "attempts": [
+      {
+       "mode": "main-realm",
+       "outcome": "selected",
+       "reason": null
+      }
+     ],
+     "declared_mode": "main-realm",
+     "matches_reference": true,
+     "ms": 8,
+     "name": "print.noisy",
+     "output_equals_reference": true,
+     "requested": "main-realm",
+     "runtime_mode": "single-thread",
+     "status": "success",
+     "value_digest": "f887f6862d76323f9b510d889d46990c4421df391f072dd33d51d8f4a84692e4"
+    }
+   ],
+   "policy_hash": "36069b4e602d6551721d4f44ade46a1d7227b7ce86d59ab1531dad425058bb56",
+   "served_headers_match_policy": true,
+   "shared_map": {
+    "attempts": [
+     {
+      "mode": "shared-memory-workers",
+      "outcome": "unavailable",
+      "reason": "worker-create-failed"
+     }
+    ],
+    "declared_mode": null,
+    "error": {
+     "code": "W010",
+     "message": "W010: shared-map cannot run in shared-memory-workers (worker-create-failed): the declared fallback shared-memory-workers -> main-realm is not marked equivalent for shared-map",
+     "name": "ThreadRequiredError"
+    },
+    "ms": 29,
+    "name": "shared-map.steps",
+    "requested": "default",
+    "runtime_mode": null,
+    "status": "failed",
+    "worker_constructions": 3
+   },
+   "status": "pass",
+   "violations": [],
+   "worker_spy": {
+    "attempts": 84,
+    "created": 0,
+    "induced_failures": 84,
+    "live_after_run": 0,
+    "terminated": 0
+   }
+  }
+ ]
+}

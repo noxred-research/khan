@@ -1,0 +1,42 @@
+{
+ "schema_version": 1,
+ "kind": "khan-quickjs-embedding-evidence-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "note": "Local observations of the private native QuickJS route on one Linux x86_64 clang build. Not a profile qualification, security sandbox claim, ADR acceptance or publication approval. valgrind is not installed (unmeasured); AddressSanitizer/UBSan/LeakSanitizer were run instead.",
+ "reproduce": "python3 khan/quickjs/evidence.py --khan <khan> --receipt <new receipt>",
+ "receipts": [
+  {
+   "file": "embedding-profile-2026-11-14.json",
+   "sha256": "cd2416242e57d7bffe6ff91d2f43f7599cda8f7a05608ddf59d15a8fadca31ea",
+   "status": "observed-all-passed",
+   "cases": 341,
+   "differed": 0,
+   "host_c_sha256": "b2e007dc3d777837375c5599f0dda5988dc4790b4827fde11e62eeb8c8c791e2"
+  },
+  {
+   "file": "embedding-profile-2026-12-10.json",
+   "sha256": "e6fb33a58df31c30f702f5eb3335bfb97dc2dfae2dbbb97676116945e13ec85d",
+   "status": "observed-all-passed",
+   "cases": 341,
+   "differed": 0,
+   "host_c_sha256": "b2e007dc3d777837375c5599f0dda5988dc4790b4827fde11e62eeb8c8c791e2",
+   "note": "Engine upgraded to Bellard QuickJS 2026-06-04 (BC_VERSION 5 unchanged); engine objects now compile with -std=gnu11 because upstream's x86 cpu_pause uses the asm keyword. Sanitizer groups (ASan, UBSan, LSan) pass. The 2026-11-14 receipt stays as the record of QuickJS 2025-09-13."
+  },
+  {
+   "file": "prefix-defects/embedding-profile-prefix-host.json",
+   "sha256": "82b0907f41ee10cc94344a9e4aa823331885b7815fa4af8865cacb7b7f60e52c",
+   "status": "observed-failures-retained",
+   "cases": 341,
+   "differed": 13,
+   "host_c_sha256": "3e501a9b92085a85006ff3339664192f8a334b5eba48e6c8cd6b2fb862244c31",
+   "note": "Same evidence.py and stress.c run against the host before its two root-cause fixes (aliasable handle tokens parsed by sscanf; KQ_REJECTION_LIMIT unreachable). Run from a private copy of the tree in /tmp holding the pre-fix host.c; kept as failing evidence."
+  },
+  {
+   "file": "prefix-defects/generate-py-baseline-build-failure.txt",
+   "sha256": "3484427e503734582f2a3a5e4fcbfdaa81eaab0c3d770dcd0ac9ddc532b8e754",
+   "status": "failure-retained",
+   "note": "Baseline build.py failed before any engine compile: generate.py rejected the compiler's KHAN_C_SYMBOL_* identity-guard blocks in the c-header output (exports.h in prefix-defects/generate-py-baseline-failing-exports.h, sha256 1a0cb841...). Fixed in generate.py by accepting exactly one matching guard block per declared export."
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+  "unpinned": false,
+  "label": "observation only: the pinned SDK's lldb-dap, not reviewed as an editor adapter, not driven by an editor",
+  "path": "/opt/khan-toolchains/llvm23-source-sdk/bin/lldb-dap",
+  "sha256": "82813e252b5dafae2cb8254ce28e8d2765a250cec401915c48d2b1cd7f8e128a",
+  "version": "lldb-dap: LLVM (http://llvm.org/):\n  LLVM version 23.1.7\n  Optimized build.\nliblldb: lldb version 23.1.7",
+  "lldb": "lldb version 23.1.7",
+  "observed": {
+    "breakpoints": [
+      {
+        "line": 2,
+        "verified": true
+      },
+      {
+        "line": 3,
+        "verified": false
+      }
+    ],
+    "stopped": true,
+    "frames": [
+      [
+        "square",
+        2
+      ],
+      [
+        "main",
+        7
+      ],
+      [
+        "main",
+        3
+      ]
+    ],
+    "scopes": [
+      "Locals",
+      "Globals",
+      "Registers"
+    ],
+    "first_scope_values": {
+      "x": "12",
+      "squared": "<error: variable not available>"
+    },
+    "frame_after_next": [
+      [
+        "main",
+        7
+      ]
+    ],
+    "output": "144\r\n",
+    "exited": [
+      0
+    ]
+  },
+  "expected": {
+    "bp_line": 2,
+    "nocode_line": 3,
+    "param": "x",
+    "param_value": "12",
+    "after_line": 8,
+    "output": "144"
+  },
+  "aspects": {
+    "line breakpoint verified on the statement line": true,
+    "no-code line reported unverified": true,
+    "stopped at the breakpoint": true,
+    "innermost frame function is the source name": true,
+    "innermost frame line": true,
+    "caller frame line": true,
+    "named parameter value": true,
+    "next from the callee lands on the line after the call": false,
+    "program output": true,
+    "exit code 0": true
+  },
+  "differences_from_expectation": [
+    "next from the callee lands on the line after the call"
+  ],
+  "matches_expectations": false
+}

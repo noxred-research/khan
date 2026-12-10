@@ -1,0 +1,6 @@
+# Attempt: per-lane trip count that depends on loaded data. Recorded as an unsupported attempt.
+kernel triangular_loop(in x Buffer<u32>, inout y Buffer<u32>) {
+    y gpu.index
+    0u32 1u32 while { dup x gpu.index gpu.load <= } { dup rot gpu.add.wrap swap 1u32 gpu.add.wrap } drop
+    gpu.store
+}

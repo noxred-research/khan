@@ -1,0 +1,10 @@
+# P004-T05 initial tensor kernel: fused elementwise activation y[i] = max(a*x[i] + y[i], 0).
+kernel saxpy_relu(in x Buffer<f32>, inout y Buffer<f32>, a f32) {
+    y gpu.index
+    0f32
+    a x gpu.index gpu.load *
+    y gpu.index gpu.load +
+    dup 0f32 >
+    select
+    gpu.store
+}

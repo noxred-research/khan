@@ -1,0 +1,3443 @@
+{
+ "environments": {
+  "chrome": {
+   "browser": {
+    "displayEnv": ":99",
+    "flags": [
+     "--no-first-run",
+     "--no-default-browser-check",
+     "--disable-background-networking",
+     "--disable-component-update",
+     "--disable-sync",
+     "--disable-extensions",
+     "--metrics-recording-only",
+     "--remote-debugging-port=0",
+     "--remote-debugging-address=127.0.0.1",
+     "--user-data-dir=/tmp/khan-promotion-chrome-PyPwfe",
+     "--enable-unsafe-webgpu",
+     "--ignore-gpu-blocklist",
+     "--enable-features=Vulkan",
+     "--use-angle=vulkan",
+     "--disable-vulkan-surface",
+     "--no-sandbox"
+    ],
+    "jsVersion": "15.7.112.43",
+    "kind": "browser",
+    "product": "Chrome/157.0.8103.78",
+    "protocolVersion": "1.3",
+    "sequence": 0,
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+   },
+   "budget_exhausted": [],
+   "comparison_states": {
+    "compiled-wgsl-vs-compiled-wasm@gcd-sum": "unmeasured",
+    "compiled-wgsl-vs-compiled-wasm@square-sum": "unmeasured",
+    "compiled-wgsl-vs-compiled-wasm@triangular-sum": "unmeasured",
+    "cpu-vm-vs-compiled-wasm@gcd-sum": "unmeasured",
+    "cpu-vm-vs-compiled-wasm@square-sum": "unmeasured",
+    "cpu-vm-vs-compiled-wasm@triangular-sum": "unmeasured",
+    "gpu-vm-select-vs-gpu-vm-switch@gcd-sum": "unmeasured",
+    "gpu-vm-select-vs-gpu-vm-switch@square-sum": "unmeasured",
+    "gpu-vm-select-vs-gpu-vm-switch@triangular-sum": "unmeasured",
+    "gpu-vm-switch-vs-compiled-wasm@gcd-sum": "unmeasured",
+    "gpu-vm-switch-vs-compiled-wasm@square-sum": "unmeasured",
+    "gpu-vm-switch-vs-compiled-wasm@triangular-sum": "unmeasured",
+    "gpu-vm-switch-vs-compiled-wgsl@gcd-sum": "unmeasured",
+    "gpu-vm-switch-vs-compiled-wgsl@square-sum": "unmeasured",
+    "gpu-vm-switch-vs-compiled-wgsl@triangular-sum": "unmeasured",
+    "gpu-vm-switch-vs-cpu-vm@gcd-sum": "unmeasured",
+    "gpu-vm-switch-vs-cpu-vm@square-sum": "unmeasured",
+    "gpu-vm-switch-vs-cpu-vm@triangular-sum": "unmeasured"
+   },
+   "controls_valid": false,
+   "environment": "chrome",
+   "page_errors": [],
+   "pilots": {
+    "compiled-wasm|gcd-sum": {
+     "arm": "compiled-wasm",
+     "batch": 1024,
+     "kind": "pilot",
+     "median_region_ns": 10100000,
+     "minimum_region_ns": 10000000,
+     "sequence": 4,
+     "status": "calibrated",
+     "workload": "gcd-sum"
+    },
+    "compiled-wasm|square-sum": {
+     "arm": "compiled-wasm",
+     "batch": 32768,
+     "kind": "pilot",
+     "median_region_ns": 24100000,
+     "minimum_region_ns": 10000000,
+     "sequence": 7,
+     "status": "calibrated",
+     "workload": "square-sum"
+    },
+    "compiled-wasm|triangular-sum": {
+     "arm": "compiled-wasm",
+     "batch": 512,
+     "kind": "pilot",
+     "median_region_ns": 14400000,
+     "minimum_region_ns": 10000000,
+     "sequence": 10,
+     "status": "calibrated",
+     "workload": "triangular-sum"
+    },
+    "compiled-wgsl|square-sum": {
+     "arm": "compiled-wgsl",
+     "batch": 8,
+     "kind": "pilot",
+     "median_region_ns": 16900000,
+     "minimum_region_ns": 10000000,
+     "sequence": 14,
+     "status": "calibrated",
+     "workload": "square-sum"
+    },
+    "cpu-vm|gcd-sum": {
+     "arm": "cpu-vm",
+     "batch": 4,
+     "kind": "pilot",
+     "median_region_ns": 12900000,
+     "minimum_region_ns": 10000000,
+     "sequence": 18,
+     "status": "calibrated",
+     "workload": "gcd-sum"
+    },
+    "cpu-vm|square-sum": {
+     "arm": "cpu-vm",
+     "batch": 16,
+     "kind": "pilot",
+     "median_region_ns": 12500000,
+     "minimum_region_ns": 10000000,
+     "sequence": 21,
+     "status": "calibrated",
+     "workload": "square-sum"
+    },
+    "cpu-vm|triangular-sum": {
+     "arm": "cpu-vm",
+     "batch": 1,
+     "kind": "pilot",
+     "median_region_ns": 28500000,
+     "minimum_region_ns": 10000000,
+     "sequence": 24,
+     "status": "calibrated",
+     "workload": "triangular-sum"
+    },
+    "gpu-vm-select|gcd-sum": {
+     "arm": "gpu-vm-select",
+     "batch": 1,
+     "kind": "pilot",
+     "median_region_ns": 31800000,
+     "minimum_region_ns": 10000000,
+     "sequence": 27,
+     "status": "calibrated",
+     "workload": "gcd-sum"
+    },
+    "gpu-vm-select|square-sum": {
+     "arm": "gpu-vm-select",
+     "batch": 1,
+     "kind": "pilot",
+     "median_region_ns": 31300000,
+     "minimum_region_ns": 10000000,
+     "sequence": 30,
+     "status": "calibrated",
+     "workload": "square-sum"
+    },
+    "gpu-vm-select|triangular-sum": {
+     "arm": "gpu-vm-select",
+     "batch": 1,
+     "kind": "pilot",
+     "median_region_ns": 21100000,
+     "minimum_region_ns": 10000000,
+     "sequence": 33,
+     "status": "calibrated",
+     "workload": "triangular-sum"
+    },
+    "gpu-vm-switch|gcd-sum": {
+     "arm": "gpu-vm-switch",
+     "batch": 1,
+     "kind": "pilot",
+     "median_region_ns": 22800000,
+     "minimum_region_ns": 10000000,
+     "sequence": 36,
+     "status": "calibrated",
+     "workload": "gcd-sum"
+    },
+    "gpu-vm-switch|square-sum": {
+     "arm": "gpu-vm-switch",
+     "batch": 1,
+     "kind": "pilot",
+     "median_region_ns": 25200000,
+     "minimum_region_ns": 10000000,
+     "sequence": 39,
+     "status": "calibrated",
+     "workload": "square-sum"
+    },
+    "gpu-vm-switch|triangular-sum": {
+     "arm": "gpu-vm-switch",
+     "batch": 1,
+     "kind": "pilot",
+     "median_region_ns": 15800000,
+     "minimum_region_ns": 10000000,
+     "sequence": 42,
+     "status": "calibrated",
+     "workload": "triangular-sum"
+    }
+   },
+   "probe": {
+    "kind": "probe",
+    "sequence": 1,
+    "timer": {
+     "clock": "performance.now",
+     "effective_resolution_ns": 100000,
+     "method": "minimum positive observed step of consecutive performance.now() calls; includes clock-call cost",
+     "observed_min_positive_step_ns": 100000,
+     "positive_steps": 40
+    },
+    "webgpu": {
+     "architecture": "blackwell",
+     "available": true,
+     "description": "",
+     "device": "",
+     "features": [
+      "atomic-vec2u-min-max",
+      "bgra8unorm-storage",
+      "chromium-experimental-multi-draw-indirect",
+      "chromium-experimental-sampling-resource-table",
+      "chromium-experimental-subgroup-matrix",
+      "chromium-experimental-timestamp-query-inside-passes",
+      "clip-distances",
+      "core-features-and-limits",
+      "depth-clip-control",
+      "depth32float-stencil8",
+      "dual-source-blending",
+      "float32-blendable",
+      "float32-filterable",
+      "indirect-first-instance",
+      "primitive-index",
+      "rg11b10ufloat-renderable",
+      "shader-f16",
+      "subgroup-size-control",
+      "subgroups",
+      "texture-component-swizzle",
+      "texture-compression-bc",
+      "texture-compression-bc-sliced-3d",
+      "texture-compression-unaligned",
+      "texture-formats-tier1",
+      "texture-formats-tier2",
+      "timestamp-query"
+     ],
+     "isFallbackAdapter": false,
+     "limits": {
+      "maxBufferSize": 4294967292,
+      "maxComputeInvocationsPerWorkgroup": 1024,
+      "maxComputeWorkgroupsPerDimension": 65535,
+      "maxStorageBufferBindingSize": 2147483644,
+      "maxStorageBuffersPerShaderStage": 16
+     },
+     "vendor": "nvidia"
+    }
+   },
+   "profile_id": "chrome-headed-xvfb-webgpu-v1",
+   "series": {
+    "compiled-wgsl-vs-compiled-wasm@gcd-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "compiled-wgsl",
+      "transform": "single"
+     },
+     "id": "compiled-wgsl-vs-compiled-wasm@gcd-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "compiled-wgsl",
+       "class": "unsupported",
+       "reason": "gcd-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while; gcd-sum-kernel-remainder.kh: E0503: unsupported GPU word/call/collective: %",
+       "role": "candidate"
+      }
+     ],
+     "workload": "gcd-sum"
+    },
+    "compiled-wgsl-vs-compiled-wasm@square-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 32768,
+      "candidate": 8
+     },
+     "candidate": {
+      "arm": "compiled-wgsl",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 983040000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      },
+      "candidate": {
+       "completed_elements": 240000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 240000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      }
+     },
+     "cv": [
+      0.12820511410132285,
+      0.29697115050056805
+     ],
+     "cv_ceiling": 0.2,
+     "id": "compiled-wgsl-vs-compiled-wasm@square-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 630.1875,
+      "candidate": 3293750.0
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 379.94384765625
+      },
+      "candidate": {
+       "alloc_upload_ns": 406250.0,
+       "dispatch_readback_ns": 2850000.0,
+       "host_reduce_ns": 6250.0
+      }
+     },
+     "ratio": {
+      "efficiency": 0.00019132827324478178,
+      "interval95": [
+       0.00017965041509433963,
+       0.00022416545454545455
+      ],
+      "median_baseline_ns": 630187.5,
+      "median_candidate_ns": 3293750000.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "c3bd55d04a9855c8decb83a4fc56fff9883e3a7f58f4d1a5c35eb4d829a1a606",
+     "reason": "variance ceiling exceeded; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "workload": "square-sum"
+    },
+    "compiled-wgsl-vs-compiled-wasm@triangular-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "compiled-wgsl",
+      "transform": "single"
+     },
+     "id": "compiled-wgsl-vs-compiled-wasm@triangular-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "compiled-wgsl",
+       "class": "unsupported",
+       "reason": "triangular-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while",
+       "role": "candidate"
+      }
+     ],
+     "workload": "triangular-sum"
+    },
+    "control-double": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 1024,
+      "candidate": 1024
+     },
+     "candidate": {
+      "arm": "compiled-wasm",
+      "transform": "double"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 30720000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 30720000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      },
+      "candidate": {
+       "completed_elements": 61440000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 61440000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      }
+     },
+     "control": {
+      "actual_delay_fraction": null,
+      "calibrated": true,
+      "cv": [
+       0.08746731706415173,
+       0.06853177845728688
+      ],
+      "detected": true,
+      "scope": "in-engine timing-harness control around the compiled-Wasm production call; no device or timing-independence claim",
+      "slowdown": {
+       "efficiency": 1.9739583333333333,
+       "interval95": [
+        1.9238578680203047,
+        2.046875
+       ],
+       "median_baseline_ns": 18950000.0,
+       "median_candidate_ns": 9600000.0,
+       "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+       "resamples": 10000
+      },
+      "state": "measured"
+     },
+     "cv": [
+      0.08746731688092826,
+      0.06853177927421848
+     ],
+     "cv_ceiling": 0.2,
+     "id": "control-double",
+     "kind": "double",
+     "median_per_invocation_ns": {
+      "baseline": 9375.0,
+      "candidate": 18505.859
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 8935.546875
+      },
+      "candidate": {
+       "execute_ns": 17919.921875
+      }
+     },
+     "ratio": {
+      "efficiency": 0.5065963163341944,
+      "interval95": [
+       0.48854963423265985,
+       0.5197888949656431
+      ],
+      "median_baseline_ns": 9375000.0,
+      "median_candidate_ns": 18505859.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "b3d36eb275c7b02b1216a14316284fdd999a30c84bb49ee517e89b793e17c58a",
+     "reason": null,
+     "state": "measured",
+     "workload": "gcd-sum"
+    },
+    "control-sensitivity": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 1024,
+      "candidate": 1024
+     },
+     "candidate": {
+      "arm": "compiled-wasm",
+      "delay_fraction": 0.03,
+      "transform": "delay"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 30720000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 30720000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      },
+      "candidate": {
+       "completed_elements": 30720000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 30720000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      }
+     },
+     "control": {
+      "actual_delay_fraction": 0.043010752688172046,
+      "calibrated": false,
+      "cv": [
+       0.22513214627494707,
+       0.29293432131209457
+      ],
+      "detected": true,
+      "scope": "in-engine timing-harness control around the compiled-Wasm production call; no device or timing-independence claim",
+      "slowdown": {
+       "efficiency": 1.0483870967741935,
+       "interval95": [
+        1.0155440414507773,
+        1.0904255319148937
+       ],
+       "median_baseline_ns": 9750000.0,
+       "median_candidate_ns": 9300000.0,
+       "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+       "resamples": 10000
+      },
+      "state": "unmeasured"
+     },
+     "cv": [
+      0.2251321534971909,
+      0.2929343273342366
+     ],
+     "cv_ceiling": 0.2,
+     "id": "control-sensitivity",
+     "kind": "sensitivity",
+     "median_per_invocation_ns": {
+      "baseline": 9082.031,
+      "candidate": 9521.484
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 8740.234375
+      },
+      "candidate": {
+       "execute_ns": 8789.0625
+      }
+     },
+     "ratio": {
+      "efficiency": 0.9538461651566079,
+      "interval95": [
+       0.9170731780416423,
+       0.9846938636901283
+      ],
+      "median_baseline_ns": 9082031.0,
+      "median_candidate_ns": 9521484.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "75ec28452e8e66a5fb34a83b354aa27b89f24dda90c5e07a3a8dfe07f0365abf",
+     "reason": "variance ceiling exceeded; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "workload": "gcd-sum"
+    },
+    "cpu-vm-vs-compiled-wasm@gcd-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 1024,
+      "candidate": 4
+     },
+     "candidate": {
+      "arm": "cpu-vm",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 30720000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 30720000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      },
+      "candidate": {
+       "completed_elements": 120000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 120000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 23784000,
+       "vm_padding_slots": 7673280
+      }
+     },
+     "cv": [
+      0.09897209725961892,
+      0.27338098216024465
+     ],
+     "cv_ceiling": 0.2,
+     "id": "cpu-vm-vs-compiled-wasm@gcd-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 9277.343,
+      "candidate": 3625000.0
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 8935.546875
+      },
+      "candidate": {
+       "admit_ns": 1012500.0,
+       "execute_ns": 2487500.0
+      }
+     },
+     "ratio": {
+      "efficiency": 0.0025592670344827587,
+      "interval95": [
+       0.0023363330379746836,
+       0.002658420138888889
+      ],
+      "median_baseline_ns": 9277343.0,
+      "median_candidate_ns": 3625000000.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "79f0d0f339eacd11a6b7c7f154366a4dc677521b6d5113207f751c0b245b7d30",
+     "reason": "variance ceiling exceeded; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "workload": "gcd-sum"
+    },
+    "cpu-vm-vs-compiled-wasm@square-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 32768,
+      "candidate": 16
+     },
+     "candidate": {
+      "arm": "cpu-vm",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 983040000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      },
+      "candidate": {
+       "completed_elements": 480000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 480000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 8168160,
+       "vm_padding_slots": 23289120
+      }
+     },
+     "cv": [
+      0.17021265723672355,
+      0.3813215139238955
+     ],
+     "cv_ceiling": 0.2,
+     "id": "cpu-vm-vs-compiled-wasm@square-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 617.9805,
+      "candidate": 1118750.0
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 378.41796875
+      },
+      "candidate": {
+       "admit_ns": 759375.0,
+       "execute_ns": 303125.0
+      }
+     },
+     "ratio": {
+      "efficiency": 0.0005523848044692737,
+      "interval95": [
+       0.00048371738317757007,
+       0.0006452285714285714
+      ],
+      "median_baseline_ns": 617980.5,
+      "median_candidate_ns": 1118750000.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "6859318ca0bec88a5e74fd2b3239e5b355de6b8fd6d2691f9076884a15082fe1",
+     "reason": "variance ceiling exceeded; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "workload": "square-sum"
+    },
+    "cpu-vm-vs-compiled-wasm@triangular-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 512,
+      "candidate": 1
+     },
+     "candidate": {
+      "arm": "cpu-vm",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 7680000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 7680000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      },
+      "candidate": {
+       "completed_elements": 15000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 15000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 75675510,
+       "vm_padding_slots": 1001610
+      }
+     },
+     "cv": [
+      0.28602236340537723,
+      0.251239884618147
+     ],
+     "cv_ceiling": 0.2,
+     "id": "cpu-vm-vs-compiled-wasm@triangular-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 28613.281,
+      "candidate": 31150000.0
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 28320.3125
+      },
+      "candidate": {
+       "admit_ns": 1700000.0,
+       "execute_ns": 29450000.0
+      }
+     },
+     "ratio": {
+      "efficiency": 0.0009185643980738362,
+      "interval95": [
+       0.0008110434180790961,
+       0.0009953097731239093
+      ],
+      "median_baseline_ns": 28613281.0,
+      "median_candidate_ns": 31150000000.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "3a0c0319bc3af75ad5c1dc54239442a67c608fb26b4f3e217f2394ef21b7ff4e",
+     "reason": "variance ceiling exceeded; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "workload": "triangular-sum"
+    },
+    "gpu-vm-select-vs-gpu-vm-switch@gcd-sum": {
+     "baseline": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 1,
+      "candidate": 1
+     },
+     "candidate": {
+      "arm": "gpu-vm-select",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 30000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 30000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 3624450,
+       "vm_padding_slots": 2735550
+      },
+      "candidate": {
+       "completed_elements": 30000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 30000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 3624450,
+       "vm_padding_slots": 2735550
+      }
+     },
+     "cv": [
+      0.2370484229723421,
+      0.3169842707155863
+     ],
+     "cv_ceiling": 0.2,
+     "id": "gpu-vm-select-vs-gpu-vm-switch@gcd-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 25800000.0,
+      "candidate": 25450000.0
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "create_ns": 5450000.0,
+       "dispatch_readback_ns": 19950000.0,
+       "host_reduce_ns": 0.0
+      },
+      "candidate": {
+       "create_ns": 5300000.0,
+       "dispatch_readback_ns": 20000000.0,
+       "host_reduce_ns": 0.0
+      }
+     },
+     "ratio": {
+      "efficiency": 1.0137524557956779,
+      "interval95": [
+       0.8896672504378283,
+       1.0867052023121386
+      ],
+      "median_baseline_ns": 25800000000.0,
+      "median_candidate_ns": 25450000000.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "3aefaffbd6deb553ffa06dc4fb629da1540aba6da3d8cbd21dd26986539b1982",
+     "reason": "variance ceiling exceeded; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "workload": "gcd-sum"
+    },
+    "gpu-vm-select-vs-gpu-vm-switch@square-sum": {
+     "baseline": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 1,
+      "candidate": 1
+     },
+     "candidate": {
+      "arm": "gpu-vm-select",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 30000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 30000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 270000,
+       "vm_padding_slots": 0
+      },
+      "candidate": {
+       "completed_elements": 30000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 30000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 270000,
+       "vm_padding_slots": 0
+      }
+     },
+     "cv": [
+      0.18904479562748777,
+      0.15885974809717096
+     ],
+     "cv_ceiling": 0.2,
+     "id": "gpu-vm-select-vs-gpu-vm-switch@square-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 26650000.0,
+      "candidate": 26000000.0
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "create_ns": 5650000.0,
+       "dispatch_readback_ns": 19800000.0,
+       "host_reduce_ns": 0.0
+      },
+      "candidate": {
+       "create_ns": 5400000.0,
+       "dispatch_readback_ns": 20600000.0,
+       "host_reduce_ns": 0.0
+      }
+     },
+     "ratio": {
+      "efficiency": 1.025,
+      "interval95": [
+       0.9327272727272727,
+       1.103846153846154
+      ],
+      "median_baseline_ns": 26650000000.0,
+      "median_candidate_ns": 26000000000.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "2e9e5559e872098bb7dfac302e48da43e1a45f4814d8fd2dcfd1ca9a68d71380",
+     "reason": "environment timing controls did not both pass; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "measured",
+     "workload": "square-sum"
+    },
+    "gpu-vm-select-vs-gpu-vm-switch@triangular-sum": {
+     "baseline": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 1,
+      "candidate": 1
+     },
+     "candidate": {
+      "arm": "gpu-vm-select",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 15000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 15000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 60375000,
+       "vm_padding_slots": 59880000
+      },
+      "candidate": {
+       "completed_elements": 15000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 15000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 60375000,
+       "vm_padding_slots": 59880000
+      }
+     },
+     "cv": [
+      0.1712220533811404,
+      0.1564027517835427
+     ],
+     "cv_ceiling": 0.2,
+     "id": "gpu-vm-select-vs-gpu-vm-switch@triangular-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 19250000.0,
+      "candidate": 21950000.0
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "create_ns": 3600000.0,
+       "dispatch_readback_ns": 14650000.0,
+       "host_reduce_ns": 0.0
+      },
+      "candidate": {
+       "create_ns": 3500000.0,
+       "dispatch_readback_ns": 17750000.0,
+       "host_reduce_ns": 0.0
+      }
+     },
+     "ratio": {
+      "efficiency": 0.876993166287016,
+      "interval95": [
+       0.78125,
+       0.9637681159420289
+      ],
+      "median_baseline_ns": 19250000000.0,
+      "median_candidate_ns": 21950000000.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "350c66bb31b7ea00222fc3d2ccd805d6e2bff4279f5485457a8ccad455d19e1d",
+     "reason": "environment timing controls did not both pass; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "measured",
+     "workload": "triangular-sum"
+    },
+    "gpu-vm-switch-vs-compiled-wasm@gcd-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 1024,
+      "candidate": 1
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 30720000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 30720000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      },
+      "candidate": {
+       "completed_elements": 30000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 30000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 3624450,
+       "vm_padding_slots": 2735550
+      }
+     },
+     "cv": [
+      0.0661731034932466,
+      0.2752354780198322
+     ],
+     "cv_ceiling": 0.2,
+     "id": "gpu-vm-switch-vs-compiled-wasm@gcd-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 9033.203,
+      "candidate": 26050000.0
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 8740.234375
+      },
+      "candidate": {
+       "create_ns": 5550000.0,
+       "dispatch_readback_ns": 20600000.0,
+       "host_reduce_ns": 0.0
+      }
+     },
+     "ratio": {
+      "efficiency": 0.00034676403071017274,
+      "interval95": [
+       0.0003163512323943662,
+       0.0003528594921875
+      ],
+      "median_baseline_ns": 9033203.0,
+      "median_candidate_ns": 26050000000.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "827f6514867d085f9b2d41adba95857291a895da5cccba5bf872f8e998b8cff8",
+     "reason": "variance ceiling exceeded; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "workload": "gcd-sum"
+    },
+    "gpu-vm-switch-vs-compiled-wasm@square-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 32768,
+      "candidate": 1
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 983040000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      },
+      "candidate": {
+       "completed_elements": 30000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 30000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 270000,
+       "vm_padding_slots": 0
+      }
+     },
+     "cv": [
+      0.16494375658941218,
+      0.1510412669162349
+     ],
+     "cv_ceiling": 0.2,
+     "id": "gpu-vm-switch-vs-compiled-wasm@square-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 671.3865,
+      "candidate": 25900000.0
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 379.94384765625
+      },
+      "candidate": {
+       "create_ns": 5250000.0,
+       "dispatch_readback_ns": 19950000.0,
+       "host_reduce_ns": 0.0
+      }
+     },
+     "ratio": {
+      "efficiency": 2.5922258687258687e-05,
+      "interval95": [
+       2.3675551601423486e-05,
+       2.7373333333333334e-05
+      ],
+      "median_baseline_ns": 671386.5,
+      "median_candidate_ns": 25900000000.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "34700da6e3dd46c9d5faff1baa3f694fe8900bf434a495253a72fdc6580e8c52",
+     "reason": "environment timing controls did not both pass; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "measured",
+     "workload": "square-sum"
+    },
+    "gpu-vm-switch-vs-compiled-wasm@triangular-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 512,
+      "candidate": 1
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 7680000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 7680000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      },
+      "candidate": {
+       "completed_elements": 15000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 15000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 60375000,
+       "vm_padding_slots": 59880000
+      }
+     },
+     "cv": [
+      0.0977988747419686,
+      0.14183058539725502
+     ],
+     "cv_ceiling": 0.2,
+     "id": "gpu-vm-switch-vs-compiled-wasm@triangular-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 28222.656,
+      "candidate": 18050000.0
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 27734.375
+      },
+      "candidate": {
+       "create_ns": 3550000.0,
+       "dispatch_readback_ns": 14300000.0,
+       "host_reduce_ns": 0.0
+      }
+     },
+     "ratio": {
+      "efficiency": 0.0015635820498614958,
+      "interval95": [
+       0.0014595933870967743,
+       0.0016561585964912282
+      ],
+      "median_baseline_ns": 28222656.0,
+      "median_candidate_ns": 18050000000.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "517f8f4401c57bcb2cfdc7fb6922bc9453ad190605057d83a4c504e7cad67027",
+     "reason": "environment timing controls did not both pass; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "measured",
+     "workload": "triangular-sum"
+    },
+    "gpu-vm-switch-vs-compiled-wgsl@gcd-sum": {
+     "baseline": {
+      "arm": "compiled-wgsl",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "id": "gpu-vm-switch-vs-compiled-wgsl@gcd-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "compiled-wgsl",
+       "class": "unsupported",
+       "reason": "gcd-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while; gcd-sum-kernel-remainder.kh: E0503: unsupported GPU word/call/collective: %",
+       "role": "baseline"
+      }
+     ],
+     "workload": "gcd-sum"
+    },
+    "gpu-vm-switch-vs-compiled-wgsl@square-sum": {
+     "baseline": {
+      "arm": "compiled-wgsl",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 8,
+      "candidate": 1
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 240000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 240000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      },
+      "candidate": {
+       "completed_elements": 30000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 30000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 270000,
+       "vm_padding_slots": 0
+      }
+     },
+     "cv": [
+      0.2836061125863973,
+      0.16028230010831046
+     ],
+     "cv_ceiling": 0.2,
+     "id": "gpu-vm-switch-vs-compiled-wgsl@square-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 2843750.0,
+      "candidate": 26050000.0
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "alloc_upload_ns": 406250.0,
+       "dispatch_readback_ns": 2487500.0,
+       "host_reduce_ns": 12500.0
+      },
+      "candidate": {
+       "create_ns": 5300000.0,
+       "dispatch_readback_ns": 20250000.0,
+       "host_reduce_ns": 0.0
+      }
+     },
+     "ratio": {
+      "efficiency": 0.10916506717850288,
+      "interval95": [
+       0.09637404580152671,
+       0.12837837837837837
+      ],
+      "median_baseline_ns": 2843750000.0,
+      "median_candidate_ns": 26050000000.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "54f2baf4448f3c5841f9351241db44a9368fc46eee519f16937d8196dafe8177",
+     "reason": "variance ceiling exceeded; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "workload": "square-sum"
+    },
+    "gpu-vm-switch-vs-compiled-wgsl@triangular-sum": {
+     "baseline": {
+      "arm": "compiled-wgsl",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "id": "gpu-vm-switch-vs-compiled-wgsl@triangular-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "compiled-wgsl",
+       "class": "unsupported",
+       "reason": "triangular-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while",
+       "role": "baseline"
+      }
+     ],
+     "workload": "triangular-sum"
+    },
+    "gpu-vm-switch-vs-cpu-vm@gcd-sum": {
+     "baseline": {
+      "arm": "cpu-vm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 4,
+      "candidate": 1
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 120000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 120000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 23784000,
+       "vm_padding_slots": 7673280
+      },
+      "candidate": {
+       "completed_elements": 30000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 30000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 3624450,
+       "vm_padding_slots": 2735550
+      }
+     },
+     "cv": [
+      0.1593325910552702,
+      0.16171415837769487
+     ],
+     "cv_ceiling": 0.2,
+     "id": "gpu-vm-switch-vs-cpu-vm@gcd-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 3637500.0,
+      "candidate": 26450000.0
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "admit_ns": 975000.0,
+       "execute_ns": 2562500.0
+      },
+      "candidate": {
+       "create_ns": 5250000.0,
+       "dispatch_readback_ns": 20350000.0,
+       "host_reduce_ns": 0.0
+      }
+     },
+     "ratio": {
+      "efficiency": 0.13752362948960303,
+      "interval95": [
+       0.12859712230215828,
+       0.14933837429111532
+      ],
+      "median_baseline_ns": 3637500000.0,
+      "median_candidate_ns": 26450000000.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "6c9549af10dbd9cf2163b04918f3c6b2f99702abafc206000544a2812b996b67",
+     "reason": "environment timing controls did not both pass; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "measured",
+     "workload": "gcd-sum"
+    },
+    "gpu-vm-switch-vs-cpu-vm@square-sum": {
+     "baseline": {
+      "arm": "cpu-vm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 16,
+      "candidate": 1
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 480000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 480000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 8168160,
+       "vm_padding_slots": 23289120
+      },
+      "candidate": {
+       "completed_elements": 30000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 30000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 270000,
+       "vm_padding_slots": 0
+      }
+     },
+     "cv": [
+      0.24757891192576878,
+      0.12119926867557891
+     ],
+     "cv_ceiling": 0.2,
+     "id": "gpu-vm-switch-vs-cpu-vm@square-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 1243750.0,
+      "candidate": 25700000.0
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "admit_ns": 856250.0,
+       "execute_ns": 312500.0
+      },
+      "candidate": {
+       "create_ns": 5450000.0,
+       "dispatch_readback_ns": 19500000.0,
+       "host_reduce_ns": 0.0
+      }
+     },
+     "ratio": {
+      "efficiency": 0.04839494163424125,
+      "interval95": [
+       0.04195544554455446,
+       0.055212450592885376
+      ],
+      "median_baseline_ns": 1243750000.0,
+      "median_candidate_ns": 25700000000.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "4fa82b0e72be83effbf09b3a449dd2e769723ba2cd539047b6c4412669983e25",
+     "reason": "variance ceiling exceeded; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "workload": "square-sum"
+    },
+    "gpu-vm-switch-vs-cpu-vm@triangular-sum": {
+     "baseline": {
+      "arm": "cpu-vm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 1,
+      "candidate": 1
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 15000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 15000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 75675510,
+       "vm_padding_slots": 1001610
+      },
+      "candidate": {
+       "completed_elements": 15000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 15000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 60375000,
+       "vm_padding_slots": 59880000
+      }
+     },
+     "cv": [
+      0.12115719357731637,
+      0.18593422096717166
+     ],
+     "cv_ceiling": 0.2,
+     "id": "gpu-vm-switch-vs-cpu-vm@triangular-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 30400000.0,
+      "candidate": 17350000.0
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "admit_ns": 1150000.0,
+       "execute_ns": 28150000.0
+      },
+      "candidate": {
+       "create_ns": 3250000.0,
+       "dispatch_readback_ns": 14050000.0,
+       "host_reduce_ns": 0.0
+      }
+     },
+     "ratio": {
+      "efficiency": 1.7521613832853027,
+      "interval95": [
+       1.5533980582524272,
+       1.826865671641791
+      ],
+      "median_baseline_ns": 30400000000.0,
+      "median_candidate_ns": 17350000000.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "7e03ee3c5fd968373799fa7e86da92a64c2f48c07aed18195e2de3a103d441e2",
+     "reason": "environment timing controls did not both pass; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "measured",
+     "workload": "triangular-sum"
+    }
+   },
+   "startup": {
+    "compiled-wasm|gcd-sum": {
+     "bind_ns": {
+      "max": 23900000,
+      "median": 2950000.0,
+      "min": 1000000,
+      "p95_nearest_rank": 17900000
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 100000,
+      "median": 0.0,
+      "min": 0,
+      "p95_nearest_rank": 100000
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 24000000,
+      "median": 3000000.0,
+      "min": 1000000,
+      "p95_nearest_rank": 17900000
+     }
+    },
+    "compiled-wasm|square-sum": {
+     "bind_ns": {
+      "max": 20400000,
+      "median": 2600000.0,
+      "min": 1000000,
+      "p95_nearest_rank": 8000000
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 100000,
+      "median": 0.0,
+      "min": 0,
+      "p95_nearest_rank": 100000
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 20400000,
+      "median": 2600000.0,
+      "min": 1000000,
+      "p95_nearest_rank": 8000000
+     }
+    },
+    "compiled-wasm|triangular-sum": {
+     "bind_ns": {
+      "max": 12900000,
+      "median": 2350000.0,
+      "min": 800000,
+      "p95_nearest_rank": 11800000
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 100000,
+      "median": 0.0,
+      "min": 0,
+      "p95_nearest_rank": 100000
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 13000000,
+      "median": 2350000.0,
+      "min": 800000,
+      "p95_nearest_rank": 11800000
+     }
+    },
+    "compiled-wgsl|gcd-sum": {
+     "failures": [
+      "unsupported: gcd-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while; gcd-sum-kernel-remainder.kh: E0503: unsupported GPU word/call/collective: %"
+     ],
+     "samples_ok": 0,
+     "samples_requested": 30,
+     "state": "unmeasured"
+    },
+    "compiled-wgsl|square-sum": {
+     "bind_ns": {
+      "max": 248700000,
+      "median": 84750000.0,
+      "min": 57900000,
+      "p95_nearest_rank": 118600000
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 20100000,
+      "median": 5600000.0,
+      "min": 3800000,
+      "p95_nearest_rank": 15400000
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 264100000,
+      "median": 90100000.0,
+      "min": 62000000,
+      "p95_nearest_rank": 135100000
+     }
+    },
+    "compiled-wgsl|triangular-sum": {
+     "failures": [
+      "unsupported: triangular-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while"
+     ],
+     "samples_ok": 0,
+     "samples_requested": 30,
+     "state": "unmeasured"
+    },
+    "cpu-vm|gcd-sum": {
+     "bind_ns": {
+      "max": 12700000,
+      "median": 4600000.0,
+      "min": 1800000,
+      "p95_nearest_rank": 11200000
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 13300000,
+      "median": 6900000.0,
+      "min": 2800000,
+      "p95_nearest_rank": 10700000
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 23900000,
+      "median": 11500000.0,
+      "min": 5200000,
+      "p95_nearest_rank": 18100000
+     }
+    },
+    "cpu-vm|square-sum": {
+     "bind_ns": {
+      "max": 14600000,
+      "median": 4050000.0,
+      "min": 2200000,
+      "p95_nearest_rank": 7300000
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 11700000,
+      "median": 2900000.0,
+      "min": 1100000,
+      "p95_nearest_rank": 6900000
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 17700000,
+      "median": 6750000.0,
+      "min": 3900000,
+      "p95_nearest_rank": 17200000
+     }
+    },
+    "cpu-vm|triangular-sum": {
+     "bind_ns": {
+      "max": 26300000,
+      "median": 3900000.0,
+      "min": 2200000,
+      "p95_nearest_rank": 21500000
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 121600000,
+      "median": 33500000.0,
+      "min": 25800000,
+      "p95_nearest_rank": 58600000
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 147900000,
+      "median": 37000000.0,
+      "min": 28300000,
+      "p95_nearest_rank": 80100000
+     }
+    },
+    "gpu-vm-select|gcd-sum": {
+     "bind_ns": {
+      "max": 98800000,
+      "median": 80800000.0,
+      "min": 62900000,
+      "p95_nearest_rank": 94600000
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 63000000,
+      "median": 41700000.0,
+      "min": 31000000,
+      "p95_nearest_rank": 51100000
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 154100000,
+      "median": 122050000.0,
+      "min": 100600000,
+      "p95_nearest_rank": 143600000
+     }
+    },
+    "gpu-vm-select|square-sum": {
+     "bind_ns": {
+      "max": 93500000,
+      "median": 77750000.0,
+      "min": 60200000,
+      "p95_nearest_rank": 92800000
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 47900000,
+      "median": 36400000.0,
+      "min": 30600000,
+      "p95_nearest_rank": 46900000
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 136900000,
+      "median": 114200000.0,
+      "min": 93800000,
+      "p95_nearest_rank": 131000000
+     }
+    },
+    "gpu-vm-select|triangular-sum": {
+     "bind_ns": {
+      "max": 321500000,
+      "median": 78200000.0,
+      "min": 61900000,
+      "p95_nearest_rank": 96900000
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 101900000,
+      "median": 35500000.0,
+      "min": 26800000,
+      "p95_nearest_rank": 50600000
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 423400000,
+      "median": 115850000.0,
+      "min": 98100000,
+      "p95_nearest_rank": 139200000
+     }
+    },
+    "gpu-vm-switch|gcd-sum": {
+     "bind_ns": {
+      "max": 141800000,
+      "median": 79650000.0,
+      "min": 57200000,
+      "p95_nearest_rank": 122700000
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 65500000,
+      "median": 33900000.0,
+      "min": 28400000,
+      "p95_nearest_rank": 55800000
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 207300000,
+      "median": 117000000.0,
+      "min": 89100000,
+      "p95_nearest_rank": 155600000
+     }
+    },
+    "gpu-vm-switch|square-sum": {
+     "bind_ns": {
+      "max": 256000000,
+      "median": 83350000.0,
+      "min": 62300000,
+      "p95_nearest_rank": 107300000
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 92800000,
+      "median": 34650000.0,
+      "min": 28400000,
+      "p95_nearest_rank": 89700000
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 348800000,
+      "median": 118650000.0,
+      "min": 90700000,
+      "p95_nearest_rank": 197000000
+     }
+    },
+    "gpu-vm-switch|triangular-sum": {
+     "bind_ns": {
+      "max": 148700000,
+      "median": 82200000.0,
+      "min": 59100000,
+      "p95_nearest_rank": 132400000
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 113800000,
+      "median": 27400000.0,
+      "min": 22500000,
+      "p95_nearest_rank": 40200000
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 262500000,
+      "median": 109700000.0,
+      "min": 82000000,
+      "p95_nearest_rank": 172600000
+     }
+    }
+   },
+   "support_matrix": {
+    "compiled-wasm|gcd-sum": {
+     "supported": true
+    },
+    "compiled-wasm|square-sum": {
+     "supported": true
+    },
+    "compiled-wasm|triangular-sum": {
+     "supported": true
+    },
+    "compiled-wgsl|gcd-sum": {
+     "reason": "gcd-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while; gcd-sum-kernel-remainder.kh: E0503: unsupported GPU word/call/collective: %",
+     "supported": false
+    },
+    "compiled-wgsl|square-sum": {
+     "supported": true
+    },
+    "compiled-wgsl|triangular-sum": {
+     "reason": "triangular-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while",
+     "supported": false
+    },
+    "cpu-vm|gcd-sum": {
+     "supported": true
+    },
+    "cpu-vm|square-sum": {
+     "supported": true
+    },
+    "cpu-vm|triangular-sum": {
+     "supported": true
+    },
+    "gpu-vm-select|gcd-sum": {
+     "supported": true
+    },
+    "gpu-vm-select|square-sum": {
+     "supported": true
+    },
+    "gpu-vm-select|triangular-sum": {
+     "supported": true
+    },
+    "gpu-vm-switch|gcd-sum": {
+     "supported": true
+    },
+    "gpu-vm-switch|square-sum": {
+     "supported": true
+    },
+    "gpu-vm-switch|triangular-sum": {
+     "supported": true
+    }
+   }
+  },
+  "node": {
+   "browser": null,
+   "budget_exhausted": [],
+   "comparison_states": {
+    "compiled-wgsl-vs-compiled-wasm@gcd-sum": "unmeasured",
+    "compiled-wgsl-vs-compiled-wasm@square-sum": "unmeasured",
+    "compiled-wgsl-vs-compiled-wasm@triangular-sum": "unmeasured",
+    "cpu-vm-vs-compiled-wasm@gcd-sum": "unmeasured",
+    "cpu-vm-vs-compiled-wasm@square-sum": "unmeasured",
+    "cpu-vm-vs-compiled-wasm@triangular-sum": "unmeasured",
+    "gpu-vm-select-vs-gpu-vm-switch@gcd-sum": "unmeasured",
+    "gpu-vm-select-vs-gpu-vm-switch@square-sum": "unmeasured",
+    "gpu-vm-select-vs-gpu-vm-switch@triangular-sum": "unmeasured",
+    "gpu-vm-switch-vs-compiled-wasm@gcd-sum": "unmeasured",
+    "gpu-vm-switch-vs-compiled-wasm@square-sum": "unmeasured",
+    "gpu-vm-switch-vs-compiled-wasm@triangular-sum": "unmeasured",
+    "gpu-vm-switch-vs-compiled-wgsl@gcd-sum": "unmeasured",
+    "gpu-vm-switch-vs-compiled-wgsl@square-sum": "unmeasured",
+    "gpu-vm-switch-vs-compiled-wgsl@triangular-sum": "unmeasured",
+    "gpu-vm-switch-vs-cpu-vm@gcd-sum": "unmeasured",
+    "gpu-vm-switch-vs-cpu-vm@square-sum": "unmeasured",
+    "gpu-vm-switch-vs-cpu-vm@triangular-sum": "unmeasured"
+   },
+   "controls_valid": false,
+   "environment": "node",
+   "page_errors": [],
+   "pilots": {
+    "compiled-wasm|gcd-sum": {
+     "arm": "compiled-wasm",
+     "batch": 2048,
+     "kind": "pilot",
+     "median_region_ns": 17698824,
+     "minimum_region_ns": 10000000,
+     "sequence": 3,
+     "status": "calibrated",
+     "workload": "gcd-sum"
+    },
+    "compiled-wasm|square-sum": {
+     "arm": "compiled-wasm",
+     "batch": 32768,
+     "kind": "pilot",
+     "median_region_ns": 16108106,
+     "minimum_region_ns": 10000000,
+     "sequence": 6,
+     "status": "calibrated",
+     "workload": "square-sum"
+    },
+    "compiled-wasm|triangular-sum": {
+     "arm": "compiled-wasm",
+     "batch": 512,
+     "kind": "pilot",
+     "median_region_ns": 13514105,
+     "minimum_region_ns": 10000000,
+     "sequence": 9,
+     "status": "calibrated",
+     "workload": "triangular-sum"
+    },
+    "cpu-vm|gcd-sum": {
+     "arm": "cpu-vm",
+     "batch": 4,
+     "kind": "pilot",
+     "median_region_ns": 16060957,
+     "minimum_region_ns": 10000000,
+     "sequence": 15,
+     "status": "calibrated",
+     "workload": "gcd-sum"
+    },
+    "cpu-vm|square-sum": {
+     "arm": "cpu-vm",
+     "batch": 16,
+     "kind": "pilot",
+     "median_region_ns": 13509848,
+     "minimum_region_ns": 10000000,
+     "sequence": 18,
+     "status": "calibrated",
+     "workload": "square-sum"
+    },
+    "cpu-vm|triangular-sum": {
+     "arm": "cpu-vm",
+     "batch": 1,
+     "kind": "pilot",
+     "median_region_ns": 28271495,
+     "minimum_region_ns": 10000000,
+     "sequence": 21,
+     "status": "calibrated",
+     "workload": "triangular-sum"
+    }
+   },
+   "probe": {
+    "kind": "probe",
+    "sequence": 0,
+    "timer": {
+     "clock": "performance.now",
+     "effective_resolution_ns": 40,
+     "method": "minimum positive observed step of consecutive performance.now() calls; includes clock-call cost",
+     "observed_min_positive_step_ns": 40,
+     "positive_steps": 20000
+    },
+    "webgpu": {
+     "available": false,
+     "reason": "navigator.gpu is undefined in this engine"
+    }
+   },
+   "profile_id": "node-24-host-native-v1",
+   "series": {
+    "compiled-wgsl-vs-compiled-wasm@gcd-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "compiled-wgsl",
+      "transform": "single"
+     },
+     "id": "compiled-wgsl-vs-compiled-wasm@gcd-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "compiled-wgsl",
+       "class": "unsupported",
+       "reason": "gcd-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while; gcd-sum-kernel-remainder.kh: E0503: unsupported GPU word/call/collective: %",
+       "role": "candidate"
+      }
+     ],
+     "workload": "gcd-sum"
+    },
+    "compiled-wgsl-vs-compiled-wasm@square-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "compiled-wgsl",
+      "transform": "single"
+     },
+     "id": "compiled-wgsl-vs-compiled-wasm@square-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "compiled-wgsl",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "candidate"
+      }
+     ],
+     "workload": "square-sum"
+    },
+    "compiled-wgsl-vs-compiled-wasm@triangular-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "compiled-wgsl",
+      "transform": "single"
+     },
+     "id": "compiled-wgsl-vs-compiled-wasm@triangular-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "compiled-wgsl",
+       "class": "unsupported",
+       "reason": "triangular-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while",
+       "role": "candidate"
+      }
+     ],
+     "workload": "triangular-sum"
+    },
+    "control-double": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 2048,
+      "candidate": 2048
+     },
+     "candidate": {
+      "arm": "compiled-wasm",
+      "transform": "double"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 61440000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 61440000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      },
+      "candidate": {
+       "completed_elements": 122880000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 122880000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      }
+     },
+     "control": {
+      "actual_delay_fraction": null,
+      "calibrated": true,
+      "cv": [
+       0.07798615487497147,
+       0.12544997050927228
+      ],
+      "detected": true,
+      "scope": "in-engine timing-harness control around the compiled-Wasm production call; no device or timing-independence claim",
+      "slowdown": {
+       "efficiency": 1.9928560255663794,
+       "interval95": [
+        1.928193312615383,
+        2.0639627721272276
+       ],
+       "median_baseline_ns": 37042595.0,
+       "median_candidate_ns": 18587692.5,
+       "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+       "resamples": 10000
+      },
+      "state": "measured"
+     },
+     "cv": [
+      0.07798615800845649,
+      0.12544997340728659
+     ],
+     "cv_ceiling": 0.2,
+     "id": "control-double",
+     "kind": "double",
+     "median_per_invocation_ns": {
+      "baseline": 9076.0215,
+      "candidate": 18087.204
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 8720.195068359375
+      },
+      "candidate": {
+       "execute_ns": 17367.28076171875
+      }
+     },
+     "ratio": {
+      "efficiency": 0.5017923997539918,
+      "interval95": [
+       0.4845048415255948,
+       0.5186201803219558
+      ],
+      "median_baseline_ns": 9076021.5,
+      "median_candidate_ns": 18087204.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "758757b587673533a3b150bfecfaf512a2489a42259d9d94ca44ddd41d704f43",
+     "reason": null,
+     "state": "measured",
+     "workload": "gcd-sum"
+    },
+    "control-sensitivity": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 2048,
+      "candidate": 2048
+     },
+     "candidate": {
+      "arm": "compiled-wasm",
+      "delay_fraction": 0.03,
+      "transform": "delay"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 61440000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 61440000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      },
+      "candidate": {
+       "completed_elements": 61440000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 61440000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      }
+     },
+     "control": {
+      "actual_delay_fraction": 0.0281837593188153,
+      "calibrated": true,
+      "cv": [
+       0.1308627341734737,
+       0.23722447383130735
+      ],
+      "detected": false,
+      "scope": "in-engine timing-harness control around the compiled-Wasm production call; no device or timing-independence claim",
+      "slowdown": {
+       "efficiency": 1.0191222465458325,
+       "interval95": [
+        0.9832762168195224,
+        1.056541261964297
+       ],
+       "median_baseline_ns": 19200443.0,
+       "median_candidate_ns": 18840176.5,
+       "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+       "resamples": 10000
+      },
+      "state": "unmeasured"
+     },
+     "cv": [
+      0.13086273910003215,
+      0.23722448964692552
+     ],
+     "cv_ceiling": 0.2,
+     "id": "control-sensitivity",
+     "kind": "sensitivity",
+     "median_per_invocation_ns": {
+      "baseline": 9199.3045,
+      "candidate": 9375.2155
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 8752.23291015625
+      },
+      "candidate": {
+       "execute_ns": 8741.94921875
+      }
+     },
+     "ratio": {
+      "efficiency": 0.9812365913082212,
+      "interval95": [
+       0.9464845901408879,
+       1.0170082692113913
+      ],
+      "median_baseline_ns": 9199304.5,
+      "median_candidate_ns": 9375215.5,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "261c6307fc1c5c5aed8a6013f2bfc5cb3f4996b4674e8952d3d1c0dcd6ef14c7",
+     "reason": "variance ceiling exceeded; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "workload": "gcd-sum"
+    },
+    "cpu-vm-vs-compiled-wasm@gcd-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 2048,
+      "candidate": 4
+     },
+     "candidate": {
+      "arm": "cpu-vm",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 61440000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 61440000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      },
+      "candidate": {
+       "completed_elements": 120000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 120000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 23784000,
+       "vm_padding_slots": 7673280
+      }
+     },
+     "cv": [
+      0.1590547699018915,
+      0.26194804308471614
+     ],
+     "cv_ceiling": 0.2,
+     "id": "cpu-vm-vs-compiled-wasm@gcd-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 9011.9065,
+      "candidate": 3674931.5
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 8709.741943359375
+      },
+      "candidate": {
+       "admit_ns": 870921.625,
+       "execute_ns": 2731828.25
+      }
+     },
+     "ratio": {
+      "efficiency": 0.002452265164670416,
+      "interval95": [
+       0.002086093378581308,
+       0.0029514372415733402
+      ],
+      "median_baseline_ns": 9011906.5,
+      "median_candidate_ns": 3674931500.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "9f4c1ae4f16d127dac850c2590d2608e34b362079795b5c8b24d592f6cd86ccc",
+     "reason": "variance ceiling exceeded; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "workload": "gcd-sum"
+    },
+    "cpu-vm-vs-compiled-wasm@square-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 32768,
+      "candidate": 16
+     },
+     "candidate": {
+      "arm": "cpu-vm",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 983040000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      },
+      "candidate": {
+       "completed_elements": 480000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 480000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 8168160,
+       "vm_padding_slots": 23289120
+      }
+     },
+     "cv": [
+      0.21438043419729294,
+      0.4611459174138001
+     ],
+     "cv_ceiling": 0.2,
+     "id": "cpu-vm-vs-compiled-wasm@square-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 631.9105,
+      "candidate": 1156742.312
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 316.69677734375
+      },
+      "candidate": {
+       "admit_ns": 809779.625,
+       "execute_ns": 294320.84375
+      }
+     },
+     "ratio": {
+      "efficiency": 0.0005462845903055373,
+      "interval95": [
+       0.000492259838091769,
+       0.0006160075281247193
+      ],
+      "median_baseline_ns": 631910.5,
+      "median_candidate_ns": 1156742312.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "c284cd5729492d5b64c1e7ffe52ca1114553cf5f50a85d2644c57c7f52cbfc3d",
+     "reason": "variance ceiling exceeded; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "workload": "square-sum"
+    },
+    "cpu-vm-vs-compiled-wasm@triangular-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 512,
+      "candidate": 1
+     },
+     "candidate": {
+      "arm": "cpu-vm",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed_elements": 7680000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 7680000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": null,
+       "vm_padding_slots": null
+      },
+      "candidate": {
+       "completed_elements": 15000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm elements completed (outer iterations or lanes) over admitted regions",
+       "requested_elements": 15000,
+       "timed_region": "complete invocation(s) through the production API incl. admission/allocation/dispatch/readback/host reduction",
+       "vm_instructions_executed": 75675510,
+       "vm_padding_slots": 1001610
+      }
+     },
+     "cv": [
+      0.08523525716583293,
+      0.24387701677363485
+     ],
+     "cv_ceiling": 0.2,
+     "id": "cpu-vm-vs-compiled-wasm@triangular-sum",
+     "kind": "comparison",
+     "median_per_invocation_ns": {
+      "baseline": 28340.813,
+      "candidate": 30728548.5
+     },
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 27699.8193359375
+      },
+      "candidate": {
+       "admit_ns": 1140762.5,
+       "execute_ns": 28921025.0
+      }
+     },
+     "ratio": {
+      "efficiency": 0.0009222958578730135,
+      "interval95": [
+       0.0008394940922362331,
+       0.001011050644780647
+      ],
+      "median_baseline_ns": 28340813.0,
+      "median_candidate_ns": 30728548500.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "8a5e4598a66a25c65e2c9120d6fe69ce43c89092b58b68cec911569c444ab1e8",
+     "reason": "variance ceiling exceeded; ratio retained for audit, not admitted",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "workload": "triangular-sum"
+    },
+    "gpu-vm-select-vs-gpu-vm-switch@gcd-sum": {
+     "baseline": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "gpu-vm-select",
+      "transform": "single"
+     },
+     "id": "gpu-vm-select-vs-gpu-vm-switch@gcd-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "gpu-vm-switch",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "baseline"
+      },
+      {
+       "arm": "gpu-vm-select",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "candidate"
+      }
+     ],
+     "workload": "gcd-sum"
+    },
+    "gpu-vm-select-vs-gpu-vm-switch@square-sum": {
+     "baseline": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "gpu-vm-select",
+      "transform": "single"
+     },
+     "id": "gpu-vm-select-vs-gpu-vm-switch@square-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "gpu-vm-switch",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "baseline"
+      },
+      {
+       "arm": "gpu-vm-select",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "candidate"
+      }
+     ],
+     "workload": "square-sum"
+    },
+    "gpu-vm-select-vs-gpu-vm-switch@triangular-sum": {
+     "baseline": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "gpu-vm-select",
+      "transform": "single"
+     },
+     "id": "gpu-vm-select-vs-gpu-vm-switch@triangular-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "gpu-vm-switch",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "baseline"
+      },
+      {
+       "arm": "gpu-vm-select",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "candidate"
+      }
+     ],
+     "workload": "triangular-sum"
+    },
+    "gpu-vm-switch-vs-compiled-wasm@gcd-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "id": "gpu-vm-switch-vs-compiled-wasm@gcd-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "gpu-vm-switch",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "candidate"
+      }
+     ],
+     "workload": "gcd-sum"
+    },
+    "gpu-vm-switch-vs-compiled-wasm@square-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "id": "gpu-vm-switch-vs-compiled-wasm@square-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "gpu-vm-switch",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "candidate"
+      }
+     ],
+     "workload": "square-sum"
+    },
+    "gpu-vm-switch-vs-compiled-wasm@triangular-sum": {
+     "baseline": {
+      "arm": "compiled-wasm",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "id": "gpu-vm-switch-vs-compiled-wasm@triangular-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "gpu-vm-switch",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "candidate"
+      }
+     ],
+     "workload": "triangular-sum"
+    },
+    "gpu-vm-switch-vs-compiled-wgsl@gcd-sum": {
+     "baseline": {
+      "arm": "compiled-wgsl",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "id": "gpu-vm-switch-vs-compiled-wgsl@gcd-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "compiled-wgsl",
+       "class": "unsupported",
+       "reason": "gcd-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while; gcd-sum-kernel-remainder.kh: E0503: unsupported GPU word/call/collective: %",
+       "role": "baseline"
+      },
+      {
+       "arm": "gpu-vm-switch",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "candidate"
+      }
+     ],
+     "workload": "gcd-sum"
+    },
+    "gpu-vm-switch-vs-compiled-wgsl@square-sum": {
+     "baseline": {
+      "arm": "compiled-wgsl",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "id": "gpu-vm-switch-vs-compiled-wgsl@square-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "compiled-wgsl",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "baseline"
+      },
+      {
+       "arm": "gpu-vm-switch",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "candidate"
+      }
+     ],
+     "workload": "square-sum"
+    },
+    "gpu-vm-switch-vs-compiled-wgsl@triangular-sum": {
+     "baseline": {
+      "arm": "compiled-wgsl",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "id": "gpu-vm-switch-vs-compiled-wgsl@triangular-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "compiled-wgsl",
+       "class": "unsupported",
+       "reason": "triangular-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while",
+       "role": "baseline"
+      },
+      {
+       "arm": "gpu-vm-switch",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "candidate"
+      }
+     ],
+     "workload": "triangular-sum"
+    },
+    "gpu-vm-switch-vs-cpu-vm@gcd-sum": {
+     "baseline": {
+      "arm": "cpu-vm",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "id": "gpu-vm-switch-vs-cpu-vm@gcd-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "gpu-vm-switch",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "candidate"
+      }
+     ],
+     "workload": "gcd-sum"
+    },
+    "gpu-vm-switch-vs-cpu-vm@square-sum": {
+     "baseline": {
+      "arm": "cpu-vm",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "id": "gpu-vm-switch-vs-cpu-vm@square-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "gpu-vm-switch",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "candidate"
+      }
+     ],
+     "workload": "square-sum"
+    },
+    "gpu-vm-switch-vs-cpu-vm@triangular-sum": {
+     "baseline": {
+      "arm": "cpu-vm",
+      "transform": "single"
+     },
+     "candidate": {
+      "arm": "gpu-vm-switch",
+      "transform": "single"
+     },
+     "id": "gpu-vm-switch-vs-cpu-vm@triangular-sum",
+     "kind": "comparison",
+     "state": "unmeasured",
+     "state_before_controls": "unmeasured",
+     "support": [
+      {
+       "arm": "gpu-vm-switch",
+       "class": "unsupported",
+       "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+       "role": "candidate"
+      }
+     ],
+     "workload": "triangular-sum"
+    }
+   },
+   "startup": {
+    "compiled-wasm|gcd-sum": {
+     "bind_ns": {
+      "max": 10893454,
+      "median": 602050.5,
+      "min": 169057,
+      "p95_nearest_rank": 4436130
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 44533,
+      "median": 31484.0,
+      "min": 12133,
+      "p95_nearest_rank": 42771
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 10936225,
+      "median": 634747.0,
+      "min": 183033,
+      "p95_nearest_rank": 4480663
+     }
+    },
+    "compiled-wasm|square-sum": {
+     "bind_ns": {
+      "max": 3598757,
+      "median": 517667.0,
+      "min": 159730,
+      "p95_nearest_rank": 1963778
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 26670,
+      "median": 10980.5,
+      "min": 2985,
+      "p95_nearest_rank": 20919
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 3625427,
+      "median": 534132.5,
+      "min": 163337,
+      "p95_nearest_rank": 1981050
+     }
+    },
+    "compiled-wasm|triangular-sum": {
+     "bind_ns": {
+      "max": 4694294,
+      "median": 385844.5,
+      "min": 112501,
+      "p95_nearest_rank": 2446043
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 51156,
+      "median": 40255.5,
+      "min": 30026,
+      "p95_nearest_rank": 48661
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 4736544,
+      "median": 422919.0,
+      "min": 144912,
+      "p95_nearest_rank": 2497199
+     }
+    },
+    "compiled-wgsl|gcd-sum": {
+     "failures": [
+      "unsupported: gcd-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while; gcd-sum-kernel-remainder.kh: E0503: unsupported GPU word/call/collective: %"
+     ],
+     "samples_ok": 0,
+     "samples_requested": 30,
+     "state": "unmeasured"
+    },
+    "compiled-wgsl|square-sum": {
+     "failures": [
+      "unsupported: WebGPU unavailable: navigator.gpu is undefined in this engine"
+     ],
+     "samples_ok": 0,
+     "samples_requested": 30,
+     "state": "unmeasured"
+    },
+    "compiled-wgsl|triangular-sum": {
+     "failures": [
+      "unsupported: triangular-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while"
+     ],
+     "samples_ok": 0,
+     "samples_requested": 30,
+     "state": "unmeasured"
+    },
+    "cpu-vm|gcd-sum": {
+     "bind_ns": {
+      "max": 4995530,
+      "median": 537845.0,
+      "min": 270518,
+      "p95_nearest_rank": 4732746
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 10275495,
+      "median": 4374694.0,
+      "min": 3198616,
+      "p95_nearest_rank": 9627117
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 15271025,
+      "median": 5196417.0,
+      "min": 3532403,
+      "p95_nearest_rank": 13982024
+     }
+    },
+    "cpu-vm|square-sum": {
+     "bind_ns": {
+      "max": 4001183,
+      "median": 717011.0,
+      "min": 302198,
+      "p95_nearest_rank": 3995653
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 2746978,
+      "median": 1578964.5,
+      "min": 885953,
+      "p95_nearest_rank": 2638343
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 6748161,
+      "median": 2473885.0,
+      "min": 1195976,
+      "p95_nearest_rank": 6537685
+     }
+    },
+    "cpu-vm|triangular-sum": {
+     "bind_ns": {
+      "max": 3202313,
+      "median": 717612.5,
+      "min": 259467,
+      "p95_nearest_rank": 2692356
+     },
+     "failures": [],
+     "first_invoke_ns": {
+      "max": 46626020,
+      "median": 32205517.5,
+      "min": 27200935,
+      "p95_nearest_rank": 42449067
+     },
+     "samples_ok": 30,
+     "samples_requested": 30,
+     "scope": "engine construction + pipeline/instance creation + first invocation inside an already running page/process; not a cold page load",
+     "state": "measured",
+     "total_ns": {
+      "max": 47695909,
+      "median": 33545208.0,
+      "min": 27955973,
+      "p95_nearest_rank": 43596151
+     }
+    },
+    "gpu-vm-select|gcd-sum": {
+     "failures": [
+      "unsupported: WebGPU unavailable: navigator.gpu is undefined in this engine"
+     ],
+     "samples_ok": 0,
+     "samples_requested": 30,
+     "state": "unmeasured"
+    },
+    "gpu-vm-select|square-sum": {
+     "failures": [
+      "unsupported: WebGPU unavailable: navigator.gpu is undefined in this engine"
+     ],
+     "samples_ok": 0,
+     "samples_requested": 30,
+     "state": "unmeasured"
+    },
+    "gpu-vm-select|triangular-sum": {
+     "failures": [
+      "unsupported: WebGPU unavailable: navigator.gpu is undefined in this engine"
+     ],
+     "samples_ok": 0,
+     "samples_requested": 30,
+     "state": "unmeasured"
+    },
+    "gpu-vm-switch|gcd-sum": {
+     "failures": [
+      "unsupported: WebGPU unavailable: navigator.gpu is undefined in this engine"
+     ],
+     "samples_ok": 0,
+     "samples_requested": 30,
+     "state": "unmeasured"
+    },
+    "gpu-vm-switch|square-sum": {
+     "failures": [
+      "unsupported: WebGPU unavailable: navigator.gpu is undefined in this engine"
+     ],
+     "samples_ok": 0,
+     "samples_requested": 30,
+     "state": "unmeasured"
+    },
+    "gpu-vm-switch|triangular-sum": {
+     "failures": [
+      "unsupported: WebGPU unavailable: navigator.gpu is undefined in this engine"
+     ],
+     "samples_ok": 0,
+     "samples_requested": 30,
+     "state": "unmeasured"
+    }
+   },
+   "support_matrix": {
+    "compiled-wasm|gcd-sum": {
+     "supported": true
+    },
+    "compiled-wasm|square-sum": {
+     "supported": true
+    },
+    "compiled-wasm|triangular-sum": {
+     "supported": true
+    },
+    "compiled-wgsl|gcd-sum": {
+     "reason": "gcd-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while; gcd-sum-kernel-remainder.kh: E0503: unsupported GPU word/call/collective: %",
+     "supported": false
+    },
+    "compiled-wgsl|square-sum": {
+     "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+     "supported": false
+    },
+    "compiled-wgsl|triangular-sum": {
+     "reason": "triangular-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while",
+     "supported": false
+    },
+    "cpu-vm|gcd-sum": {
+     "supported": true
+    },
+    "cpu-vm|square-sum": {
+     "supported": true
+    },
+    "cpu-vm|triangular-sum": {
+     "supported": true
+    },
+    "gpu-vm-select|gcd-sum": {
+     "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+     "supported": false
+    },
+    "gpu-vm-select|square-sum": {
+     "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+     "supported": false
+    },
+    "gpu-vm-select|triangular-sum": {
+     "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+     "supported": false
+    },
+    "gpu-vm-switch|gcd-sum": {
+     "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+     "supported": false
+    },
+    "gpu-vm-switch|square-sum": {
+     "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+     "supported": false
+    },
+    "gpu-vm-switch|triangular-sum": {
+     "reason": "WebGPU unavailable: navigator.gpu is undefined in this engine",
+     "supported": false
+    }
+   }
+  }
+ },
+ "kind": "khan-vm-promotion-report",
+ "protocol_sha256": "61c1e582cb31546b42568f1852df7b3e9bd0743412c50698c20ceae666dc80b5",
+ "publication_authorized": false,
+ "qualification": false,
+ "raw": {
+  "chrome": {
+   "file": "raw-chrome.jsonl",
+   "rows": 2774,
+   "sha256": "cb1c21f2343cbb1a6c106986cba011fd91a89771fdf578157d0ad6b151559d15"
+  },
+  "node": {
+   "file": "raw-node.jsonl",
+   "rows": 2249,
+   "sha256": "4414a0d9338c298853f6b35394f491ab0c14c414fa40ed98c874f3e601007fb8"
+  }
+ },
+ "schema_version": 1,
+ "scorecard": [
+  {
+   "comparison": "cpu-vm-vs-compiled-wasm",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": "c284cd5729492d5b64c1e7ffe52ca1114553cf5f50a85d2644c57c7f52cbfc3d",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "cpu-vm-vs-compiled-wasm",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": "9f4c1ae4f16d127dac850c2590d2608e34b362079795b5c8b24d592f6cd86ccc",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "cpu-vm-vs-compiled-wasm",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": "8a5e4598a66a25c65e2c9120d6fe69ce43c89092b58b68cec911569c444ab1e8",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "triangular-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-compiled-wgsl",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-compiled-wgsl",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-compiled-wgsl",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "triangular-sum"
+  },
+  {
+   "comparison": "gpu-vm-select-vs-gpu-vm-switch",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "gpu-vm-select-vs-gpu-vm-switch",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "gpu-vm-select-vs-gpu-vm-switch",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "triangular-sum"
+  },
+  {
+   "comparison": "compiled-wgsl-vs-compiled-wasm",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "compiled-wgsl-vs-compiled-wasm",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "compiled-wgsl-vs-compiled-wasm",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "triangular-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-compiled-wasm",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-compiled-wasm",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-compiled-wasm",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "triangular-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-cpu-vm",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-cpu-vm",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-cpu-vm",
+   "environment": "node-24-host-native-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "triangular-sum"
+  },
+  {
+   "comparison": "cpu-vm-vs-compiled-wasm",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": "6859318ca0bec88a5e74fd2b3239e5b355de6b8fd6d2691f9076884a15082fe1",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "cpu-vm-vs-compiled-wasm",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": "79f0d0f339eacd11a6b7c7f154366a4dc677521b6d5113207f751c0b245b7d30",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "cpu-vm-vs-compiled-wasm",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": "3a0c0319bc3af75ad5c1dc54239442a67c608fb26b4f3e217f2394ef21b7ff4e",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "triangular-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-compiled-wgsl",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": "54f2baf4448f3c5841f9351241db44a9368fc46eee519f16937d8196dafe8177",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-compiled-wgsl",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-compiled-wgsl",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "triangular-sum"
+  },
+  {
+   "comparison": "gpu-vm-select-vs-gpu-vm-switch",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": "2e9e5559e872098bb7dfac302e48da43e1a45f4814d8fd2dcfd1ca9a68d71380",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "gpu-vm-select-vs-gpu-vm-switch",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": "3aefaffbd6deb553ffa06dc4fb629da1540aba6da3d8cbd21dd26986539b1982",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "gpu-vm-select-vs-gpu-vm-switch",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": "350c66bb31b7ea00222fc3d2ccd805d6e2bff4279f5485457a8ccad455d19e1d",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "triangular-sum"
+  },
+  {
+   "comparison": "compiled-wgsl-vs-compiled-wasm",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": "c3bd55d04a9855c8decb83a4fc56fff9883e3a7f58f4d1a5c35eb4d829a1a606",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "compiled-wgsl-vs-compiled-wasm",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "compiled-wgsl-vs-compiled-wasm",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": null,
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "triangular-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-compiled-wasm",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": "34700da6e3dd46c9d5faff1baa3f694fe8900bf434a495253a72fdc6580e8c52",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-compiled-wasm",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": "827f6514867d085f9b2d41adba95857291a895da5cccba5bf872f8e998b8cff8",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-compiled-wasm",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": "517f8f4401c57bcb2cfdc7fb6922bc9453ad190605057d83a4c504e7cad67027",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "triangular-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-cpu-vm",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": "4fa82b0e72be83effbf09b3a449dd2e769723ba2cd539047b6c4412669983e25",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-cpu-vm",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": "6c9549af10dbd9cf2163b04918f3c6b2f99702abafc206000544a2812b996b67",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "gpu-vm-switch-vs-cpu-vm",
+   "environment": "chrome-headed-xvfb-webgpu-v1",
+   "raw_samples_sha256": "7e03ee3c5fd968373799fa7e86da92a64c2f48c07aed18195e2de3a103d441e2",
+   "state": "unmeasured",
+   "support_maturity": "experimental",
+   "workload": "triangular-sum"
+  }
+ ],
+ "task": "P012-T06"
+}

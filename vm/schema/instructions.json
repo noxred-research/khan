@@ -1,0 +1,1722 @@
+{
+  "format_version": 1,
+  "profile_id": 1,
+  "profile_name": "common-vm-32-experiment-0",
+  "magic": 1297500235,
+  "header_fields": [
+    "magic",
+    "format_version",
+    "profile_id",
+    "word_count",
+    "entry_word",
+    "constant_count",
+    "register_count",
+    "stack_limit",
+    "region_count",
+    "quantum_limit",
+    "instruction_bytes",
+    "header_bytes",
+    "region_bytes",
+    "flags",
+    "output_register",
+    "reserved",
+    "content_digest_0",
+    "content_digest_1",
+    "content_digest_2",
+    "content_digest_3",
+    "content_digest_4",
+    "content_digest_5",
+    "content_digest_6",
+    "content_digest_7",
+    "schema_digest_0",
+    "schema_digest_1",
+    "schema_digest_2",
+    "schema_digest_3",
+    "schema_digest_4",
+    "schema_digest_5",
+    "schema_digest_6",
+    "schema_digest_7"
+  ],
+  "instruction_fields": [
+    "opcode",
+    "x",
+    "y",
+    "z"
+  ],
+  "constant_fields": [
+    "value_type",
+    "bits"
+  ],
+  "region_fields": [
+    "class",
+    "value_type",
+    "base",
+    "length",
+    "stride",
+    "partitions",
+    "rights",
+    "reserved"
+  ],
+  "type_tags": {
+    "I32": 1,
+    "U32": 2,
+    "Bool": 3
+  },
+  "region_classes": {
+    "ReadOnly": 1,
+    "LanePartitioned": 2,
+    "AtomicOnly": 3
+  },
+  "limits": {
+    "instructions": 4096,
+    "registers": 64,
+    "stack": 64,
+    "constants": 256,
+    "regions": 16,
+    "lanes": 4096,
+    "guest_words": 1048576,
+    "image_bytes": 131072,
+    "verifier_work": 65536,
+    "quantum": 65536,
+    "dispatch_work": 16777216,
+    "session_work": 67108864
+  },
+  "faults": {
+    "NONE": 0,
+    "DIV_ZERO": 1,
+    "DIV_OVERFLOW": 2,
+    "SHIFT": 3,
+    "BOUNDS": 4,
+    "STACK": 5,
+    "ILLEGAL_STATE": 6,
+    "EXPLICIT_TRAP": 7,
+    "HOST_QUOTA": 8
+  },
+  "instructions": [
+    {
+      "opcode": 0,
+      "name": "NOP",
+      "operation": "nop",
+      "value_type": "Any",
+      "operand_kinds": [
+        "zero",
+        "zero",
+        "zero"
+      ],
+      "operand_types": [
+        "Any",
+        "Any",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [],
+      "flag_effect": "preserve",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 1,
+      "name": "HALT",
+      "operation": "halt",
+      "value_type": "Any",
+      "operand_kinds": [
+        "zero",
+        "zero",
+        "zero"
+      ],
+      "operand_types": [
+        "Any",
+        "Any",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [],
+      "flag_effect": "preserve",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "halt"
+    },
+    {
+      "opcode": 2,
+      "name": "CONST",
+      "operation": "constant",
+      "value_type": "Any",
+      "operand_kinds": [
+        "write",
+        "constant",
+        "zero"
+      ],
+      "operand_types": [
+        "Any",
+        "Any",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "preserve",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 3,
+      "name": "MOV",
+      "operation": "move",
+      "value_type": "Any",
+      "operand_kinds": [
+        "write",
+        "read",
+        "zero"
+      ],
+      "operand_types": [
+        "Any",
+        "Any",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "preserve",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 4,
+      "name": "PUSH",
+      "operation": "push",
+      "value_type": "Any",
+      "operand_kinds": [
+        "read",
+        "zero",
+        "zero"
+      ],
+      "operand_types": [
+        "Any",
+        "Any",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 1
+      },
+      "register_write": [],
+      "flag_effect": "preserve",
+      "fault_classes": [
+        "STACK"
+      ],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 5,
+      "name": "POP",
+      "operation": "pop",
+      "value_type": "Any",
+      "operand_kinds": [
+        "write",
+        "zero",
+        "zero"
+      ],
+      "operand_types": [
+        "Any",
+        "Any",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 1,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "preserve",
+      "fault_classes": [
+        "STACK"
+      ],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 6,
+      "name": "JUMP",
+      "operation": "jump",
+      "value_type": "Any",
+      "operand_kinds": [
+        "target",
+        "zero",
+        "zero"
+      ],
+      "operand_types": [
+        "Any",
+        "Any",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [],
+      "flag_effect": "preserve",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "jump"
+    },
+    {
+      "opcode": 7,
+      "name": "BR_FALSE",
+      "operation": "branch_false",
+      "value_type": "Any",
+      "operand_kinds": [
+        "read",
+        "target",
+        "zero"
+      ],
+      "operand_types": [
+        "Bool",
+        "Any",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [],
+      "flag_effect": "preserve",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "branch"
+    },
+    {
+      "opcode": 8,
+      "name": "ADD_I32",
+      "operation": "add",
+      "value_type": "I32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "I32",
+        "I32",
+        "I32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 9,
+      "name": "ADD_U32",
+      "operation": "add",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 10,
+      "name": "SUB_I32",
+      "operation": "sub",
+      "value_type": "I32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "I32",
+        "I32",
+        "I32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 11,
+      "name": "SUB_U32",
+      "operation": "sub",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 12,
+      "name": "MUL_I32",
+      "operation": "mul",
+      "value_type": "I32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "I32",
+        "I32",
+        "I32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 13,
+      "name": "MUL_U32",
+      "operation": "mul",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 14,
+      "name": "DIV_I32",
+      "operation": "div",
+      "value_type": "I32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "I32",
+        "I32",
+        "I32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [
+        "DIV_ZERO",
+        "DIV_OVERFLOW"
+      ],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 15,
+      "name": "DIV_U32",
+      "operation": "div",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [
+        "DIV_ZERO"
+      ],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 16,
+      "name": "REM_I32",
+      "operation": "rem",
+      "value_type": "I32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "I32",
+        "I32",
+        "I32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [
+        "DIV_ZERO",
+        "DIV_OVERFLOW"
+      ],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 17,
+      "name": "REM_U32",
+      "operation": "rem",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [
+        "DIV_ZERO"
+      ],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 18,
+      "name": "SHL_I32",
+      "operation": "shl",
+      "value_type": "I32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "I32",
+        "I32",
+        "I32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [
+        "SHIFT"
+      ],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 19,
+      "name": "SHL_U32",
+      "operation": "shl",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [
+        "SHIFT"
+      ],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 20,
+      "name": "SHR_I32",
+      "operation": "shr",
+      "value_type": "I32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "I32",
+        "I32",
+        "I32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [
+        "SHIFT"
+      ],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 21,
+      "name": "SHR_U32",
+      "operation": "shr",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [
+        "SHIFT"
+      ],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 22,
+      "name": "BIT_AND_I32",
+      "operation": "bit_and",
+      "value_type": "I32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "I32",
+        "I32",
+        "I32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 23,
+      "name": "BIT_AND_U32",
+      "operation": "bit_and",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 24,
+      "name": "BIT_OR_I32",
+      "operation": "bit_or",
+      "value_type": "I32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "I32",
+        "I32",
+        "I32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 25,
+      "name": "BIT_OR_U32",
+      "operation": "bit_or",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 26,
+      "name": "BIT_XOR_I32",
+      "operation": "bit_xor",
+      "value_type": "I32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "I32",
+        "I32",
+        "I32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 27,
+      "name": "BIT_XOR_U32",
+      "operation": "bit_xor",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 28,
+      "name": "EQ_I32",
+      "operation": "eq",
+      "value_type": "I32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "Bool",
+        "I32",
+        "I32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 29,
+      "name": "EQ_U32",
+      "operation": "eq",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "Bool",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 30,
+      "name": "LT_I32",
+      "operation": "lt",
+      "value_type": "I32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "Bool",
+        "I32",
+        "I32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 31,
+      "name": "LT_U32",
+      "operation": "lt",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "Bool",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 32,
+      "name": "NEG_I32",
+      "operation": "neg",
+      "value_type": "I32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "zero"
+      ],
+      "operand_types": [
+        "I32",
+        "I32",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 33,
+      "name": "NEG_U32",
+      "operation": "neg",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "zero"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 34,
+      "name": "BIT_NOT_I32",
+      "operation": "bit_not",
+      "value_type": "I32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "zero"
+      ],
+      "operand_types": [
+        "I32",
+        "I32",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 35,
+      "name": "BIT_NOT_U32",
+      "operation": "bit_not",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "zero"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 36,
+      "name": "AND_Bool",
+      "operation": "and",
+      "value_type": "Bool",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "Bool",
+        "Bool",
+        "Bool"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 37,
+      "name": "OR_Bool",
+      "operation": "or",
+      "value_type": "Bool",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "Bool",
+        "Bool",
+        "Bool"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 38,
+      "name": "EQ_Bool",
+      "operation": "eq",
+      "value_type": "Bool",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "Bool",
+        "Bool",
+        "Bool"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 39,
+      "name": "NOT_Bool",
+      "operation": "not",
+      "value_type": "Bool",
+      "operand_kinds": [
+        "write",
+        "read",
+        "zero"
+      ],
+      "operand_types": [
+        "Bool",
+        "Bool",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 40,
+      "name": "ROTL_U32",
+      "operation": "rotl",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 41,
+      "name": "ROTR_U32",
+      "operation": "rotr",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "read",
+        "read"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "set_zero",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 42,
+      "name": "LOAD_I32",
+      "operation": "load",
+      "value_type": "I32",
+      "operand_kinds": [
+        "write",
+        "region",
+        "read"
+      ],
+      "operand_types": [
+        "I32",
+        "I32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "preserve",
+      "fault_classes": [
+        "BOUNDS"
+      ],
+      "gpu_legal": true,
+      "cost_class": "guest_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 43,
+      "name": "STORE_I32",
+      "operation": "store",
+      "value_type": "I32",
+      "operand_kinds": [
+        "read",
+        "region",
+        "read"
+      ],
+      "operand_types": [
+        "I32",
+        "I32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [],
+      "flag_effect": "preserve",
+      "fault_classes": [
+        "BOUNDS"
+      ],
+      "gpu_legal": true,
+      "cost_class": "guest_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 44,
+      "name": "LOAD_U32",
+      "operation": "load",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "region",
+        "read"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "preserve",
+      "fault_classes": [
+        "BOUNDS"
+      ],
+      "gpu_legal": true,
+      "cost_class": "guest_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 45,
+      "name": "STORE_U32",
+      "operation": "store",
+      "value_type": "U32",
+      "operand_kinds": [
+        "read",
+        "region",
+        "read"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [],
+      "flag_effect": "preserve",
+      "fault_classes": [
+        "BOUNDS"
+      ],
+      "gpu_legal": true,
+      "cost_class": "guest_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 46,
+      "name": "ATOMIC_ADD_U32",
+      "operation": "atomic_add",
+      "value_type": "U32",
+      "operand_kinds": [
+        "read",
+        "region",
+        "read"
+      ],
+      "operand_types": [
+        "U32",
+        "U32",
+        "U32"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [],
+      "flag_effect": "preserve",
+      "fault_classes": [
+        "BOUNDS"
+      ],
+      "gpu_legal": true,
+      "cost_class": "guest_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 47,
+      "name": "LANE_ID",
+      "operation": "lane_id",
+      "value_type": "U32",
+      "operand_kinds": [
+        "write",
+        "zero",
+        "zero"
+      ],
+      "operand_types": [
+        "U32",
+        "Any",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [
+        "x"
+      ],
+      "flag_effect": "preserve",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "next"
+    },
+    {
+      "opcode": 48,
+      "name": "TRAP",
+      "operation": "trap",
+      "value_type": "Any",
+      "operand_kinds": [
+        "zero",
+        "zero",
+        "zero"
+      ],
+      "operand_types": [
+        "Any",
+        "Any",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [],
+      "flag_effect": "preserve",
+      "fault_classes": [
+        "EXPLICIT_TRAP"
+      ],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": true,
+      "flow": "halt"
+    },
+    {
+      "opcode": 49,
+      "name": "CALL",
+      "operation": "unsupported",
+      "value_type": "Any",
+      "operand_kinds": [
+        "zero",
+        "zero",
+        "zero"
+      ],
+      "operand_types": [
+        "Any",
+        "Any",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [],
+      "flag_effect": "preserve",
+      "fault_classes": [],
+      "gpu_legal": false,
+      "cost_class": "scalar_1",
+      "implemented": false,
+      "flow": "forbidden"
+    },
+    {
+      "opcode": 50,
+      "name": "RET",
+      "operation": "unsupported",
+      "value_type": "Any",
+      "operand_kinds": [
+        "zero",
+        "zero",
+        "zero"
+      ],
+      "operand_types": [
+        "Any",
+        "Any",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [],
+      "flag_effect": "preserve",
+      "fault_classes": [],
+      "gpu_legal": false,
+      "cost_class": "scalar_1",
+      "implemented": false,
+      "flow": "forbidden"
+    },
+    {
+      "opcode": 51,
+      "name": "HOST_IMPORT",
+      "operation": "unsupported",
+      "value_type": "Any",
+      "operand_kinds": [
+        "zero",
+        "zero",
+        "zero"
+      ],
+      "operand_types": [
+        "Any",
+        "Any",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [],
+      "flag_effect": "preserve",
+      "fault_classes": [],
+      "gpu_legal": false,
+      "cost_class": "host_reserved",
+      "implemented": true,
+      "flow": "forbidden"
+    },
+    {
+      "opcode": 52,
+      "name": "RESERVED_UNIMPLEMENTED",
+      "operation": "unsupported",
+      "value_type": "Any",
+      "operand_kinds": [
+        "zero",
+        "zero",
+        "zero"
+      ],
+      "operand_types": [
+        "Any",
+        "Any",
+        "Any"
+      ],
+      "stack_effect": {
+        "pop": 0,
+        "push": 0
+      },
+      "register_write": [],
+      "flag_effect": "preserve",
+      "fault_classes": [],
+      "gpu_legal": true,
+      "cost_class": "scalar_1",
+      "implemented": false,
+      "flow": "forbidden"
+    }
+  ],
+  "malformed_classes": [
+    "header_magic",
+    "format_version",
+    "profile_id",
+    "header_layout",
+    "instruction_layout",
+    "reserved_header",
+    "schema_digest",
+    "content_digest",
+    "trusted_digest",
+    "image_length",
+    "opcode_domain",
+    "unimplemented_opcode",
+    "forbidden_gpu_opcode",
+    "operand_register",
+    "operand_constant",
+    "operand_unused",
+    "jump_target",
+    "entry_target",
+    "constant_type",
+    "boolean_bits",
+    "register_type",
+    "operand_type",
+    "stack_underflow",
+    "stack_overflow",
+    "stack_merge_depth",
+    "stack_merge_type",
+    "region_class",
+    "region_rights",
+    "region_bounds",
+    "region_overlap",
+    "write_readonly",
+    "write_nonatomic",
+    "declaration_limits",
+    "verifier_work"
+  ],
+  "continuation_fields": [
+    "continuation_version",
+    "profile_id",
+    "resource_generation",
+    "revision",
+    "program_digest_0",
+    "program_digest_1",
+    "program_digest_2",
+    "program_digest_3",
+    "program_digest_4",
+    "program_digest_5",
+    "program_digest_6",
+    "program_digest_7",
+    "pc",
+    "sp",
+    "zero",
+    "halted",
+    "fault",
+    "fuel",
+    "executed",
+    "padding"
+  ],
+  "launch_fields": [
+    "word_count",
+    "register_count",
+    "stack_limit",
+    "constant_count",
+    "region_count",
+    "lanes",
+    "quantum",
+    "fuel",
+    "format_version",
+    "profile_id",
+    "resource_generation",
+    "revision",
+    "program_digest_0",
+    "program_digest_1",
+    "program_digest_2",
+    "program_digest_3",
+    "program_digest_4",
+    "program_digest_5",
+    "program_digest_6",
+    "program_digest_7"
+  ]
+}

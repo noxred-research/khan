@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Private common32 GPU VM differential</title>
+<body><pre id="result">RUNNING</pre>
+<script type="module">
+import {runGpuVmDifferential} from './gpu-differential.mjs';
+const output=document.getElementById('result');
+try {
+  const result=await runGpuVmDifferential(); output.textContent=JSON.stringify(result);
+  document.documentElement.dataset.smoke=result.ok ? 'pass':'fail';
+} catch (error) {
+  output.textContent=JSON.stringify({ok:false,error:String(error.stack ?? error)});
+  document.documentElement.dataset.smoke='fail';
+}
+</script>
+</body>
+</html>

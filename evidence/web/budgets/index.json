@@ -1,0 +1,159 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-budget-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "note": "Declared local budgets measured on the real web-dists on one shared Linux host; execution-ticket style budgets authored by the measuring lane, not product-approved release budgets. A budget miss is retained as over-budget; nothing was tuned after measuring.",
+ "budgets_sha256": "0945dccf78eb49bf0f343eac14370f84ffbdef7b91bf29e279a98005694fd939",
+ "compiler_sha256": "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1",
+ "receipts": [
+  {
+   "file": "playwright-chromium-1255.json",
+   "profile_id": "playwright-chromium-1255",
+   "status": "measured",
+   "engine": "Google Chrome for Testing 159.0.8154.6",
+   "verdicts": {
+    "within-budget": 50,
+    "over-budget": 1,
+    "unmeasured": 3
+   }
+  },
+  {
+   "file": "playwright-firefox-1572.json",
+   "profile_id": "playwright-firefox-1572",
+   "status": "measured",
+   "engine": "Mozilla Firefox 159.0",
+   "verdicts": {
+    "within-budget": 42,
+    "over-budget": 3,
+    "unmeasured": 9
+   }
+  },
+  {
+   "file": "playwright-webkit-2388.json",
+   "profile_id": "playwright-webkit-2388",
+   "status": "unmeasured",
+   "engine": "Playwright cache webkit-2388 (WebKitGTK MiniBrowser)",
+   "verdicts": {
+    "within-budget": 0,
+    "over-budget": 0,
+    "unmeasured": 54
+   }
+  },
+  {
+   "file": "system-chrome.json",
+   "profile_id": "system-chrome",
+   "status": "measured",
+   "engine": "Google Chrome 158.0.8127.107",
+   "verdicts": {
+    "within-budget": 49,
+    "over-budget": 2,
+    "unmeasured": 3
+   }
+  },
+  {
+   "file": "system-edge.json",
+   "profile_id": "system-edge",
+   "status": "measured",
+   "engine": "Microsoft Edge 158.0.4370.61",
+   "verdicts": {
+    "within-budget": 50,
+    "over-budget": 1,
+    "unmeasured": 3
+   }
+  },
+  {
+   "file": "system-epiphany.json",
+   "profile_id": "system-epiphany",
+   "status": "measured",
+   "engine": "Web 50.6",
+   "verdicts": {
+    "within-budget": 43,
+    "over-budget": 1,
+    "unmeasured": 10
+   }
+  },
+  {
+   "file": "system-firefox.json",
+   "profile_id": "system-firefox",
+   "status": "measured",
+   "engine": "Mozilla Firefox 161.0",
+   "verdicts": {
+    "within-budget": 46,
+    "over-budget": 2,
+    "unmeasured": 6
+   }
+  }
+ ],
+ "unmeasured_gates": [
+  {
+   "id": "playwright-webkit-2388",
+   "kind": "installed-but-not-runnable",
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "missing_shared_libraries": [
+    "libicudata.so.74",
+    "libicui18n.so.74",
+    "libicuuc.so.74",
+    "libjpeg.so.8"
+   ]
+  },
+  {
+   "id": "playwright-firefox-1572:hidden_tab",
+   "kind": "section-unmeasured",
+   "reason": "hidden-tab drive failed: browsingContext.create timed out after 90 s"
+  },
+  {
+   "id": "system-epiphany:hidden_tab",
+   "kind": "section-unmeasured",
+   "reason": "no page-visibility automation driver for the webkit family on this host (WebKitGTK exposes no CDP/BiDi endpoint here); WebKit hidden-tab is an unmeasured gate"
+  },
+  {
+   "id": "developer-effort-task-study",
+   "reason": "developer effort and task-study evidence (time to first working integration, misreadings, error-message usability) needs human participants; none took part, so no number exists (P013-T05 usability gate)"
+  },
+  {
+   "id": "real-user-metrics-lcp-inp-cls",
+   "reason": "LCP, INP and CLS are field metrics of real users on real pages; only synthetic main-thread ticker gaps on a fixture page were measured"
+  },
+  {
+   "id": "gpu-and-webgpu",
+   "reason": "out of scope: no GPU, adapter or WebGPU measurement"
+  },
+  {
+   "id": "mobile-and-low-end-devices",
+   "reason": "no phone, tablet or low-end CPU was driven; every number is from one desktop-class Linux host with many cores"
+  },
+  {
+   "id": "throttled-cpu-and-network",
+   "reason": "no CPU throttling, bandwidth limit or latency was applied; loopback http only, so transfer time is not representative of any network"
+  },
+  {
+   "id": "safari-macos-ios-android-windows",
+   "reason": "no Safari/macOS, iOS, Android or Windows host was driven; WebKitGTK is not Safari"
+  },
+  {
+   "id": "webkit-hidden-tab",
+   "reason": "no automation endpoint for Epiphany/WebKitGTK was available, so tab-visibility behaviour was not driven"
+  },
+  {
+   "id": "page-freeze-and-discard-lifecycle",
+   "reason": "the Page Lifecycle freeze/resume/discard states (browser freezes a tab after minutes hidden, intensive timer throttling after 5 minutes) were not driven; only a seconds-long hidden interval was measured"
+  },
+  {
+   "id": "memory-pressure-and-oom",
+   "reason": "no memory pressure, out-of-memory or quota-exhaustion condition was induced"
+  },
+  {
+   "id": "long-session-leak",
+   "reason": "sessions lasted seconds; no soak run detected or ruled out a leak"
+  },
+  {
+   "id": "transfer-over-real-network-with-headers-and-tls",
+   "reason": "payload counts response bodies on plain loopback http; HTTP header bytes, TLS and HTTP/2 framing are not included"
+  },
+  {
+   "id": "other-browser-versions-and-channels",
+   "reason": "only the single installed build of each engine was run"
+  }
+ ]
+}

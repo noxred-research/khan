@@ -1,0 +1,186 @@
+{
+ "schema_version": 1,
+ "kind": "khan-gpu-vm-resilience-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "note": "Local observations of GPU VM device loss and memory pressure. Chromium-family runs use command-line WebGPU flags and are experimental; software-adapter results are labelled and are not hardware evidence; no environment here is a support-ledger qualification.",
+ "inputs": {
+  "harness_sha256": {
+   "khan/vm/web/gpu-resilience-run.mjs": "268e80a288451661e9228aaef5640d865de59651de39d44c2c2c8371629403d3",
+   "khan/vm/web/gpu-resilience-page.mjs": "583025272f1cc3c36d9bc09adc9555bdbe8d4bba50a502c85726261179423732",
+   "khan/vm/web/gpu-resilience-lib.mjs": "8311af5a5671b7bd83e3244141d00799d1ac05b62ee83888ddcf9a70845b4233",
+   "khan/vm/web/gpu-qualification-lib.mjs": "e0f4f24988a9b1812ff8277e85820f2b096d037e2d19dcc7940246f5429a79c5",
+   "khan/vm/web/gpu-host.mjs": "4ed74878cac5b44e76b13bd47edd25d8cd343912773b640e5108828533a3682c",
+   "khan/vm/web/gpu-package.mjs": "91b1d9e6452f588820cdd2552118b4d8643446c40a265a92cfccd50cb1808200",
+   "khan/vm/web/contract.mjs": "be100666d49411eaa8992c1e920a0213ec4cb1de65c30023ecce63e01559b9bc",
+   "khan/vm/examples/gpu_qualification_corpus.rs": "3b8bddf0f0f09d62ac13210c5a374ed3916db629da3eb9f01afc84b36f7d9736",
+   "khan/vm/src/wgsl.rs": "ba306138a6371cf750e184286f1a61bb5b4811d1ac7586a1f0ae02258855266e",
+   "khan/vm/generated/vm-switch.wgsl": "e16aea7f6d2d1163b86043b645e444c491025759b2a7213174e34acef0081fd4",
+   "khan/vm/generated/vm-select.wgsl": "d7545bee1c28b6edf13cfc1a4c64e9ed022074cfb95266bcfb881d020ae6322e",
+   "khan/vm/generated/gpu-contract.mjs": "3369a2933e6f962b6d90460179985364ca3b2f71234b1e4016faaa2515a2fcce",
+   "khan/web/runtime.mjs": "873796e840a68f2f9944f85e9c6182d73e5440f4ee55b76896114cdef9dd1869",
+   "khan/web/qualification/engines.mjs": "bb16e5fc895083d657c183731329d17e840a5f541e3a9170169f91d972a7e6d3",
+   "khan/web/qualification/measure-lib.mjs": "dd69416b4c610e5dcf20ddf209ac9155bc698bad43fa3f21389a9443ca368747",
+   "khan/web/qualification/run-webgpu.mjs": "c38628eec386ebb07ef75fbd40abcadb1e6f7d23431df4aaa4a6606f06662659"
+  },
+  "qualification_corpus": {
+   "manifest_sha256": "61c7a0431ba49aac6534d1d5e46f16b0fc733f2d381ba6d5bf08b07dee570365",
+   "cases": 21,
+   "claim_class": "production-cpu-independent-reference-oracle-not-device-evidence"
+  },
+  "pss_budget_kb": 262144
+ },
+ "pss_budget": {
+  "id": "gpu-vm.loss_cycles_pss_growth_kb",
+  "threshold": 262144,
+  "direction": "max"
+ },
+ "receipts": [
+  {
+   "file": "playwright-chromium-1254.json",
+   "profile_id": "playwright-chromium-1254",
+   "status": "observed-all-passed",
+   "adapter_kind": "hardware-or-driver-reported",
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "blackwell",
+    "isFallbackAdapter": false
+   },
+   "totals": {
+    "rows": 24,
+    "passed": 24,
+    "failed": 0
+   },
+   "pss_row": {
+    "observed": -7421,
+    "verdict": "within-budget"
+   },
+   "reason": null
+  },
+  {
+   "file": "playwright-firefox-1572.json",
+   "profile_id": "playwright-firefox-1572",
+   "status": "adapter-unavailable",
+   "adapter_kind": "unavailable",
+   "adapter": null,
+   "totals": null,
+   "pss_row": null,
+   "reason": "navigator.gpu is undefined"
+  },
+  {
+   "file": "playwright-webkit-2370.json",
+   "profile_id": "playwright-webkit-2370",
+   "status": "unmeasured",
+   "adapter_kind": null,
+   "adapter": null,
+   "totals": null,
+   "pss_row": null,
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}"
+  },
+  {
+   "file": "system-chrome-sw-adapter.json",
+   "profile_id": "system-chrome-sw-adapter",
+   "status": "observed-all-passed",
+   "adapter_kind": "sw-adapter",
+   "adapter": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "isFallbackAdapter": true
+   },
+   "totals": {
+    "rows": 24,
+    "passed": 24,
+    "failed": 0
+   },
+   "pss_row": {
+    "observed": 469,
+    "verdict": "within-budget"
+   },
+   "reason": null
+  },
+  {
+   "file": "system-chrome.json",
+   "profile_id": "system-chrome",
+   "status": "observed-all-passed",
+   "adapter_kind": "hardware-or-driver-reported",
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "blackwell",
+    "isFallbackAdapter": false
+   },
+   "totals": {
+    "rows": 24,
+    "passed": 24,
+    "failed": 0
+   },
+   "pss_row": {
+    "observed": 5008,
+    "verdict": "within-budget"
+   },
+   "reason": null
+  },
+  {
+   "file": "system-edge.json",
+   "profile_id": "system-edge",
+   "status": "observed-all-passed",
+   "adapter_kind": "hardware-or-driver-reported",
+   "adapter": {
+    "vendor": "nvidia",
+    "architecture": "blackwell",
+    "isFallbackAdapter": false
+   },
+   "totals": {
+    "rows": 24,
+    "passed": 24,
+    "failed": 0
+   },
+   "pss_row": {
+    "observed": -7892,
+    "verdict": "within-budget"
+   },
+   "reason": null
+  },
+  {
+   "file": "system-epiphany.json",
+   "profile_id": "system-epiphany",
+   "status": "adapter-unavailable",
+   "adapter_kind": "unavailable",
+   "adapter": null,
+   "totals": null,
+   "pss_row": null,
+   "reason": "navigator.gpu is undefined"
+  },
+  {
+   "file": "system-firefox.json",
+   "profile_id": "system-firefox",
+   "status": "adapter-unavailable",
+   "adapter_kind": "unavailable",
+   "adapter": null,
+   "totals": null,
+   "pss_row": null,
+   "reason": "navigator.gpu is undefined"
+  }
+ ],
+ "unmeasured_gates": [
+  {
+   "id": "real-device-out-of-memory",
+   "reason": "No real GPU or system allocation failure was provoked: the local RTX 5090 and the host memory are shared with other running jobs, and driving them to exhaustion could terminate those jobs. Allocation pressure is observed through the runtime budget, the resource-handle bound, the pending-allocation bound and an out-of-memory report injected at the WebGPU error scope (labelled as injected in every row)."
+  },
+  {
+   "id": "tab-or-os-memory-pressure-signals",
+   "reason": "Browser memory-pressure notifications and tab discard are covered by the separate P011-T06/P013-T05 discard runs for the Worker scheduler, not for GPU VM sessions."
+  },
+  {
+   "id": "device-loss-by-driver-reset",
+   "reason": "Loss is induced with GPUDevice.destroy() (reason `destroyed`); a driver reset, GPU process crash or adapter removal was not induced and may report a different loss reason or timing."
+  },
+  {
+   "id": "non-nvidia-adapters-and-other-os",
+   "reason": "Only the adapters of this one Linux host were run (the NVIDIA/Blackwell adapter reported by Chromium-family engines and a SwiftShader software adapter); no AMD, Intel, Apple or mobile adapter."
+  },
+  {
+   "id": "firefox-and-webkit-gpu",
+   "reason": "Firefox 160/159 and GNOME Web expose no navigator.gpu here and Playwright WebKit cannot launch; no GPU VM session exists to lose."
+  }
+ ]
+}

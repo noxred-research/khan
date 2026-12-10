@@ -1,0 +1,944 @@
+{
+  "schema_version": 1,
+  "kind": "khan-production-conformance-corpus",
+  "corpus_version": "text-bytes-wasm-v3",
+  "policy": "Derived immutable v3: original20manual sources/80cells; exact16 Wasm labels promoted after independently reviewed standalone schema5 producer/consumer integration. Originalsource-v1/native-v2 remain unchanged; no browser/release qualification.",
+  "cases": [
+    {
+      "id": "empty-text-owner",
+      "category": "text-positive",
+      "language_profile": "text-bytes-experiment-0",
+      "source": " fn main() effects [allocation trap host-io] { \"\" text.len println }",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The empty UTF-8 payload is a real owner with zero byte length.",
+        "expected_stdout": "0\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0\n",
+            "diagnostic_codes": []
+          },
+          "reason": "Original manual byte/error oracle executed through actual compiler schema5 artifact and strict reviewed host/NodeWorker; standalone experimental support only."
+        }
+      }
+    },
+    {
+      "id": "byte-vs-scalar-unicode",
+      "category": "text-positive",
+      "language_profile": "text-bytes-experiment-0",
+      "source": " fn main() effects [allocation trap host-io] { \"İ😀e\\u{301}\" let t t text.len println t text.scalars println t 0 text.byte println t 1 text.scalar println }",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Dotted I is2bytes, emoji4, e1 and combining acute2; there are4scalars; firstbyte196 and secondscalarU+1F600.",
+        "expected_stdout": "9\n4\n196\n128512\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "9\n4\n196\n128512\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "9\n4\n196\n128512\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "9\n4\n196\n128512\n",
+            "diagnostic_codes": []
+          },
+          "reason": "Original manual byte/error oracle executed through actual compiler schema5 artifact and strict reviewed host/NodeWorker; standalone experimental support only."
+        }
+      }
+    },
+    {
+      "id": "embedded-nul-output",
+      "category": "text-positive",
+      "language_profile": "text-bytes-experiment-0",
+      "source": " fn main() effects [allocation trap host-io] { \"İ\\0😀\" text.print }",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "NUL is an ordinary scalar/byte; printing adds no newline and preserves all7bytes.",
+        "expected_stdout": "İ\u0000😀",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "İ\u0000😀",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "İ\u0000😀",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "İ\u0000😀",
+            "diagnostic_codes": []
+          },
+          "reason": "Original manual byte/error oracle executed through actual compiler schema5 artifact and strict reviewed host/NodeWorker; standalone experimental support only."
+        }
+      }
+    },
+    {
+      "id": "arbitrary-byte-payload",
+      "category": "text-positive",
+      "language_profile": "text-bytes-experiment-0",
+      "source": " fn main() effects [allocation trap host-io] { b\"\\xff\\0\\x80\" let b b bytes.len println b 0 bytes.get println b 1 bytes.get println }",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Arbitrary bytes FF,00,80 have length3; indexing returns unsigned255 and0.",
+        "expected_stdout": "3\n255\n0\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n255\n0\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n255\n0\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n255\n0\n",
+            "diagnostic_codes": []
+          },
+          "reason": "Original manual byte/error oracle executed through actual compiler schema5 artifact and strict reviewed host/NodeWorker; standalone experimental support only."
+        }
+      }
+    },
+    {
+      "id": "independent-text-copy",
+      "category": "text-positive",
+      "language_profile": "text-bytes-experiment-0",
+      "source": " fn main() effects [allocation trap host-io] { \"😀\" let t t text.copy text.len println t text.scalars println }",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "An explicit copy owns4UTF8bytes and leaves originalone-scalar owner live.",
+        "expected_stdout": "4\n1\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "4\n1\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "4\n1\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "4\n1\n",
+            "diagnostic_codes": []
+          },
+          "reason": "Original manual byte/error oracle executed through actual compiler schema5 artifact and strict reviewed host/NodeWorker; standalone experimental support only."
+        }
+      }
+    },
+    {
+      "id": "byte-half-open-copy",
+      "category": "text-positive",
+      "language_profile": "text-bytes-experiment-0",
+      "source": " fn main() effects [allocation trap host-io] { b\"ABC\" let b b 1 3 bytes.slice.copy bytes.len println b 0 bytes.get println }",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Half-open range1..3 isBC length2; originalfirstbyteA remains65.",
+        "expected_stdout": "2\n65\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n65\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n65\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n65\n",
+            "diagnostic_codes": []
+          },
+          "reason": "Original manual byte/error oracle executed through actual compiler schema5 artifact and strict reviewed host/NodeWorker; standalone experimental support only."
+        }
+      }
+    },
+    {
+      "id": "maximum-unicode-scalar",
+      "category": "text-positive",
+      "language_profile": "text-bytes-experiment-0",
+      "source": " fn main() effects [allocation trap host-io] { \"\\u{10ffff}\" 0 text.scalar println }",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "U+10FFFF is maximumvalidUnicode scalar and integer1114111.",
+        "expected_stdout": "1114111\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1114111\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1114111\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1114111\n",
+            "diagnostic_codes": []
+          },
+          "reason": "Original manual byte/error oracle executed through actual compiler schema5 artifact and strict reviewed host/NodeWorker; standalone experimental support only."
+        }
+      }
+    },
+    {
+      "id": "strict-valid-decode",
+      "category": "text-positive",
+      "language_profile": "text-bytes-experiment-0",
+      "source": " fn main() effects [allocation trap host-io] { b\"\\xc4\\xb0\\0\" bytes.decode text.print }",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "C4B000 decodes dottedI followedbyNUL exactly, with no replacement or normalization.",
+        "expected_stdout": "İ\u0000",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "İ\u0000",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "İ\u0000",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "İ\u0000",
+            "diagnostic_codes": []
+          },
+          "reason": "Original manual byte/error oracle executed through actual compiler schema5 artifact and strict reviewed host/NodeWorker; standalone experimental support only."
+        }
+      }
+    },
+    {
+      "id": "consuming-encode",
+      "category": "text-positive",
+      "language_profile": "text-bytes-experiment-0",
+      "source": " fn main() effects [allocation trap host-io] { \"İ\" text.encode bytes.len println }",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "UTF8encoding consumesTextowner andretains twoexactbytes.",
+        "expected_stdout": "2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          },
+          "reason": "Original manual byte/error oracle executed through actual compiler schema5 artifact and strict reviewed host/NodeWorker; standalone experimental support only."
+        }
+      }
+    },
+    {
+      "id": "partial-owned-text-record",
+      "category": "text-positive",
+      "language_profile": "text-bytes-experiment-0",
+      "source": "record R {t Text,b Bytes} fn main() effects [allocation trap host-io] { \"İ😀\" b\"\\xff\" record.new R let p p field.with R t in {text.len println} p field.take R t text.scalars println \"x\" p field.init R t p field.with R t in {text.len println} }",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Borrowreads6bytes; extractedoldpayloadhas2scalars; restoringx leaves1byte and distinctBytes sibling.",
+        "expected_stdout": "6\n2\n1\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "6\n2\n1\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "6\n2\n1\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "6\n2\n1\n",
+            "diagnostic_codes": []
+          },
+          "reason": "Original manual byte/error oracle executed through actual compiler schema5 artifact and strict reviewed host/NodeWorker; standalone experimental support only."
+        }
+      }
+    },
+    {
+      "id": "owned-text-call-return",
+      "category": "text-positive",
+      "language_profile": "text-bytes-experiment-0",
+      "source": "fn pass(take t Text)->Text effects [] {t} fn main() effects [allocation trap host-io] { \"İ\" pass text.len println }",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "A checked consumingcall transfers same2byte owner through anownedresult.",
+        "expected_stdout": "2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          },
+          "reason": "Original manual byte/error oracle executed through actual compiler schema5 artifact and strict reviewed host/NodeWorker; standalone experimental support only."
+        }
+      }
+    },
+    {
+      "id": "generic-record-fixed-text",
+      "category": "text-positive",
+      "language_profile": "text-bytes-experiment-0",
+      "source": "record R generic [T] where [T Copy] {text Text,marker T} fn main() effects [allocation trap host-io] { \"İ\" 42 record.new R[i64] let p p field.get R[i64] marker println p field.with R[i64] text in {text.len println} }",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "ConcreteR[i64] keepsCopy marker42 and distinctownedText2byte leaf.",
+        "expected_stdout": "42\n2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n2\n",
+            "diagnostic_codes": []
+          },
+          "reason": "Original manual byte/error oracle executed through actual compiler schema5 artifact and strict reviewed host/NodeWorker; standalone experimental support only."
+        }
+      }
+    },
+    {
+      "id": "decode-offset-prior-output",
+      "category": "text-runtime-negative",
+      "language_profile": "text-bytes-experiment-0",
+      "source": " fn main() effects [allocation trap host-io] { \"ok\" text.print b\"ab\\xff\" bytes.decode drop }",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "InvalidFF follows2validASCIIbytes; decode failsTX102 atbyte2 afterprior outputok.",
+        "expected_stdout": "ok",
+        "diagnostic_codes": [
+          "TX102"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "ok",
+            "diagnostic_codes": [
+              "TX102"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "ok",
+            "diagnostic_codes": [
+              "TX102"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "ok",
+            "diagnostic_codes": [
+              "TX102"
+            ]
+          },
+          "reason": "Original manual byte/error oracle executed through actual compiler schema5 artifact and strict reviewed host/NodeWorker; standalone experimental support only."
+        }
+      }
+    },
+    {
+      "id": "negative-byte-index",
+      "category": "text-runtime-negative",
+      "language_profile": "text-bytes-experiment-0",
+      "source": " fn main() effects [allocation trap host-io] { \"x\" -1 text.byte drop }",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "A negativebyteindex failsTX101 before anymemoryread.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "TX101"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX101"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX101"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX101"
+            ]
+          },
+          "reason": "Original manual byte/error oracle executed through actual compiler schema5 artifact and strict reviewed host/NodeWorker; standalone experimental support only."
+        }
+      }
+    },
+    {
+      "id": "interior-scalar-slice",
+      "category": "text-runtime-negative",
+      "language_profile": "text-bytes-experiment-0",
+      "source": " fn main() effects [allocation trap host-io] { \"İ\" 1 2 text.slice.copy drop }",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Byteoffset1 splits two-byteU+0130 andmustfailTX103.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "TX103"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX103"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX103"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX103"
+            ]
+          },
+          "reason": "Original manual byte/error oracle executed through actual compiler schema5 artifact and strict reviewed host/NodeWorker; standalone experimental support only."
+        }
+      }
+    },
+    {
+      "id": "reversed-byte-range",
+      "category": "text-runtime-negative",
+      "language_profile": "text-bytes-experiment-0",
+      "source": " fn main() effects [allocation trap host-io] { b\"ABC\" 2 1 bytes.slice.copy drop }",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "A half-openrange withendbeforestart failsTX101 withoutpublishing anowner.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "TX101"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX101"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX101"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX101"
+            ]
+          },
+          "reason": "Original manual byte/error oracle executed through actual compiler schema5 artifact and strict reviewed host/NodeWorker; standalone experimental support only."
+        }
+      }
+    },
+    {
+      "id": "surrogate-literal",
+      "category": "text-static-negative",
+      "language_profile": "text-bytes-experiment-0",
+      "source": " fn main() effects [allocation trap host-io] { \"\\u{d800}\" drop }",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "A surrogate codepoint isnotaUnicode scalar; literaldecodingmustrejectTX002.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "TX002"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX002"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "implicit-owner-dup",
+      "category": "text-static-negative",
+      "language_profile": "text-bytes-experiment-0",
+      "source": " fn main() effects [allocation trap host-io] { \"x\" dup drop drop }",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "OwnedText isnotCopy; stackduplicationmustrejectE0205.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "E0205"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0205"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "wrong-record-leaf-family",
+      "category": "text-static-negative",
+      "language_profile": "text-bytes-experiment-0",
+      "source": "record R {t Text} fn main() effects [allocation trap host-io] { b\"x\" record.new R drop }",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Bytes cannotconstruct a nominalTextfield despite both beingownedbytepayloads.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "E0205"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0205"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "wrong-operation-family",
+      "category": "text-static-negative",
+      "language_profile": "text-bytes-experiment-0",
+      "source": " fn main() effects [allocation trap host-io] { \"x\" bytes.len drop }",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "A Bytesread cannotaccept Text; typecheckerrejectsE0205 beforeexecution.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "E0205"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0205"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    }
+  ]
+}

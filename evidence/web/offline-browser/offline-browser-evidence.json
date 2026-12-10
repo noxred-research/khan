@@ -1,0 +1,167 @@
+{
+  "schema": "khan-offline-browser-evidence-v1",
+  "qualification": "experimental-local-synthetic-fixture",
+  "origin": "http://127.0.0.1:37515",
+  "browser": {
+    "product": "Chrome/157.0.8103.78",
+    "revision": "@4b3d0dabb8250b6f152d2d85d79e7706e309d087",
+    "protocolVersion": "1.3",
+    "flags": [
+      "--disable-background-networking",
+      "--disable-component-update",
+      "--disable-sync",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-extensions",
+      "--metrics-recording-only",
+      "--disable-popup-blocking",
+      "--remote-debugging-port=0",
+      "--remote-debugging-address=127.0.0.1",
+      "--proxy-server=http://127.0.0.1:9",
+      "--proxy-bypass-list=<-loopback>;127.0.0.1;[::1]",
+      "about:blank"
+    ],
+    "profile": "fresh temporary profile, removed after the run"
+  },
+  "headed": true,
+  "display": "Xvfb virtual display (xvfb-run -a), not a physical monitor",
+  "generatedAt": "2026-11-13T14:06:21.205Z",
+  "steps": [
+    {
+      "name": "actual CacheStorage checks execute in the browser",
+      "result": "passed",
+      "detail": {
+        "executed": 6,
+        "cases": [
+          "private-and-access-registration-denied",
+          "corrupt-incomplete-access-updates-retain-last-good",
+          "cached-wasm-executes-and-cross-release-fetch-denied",
+          "actual-entrypoint-module-relative-wasm-fetch-executes",
+          "missing-complete-marker-denies-rollback",
+          "bounded-eviction-and-explicit-rollback"
+        ]
+      }
+    },
+    {
+      "name": "stage r1 through the actual service-worker message path",
+      "result": "passed",
+      "detail": {
+        "active": "r1",
+        "entrypoint": "/offline/releases/r1/demo.6fa0c0d684ea.html"
+      }
+    },
+    {
+      "name": "r1 application tab is service-worker controlled",
+      "result": "passed",
+      "detail": {
+        "controller": "http://127.0.0.1:37515/offline/offline-service-worker.mjs?namespace=synthetic-demo&maxReleases=2"
+      }
+    },
+    {
+      "name": "r1 reloads with networking disabled from service-worker responses",
+      "result": "passed",
+      "detail": {
+        "served": [
+          {
+            "url": "/offline/releases/r1/demo.6fa0c0d684ea.html",
+            "type": "Document",
+            "status": 200,
+            "fromServiceWorker": true
+          },
+          {
+            "url": "/offline/releases/r1/js/demo.ff36108ea827.mjs",
+            "type": "Script",
+            "status": 200,
+            "fromServiceWorker": true
+          },
+          {
+            "url": "/offline/releases/r1/wasm/answer.ccf59f0f7a76.wasm",
+            "type": "Fetch",
+            "status": 200,
+            "fromServiceWorker": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "stage r2 from the control tab while the r1 tab stays open",
+      "result": "passed",
+      "detail": {
+        "active": "r2",
+        "retained": [
+          "r2",
+          "r1"
+        ]
+      }
+    },
+    {
+      "name": "two tabs run different releases and each only receives its own bytes",
+      "result": "passed",
+      "detail": {
+        "tabs": [
+          "r1",
+          "r2"
+        ],
+        "crossReleaseDenied": [
+          "OFFLINE_MIXED",
+          "OFFLINE_MIXED"
+        ]
+      }
+    },
+    {
+      "name": "explicit rollback and a retention-bound update leave both live tabs coherent",
+      "result": "passed",
+      "detail": {
+        "busy": "OFFLINE_BUSY",
+        "active": "r2",
+        "r1TabServed": 3
+      }
+    },
+    {
+      "name": "service-worker death during staging leaves published state intact and an inspectable orphan",
+      "result": "passed",
+      "detail": {
+        "stalledWasmRequests": 1,
+        "orphanEntries": 2,
+        "orphanHasMarker": false,
+        "active": "r2",
+        "tabsReloadedOffline": {
+          "r1": 3,
+          "r2": 3
+        }
+      }
+    },
+    {
+      "name": "closing the old tab then explicitly re-staging reclaims the orphan and restores bounded retention",
+      "result": "passed",
+      "detail": {
+        "attempts": 1,
+        "retained": [
+          "r3",
+          "r2"
+        ],
+        "orphanReclaimed": true,
+        "evictedRollback": "OFFLINE_INCOMPLETE",
+        "r2TabServed": 3
+      }
+    },
+    {
+      "name": "every observed request in every tab was synthetic loopback",
+      "result": "passed",
+      "detail": {
+        "tabs": 3
+      }
+    },
+    {
+      "name": "synthetic service-worker registration and caches removed",
+      "result": "passed",
+      "detail": null
+    }
+  ],
+  "result": "passed",
+  "limitations": [
+    "Single browser build and profile; not a browser/device matrix.",
+    "Synthetic public fixture on loopback HTTP; no deployed, private or Access-protected origin was used.",
+    "Service-worker process death is induced with the DevTools ServiceWorker domain; it is not OS-level power loss or storage-quota exhaustion."
+  ]
+}

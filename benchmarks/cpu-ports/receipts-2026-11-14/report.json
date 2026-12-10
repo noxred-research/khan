@@ -1,0 +1,3422 @@
+{
+  "schema_version": 1,
+  "kind": "khan-cpu-port-extension-report",
+  "created_at_utc": "2026-11-14T03:45:01.229847+00:00",
+  "protocol": {
+    "path": "khan/benchmarks/cpu-ports/receipts-2026-11-14/protocol.json",
+    "sha256": "1c47d91639c56a9130c255494b055d91f9a9a3edaefa95abd4de493456bdadbc"
+  },
+  "raw_samples": {
+    "path": "khan/benchmarks/cpu-ports/receipts-2026-11-14/report.json.raw.jsonl",
+    "sha256": "ca24afeb6b711f4444f2b68e977bed34e473718a2405ed75b504103f15ea921f",
+    "records": 1766,
+    "size_bytes": 3727086
+  },
+  "measurement_scope": "whole CPU processes and real compiler invocations on one host; build, first-launch and steady-state phases are separate",
+  "identity_changes": [],
+  "compiler_snapshot": {
+    "sha256": "412d8c5ea4df3cecb07e60761583b98f64b2569df9f787c2877c6dfdedf68c29",
+    "origin": "/tmp/cpubench/khan-cli",
+    "measurement_path": "/tmp/khan-cpu-ports-shk7uo9p/khan-compiler-snapshot"
+  },
+  "host_load_average": {
+    "start_1_5_15_minutes": [
+      22.689453125,
+      22.78466796875,
+      22.78662109375
+    ],
+    "end_1_5_15_minutes": [
+      21.20263671875,
+      26.24365234375,
+      25.2373046875
+    ],
+    "logical_cpus": 32,
+    "note": "recorded, never used to filter samples; load from other processes inflates variance and fails the CV gate"
+  },
+  "compiler_origin_changed_after_snapshot": false,
+  "cases": [
+    {
+      "id": "sum-squares-30000",
+      "origin": "frozen-original",
+      "failures": {},
+      "builds": {
+        "khan": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              1767908843
+            ],
+            "median_ns": 1767908843,
+            "minimum_ns": 1767908843,
+            "maximum_ns": 1767908843
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              1565521938,
+              1525603444,
+              1461490632
+            ],
+            "median_ns": 1525603444,
+            "minimum_ns": 1461490632,
+            "maximum_ns": 1565521938
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              1458572772,
+              2050286694,
+              1640345962
+            ],
+            "median_ns": 1640345962,
+            "minimum_ns": 1458572772,
+            "maximum_ns": 2050286694
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          }
+        },
+        "clang": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              47833095
+            ],
+            "median_ns": 47833095,
+            "minimum_ns": 47833095,
+            "maximum_ns": 47833095
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              45646218,
+              47590108,
+              53809997
+            ],
+            "median_ns": 47590108,
+            "minimum_ns": 45646218,
+            "maximum_ns": 53809997
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              46544474,
+              54402240,
+              49359300
+            ],
+            "median_ns": 49359300,
+            "minimum_ns": 46544474,
+            "maximum_ns": 54402240
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          }
+        },
+        "rustc": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              48359754
+            ],
+            "median_ns": 48359754,
+            "minimum_ns": 48359754,
+            "maximum_ns": 48359754
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              49836016,
+              58796240,
+              91142285
+            ],
+            "median_ns": 58796240,
+            "minimum_ns": 49836016,
+            "maximum_ns": 91142285
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              93894743,
+              75275782,
+              54247628
+            ],
+            "median_ns": 75275782,
+            "minimum_ns": 54247628,
+            "maximum_ns": 93894743
+          },
+          "incremental-initial": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              59707331
+            ],
+            "median_ns": 59707331,
+            "minimum_ns": 59707331,
+            "maximum_ns": 59707331
+          },
+          "incremental-nochange": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              57274242
+            ],
+            "median_ns": 57274242,
+            "minimum_ns": 57274242,
+            "maximum_ns": 57274242
+          },
+          "incremental-edit": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              58628435
+            ],
+            "median_ns": 58628435,
+            "minimum_ns": 58628435,
+            "maximum_ns": 58628435
+          }
+        }
+      },
+      "first_launch": {
+        "khan": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            1260657,
+            967968,
+            948732,
+            51567938,
+            6019162,
+            4086393,
+            52297948,
+            2575767,
+            3803361,
+            52988645
+          ],
+          "median_ns": 3944877.0,
+          "minimum_ns": 948732,
+          "maximum_ns": 52988645
+        },
+        "clang": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            1542496,
+            3149233,
+            3590953,
+            50828358,
+            931008,
+            530747,
+            1153856,
+            50766182,
+            1971792,
+            2242671
+          ],
+          "median_ns": 2107231.5,
+          "minimum_ns": 530747,
+          "maximum_ns": 50828358
+        },
+        "rustc": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            1454471,
+            52569087,
+            51854665,
+            974610,
+            1695855,
+            667794,
+            51244610,
+            1095938,
+            849375,
+            854514
+          ],
+          "median_ns": 1275204.5,
+          "minimum_ns": 667794,
+          "maximum_ns": 52569087
+        }
+      },
+      "cold_artifact_sha256": {
+        "khan": "fd724e9d8a64f1956f04a044ffb2383f8e0dee361da8e63c5f6d1d676f261b4d",
+        "clang": "06a1b3c20a7a682cfad0019c681739ba5b041a2f3b8077e129b8a183961fe40c",
+        "rustc": "ce39387ff700b44f01e88608b56d0b5f44930b8e36a88d7008e39d8eca041731"
+      },
+      "calibrated_batch": 1,
+      "startup_floor_region_ns": 298861,
+      "baseline_work_over_floor": 1.5300039148634315,
+      "meaningful_workload": false,
+      "oracle_stdout": "9000450005000\n",
+      "edit_oracle_stdout": "9001350065001\n",
+      "comparison": {
+        "native-vs-clang": "not-admitted",
+        "native-vs-rust": "not-admitted"
+      }
+    },
+    {
+      "id": "gcd-sum-1000",
+      "origin": "frozen-original",
+      "failures": {},
+      "builds": {
+        "khan": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              1546798431
+            ],
+            "median_ns": 1546798431,
+            "minimum_ns": 1546798431,
+            "maximum_ns": 1546798431
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              1505457236,
+              1439095531,
+              1537933896
+            ],
+            "median_ns": 1505457236,
+            "minimum_ns": 1439095531,
+            "maximum_ns": 1537933896
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              1481209117,
+              1453921058,
+              1451315636
+            ],
+            "median_ns": 1453921058,
+            "minimum_ns": 1451315636,
+            "maximum_ns": 1481209117
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          }
+        },
+        "clang": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              49973904
+            ],
+            "median_ns": 49973904,
+            "minimum_ns": 49973904,
+            "maximum_ns": 49973904
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              67694127,
+              69523302,
+              59485865
+            ],
+            "median_ns": 67694127,
+            "minimum_ns": 59485865,
+            "maximum_ns": 69523302
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              54531693,
+              48739206,
+              47532339
+            ],
+            "median_ns": 48739206,
+            "minimum_ns": 47532339,
+            "maximum_ns": 54531693
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          }
+        },
+        "rustc": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              52091680
+            ],
+            "median_ns": 52091680,
+            "minimum_ns": 52091680,
+            "maximum_ns": 52091680
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              49907309,
+              44580847,
+              72881357
+            ],
+            "median_ns": 49907309,
+            "minimum_ns": 44580847,
+            "maximum_ns": 72881357
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              57954980,
+              50821807,
+              53462575
+            ],
+            "median_ns": 53462575,
+            "minimum_ns": 50821807,
+            "maximum_ns": 57954980
+          },
+          "incremental-initial": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              52760356
+            ],
+            "median_ns": 52760356,
+            "minimum_ns": 52760356,
+            "maximum_ns": 52760356
+          },
+          "incremental-nochange": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              46684007
+            ],
+            "median_ns": 46684007,
+            "minimum_ns": 46684007,
+            "maximum_ns": 46684007
+          },
+          "incremental-edit": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              52459081
+            ],
+            "median_ns": 52459081,
+            "minimum_ns": 52459081,
+            "maximum_ns": 52459081
+          }
+        }
+      },
+      "first_launch": {
+        "khan": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            881505,
+            1072825,
+            900461,
+            847221,
+            862399,
+            1043429,
+            897866,
+            1018823,
+            1049921,
+            1295553
+          ],
+          "median_ns": 959642.0,
+          "minimum_ns": 847221,
+          "maximum_ns": 1295553
+        },
+        "clang": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            489699,
+            413727,
+            379733,
+            287099,
+            262923,
+            280156,
+            229731,
+            334268,
+            326503,
+            304902
+          ],
+          "median_ns": 315702.5,
+          "minimum_ns": 229731,
+          "maximum_ns": 489699
+        },
+        "rustc": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            596650,
+            921550,
+            1629279,
+            1349444,
+            1044761,
+            1419666,
+            1279953,
+            871827,
+            748585,
+            878930
+          ],
+          "median_ns": 983155.5,
+          "minimum_ns": 596650,
+          "maximum_ns": 1629279
+        }
+      },
+      "cold_artifact_sha256": {
+        "khan": "068677982077a3787cfe62bca520b972d670772d0c00aff59bbf84a77bab25bd",
+        "clang": "8f6940d0156254e33d5b3c7153cc578560bcad09bea21c3fa13d920aad9ad2fa",
+        "rustc": "ddf6763c0dd1bb3e4ef4750fdc282c797e692556be0d8e1cdbe2dde4314f6076"
+      },
+      "calibrated_batch": 1,
+      "startup_floor_region_ns": 199024,
+      "baseline_work_over_floor": 1.9603037824583969,
+      "meaningful_workload": false,
+      "oracle_stdout": "3816\n",
+      "edit_oracle_stdout": "3817\n",
+      "comparison": {
+        "native-vs-clang": "not-admitted",
+        "native-vs-rust": "not-admitted"
+      }
+    },
+    {
+      "id": "collatz-sum-600000",
+      "origin": "supplement",
+      "failures": {},
+      "builds": {
+        "khan": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              1384598093
+            ],
+            "median_ns": 1384598093,
+            "minimum_ns": 1384598093,
+            "maximum_ns": 1384598093
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              1386384857,
+              1360362537,
+              1367004659
+            ],
+            "median_ns": 1367004659,
+            "minimum_ns": 1360362537,
+            "maximum_ns": 1386384857
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              1332391236,
+              1365996455,
+              1454655657
+            ],
+            "median_ns": 1365996455,
+            "minimum_ns": 1332391236,
+            "maximum_ns": 1454655657
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          }
+        },
+        "clang": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              61157233
+            ],
+            "median_ns": 61157233,
+            "minimum_ns": 61157233,
+            "maximum_ns": 61157233
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              49591717,
+              52295875,
+              49863968
+            ],
+            "median_ns": 49863968,
+            "minimum_ns": 49591717,
+            "maximum_ns": 52295875
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              53988312,
+              45586727,
+              55818579
+            ],
+            "median_ns": 53988312,
+            "minimum_ns": 45586727,
+            "maximum_ns": 55818579
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          }
+        },
+        "rustc": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              53547495
+            ],
+            "median_ns": 53547495,
+            "minimum_ns": 53547495,
+            "maximum_ns": 53547495
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              51667675,
+              61390851,
+              52747401
+            ],
+            "median_ns": 52747401,
+            "minimum_ns": 51667675,
+            "maximum_ns": 61390851
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              48558817,
+              63228572,
+              50054355
+            ],
+            "median_ns": 50054355,
+            "minimum_ns": 48558817,
+            "maximum_ns": 63228572
+          },
+          "incremental-initial": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              59687914
+            ],
+            "median_ns": 59687914,
+            "minimum_ns": 59687914,
+            "maximum_ns": 59687914
+          },
+          "incremental-nochange": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              71442325
+            ],
+            "median_ns": 71442325,
+            "minimum_ns": 71442325,
+            "maximum_ns": 71442325
+          },
+          "incremental-edit": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              64380636
+            ],
+            "median_ns": 64380636,
+            "minimum_ns": 64380636,
+            "maximum_ns": 64380636
+          }
+        }
+      },
+      "first_launch": {
+        "khan": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            48157043,
+            48151402,
+            46522623,
+            47997944,
+            46833689,
+            48166521,
+            47525467,
+            48965752,
+            51044274,
+            50272004
+          ],
+          "median_ns": 48154222.5,
+          "minimum_ns": 46522623,
+          "maximum_ns": 51044274
+        },
+        "clang": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            48849383,
+            50268478,
+            53478124,
+            59237178,
+            104786704,
+            98920720,
+            50062791,
+            48003124,
+            47896714,
+            98836863
+          ],
+          "median_ns": 51873301.0,
+          "minimum_ns": 47896714,
+          "maximum_ns": 104786704
+        },
+        "rustc": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            51572546,
+            49144597,
+            49404886,
+            51066626,
+            100861504,
+            47991321,
+            46846843,
+            50075996,
+            46260862,
+            47058270
+          ],
+          "median_ns": 49274741.5,
+          "minimum_ns": 46260862,
+          "maximum_ns": 100861504
+        }
+      },
+      "cold_artifact_sha256": {
+        "khan": "52af4bfdf9f5a90cfffd97b070ff06baecabac47a6490320c2027b34b8449060",
+        "clang": "42c510a4f9f6658fc28dc8c07b176c06cf10ac6b1a9fddbae7119e910274fdbb",
+        "rustc": "20f062d576aa0f874a5546cb8853581183b510d2a1656ab40c06c418e13e2bdb"
+      },
+      "calibrated_batch": 1,
+      "startup_floor_region_ns": 559380,
+      "baseline_work_over_floor": 88.13635095999142,
+      "meaningful_workload": true,
+      "oracle_stdout": "75668736\n",
+      "edit_oracle_stdout": "75668825\n",
+      "comparison": {
+        "native-vs-clang": "not-admitted",
+        "native-vs-rust": "not-admitted"
+      }
+    },
+    {
+      "id": "sieve-count-2000000",
+      "origin": "supplement",
+      "failures": {},
+      "builds": {
+        "khan": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              1378118255
+            ],
+            "median_ns": 1378118255,
+            "minimum_ns": 1378118255,
+            "maximum_ns": 1378118255
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              2507033091,
+              2619539641,
+              1839082423
+            ],
+            "median_ns": 2507033091,
+            "minimum_ns": 1839082423,
+            "maximum_ns": 2619539641
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              1857224738,
+              1656103570,
+              1599665528
+            ],
+            "median_ns": 1656103570,
+            "minimum_ns": 1599665528,
+            "maximum_ns": 1857224738
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          }
+        },
+        "clang": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              60432392
+            ],
+            "median_ns": 60432392,
+            "minimum_ns": 60432392,
+            "maximum_ns": 60432392
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              51084510,
+              54733641,
+              58757687
+            ],
+            "median_ns": 54733641,
+            "minimum_ns": 51084510,
+            "maximum_ns": 58757687
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              54318682,
+              56589346,
+              58429190
+            ],
+            "median_ns": 56589346,
+            "minimum_ns": 54318682,
+            "maximum_ns": 58429190
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          }
+        },
+        "rustc": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              67287644
+            ],
+            "median_ns": 67287644,
+            "minimum_ns": 67287644,
+            "maximum_ns": 67287644
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              80221750,
+              135033057,
+              153095993
+            ],
+            "median_ns": 135033057,
+            "minimum_ns": 80221750,
+            "maximum_ns": 153095993
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              160918802,
+              246377625,
+              268559234
+            ],
+            "median_ns": 246377625,
+            "minimum_ns": 160918802,
+            "maximum_ns": 268559234
+          },
+          "incremental-initial": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              92410566
+            ],
+            "median_ns": 92410566,
+            "minimum_ns": 92410566,
+            "maximum_ns": 92410566
+          },
+          "incremental-nochange": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              97160364
+            ],
+            "median_ns": 97160364,
+            "minimum_ns": 97160364,
+            "maximum_ns": 97160364
+          },
+          "incremental-edit": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              94789684
+            ],
+            "median_ns": 94789684,
+            "minimum_ns": 94789684,
+            "maximum_ns": 94789684
+          }
+        }
+      },
+      "first_launch": {
+        "khan": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            136336073,
+            117911147,
+            95009196,
+            100862416,
+            144637311,
+            166157067,
+            125367228,
+            134908833,
+            111375736,
+            118973132
+          ],
+          "median_ns": 122170180.0,
+          "minimum_ns": 95009196,
+          "maximum_ns": 166157067
+        },
+        "clang": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            16105680,
+            21637088,
+            25523204,
+            28738422,
+            78411440,
+            22903585,
+            18423102,
+            15557672,
+            16826023,
+            15165827
+          ],
+          "median_ns": 20030095.0,
+          "minimum_ns": 15165827,
+          "maximum_ns": 78411440
+        },
+        "rustc": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            15939469,
+            12286229,
+            13393989,
+            10562914,
+            10051433,
+            14453960,
+            14520565,
+            10633486,
+            17056917,
+            17198082
+          ],
+          "median_ns": 13923974.5,
+          "minimum_ns": 10051433,
+          "maximum_ns": 17198082
+        }
+      },
+      "cold_artifact_sha256": {
+        "khan": "58d449bfcf847c7960474653afe9f5e79de03076590ab88f96f7920f4df82091",
+        "clang": "f6d0ff1ccc828263196d3a1525ff39002d8c499f47a951abee43a1f129a37344",
+        "rustc": "969683ee5f254da37b33338de25e109295a8f2735f49349c8aa3d42aaf438871"
+      },
+      "calibrated_batch": 1,
+      "startup_floor_region_ns": 608112,
+      "baseline_work_over_floor": 20.134325584760703,
+      "meaningful_workload": true,
+      "oracle_stdout": "148933\n",
+      "edit_oracle_stdout": "148934\n",
+      "comparison": {
+        "native-vs-clang": "not-admitted",
+        "native-vs-rust": "not-admitted"
+      }
+    },
+    {
+      "id": "lcg-histogram-8000000",
+      "origin": "supplement",
+      "failures": {},
+      "builds": {
+        "khan": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              2325694808
+            ],
+            "median_ns": 2325694808,
+            "minimum_ns": 2325694808,
+            "maximum_ns": 2325694808
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              3166626407,
+              2954968123,
+              2078424498
+            ],
+            "median_ns": 2954968123,
+            "minimum_ns": 2078424498,
+            "maximum_ns": 3166626407
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              1875341436,
+              1836731960,
+              2317711508
+            ],
+            "median_ns": 1875341436,
+            "minimum_ns": 1836731960,
+            "maximum_ns": 2317711508
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          }
+        },
+        "clang": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              70435073
+            ],
+            "median_ns": 70435073,
+            "minimum_ns": 70435073,
+            "maximum_ns": 70435073
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              173646360,
+              162172445,
+              136508267
+            ],
+            "median_ns": 162172445,
+            "minimum_ns": 136508267,
+            "maximum_ns": 173646360
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              78241962,
+              77924656,
+              85507835
+            ],
+            "median_ns": 78241962,
+            "minimum_ns": 77924656,
+            "maximum_ns": 85507835
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          }
+        },
+        "rustc": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              101771593
+            ],
+            "median_ns": 101771593,
+            "minimum_ns": 101771593,
+            "maximum_ns": 101771593
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              105031304,
+              95260939,
+              113566400
+            ],
+            "median_ns": 105031304,
+            "minimum_ns": 95260939,
+            "maximum_ns": 113566400
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              102539695,
+              108327042,
+              103624743
+            ],
+            "median_ns": 103624743,
+            "minimum_ns": 102539695,
+            "maximum_ns": 108327042
+          },
+          "incremental-initial": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              125144660
+            ],
+            "median_ns": 125144660,
+            "minimum_ns": 125144660,
+            "maximum_ns": 125144660
+          },
+          "incremental-nochange": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              91531827
+            ],
+            "median_ns": 91531827,
+            "minimum_ns": 91531827,
+            "maximum_ns": 91531827
+          },
+          "incremental-edit": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              99379933
+            ],
+            "median_ns": 99379933,
+            "minimum_ns": 99379933,
+            "maximum_ns": 99379933
+          }
+        }
+      },
+      "first_launch": {
+        "khan": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            182355352,
+            160781324,
+            209666283,
+            214976555,
+            165194390,
+            216990897,
+            166707511,
+            170034138,
+            256284817,
+            211912300
+          ],
+          "median_ns": 196010817.5,
+          "minimum_ns": 160781324,
+          "maximum_ns": 256284817
+        },
+        "clang": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            58833119,
+            11546440,
+            58818632,
+            59495342,
+            11102447,
+            57933380,
+            8443424,
+            58589041,
+            58662068,
+            60635643
+          ],
+          "median_ns": 58625554.5,
+          "minimum_ns": 8443424,
+          "maximum_ns": 60635643
+        },
+        "rustc": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            61140251,
+            10241831,
+            60912103,
+            68383461,
+            62070097,
+            11976478,
+            62489304,
+            61922179,
+            62641420,
+            60715854
+          ],
+          "median_ns": 61531215.0,
+          "minimum_ns": 10241831,
+          "maximum_ns": 68383461
+        }
+      },
+      "cold_artifact_sha256": {
+        "khan": "5b9781249b9058abdab4359b07937ef92c4b2987e42635f56c35e6064bb5e5ff",
+        "clang": "85f702d68bb3d0c45152b0bf585073dbfbb17fb1a44c676c8ee615fb97aca796",
+        "rustc": "9c8bf0612f571c5310021403038966ad782f18d277a2397ba14fcb8f8173b2f9"
+      },
+      "calibrated_batch": 1,
+      "startup_floor_region_ns": 577014,
+      "baseline_work_over_floor": 12.650153202521949,
+      "meaningful_workload": true,
+      "oracle_stdout": "16393861090\n",
+      "edit_oracle_stdout": "16393861547\n",
+      "comparison": {
+        "native-vs-clang": "not-admitted",
+        "native-vs-rust": "not-admitted"
+      }
+    },
+    {
+      "id": "insertion-sort-9000",
+      "origin": "supplement",
+      "failures": {},
+      "builds": {
+        "khan": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              2385010704
+            ],
+            "median_ns": 2385010704,
+            "minimum_ns": 2385010704,
+            "maximum_ns": 2385010704
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              2280188012,
+              2736631931,
+              2841206417
+            ],
+            "median_ns": 2736631931,
+            "minimum_ns": 2280188012,
+            "maximum_ns": 2841206417
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              2519060264,
+              2444048306,
+              2686138270
+            ],
+            "median_ns": 2519060264,
+            "minimum_ns": 2444048306,
+            "maximum_ns": 2686138270
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          }
+        },
+        "clang": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              167272071
+            ],
+            "median_ns": 167272071,
+            "minimum_ns": 167272071,
+            "maximum_ns": 167272071
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              71113046,
+              126276015,
+              132778173
+            ],
+            "median_ns": 126276015,
+            "minimum_ns": 71113046,
+            "maximum_ns": 132778173
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              105273188,
+              89956328,
+              138650209
+            ],
+            "median_ns": 105273188,
+            "minimum_ns": 89956328,
+            "maximum_ns": 138650209
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          }
+        },
+        "rustc": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              151321020
+            ],
+            "median_ns": 151321020,
+            "minimum_ns": 151321020,
+            "maximum_ns": 151321020
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              220449471,
+              245453199,
+              191421596
+            ],
+            "median_ns": 220449471,
+            "minimum_ns": 191421596,
+            "maximum_ns": 245453199
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              187507516,
+              190184884,
+              185398186
+            ],
+            "median_ns": 187507516,
+            "minimum_ns": 185398186,
+            "maximum_ns": 190184884
+          },
+          "incremental-initial": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              176703240
+            ],
+            "median_ns": 176703240,
+            "minimum_ns": 176703240,
+            "maximum_ns": 176703240
+          },
+          "incremental-nochange": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              149774226
+            ],
+            "median_ns": 149774226,
+            "minimum_ns": 149774226,
+            "maximum_ns": 149774226
+          },
+          "incremental-edit": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              113152913
+            ],
+            "median_ns": 113152913,
+            "minimum_ns": 113152913,
+            "maximum_ns": 113152913
+          }
+        }
+      },
+      "first_launch": {
+        "khan": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            672713501,
+            662079795,
+            736165433,
+            802628338,
+            733096220,
+            722264482,
+            682051975,
+            829087119,
+            800288855,
+            750262542
+          ],
+          "median_ns": 734630826.5,
+          "minimum_ns": 662079795,
+          "maximum_ns": 829087119
+        },
+        "clang": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            16463733,
+            58040260,
+            61172712,
+            62158763,
+            18329687,
+            56742493,
+            9958098,
+            61203249,
+            12663007,
+            11637371
+          ],
+          "median_ns": 37536090.0,
+          "minimum_ns": 9958098,
+          "maximum_ns": 62158763
+        },
+        "rustc": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            63531511,
+            63552750,
+            62519872,
+            12302580,
+            66947876,
+            67855089,
+            55831754,
+            63528556,
+            56262892,
+            10446505
+          ],
+          "median_ns": 63024214.0,
+          "minimum_ns": 10446505,
+          "maximum_ns": 67855089
+        }
+      },
+      "cold_artifact_sha256": {
+        "khan": "1726144754140d3e73097b60a73f4b55ca4ae335e1f909172bc29a12e4d6556c",
+        "clang": "9114b25b69f00f8ff0844548659e47c8654ecf0bde42a63b22c3b03746a4f244",
+        "rustc": "44d1a3ce36e5010700dea63852ccf8f18d2f64cc6a61dcd1b0d73c616a780342"
+      },
+      "calibrated_batch": 1,
+      "startup_floor_region_ns": 534464,
+      "baseline_work_over_floor": 9.91170873997126,
+      "meaningful_workload": true,
+      "oracle_stdout": "2695260740965\n",
+      "edit_oracle_stdout": "2686209223467\n",
+      "comparison": {
+        "native-vs-clang": "not-admitted",
+        "native-vs-rust": "not-admitted"
+      }
+    },
+    {
+      "id": "matmul-256",
+      "origin": "supplement",
+      "failures": {},
+      "builds": {
+        "khan": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              2798644520
+            ],
+            "median_ns": 2798644520,
+            "minimum_ns": 2798644520,
+            "maximum_ns": 2798644520
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              2029222252,
+              1762951204,
+              2530198458
+            ],
+            "median_ns": 2029222252,
+            "minimum_ns": 1762951204,
+            "maximum_ns": 2530198458
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              2441372622,
+              2558173767,
+              2274851942
+            ],
+            "median_ns": 2441372622,
+            "minimum_ns": 2274851942,
+            "maximum_ns": 2558173767
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          }
+        },
+        "clang": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              148610771
+            ],
+            "median_ns": 148610771,
+            "minimum_ns": 148610771,
+            "maximum_ns": 148610771
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              158309433,
+              166580232,
+              103589998
+            ],
+            "median_ns": 158309433,
+            "minimum_ns": 103589998,
+            "maximum_ns": 166580232
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              153053203,
+              146819989,
+              158863934
+            ],
+            "median_ns": 153053203,
+            "minimum_ns": 146819989,
+            "maximum_ns": 158863934
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          }
+        },
+        "rustc": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              150031138
+            ],
+            "median_ns": 150031138,
+            "minimum_ns": 150031138,
+            "maximum_ns": 150031138
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              189448641,
+              165267638,
+              212683989
+            ],
+            "median_ns": 189448641,
+            "minimum_ns": 165267638,
+            "maximum_ns": 212683989
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              194750657,
+              157853116,
+              182341526
+            ],
+            "median_ns": 182341526,
+            "minimum_ns": 157853116,
+            "maximum_ns": 194750657
+          },
+          "incremental-initial": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              250575397
+            ],
+            "median_ns": 250575397,
+            "minimum_ns": 250575397,
+            "maximum_ns": 250575397
+          },
+          "incremental-nochange": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              245675978
+            ],
+            "median_ns": 245675978,
+            "minimum_ns": 245675978,
+            "maximum_ns": 245675978
+          },
+          "incremental-edit": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              238486077
+            ],
+            "median_ns": 238486077,
+            "minimum_ns": 238486077,
+            "maximum_ns": 238486077
+          }
+        }
+      },
+      "first_launch": {
+        "khan": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            409325076,
+            423496595,
+            410011865,
+            414654362,
+            421856065,
+            407039534,
+            449598596,
+            477435454,
+            507434463,
+            434407593
+          ],
+          "median_ns": 422676330.0,
+          "minimum_ns": 407039534,
+          "maximum_ns": 507434463
+        },
+        "clang": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            71564253,
+            20741726,
+            71174883,
+            26661522,
+            73205225,
+            32487490,
+            30004659,
+            88252900,
+            75358097,
+            27556993
+          ],
+          "median_ns": 51831186.5,
+          "minimum_ns": 20741726,
+          "maximum_ns": 88252900
+        },
+        "rustc": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            18592541,
+            69132888,
+            72316086,
+            79775531,
+            73178435,
+            21282321,
+            69026318,
+            69310181,
+            22928441,
+            71949056
+          ],
+          "median_ns": 69221534.5,
+          "minimum_ns": 18592541,
+          "maximum_ns": 79775531
+        }
+      },
+      "cold_artifact_sha256": {
+        "khan": "63e5ee1db01ce0c74be716f08dc9184ac16f938aa6f924d48981ab72b00c2b55",
+        "clang": "72fc1f80a6dab4c263a62c4d8624dbe1c546628b0c149ac58763f79b29880e7f",
+        "rustc": "7453bd152cf8f034bc7b08135413e802de5065a6ee6c27271737633f495c235d"
+      },
+      "calibrated_batch": 1,
+      "startup_floor_region_ns": 733006,
+      "baseline_work_over_floor": 23.376013975328988,
+      "meaningful_workload": true,
+      "oracle_stdout": "42775352515\n167084121\n",
+      "edit_oracle_stdout": "44457142671\n173684649\n",
+      "comparison": {
+        "native-vs-clang": "not-admitted",
+        "native-vs-rust": "not-admitted"
+      }
+    },
+    {
+      "id": "mandelbrot-320",
+      "origin": "supplement",
+      "failures": {},
+      "builds": {
+        "khan": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              2698154944
+            ],
+            "median_ns": 2698154944,
+            "minimum_ns": 2698154944,
+            "maximum_ns": 2698154944
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              2496415835,
+              2571100398,
+              2345743623
+            ],
+            "median_ns": 2496415835,
+            "minimum_ns": 2345743623,
+            "maximum_ns": 2571100398
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              2134781627,
+              2279051468,
+              3366520280
+            ],
+            "median_ns": 2279051468,
+            "minimum_ns": 2134781627,
+            "maximum_ns": 3366520280
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          }
+        },
+        "clang": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              101426085
+            ],
+            "median_ns": 101426085,
+            "minimum_ns": 101426085,
+            "maximum_ns": 101426085
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              76110260,
+              101012217,
+              105698677
+            ],
+            "median_ns": 101012217,
+            "minimum_ns": 76110260,
+            "maximum_ns": 105698677
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              79846725,
+              90418034,
+              77789924
+            ],
+            "median_ns": 79846725,
+            "minimum_ns": 77789924,
+            "maximum_ns": 90418034
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          }
+        },
+        "rustc": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              161045711
+            ],
+            "median_ns": 161045711,
+            "minimum_ns": 161045711,
+            "maximum_ns": 161045711
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              184820371,
+              177411089,
+              219394159
+            ],
+            "median_ns": 184820371,
+            "minimum_ns": 177411089,
+            "maximum_ns": 219394159
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              164604442,
+              157474815,
+              262420298
+            ],
+            "median_ns": 164604442,
+            "minimum_ns": 157474815,
+            "maximum_ns": 262420298
+          },
+          "incremental-initial": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              203837519
+            ],
+            "median_ns": 203837519,
+            "minimum_ns": 203837519,
+            "maximum_ns": 203837519
+          },
+          "incremental-nochange": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              181458408
+            ],
+            "median_ns": 181458408,
+            "minimum_ns": 181458408,
+            "maximum_ns": 181458408
+          },
+          "incremental-edit": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              209823569
+            ],
+            "median_ns": 209823569,
+            "minimum_ns": 209823569,
+            "maximum_ns": 209823569
+          }
+        }
+      },
+      "first_launch": {
+        "khan": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            60322185,
+            12905392,
+            60359295,
+            62399185,
+            9048129,
+            60168196,
+            9880712,
+            15794347,
+            60464993,
+            60822525
+          ],
+          "median_ns": 60245190.5,
+          "minimum_ns": 9048129,
+          "maximum_ns": 62399185
+        },
+        "clang": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            17582174,
+            67227080,
+            63721768,
+            9190146,
+            8841471,
+            61328965,
+            71063383,
+            62195764,
+            61503993,
+            65455062
+          ],
+          "median_ns": 61849878.5,
+          "minimum_ns": 8841471,
+          "maximum_ns": 71063383
+        },
+        "rustc": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            63786780,
+            9891383,
+            10979867,
+            65549541,
+            60397106,
+            9827894,
+            62964356,
+            9143338,
+            9574237,
+            58959165
+          ],
+          "median_ns": 34969516.0,
+          "minimum_ns": 9143338,
+          "maximum_ns": 65549541
+        }
+      },
+      "cold_artifact_sha256": {
+        "khan": "1343eae6bfed2cd262484ce5ea0b4e48d6ced74de1d8cde2e0f7cad37da6490e",
+        "clang": "48b80b6a7f012532a15b7897c20bc37730d60aa87c658507279d963c6990d575",
+        "rustc": "282de3291c83469413b456d08f6f00a02207e22f433b5ca397121a6423b9d112"
+      },
+      "calibrated_batch": 1,
+      "startup_floor_region_ns": 560863,
+      "baseline_work_over_floor": 14.353737900342864,
+      "meaningful_workload": true,
+      "oracle_stdout": "4259519\n",
+      "edit_oracle_stdout": "4284708\n",
+      "comparison": {
+        "native-vs-clang": "not-admitted",
+        "native-vs-rust": "win"
+      }
+    },
+    {
+      "id": "modpow-sum-1000000",
+      "origin": "supplement",
+      "failures": {},
+      "builds": {
+        "khan": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              2931897805
+            ],
+            "median_ns": 2931897805,
+            "minimum_ns": 2931897805,
+            "maximum_ns": 2931897805
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              2512212988,
+              2205489633,
+              1483236614
+            ],
+            "median_ns": 2205489633,
+            "minimum_ns": 1483236614,
+            "maximum_ns": 2512212988
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              1494135548,
+              1628649771,
+              1403011638
+            ],
+            "median_ns": 1494135548,
+            "minimum_ns": 1403011638,
+            "maximum_ns": 1628649771
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "khan build always compiles the whole program; the checked-JIT incremental cache is a REPL/library path, not an AOT build option"
+          }
+        },
+        "clang": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              47863482
+            ],
+            "median_ns": 47863482,
+            "minimum_ns": 47863482,
+            "maximum_ns": 47863482
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              48849282,
+              49251789,
+              55658267
+            ],
+            "median_ns": 49251789,
+            "minimum_ns": 48849282,
+            "maximum_ns": 55658267
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              50971226,
+              42635075,
+              48268632
+            ],
+            "median_ns": 48268632,
+            "minimum_ns": 42635075,
+            "maximum_ns": 50971226
+          },
+          "incremental-initial": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-nochange": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          },
+          "incremental-edit": {
+            "state": "unsupported",
+            "reason": "clang has no incremental mode for one translation unit; object reuse needs multi-unit fixtures that this corpus does not contain"
+          }
+        },
+        "rustc": {
+          "cold": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              44709198
+            ],
+            "median_ns": 44709198,
+            "minimum_ns": 44709198,
+            "maximum_ns": 44709198
+          },
+          "clean-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              94092123,
+              50283505,
+              100763320
+            ],
+            "median_ns": 94092123,
+            "minimum_ns": 50283505,
+            "maximum_ns": 100763320
+          },
+          "edit-rebuild": {
+            "state": "measured",
+            "count": 3,
+            "raw_ns": [
+              49493953,
+              45541512,
+              50770800
+            ],
+            "median_ns": 49493953,
+            "minimum_ns": 45541512,
+            "maximum_ns": 50770800
+          },
+          "incremental-initial": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              44276075
+            ],
+            "median_ns": 44276075,
+            "minimum_ns": 44276075,
+            "maximum_ns": 44276075
+          },
+          "incremental-nochange": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              47109416
+            ],
+            "median_ns": 47109416,
+            "minimum_ns": 47109416,
+            "maximum_ns": 47109416
+          },
+          "incremental-edit": {
+            "state": "measured",
+            "count": 1,
+            "raw_ns": [
+              53984876
+            ],
+            "median_ns": 53984876,
+            "minimum_ns": 53984876,
+            "maximum_ns": 53984876
+          }
+        }
+      },
+      "first_launch": {
+        "khan": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            25298272,
+            32525322,
+            28007258,
+            24099831,
+            25671893,
+            26174778,
+            24724895,
+            27247712,
+            24654753,
+            26180769
+          ],
+          "median_ns": 25923335.5,
+          "minimum_ns": 24099831,
+          "maximum_ns": 32525322
+        },
+        "clang": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            24618145,
+            26538430,
+            25915190,
+            23633625,
+            24542623,
+            24222602,
+            24596123,
+            23576699,
+            24740274,
+            23684531
+          ],
+          "median_ns": 24569373.0,
+          "minimum_ns": 23576699,
+          "maximum_ns": 26538430
+        },
+        "rustc": {
+          "state": "measured",
+          "count": 10,
+          "raw_ns": [
+            25195789,
+            24939498,
+            26121698,
+            25147749,
+            25017374,
+            25260260,
+            28828360,
+            25525599,
+            24161848,
+            78296555
+          ],
+          "median_ns": 25228024.5,
+          "minimum_ns": 24161848,
+          "maximum_ns": 78296555
+        }
+      },
+      "cold_artifact_sha256": {
+        "khan": "66887b35f3be920630432cf9007e7e08d275954e3c0c4f11a428cbf32620ff08",
+        "clang": "903776692d51cf4ff9ba9ecf58566b7a7df728924dd74da928e7dbe5084daa9b",
+        "rustc": "61a9ce101658395773d2d1b4da1b651417bc25ace2c0e56031e5f2d1d3b81f5b"
+      },
+      "calibrated_batch": 1,
+      "startup_floor_region_ns": 691899,
+      "baseline_work_over_floor": 37.45218015924289,
+      "meaningful_workload": true,
+      "oracle_stdout": "500000550197\n",
+      "edit_oracle_stdout": "500001500001\n",
+      "comparison": {
+        "native-vs-clang": "not-admitted",
+        "native-vs-rust": "not-admitted"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "case_id": "sum-squares-30000",
+      "series": "native-vs-clang",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        3.247996046549437,
+        3.716755576830537
+      ],
+      "estimate": {
+        "efficiency": 0.7702304921382364,
+        "median_baseline_ns": 457258.5,
+        "median_candidate_ns": 593664.5,
+        "interval95": [
+          0.6457597995436397,
+          0.9128225031593595
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "sum-squares-30000",
+      "series": "native-vs-rust",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        2.7390497503655244,
+        4.16273254145664
+      ],
+      "estimate": {
+        "efficiency": 0.9275587873132833,
+        "median_baseline_ns": 520898.0,
+        "median_candidate_ns": 561579.5,
+        "interval95": [
+          0.7818198491932131,
+          1.0633897875441627
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "sum-squares-30000",
+      "series": "double",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "slowdown": {
+        "efficiency": 2.0342242755381164,
+        "median_baseline_ns": 723212.5,
+        "median_candidate_ns": 355522.5,
+        "interval95": [
+          1.649829476334128,
+          2.3767998205484187
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        4.456180192792504,
+        2.925772651048386
+      ],
+      "calibrated": true,
+      "detected": true,
+      "actual_delay_fraction": null,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "sum-squares-30000",
+      "series": "sensitivity",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "unmeasured",
+      "slowdown": {
+        "efficiency": 1.080178231292517,
+        "median_baseline_ns": 396965.5,
+        "median_candidate_ns": 367500.0,
+        "interval95": [
+          0.8859997653909899,
+          1.314915419749195
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        0.6369996625976954,
+        0.42407961483127316
+      ],
+      "calibrated": true,
+      "detected": false,
+      "actual_delay_fraction": 0.027891156462585033,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "gcd-sum-1000",
+      "series": "native-vs-clang",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        3.240799497981629,
+        4.047488803952256
+      ],
+      "estimate": {
+        "efficiency": 0.6647461629682133,
+        "median_baseline_ns": 390147.5,
+        "median_candidate_ns": 586912.0,
+        "interval95": [
+          0.6104995209335021,
+          0.8420550497580309
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "gcd-sum-1000",
+      "series": "native-vs-rust",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        4.107057458786779,
+        0.6332244642772956
+      ],
+      "estimate": {
+        "efficiency": 0.8859429306224194,
+        "median_baseline_ns": 504327.0,
+        "median_candidate_ns": 569254.5,
+        "interval95": [
+          0.7591554765963885,
+          1.1142995303036964
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "gcd-sum-1000",
+      "series": "double",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "slowdown": {
+        "efficiency": 2.099560369471874,
+        "median_baseline_ns": 737374.0,
+        "median_candidate_ns": 351204.0,
+        "interval95": [
+          1.6741616120602967,
+          2.4610000339036335
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        0.3249431186215059,
+        0.2358335021885161
+      ],
+      "calibrated": true,
+      "detected": true,
+      "actual_delay_fraction": null,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "gcd-sum-1000",
+      "series": "sensitivity",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "unmeasured",
+      "slowdown": {
+        "efficiency": 1.0507111034174874,
+        "median_baseline_ns": 403637.5,
+        "median_candidate_ns": 384156.5,
+        "interval95": [
+          0.8387373880627254,
+          1.2996141869948086
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        4.32237899874486,
+        3.346316755782099
+      ],
+      "calibrated": false,
+      "detected": false,
+      "actual_delay_fraction": 0.017004788413055617,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "collatz-sum-600000",
+      "series": "native-vs-clang",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        0.3630241370931931,
+        0.3038089742615694
+      ],
+      "estimate": {
+        "efficiency": 1.0059017244882291,
+        "median_baseline_ns": 49301712.0,
+        "median_candidate_ns": 49012454.0,
+        "interval95": [
+          0.9824589622172015,
+          1.0323839856488881
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "collatz-sum-600000",
+      "series": "native-vs-rust",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        0.3398661283870126,
+        0.30230705337718433
+      ],
+      "estimate": {
+        "efficiency": 0.993416631413692,
+        "median_baseline_ns": 48396207.5,
+        "median_candidate_ns": 48716929.0,
+        "interval95": [
+          0.9767745061621745,
+          1.0403534064018387
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "collatz-sum-600000",
+      "series": "double",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "slowdown": {
+        "efficiency": 2.017033398467688,
+        "median_baseline_ns": 96622023.5,
+        "median_candidate_ns": 47903036.0,
+        "interval95": [
+          1.9793732350388986,
+          2.050552674123964
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        0.26657873289486755,
+        0.25736548653124663
+      ],
+      "calibrated": true,
+      "detected": true,
+      "actual_delay_fraction": null,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "collatz-sum-600000",
+      "series": "sensitivity",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "unmeasured",
+      "slowdown": {
+        "efficiency": 1.0288963129612185,
+        "median_baseline_ns": 49658361.5,
+        "median_candidate_ns": 48263718.0,
+        "interval95": [
+          1.0109992523530664,
+          1.0442259489251122
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        0.38149237952616294,
+        0.3506185154042068
+      ],
+      "calibrated": true,
+      "detected": true,
+      "actual_delay_fraction": 0.02998270875028733,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "sieve-count-2000000",
+      "series": "native-vs-clang",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        0.8891667705865578,
+        0.27405562441122616
+      ],
+      "estimate": {
+        "efficiency": 0.13144150589303363,
+        "median_baseline_ns": 12243925.0,
+        "median_candidate_ns": 93151131.5,
+        "interval95": [
+          0.12036248856515501,
+          0.14823220475912094
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "sieve-count-2000000",
+      "series": "native-vs-rust",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        0.6925203714789181,
+        0.20068941040206179
+      ],
+      "estimate": {
+        "efficiency": 0.1321640324727899,
+        "median_baseline_ns": 11837803.0,
+        "median_candidate_ns": 89569021.0,
+        "interval95": [
+          0.12118050903480988,
+          0.15017731405478948
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "sieve-count-2000000",
+      "series": "double",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "slowdown": {
+        "efficiency": 1.9028392118704212,
+        "median_baseline_ns": 21777070.0,
+        "median_candidate_ns": 11444514.0,
+        "interval95": [
+          1.7702229545689399,
+          2.3080435079638786
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        0.9814974220186309,
+        1.050181517716992
+      ],
+      "calibrated": true,
+      "detected": true,
+      "actual_delay_fraction": null,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "sieve-count-2000000",
+      "series": "sensitivity",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "unmeasured",
+      "slowdown": {
+        "efficiency": 1.0298728062699067,
+        "median_baseline_ns": 11953469.5,
+        "median_candidate_ns": 11606743.5,
+        "interval95": [
+          0.9238576739028125,
+          1.1390033802671529
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        0.9755959116197427,
+        1.062964265073925
+      ],
+      "calibrated": false,
+      "detected": false,
+      "actual_delay_fraction": 0.026753240476107703,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "lcg-histogram-8000000",
+      "series": "native-vs-clang",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        1.1810568153516479,
+        0.1370243556439755
+      ],
+      "estimate": {
+        "efficiency": 0.04701225085723205,
+        "median_baseline_ns": 7299315.5,
+        "median_candidate_ns": 155264114.5,
+        "interval95": [
+          0.046127281803615555,
+          0.0493077937939527
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "lcg-histogram-8000000",
+      "series": "native-vs-rust",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        0.9997967963652241,
+        0.0854587441003475
+      ],
+      "estimate": {
+        "efficiency": 0.04806646214607366,
+        "median_baseline_ns": 7416891.5,
+        "median_candidate_ns": 154304918.0,
+        "interval95": [
+          0.046936073054016744,
+          0.04904713171910976
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "lcg-histogram-8000000",
+      "series": "double",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "slowdown": {
+        "efficiency": 1.959461854984144,
+        "median_baseline_ns": 14170738.0,
+        "median_candidate_ns": 7231954.0,
+        "interval95": [
+          1.9048313372746979,
+          2.0714824347897793
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        1.1897353676229683,
+        0.9880141866476851
+      ],
+      "calibrated": true,
+      "detected": true,
+      "actual_delay_fraction": null,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "lcg-histogram-8000000",
+      "series": "sensitivity",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "unmeasured",
+      "slowdown": {
+        "efficiency": 1.038774123914236,
+        "median_baseline_ns": 7415970.0,
+        "median_candidate_ns": 7139155.5,
+        "interval95": [
+          1.0029600305070818,
+          1.0610762974123298
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        1.0206566432326996,
+        0.08490428700623218
+      ],
+      "calibrated": true,
+      "detected": true,
+      "actual_delay_fraction": 0.030544789226120653,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "insertion-sort-9000",
+      "series": "native-vs-clang",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        1.4738416040064646,
+        0.04117883369646017
+      ],
+      "estimate": {
+        "efficiency": 0.009295930148981538,
+        "median_baseline_ns": 5297451.5,
+        "median_candidate_ns": 569867825.5,
+        "interval95": [
+          0.00901606490019273,
+          0.010154345869452845
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "insertion-sort-9000",
+      "series": "native-vs-rust",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        0.24623548390829952,
+        0.15329203480157788
+      ],
+      "estimate": {
+        "efficiency": 0.010510593995433843,
+        "median_baseline_ns": 6018345.5,
+        "median_candidate_ns": 572598038.0,
+        "interval95": [
+          0.00940352077378387,
+          0.011423786358826475
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "insertion-sort-9000",
+      "series": "double",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "slowdown": {
+        "efficiency": 2.2330550638194877,
+        "median_baseline_ns": 12288899.5,
+        "median_candidate_ns": 5503178.0,
+        "interval95": [
+          2.043850522117484,
+          2.377469463830118
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        1.4364645268495282,
+        1.1458696363366956
+      ],
+      "calibrated": true,
+      "detected": true,
+      "actual_delay_fraction": null,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "insertion-sort-9000",
+      "series": "sensitivity",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "unmeasured",
+      "slowdown": {
+        "efficiency": 0.9682355909903582,
+        "median_baseline_ns": 5542547.0,
+        "median_candidate_ns": 5724378.5,
+        "interval95": [
+          0.887971225358805,
+          1.0644358330554031
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        1.3888695002280886,
+        1.208920134792982
+      ],
+      "calibrated": true,
+      "detected": false,
+      "actual_delay_fraction": 0.029609851969082758,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "matmul-256",
+      "series": "native-vs-clang",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        0.6552642992427484,
+        0.09734566472937349
+      ],
+      "estimate": {
+        "efficiency": 0.05229391945094804,
+        "median_baseline_ns": 17134758.5,
+        "median_candidate_ns": 327662540.5,
+        "interval95": [
+          0.050558808728252566,
+          0.054621797830652054
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "matmul-256",
+      "series": "native-vs-rust",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        0.7431457466705352,
+        0.09658350099699807
+      ],
+      "estimate": {
+        "efficiency": 0.05273990967115527,
+        "median_baseline_ns": 17228404.0,
+        "median_candidate_ns": 326667302.0,
+        "interval95": [
+          0.05185532781058549,
+          0.05472873198995938
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "matmul-256",
+      "series": "double",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "slowdown": {
+        "efficiency": 2.0399825171457837,
+        "median_baseline_ns": 34368327.0,
+        "median_candidate_ns": 16847363.5,
+        "interval95": [
+          1.9661392237485638,
+          2.0889120772037653
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        0.6304159584509541,
+        0.34686513636026023
+      ],
+      "calibrated": true,
+      "detected": true,
+      "actual_delay_fraction": null,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "matmul-256",
+      "series": "sensitivity",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "unmeasured",
+      "slowdown": {
+        "efficiency": 1.0250294288142867,
+        "median_baseline_ns": 17928288.5,
+        "median_candidate_ns": 17490511.0,
+        "interval95": [
+          0.9969917839313671,
+          1.0455875666662156
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        0.6118032725293695,
+        0.6922084094547578
+      ],
+      "calibrated": true,
+      "detected": false,
+      "actual_delay_fraction": 0.02916367051825987,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "mandelbrot-320",
+      "series": "native-vs-clang",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        1.1817379526295224,
+        1.1413521078918336
+      ],
+      "estimate": {
+        "efficiency": 1.0064856942536473,
+        "median_baseline_ns": 8050480.5,
+        "median_candidate_ns": 7998604.0,
+        "interval95": [
+          0.9785286801925824,
+          1.0365259408019258
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "mandelbrot-320",
+      "series": "native-vs-rust",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "measured",
+      "reason": null,
+      "cv": [
+        0.07415176484926599,
+        0.09356989816118787
+      ],
+      "estimate": {
+        "efficiency": 1.0228368648052333,
+        "median_baseline_ns": 8187804.5,
+        "median_candidate_ns": 8004995.5,
+        "interval95": [
+          1.0041011155187234,
+          1.054464756239681
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "win",
+      "statistics_admitted": true
+    },
+    {
+      "case_id": "mandelbrot-320",
+      "series": "double",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "slowdown": {
+        "efficiency": 1.9636192118278537,
+        "median_baseline_ns": 16203744.5,
+        "median_candidate_ns": 8251979.0,
+        "interval95": [
+          1.8708485829873192,
+          2.0349428915863377
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        1.101413876128608,
+        0.9953972462523666
+      ],
+      "calibrated": true,
+      "detected": true,
+      "actual_delay_fraction": null,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "mandelbrot-320",
+      "series": "sensitivity",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "unmeasured",
+      "slowdown": {
+        "efficiency": 1.0318591125650816,
+        "median_baseline_ns": 8446970.5,
+        "median_candidate_ns": 8186166.5,
+        "interval95": [
+          1.0065546056525774,
+          1.053842719876468
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        1.1667395540300478,
+        1.1566412688312606
+      ],
+      "calibrated": true,
+      "detected": true,
+      "actual_delay_fraction": 0.029410958108413748,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "modpow-sum-1000000",
+      "series": "native-vs-clang",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        0.6138932546916651,
+        0.6210362753009369
+      ],
+      "estimate": {
+        "efficiency": 1.0205637897315627,
+        "median_baseline_ns": 25913126.0,
+        "median_candidate_ns": 25390991.0,
+        "interval95": [
+          0.9580713113418452,
+          1.0887563248153873
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "modpow-sum-1000000",
+      "series": "native-vs-rust",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "reason": "preregistered CV ceiling exceeded",
+      "cv": [
+        0.356358648976236,
+        0.5340124823211381
+      ],
+      "estimate": {
+        "efficiency": 1.0074211142972904,
+        "median_baseline_ns": 24674174.5,
+        "median_candidate_ns": 24492413.5,
+        "interval95": [
+          0.9825185305401555,
+          1.0395017216249431
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "comparison": "not-admitted",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "modpow-sum-1000000",
+      "series": "double",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "failed",
+      "slowdown": {
+        "efficiency": 1.9737343599120292,
+        "median_baseline_ns": 50493605.0,
+        "median_candidate_ns": 25582776.5,
+        "interval95": [
+          1.9055955691409743,
+          2.0813625512160256
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        0.5623498216901466,
+        0.4563712996916095
+      ],
+      "calibrated": true,
+      "detected": true,
+      "actual_delay_fraction": null,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    },
+    {
+      "case_id": "modpow-sum-1000000",
+      "series": "sensitivity",
+      "required_repetitions": 30,
+      "observed_repetitions": 30,
+      "support_state": "experimental",
+      "state": "unmeasured",
+      "slowdown": {
+        "efficiency": 1.0656593849859353,
+        "median_baseline_ns": 28760137.5,
+        "median_candidate_ns": 26988114.5,
+        "interval95": [
+          0.9533809453033772,
+          1.2477318161020117
+        ],
+        "resamples": 10000,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal"
+      },
+      "cv": [
+        0.5165577163274472,
+        0.5735133355267148
+      ],
+      "calibrated": false,
+      "detected": false,
+      "actual_delay_fraction": 0.02595998323632427,
+      "scope": "real whole-process control; no device timing or timing-independence claim",
+      "statistics_admitted": false
+    }
+  ],
+  "aggregates": [
+    {
+      "series": "native-vs-clang",
+      "subset": "all-extended",
+      "threshold_id": "PERF-CPU",
+      "stage": "alpha",
+      "case_ids": [
+        "sum-squares-30000",
+        "gcd-sum-1000",
+        "collatz-sum-600000",
+        "sieve-count-2000000",
+        "lcg-histogram-8000000",
+        "insertion-sort-9000",
+        "matmul-256",
+        "mandelbrot-320",
+        "modpow-sum-1000000"
+      ],
+      "qualification": false,
+      "verdict": "failed",
+      "reason": "comparable set incomplete/unstable or doubled-execution control failed"
+    },
+    {
+      "series": "native-vs-clang",
+      "subset": "frozen-original",
+      "threshold_id": "PERF-CPU",
+      "stage": "alpha",
+      "case_ids": [
+        "sum-squares-30000",
+        "gcd-sum-1000"
+      ],
+      "qualification": false,
+      "verdict": "failed",
+      "reason": "comparable set incomplete/unstable or doubled-execution control failed"
+    },
+    {
+      "series": "native-vs-rust",
+      "subset": "all-extended",
+      "threshold_id": "PERF-CPU",
+      "stage": "alpha",
+      "case_ids": [
+        "sum-squares-30000",
+        "gcd-sum-1000",
+        "collatz-sum-600000",
+        "sieve-count-2000000",
+        "lcg-histogram-8000000",
+        "insertion-sort-9000",
+        "matmul-256",
+        "mandelbrot-320",
+        "modpow-sum-1000000"
+      ],
+      "qualification": false,
+      "verdict": "failed",
+      "reason": "comparable set incomplete/unstable or doubled-execution control failed"
+    },
+    {
+      "series": "native-vs-rust",
+      "subset": "frozen-original",
+      "threshold_id": "PERF-CPU",
+      "stage": "alpha",
+      "case_ids": [
+        "sum-squares-30000",
+        "gcd-sum-1000"
+      ],
+      "qualification": false,
+      "verdict": "failed",
+      "reason": "comparable set incomplete/unstable or doubled-execution control failed"
+    }
+  ],
+  "ports": [
+    {
+      "id": "sum-squares-30000",
+      "kind": "timed",
+      "state": "passing",
+      "timing_unstable": true
+    },
+    {
+      "id": "gcd-sum-1000",
+      "kind": "timed",
+      "state": "passing",
+      "timing_unstable": true
+    },
+    {
+      "id": "collatz-sum-600000",
+      "kind": "timed",
+      "state": "passing",
+      "timing_unstable": true
+    },
+    {
+      "id": "sieve-count-2000000",
+      "kind": "timed",
+      "state": "passing",
+      "timing_unstable": true
+    },
+    {
+      "id": "lcg-histogram-8000000",
+      "kind": "timed",
+      "state": "passing",
+      "timing_unstable": true
+    },
+    {
+      "id": "insertion-sort-9000",
+      "kind": "timed",
+      "state": "passing",
+      "timing_unstable": true
+    },
+    {
+      "id": "matmul-256",
+      "kind": "timed",
+      "state": "passing",
+      "timing_unstable": true
+    },
+    {
+      "id": "mandelbrot-320",
+      "kind": "timed",
+      "state": "passing",
+      "timing_unstable": true
+    },
+    {
+      "id": "modpow-sum-1000000",
+      "kind": "timed",
+      "state": "passing",
+      "timing_unstable": true
+    },
+    {
+      "id": "refuse-oob-index",
+      "kind": "refusal",
+      "state": "baseline-unavailable",
+      "khan_refused_with_expected_diagnostic": true,
+      "baselines": {
+        "clang": {
+          "state": "unavailable",
+          "reason": "an unchecked C array read past the end is undefined behaviour with no defined refusal"
+        },
+        "rust": "refused with the expected panic"
+      },
+      "checks": {
+        "khan-build": true,
+        "khan-native": true,
+        "khan-reference": true,
+        "rust-build": true,
+        "rust-run": true
+      }
+    },
+    {
+      "id": "refuse-overflow-stride",
+      "kind": "refusal",
+      "state": "baseline-unavailable",
+      "khan_refused_with_expected_diagnostic": true,
+      "baselines": {
+        "clang": {
+          "state": "unavailable",
+          "reason": "signed multiplication overflow and the out-of-range index are undefined behaviour in C"
+        },
+        "rust": "refused with the expected panic"
+      },
+      "checks": {
+        "khan-build": true,
+        "khan-native": true,
+        "khan-reference": true,
+        "rust-build": true,
+        "rust-run": true
+      }
+    },
+    {
+      "id": "refuse-min-divide",
+      "kind": "refusal",
+      "state": "baseline-unavailable",
+      "khan_refused_with_expected_diagnostic": true,
+      "baselines": {
+        "clang": {
+          "state": "unavailable",
+          "reason": "INT64_MIN / -1 is undefined behaviour in C (it traps on x86-64 only by accident)"
+        },
+        "rust": "refused with the expected panic"
+      },
+      "checks": {
+        "khan-build": true,
+        "khan-native": true,
+        "khan-reference": true,
+        "rust-build": true,
+        "rust-run": true
+      }
+    },
+    {
+      "id": "check-elimination-evidence",
+      "kind": "unsupported",
+      "state": "unsupported",
+      "reason": "The compiler has no range analysis or check-elimination pass and emits no instrumentation: every Buffer<i64> access is a runtime-checked call (khan_buffer_get / khan_buffer_set), so there is no elimination evidence to measure. Checks are retained, not proven away; this is not counted as passing.",
+      "probe_confirmed": true,
+      "observed_call_sites": {
+        "khan_buffer_get": 1,
+        "khan_buffer_set": 1
+      }
+    },
+    {
+      "id": "buffer-f64-kernels",
+      "kind": "unsupported",
+      "state": "unsupported",
+      "reason": "Buffer<T> has only the i64 element type, so floating-point array kernels (stencils, dot products, n-body) cannot be written; check rejects the element store.",
+      "probe_confirmed": true,
+      "observed_call_sites": null
+    }
+  ],
+  "denominator": {
+    "cases": 9,
+    "series_per_case": 4,
+    "required_pairs": 1080,
+    "recorded_pairs": 1080,
+    "measured_groups": 1,
+    "failed_groups": 26,
+    "unmeasured_groups": 9,
+    "unsupported_groups": 0,
+    "ports_total": 14,
+    "ports_passing": 9,
+    "ports_failed": 0,
+    "ports_unsupported": 2,
+    "ports_baseline_unavailable": 3,
+    "port_pass_rate": 0.6428571428571429
+  },
+  "qualification": false,
+  "publication_authorized": false,
+  "status": "failed"
+}

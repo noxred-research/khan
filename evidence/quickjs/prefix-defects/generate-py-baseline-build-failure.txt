@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/data/buildspace/workspace/khan-language/khan/quickjs/build.py", line 188, in <module>
+    main()
+    ~~~~^^
+  File "/data/buildspace/workspace/khan-language/khan/quickjs/build.py", line 137, in main
+    adapter, interfaces = generator.generate((out / "exports.h").read_text(), (out / "library.ll").read_text())
+                          ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/qjs-work/base2/inputs/bridge/generate.py", line 73, in generate
+    selected = interfaces(header)
+  File "/tmp/qjs-work/base2/inputs/bridge/generate.py", line 49, in interfaces
+    raise ValueError("unrecognized compiler C export header content")
+ValueError: unrecognized compiler C export header content

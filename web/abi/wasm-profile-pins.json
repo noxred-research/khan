@@ -1,0 +1,2445 @@
+{
+ "schema_version": 1,
+ "kind": "khan-wasm-profile-pins",
+ "note": "Derived by web/abi/derive-profile-pins.mjs from artifacts of the production `khan build --target wasm32-web` (profile-catalog.json), from the schema-8 shared artifacts of tools/test_shared_wasm_runtime.py and from real web-dists. Per profile: the exact host-import set with signatures, the memory ceiling and, per feature set, the fixed exports besides the manifest functions. Scalar and resource artifacts still export wasm-ld linker symbols (__data_end, __dso_handle, ...); they are pinned as emitted, not endorsed.",
+ "page_bytes": 65536,
+ "toolchain": {
+  "llvm_tag": "llvmorg-23.1.7",
+  "llvm_commit": "6532c21545b74e8dbc62183785d397da73e2442e",
+  "llvm_source_archive_sha256": "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c",
+  "pin_file": "khan/bootstrap/pins.json",
+  "lock": "pin file committed in this repository; its digests are the lock",
+  "exception_lowering": "none: no exception-handling proposal construct is admitted (feature scan F001) and failures cross the ABI through env.khan_fail",
+  "memory_ceiling": "per profile below; every artifact declares maximum == manifest.max_memory_bytes / 65536"
+ },
+ "error_table_sha256": "16f552d9c07ea693b0d301180ea25fd9270d69b5f7a2cbc80a542da71d8bdbbc",
+ "lifecycle": {
+  "states": [
+   "ready",
+   "executing",
+   "poisoned",
+   "disposed"
+  ],
+  "initial": "ready",
+  "entry": "non-reentrant",
+  "poison_on": [
+   "wasm-trap",
+   "khan-defined-failure",
+   "output-failure"
+  ],
+  "dispose": "idempotent; rejected while executing",
+  "error_table": "web/bindings/error-table.json"
+ },
+ "release_scan": {
+  "debug_section_names": [
+   "build_id",
+   "dylink.0",
+   "external_debug_info",
+   "linking",
+   "sourceMappingURL"
+  ],
+  "debug_section_prefixes": [
+   ".debug_",
+   "reloc."
+  ],
+  "host_path_prefixes": [
+   "/home/",
+   "/Users/",
+   "/tmp/",
+   "/var/",
+   "/root/",
+   "/workspace",
+   "/mnt/",
+   "/opt/",
+   "/usr/",
+   "/rustc/",
+   "/nix/",
+   "C:\\",
+   "C:/",
+   "\\\\?\\",
+   "file://"
+  ],
+  "custom_sections": {
+   "all": [
+    "khan.abi",
+    "name"
+   ],
+   "simd128": [
+    "target_features"
+   ],
+   "threads": [
+    "target_features"
+   ]
+  }
+ },
+ "profiles": {
+  "copy-records-wasm-0": {
+   "kind": "package",
+   "manifest": {
+    "schema_version": 2,
+    "abi_version": "copy-records-wasm-0"
+   },
+   "memory_ceiling_bytes": 16777216,
+   "imports": {
+    "khan_buffer_drop": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_buffer_get": {
+     "params": [
+      "i64",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_len": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_move": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_new": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_set": {
+     "params": [
+      "i64",
+      "i64",
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_fail": {
+     "params": [
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_bool": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_f32": {
+     "params": [
+      "f32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_f64": {
+     "params": [
+      "f64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_i32": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_i64": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": []
+    }
+   },
+   "feature_sets": {
+    "mvp": {
+     "memory": "declared",
+     "observed_manifest": {
+      "language_profile": "data-types-experiment-0",
+      "resource_mode": "none"
+     },
+     "minimum_pages": 32,
+     "maximum_pages": 256,
+     "exports": [
+      {
+       "name": "__heap_base",
+       "kind": "global"
+      },
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ],
+     "required_exports": [
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ]
+    }
+   }
+  },
+  "khan-shared-wasm32-checked-atomic-v1": {
+   "kind": "shared",
+   "manifest": {
+    "schema_version": 8,
+    "abi_version": "khan-shared-wasm32-checked-atomic-v1",
+    "package_kind": "khan-wasm-shared-package",
+    "language_profile": "shared-ownership-experiment-0",
+    "resource_mode": "compiled-rust-shared"
+   },
+   "memory_ceiling_bytes": 67108864,
+   "memory_contract": {
+    "initial_pages": 1024,
+    "maximum_pages": 1024,
+    "shared": true,
+    "stack_bytes": 8388608
+   },
+   "runtime_limit_maxima": {
+    "max_steps": 10000000,
+    "max_call_depth": 16,
+    "max_resource_bytes": 16777216,
+    "max_resource_handles": 4096,
+    "max_output_bytes": 1048576
+   },
+   "start_section": "tls-initializer",
+   "custom_sections": [
+    "khan.abi",
+    "name",
+    "producers",
+    "target_features"
+   ],
+   "imports": {
+    "khan_wasm_output_v1": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    }
+   },
+   "entry_signature": {
+    "params": [
+     "i32",
+     "i32",
+     "i32"
+    ],
+    "results": [
+     "i32"
+    ]
+   },
+   "lifecycle_exports": {
+    "khan_wasm_context_new_v1": {
+     "params": [
+      "i64",
+      "i32",
+      "i32",
+      "i32",
+      "i32",
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "khan_wasm_context_inputs_v1": {
+     "params": [
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "khan_wasm_context_outputs_v1": {
+     "params": [
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "khan_wasm_context_report_v1": {
+     "params": [
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "khan_wasm_context_finish_v1": {
+     "params": [
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "khan_wasm_context_drop_v1": {
+     "params": [
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "khan_wasm_bootstrap_status_v1": {
+     "params": [],
+     "results": [
+      "i32"
+     ]
+    },
+    "khan_wasm_bootstrap_alloc_v1": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    }
+   },
+   "feature_sets": {
+    "atomics-bulk-memory": {
+     "memory": "imported-shared",
+     "minimum_pages": 1024,
+     "maximum_pages": 1024,
+     "exports": [
+      {
+       "name": "__stack_pointer",
+       "kind": "global"
+      },
+      {
+       "name": "__tls_align",
+       "kind": "global"
+      },
+      {
+       "name": "__tls_size",
+       "kind": "global"
+      },
+      {
+       "name": "__wasm_init_tls",
+       "kind": "function"
+      },
+      {
+       "name": "khan_wasm_bootstrap_alloc_v1",
+       "kind": "function"
+      },
+      {
+       "name": "khan_wasm_bootstrap_status_v1",
+       "kind": "function"
+      },
+      {
+       "name": "khan_wasm_context_drop_v1",
+       "kind": "function"
+      },
+      {
+       "name": "khan_wasm_context_finish_v1",
+       "kind": "function"
+      },
+      {
+       "name": "khan_wasm_context_inputs_v1",
+       "kind": "function"
+      },
+      {
+       "name": "khan_wasm_context_new_v1",
+       "kind": "function"
+      },
+      {
+       "name": "khan_wasm_context_outputs_v1",
+       "kind": "function"
+      },
+      {
+       "name": "khan_wasm_context_report_v1",
+       "kind": "function"
+      },
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ],
+     "required_exports": [
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ]
+    }
+   }
+  },
+  "khan-shared-wasm32-checked-local-v1": {
+   "kind": "shared",
+   "manifest": {
+    "schema_version": 8,
+    "abi_version": "khan-shared-wasm32-checked-local-v1",
+    "package_kind": "khan-wasm-shared-package",
+    "language_profile": "shared-ownership-experiment-0",
+    "resource_mode": "compiled-rust-shared"
+   },
+   "memory_ceiling_bytes": 33554432,
+   "memory_contract": {
+    "initial_pages": 512,
+    "maximum_pages": 512,
+    "shared": false,
+    "stack_bytes": 8388608
+   },
+   "runtime_limit_maxima": {
+    "max_steps": 10000000,
+    "max_call_depth": 16,
+    "max_resource_bytes": 16777216,
+    "max_resource_handles": 4096,
+    "max_output_bytes": 1048576
+   },
+   "start_section": "forbidden",
+   "custom_sections": [
+    "khan.abi",
+    "name",
+    "producers"
+   ],
+   "imports": {
+    "khan_wasm_output_v1": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    }
+   },
+   "entry_signature": {
+    "params": [
+     "i32",
+     "i32",
+     "i32"
+    ],
+    "results": [
+     "i32"
+    ]
+   },
+   "lifecycle_exports": {
+    "khan_wasm_context_new_v1": {
+     "params": [
+      "i64",
+      "i32",
+      "i32",
+      "i32",
+      "i32",
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "khan_wasm_context_inputs_v1": {
+     "params": [
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "khan_wasm_context_outputs_v1": {
+     "params": [
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "khan_wasm_context_report_v1": {
+     "params": [
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "khan_wasm_context_finish_v1": {
+     "params": [
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "khan_wasm_context_drop_v1": {
+     "params": [
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "khan_wasm_bootstrap_status_v1": {
+     "params": [],
+     "results": [
+      "i32"
+     ]
+    },
+    "khan_wasm_bootstrap_alloc_v1": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    }
+   },
+   "feature_sets": {
+    "mvp": {
+     "memory": "declared",
+     "minimum_pages": 512,
+     "maximum_pages": 512,
+     "exports": [
+      {
+       "name": "khan_wasm_bootstrap_alloc_v1",
+       "kind": "function"
+      },
+      {
+       "name": "khan_wasm_bootstrap_status_v1",
+       "kind": "function"
+      },
+      {
+       "name": "khan_wasm_context_drop_v1",
+       "kind": "function"
+      },
+      {
+       "name": "khan_wasm_context_finish_v1",
+       "kind": "function"
+      },
+      {
+       "name": "khan_wasm_context_inputs_v1",
+       "kind": "function"
+      },
+      {
+       "name": "khan_wasm_context_new_v1",
+       "kind": "function"
+      },
+      {
+       "name": "khan_wasm_context_outputs_v1",
+       "kind": "function"
+      },
+      {
+       "name": "khan_wasm_context_report_v1",
+       "kind": "function"
+      },
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ],
+     "required_exports": [
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ]
+    }
+   }
+  },
+  "lexical-octets-wasm-v1": {
+   "kind": "package",
+   "manifest": {
+    "schema_version": 6,
+    "abi_version": "lexical-octets-wasm-v1"
+   },
+   "memory_ceiling_bytes": 16777216,
+   "imports": {
+    "khan_buffer_drop": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_buffer_get": {
+     "params": [
+      "i64",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_len": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_move": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_new": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_set": {
+     "params": [
+      "i64",
+      "i64",
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_fail": {
+     "params": [
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_octets_convert_v1": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_drop_v1": {
+     "params": [
+      "i64",
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_octets_move_v1": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_new_wasm_v1": {
+     "params": [
+      "i32",
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_view_begin_v1": {
+     "params": [
+      "i64",
+      "i32",
+      "i64",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_view_byte_v1": {
+     "params": [
+      "i64",
+      "i32",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_view_copy_v1": {
+     "params": [
+      "i64",
+      "i32",
+      "i64",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_view_end_v1": {
+     "params": [
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_octets_view_len_v1": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_view_print_v1": {
+     "params": [
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_octets_view_scalar_v1": {
+     "params": [
+      "i64",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_view_scalars_v1": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_partial_owner_txn_v2": {
+     "params": [
+      "i32",
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_print_bool": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_f32": {
+     "params": [
+      "f32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_f64": {
+     "params": [
+      "f64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_i32": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_i64": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_views_enter_v1": {
+     "params": [],
+     "results": []
+    },
+    "khan_views_leave_v1": {
+     "params": [],
+     "results": []
+    },
+    "khan_views_tick_v1": {
+     "params": [],
+     "results": []
+    }
+   },
+   "feature_sets": {
+    "mvp": {
+     "memory": "declared",
+     "observed_manifest": {
+      "language_profile": "text-views-experiment-0",
+      "resource_mode": "lexical-extents-active-tag-product-v1"
+     },
+     "minimum_pages": 32,
+     "maximum_pages": 256,
+     "exports": [
+      {
+       "name": "__heap_base",
+       "kind": "global"
+      },
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ],
+     "required_exports": [
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ]
+    }
+   }
+  },
+  "owning-records-wasm-0": {
+   "kind": "package",
+   "manifest": {
+    "schema_version": 3,
+    "abi_version": "owning-records-wasm-0"
+   },
+   "memory_ceiling_bytes": 16777216,
+   "imports": {
+    "khan_buffer_drop": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_buffer_get": {
+     "params": [
+      "i64",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_len": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_move": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_new": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_set": {
+     "params": [
+      "i64",
+      "i64",
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_fail": {
+     "params": [
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_owning_record_rekey_v1": {
+     "params": [
+      "i32",
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_print_bool": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_f32": {
+     "params": [
+      "f32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_f64": {
+     "params": [
+      "f64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_i32": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_i64": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": []
+    }
+   },
+   "feature_sets": {
+    "mvp": {
+     "memory": "declared",
+     "observed_manifest": {
+      "language_profile": "data-types-experiment-0",
+      "resource_mode": "buffer-i64-owned-records-v1"
+     },
+     "minimum_pages": 32,
+     "maximum_pages": 256,
+     "exports": [
+      {
+       "name": "__heap_base",
+       "kind": "global"
+      },
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ],
+     "required_exports": [
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ]
+    }
+   }
+  },
+  "partial-records-wasm-0": {
+   "kind": "package",
+   "manifest": {
+    "schema_version": 4,
+    "abi_version": "partial-records-wasm-0"
+   },
+   "memory_ceiling_bytes": 16777216,
+   "imports": {
+    "khan_buffer_drop": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_buffer_get": {
+     "params": [
+      "i64",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_len": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_move": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_new": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_set": {
+     "params": [
+      "i64",
+      "i64",
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_fail": {
+     "params": [
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_partial_owner_txn_v1": {
+     "params": [
+      "i32",
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_print_bool": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_f32": {
+     "params": [
+      "f32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_f64": {
+     "params": [
+      "f64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_i32": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_i64": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": []
+    }
+   },
+   "feature_sets": {
+    "mvp": {
+     "memory": "declared",
+     "observed_manifest": {
+      "language_profile": "data-types-experiment-0",
+      "resource_mode": "buffer-i64-partial-records-v1"
+     },
+     "minimum_pages": 32,
+     "maximum_pages": 256,
+     "exports": [
+      {
+       "name": "__heap_base",
+       "kind": "global"
+      },
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ],
+     "required_exports": [
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ]
+    }
+   }
+  },
+  "resource-wasm-0": {
+   "kind": "package",
+   "manifest": {
+    "schema_version": 1,
+    "abi_version": "resource-wasm-0"
+   },
+   "memory_ceiling_bytes": 16777216,
+   "imports": {
+    "khan_buffer_drop": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_buffer_get": {
+     "params": [
+      "i64",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_len": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_move": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_new": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_set": {
+     "params": [
+      "i64",
+      "i64",
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_fail": {
+     "params": [
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_bool": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_f32": {
+     "params": [
+      "f32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_f64": {
+     "params": [
+      "f64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_i32": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_i64": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": []
+    }
+   },
+   "feature_sets": {
+    "mvp": {
+     "memory": "declared",
+     "observed_manifest": {
+      "language_profile": null,
+      "resource_mode": null
+     },
+     "minimum_pages": 32,
+     "maximum_pages": 256,
+     "exports": [
+      {
+       "name": "__data_end",
+       "kind": "global"
+      },
+      {
+       "name": "__dso_handle",
+       "kind": "global"
+      },
+      {
+       "name": "__global_base",
+       "kind": "global"
+      },
+      {
+       "name": "__heap_base",
+       "kind": "global"
+      },
+      {
+       "name": "__heap_end",
+       "kind": "global"
+      },
+      {
+       "name": "__memory_base",
+       "kind": "global"
+      },
+      {
+       "name": "__rodata_end",
+       "kind": "global"
+      },
+      {
+       "name": "__rodata_start",
+       "kind": "global"
+      },
+      {
+       "name": "__stack_high",
+       "kind": "global"
+      },
+      {
+       "name": "__stack_low",
+       "kind": "global"
+      },
+      {
+       "name": "__table_base",
+       "kind": "global"
+      },
+      {
+       "name": "__tls_base",
+       "kind": "global"
+      },
+      {
+       "name": "__wasm_call_ctors",
+       "kind": "function"
+      },
+      {
+       "name": "__wasm_first_page_end",
+       "kind": "global"
+      },
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ],
+     "required_exports": [
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ]
+    },
+    "simd128": {
+     "memory": "declared",
+     "observed_manifest": {
+      "language_profile": null,
+      "resource_mode": null
+     },
+     "minimum_pages": 32,
+     "maximum_pages": 256,
+     "exports": [
+      {
+       "name": "__data_end",
+       "kind": "global"
+      },
+      {
+       "name": "__dso_handle",
+       "kind": "global"
+      },
+      {
+       "name": "__global_base",
+       "kind": "global"
+      },
+      {
+       "name": "__heap_base",
+       "kind": "global"
+      },
+      {
+       "name": "__heap_end",
+       "kind": "global"
+      },
+      {
+       "name": "__memory_base",
+       "kind": "global"
+      },
+      {
+       "name": "__rodata_end",
+       "kind": "global"
+      },
+      {
+       "name": "__rodata_start",
+       "kind": "global"
+      },
+      {
+       "name": "__stack_high",
+       "kind": "global"
+      },
+      {
+       "name": "__stack_low",
+       "kind": "global"
+      },
+      {
+       "name": "__table_base",
+       "kind": "global"
+      },
+      {
+       "name": "__tls_base",
+       "kind": "global"
+      },
+      {
+       "name": "__wasm_call_ctors",
+       "kind": "function"
+      },
+      {
+       "name": "__wasm_first_page_end",
+       "kind": "global"
+      },
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ],
+     "required_exports": [
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ]
+    }
+   }
+  },
+  "returned-loans-wasm-v2": {
+   "kind": "package",
+   "manifest": {
+    "schema_version": 7,
+    "abi_version": "returned-loans-wasm-v2"
+   },
+   "memory_ceiling_bytes": 16777216,
+   "imports": {
+    "khan_buffer_drop": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_buffer_get": {
+     "params": [
+      "i64",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_len": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_move": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_new": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_set": {
+     "params": [
+      "i64",
+      "i64",
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_fail": {
+     "params": [
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_octets_byte_v1": {
+     "params": [
+      "i64",
+      "i32",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_convert_v1": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_copy_v1": {
+     "params": [
+      "i64",
+      "i32",
+      "i64",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_drop_v1": {
+     "params": [
+      "i64",
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_octets_len_v1": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_move_v1": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_new_wasm_v1": {
+     "params": [
+      "i32",
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_print_v1": {
+     "params": [
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_octets_scalar_v1": {
+     "params": [
+      "i64",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_scalars_v1": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_view_begin_v1": {
+     "params": [
+      "i64",
+      "i32",
+      "i64",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_view_end_v1": {
+     "params": [
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_partial_owner_txn_v2": {
+     "params": [
+      "i32",
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_print_bool": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_f32": {
+     "params": [
+      "f32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_f64": {
+     "params": [
+      "f64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_i32": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_i64": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_returned_adopt_v1": {
+     "params": [
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_returned_borrow_v1": {
+     "params": [
+      "i64",
+      "i64",
+      "i32"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_returned_end_v1": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_returned_enter_v1": {
+     "params": [],
+     "results": []
+    },
+    "khan_returned_handoff_v2": {
+     "params": [
+      "i32",
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_returned_leave_v1": {
+     "params": [],
+     "results": []
+    },
+    "khan_returned_move_v1": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_returned_record_reserve_v1": {
+     "params": [
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_returned_record_sync_v1": {
+     "params": [
+      "i32",
+      "i64",
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_returned_tick_v1": {
+     "params": [],
+     "results": []
+    }
+   },
+   "feature_sets": {
+    "mvp": {
+     "memory": "declared",
+     "observed_manifest": {
+      "language_profile": "returned-loans-experiment-0",
+      "resource_mode": "returned-loans-records-v1"
+     },
+     "minimum_pages": 32,
+     "maximum_pages": 256,
+     "exports": [
+      {
+       "name": "__heap_base",
+       "kind": "global"
+      },
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ],
+     "required_exports": [
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ]
+    }
+   }
+  },
+  "scalar-wasm-0": {
+   "kind": "package",
+   "manifest": {
+    "schema_version": 1,
+    "abi_version": "scalar-wasm-0"
+   },
+   "memory_ceiling_bytes": 16777216,
+   "imports": {
+    "khan_fail": {
+     "params": [
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_bool": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_f32": {
+     "params": [
+      "f32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_f64": {
+     "params": [
+      "f64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_i32": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_i64": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": []
+    }
+   },
+   "feature_sets": {
+    "mvp": {
+     "memory": "declared",
+     "observed_manifest": {
+      "language_profile": null,
+      "resource_mode": null
+     },
+     "minimum_pages": 32,
+     "maximum_pages": 256,
+     "exports": [
+      {
+       "name": "__data_end",
+       "kind": "global"
+      },
+      {
+       "name": "__dso_handle",
+       "kind": "global"
+      },
+      {
+       "name": "__global_base",
+       "kind": "global"
+      },
+      {
+       "name": "__heap_base",
+       "kind": "global"
+      },
+      {
+       "name": "__heap_end",
+       "kind": "global"
+      },
+      {
+       "name": "__memory_base",
+       "kind": "global"
+      },
+      {
+       "name": "__rodata_end",
+       "kind": "global"
+      },
+      {
+       "name": "__rodata_start",
+       "kind": "global"
+      },
+      {
+       "name": "__stack_high",
+       "kind": "global"
+      },
+      {
+       "name": "__stack_low",
+       "kind": "global"
+      },
+      {
+       "name": "__table_base",
+       "kind": "global"
+      },
+      {
+       "name": "__tls_base",
+       "kind": "global"
+      },
+      {
+       "name": "__wasm_call_ctors",
+       "kind": "function"
+      },
+      {
+       "name": "__wasm_first_page_end",
+       "kind": "global"
+      },
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ],
+     "required_exports": [
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ]
+    },
+    "simd128": {
+     "memory": "declared",
+     "observed_manifest": {
+      "language_profile": null,
+      "resource_mode": null
+     },
+     "minimum_pages": 32,
+     "maximum_pages": 256,
+     "exports": [
+      {
+       "name": "__data_end",
+       "kind": "global"
+      },
+      {
+       "name": "__dso_handle",
+       "kind": "global"
+      },
+      {
+       "name": "__global_base",
+       "kind": "global"
+      },
+      {
+       "name": "__heap_base",
+       "kind": "global"
+      },
+      {
+       "name": "__heap_end",
+       "kind": "global"
+      },
+      {
+       "name": "__memory_base",
+       "kind": "global"
+      },
+      {
+       "name": "__rodata_end",
+       "kind": "global"
+      },
+      {
+       "name": "__rodata_start",
+       "kind": "global"
+      },
+      {
+       "name": "__stack_high",
+       "kind": "global"
+      },
+      {
+       "name": "__stack_low",
+       "kind": "global"
+      },
+      {
+       "name": "__table_base",
+       "kind": "global"
+      },
+      {
+       "name": "__tls_base",
+       "kind": "global"
+      },
+      {
+       "name": "__wasm_call_ctors",
+       "kind": "function"
+      },
+      {
+       "name": "__wasm_first_page_end",
+       "kind": "global"
+      },
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ],
+     "required_exports": [
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ]
+    },
+    "threads": {
+     "memory": "imported-shared",
+     "observed_manifest": {
+      "language_profile": null,
+      "resource_mode": null
+     },
+     "minimum_pages": 32,
+     "maximum_pages": 256,
+     "exports": [
+      {
+       "name": "__data_end",
+       "kind": "global"
+      },
+      {
+       "name": "__dso_handle",
+       "kind": "global"
+      },
+      {
+       "name": "__global_base",
+       "kind": "global"
+      },
+      {
+       "name": "__heap_base",
+       "kind": "global"
+      },
+      {
+       "name": "__heap_end",
+       "kind": "global"
+      },
+      {
+       "name": "__memory_base",
+       "kind": "global"
+      },
+      {
+       "name": "__rodata_end",
+       "kind": "global"
+      },
+      {
+       "name": "__rodata_start",
+       "kind": "global"
+      },
+      {
+       "name": "__stack_high",
+       "kind": "global"
+      },
+      {
+       "name": "__stack_low",
+       "kind": "global"
+      },
+      {
+       "name": "__table_base",
+       "kind": "global"
+      },
+      {
+       "name": "__tls_align",
+       "kind": "global"
+      },
+      {
+       "name": "__tls_size",
+       "kind": "global"
+      },
+      {
+       "name": "__wasm_call_ctors",
+       "kind": "function"
+      },
+      {
+       "name": "__wasm_first_page_end",
+       "kind": "global"
+      },
+      {
+       "name": "__wasm_init_tls",
+       "kind": "function"
+      }
+     ],
+     "required_exports": []
+    }
+   }
+  },
+  "text-bytes-wasm-0": {
+   "kind": "package",
+   "manifest": {
+    "schema_version": 5,
+    "abi_version": "text-bytes-wasm-0"
+   },
+   "memory_ceiling_bytes": 16777216,
+   "imports": {
+    "khan_buffer_drop": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_buffer_get": {
+     "params": [
+      "i64",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_len": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_move": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_new": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_buffer_set": {
+     "params": [
+      "i64",
+      "i64",
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_fail": {
+     "params": [
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_octets_byte_v1": {
+     "params": [
+      "i64",
+      "i32",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_convert_v1": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_copy_v1": {
+     "params": [
+      "i64",
+      "i32",
+      "i64",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_drop_v1": {
+     "params": [
+      "i64",
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_octets_len_v1": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_move_v1": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_new_wasm_v1": {
+     "params": [
+      "i32",
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_print_v1": {
+     "params": [
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_octets_scalar_v1": {
+     "params": [
+      "i64",
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_octets_scalars_v1": {
+     "params": [
+      "i64"
+     ],
+     "results": [
+      "i64"
+     ]
+    },
+    "khan_partial_owner_txn_v2": {
+     "params": [
+      "i32",
+      "i64"
+     ],
+     "results": []
+    },
+    "khan_print_bool": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_f32": {
+     "params": [
+      "f32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_f64": {
+     "params": [
+      "f64",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_i32": {
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": []
+    },
+    "khan_print_i64": {
+     "params": [
+      "i64",
+      "i32"
+     ],
+     "results": []
+    }
+   },
+   "feature_sets": {
+    "mvp": {
+     "memory": "declared",
+     "observed_manifest": {
+      "language_profile": "text-bytes-experiment-0",
+      "resource_mode": "buffer-i64-octets-partial-records-v2"
+     },
+     "minimum_pages": 32,
+     "maximum_pages": 256,
+     "exports": [
+      {
+       "name": "__heap_base",
+       "kind": "global"
+      },
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ],
+     "required_exports": [
+      {
+       "name": "memory",
+       "kind": "memory"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "web_dist": {
+  "manifest": {
+   "schema_version": 1,
+   "kind": "khan-web-manifest",
+   "profile": "release",
+   "world": "khan-env-abi-v1",
+   "top_level_keys": [
+    "authorities",
+    "build",
+    "custom_sections",
+    "experimental",
+    "fallbacks",
+    "features",
+    "files",
+    "gpu",
+    "kind",
+    "package",
+    "profile",
+    "resources",
+    "scheduler",
+    "schema_version"
+   ],
+   "build_keys": [
+    "build_id",
+    "compiler",
+    "toolchain"
+   ],
+   "package_keys": [
+    "abi_schema_version",
+    "abi_version",
+    "entry_points",
+    "loader",
+    "modules",
+    "name",
+    "workers",
+    "world"
+   ],
+   "features_keys": [
+    "baseline",
+    "entries"
+   ],
+   "fallbacks_keys": [
+    "entries",
+    "implementations",
+    "preference",
+    "terminal"
+   ],
+   "scheduler_keys": [
+    "default",
+    "fallbacks",
+    "isolation",
+    "modes",
+    "shared_memory_scheduler"
+   ],
+   "resources_keys": [
+    "host_limits",
+    "memory",
+    "resource_ceilings"
+   ],
+   "file_roles": {
+    "data": "application/json",
+    "loader": "text/javascript",
+    "module": "text/javascript",
+    "reflection": "application/json",
+    "wasm": "application/wasm",
+    "wgsl": "text/wgsl",
+    "worker": "text/javascript"
+   }
+  },
+  "authorities": {
+   "keys": [
+    "approved_imports",
+    "granted",
+    "target"
+   ],
+   "targets": [
+    "cpu-only",
+    "webgpu"
+   ],
+   "granted_vocabulary": [
+    "output.print",
+    "resource.host-buffers"
+   ],
+   "observed_granted": [
+    "output.print"
+   ],
+   "approved_imports": "empty: only a host package (khan-web-host-v1) approves imports"
+  },
+  "gpu": {
+   "keys": [
+    "shaders"
+   ],
+   "shader_keys": [
+    "bindings",
+    "entry",
+    "fallback_entry",
+    "reflection",
+    "wgsl",
+    "workgroup_size"
+   ],
+   "asset_roles": {
+    "wgsl": "text/wgsl",
+    "reflection": "application/json"
+   },
+   "max_asset_bytes": 1048576,
+   "requires_target": "webgpu",
+   "cpu_only_value": null
+  },
+  "custom_sections": {
+   "allowlist": [
+    "khan.abi",
+    "name",
+    "target_features"
+   ]
+  },
+  "host_registry": {
+   "profile": "khan-web-host-v1",
+   "module": "khan_host",
+   "authorities": [
+    "console.write",
+    "dom.text",
+    "storage.session",
+    "fetch.get",
+    "clock.coarse",
+    "random.fill",
+    "webgpu.compute",
+    "webgpu.adapter-kind",
+    "webgpu.coarse-adapter-info"
+   ],
+   "forbidden": [
+    "gpu_adapter_device",
+    "gpu_adapter_description",
+    "gpu_adapter_info",
+    "gpu_adapter_info_raw",
+    "selftest_raw",
+    "selftest_output",
+    "numeric_selftest_output",
+    "clock_raw",
+    "clock_ns",
+    "performance_now",
+    "timestamp_query",
+    "gpu_timestamp_query",
+    "fetch_any",
+    "eval",
+    "dom_query_selector",
+    "dom_inner_html",
+    "storage_local",
+    "cookie_get"
+   ],
+   "imports": {
+    "console_write": {
+     "authority": "console.write",
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "dom_set_text": {
+     "authority": "dom.text",
+     "params": [
+      "i32",
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "storage_get": {
+     "authority": "storage.session",
+     "params": [
+      "i32",
+      "i32",
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "storage_set": {
+     "authority": "storage.session",
+     "params": [
+      "i32",
+      "i32",
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "fetch_start": {
+     "authority": "fetch.get",
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "async_status": {
+     "authority": "fetch.get",
+     "params": [
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "async_result": {
+     "authority": "fetch.get",
+     "params": [
+      "i32",
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "async_cancel": {
+     "authority": "fetch.get",
+     "params": [
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "async_release": {
+     "authority": "fetch.get",
+     "params": [
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "clock_coarse_ms": {
+     "authority": "clock.coarse",
+     "params": [],
+     "results": [
+      "i64"
+     ]
+    },
+    "random_fill": {
+     "authority": "random.fill",
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "gpu_compute_granted": {
+     "authority": "webgpu.compute",
+     "params": [],
+     "results": [
+      "i32"
+     ]
+    },
+    "gpu_adapter_kind": {
+     "authority": "webgpu.adapter-kind",
+     "params": [],
+     "results": [
+      "i32"
+     ]
+    },
+    "gpu_coarse_vendor": {
+     "authority": "webgpu.coarse-adapter-info",
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    },
+    "gpu_coarse_architecture": {
+     "authority": "webgpu.coarse-adapter-info",
+     "params": [
+      "i32",
+      "i32"
+     ],
+     "results": [
+      "i32"
+     ]
+    }
+   }
+  }
+ }
+}

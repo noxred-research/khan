@@ -1,0 +1,163 @@
+{
+ "schema_version": 1,
+ "kind": "khan-vm-opcode-table-mutation-receipt",
+ "scope": "single behavioural/declaration mutations applied to a private copy of khan/vm; tests/opcode_table.rs must fail on each and pass on the unmutated copy",
+ "test_file_sha256": "c9df749e2a4b863a6dfda293ac236b688378a170550ed97a2a017974146f35da",
+ "results": [
+  {
+   "name": "(unmutated copy)",
+   "outcome": "passed",
+   "expected": "passed"
+  },
+  {
+   "name": "sub_is_add",
+   "file": "src/runtime.rs",
+   "replaced": "\"sub\" => Some(a.wrapping_sub(b))",
+   "with": "\"sub\" => Some(a.wrapping_add(b))",
+   "outcome": "killed",
+   "expected": "killed",
+   "failing_tests": [
+    "every_executable_opcode_has_exactly_its_declared_effects_on_the_real_cpu_session"
+   ]
+  },
+  {
+   "name": "lt_signed_as_unsigned",
+   "file": "src/runtime.rs",
+   "replaced": "(a as i32) < (b as i32)",
+   "with": "a < b",
+   "outcome": "killed",
+   "expected": "killed",
+   "failing_tests": [
+    "every_executable_opcode_has_exactly_its_declared_effects_on_the_real_cpu_session"
+   ]
+  },
+  {
+   "name": "div_overflow_unchecked",
+   "file": "src/runtime.rs",
+   "replaced": "ty == ValueType::I32 && a == 0x80000000 && b == u32::MAX",
+   "with": "false",
+   "outcome": "killed",
+   "expected": "killed",
+   "failing_tests": [
+    "every_executable_opcode_has_exactly_its_declared_effects_on_the_real_cpu_session"
+   ]
+  },
+  {
+   "name": "shift_limit_off_by_one",
+   "file": "src/runtime.rs",
+   "replaced": "if b >= 32 {\n                            self.fault(FAULT_SHIFT)",
+   "with": "if b > 32 {\n                            self.fault(FAULT_SHIFT)",
+   "outcome": "killed",
+   "expected": "killed",
+   "failing_tests": [
+    "every_executable_opcode_has_exactly_its_declared_effects_on_the_real_cpu_session"
+   ]
+  },
+  {
+   "name": "const_always_sets_flag",
+   "file": "src/runtime.rs",
+   "replaced": "\"constant\" => self.put(w.x, self.program.constants()[w.y as usize].bits, zero)",
+   "with": "\"constant\" => self.put(w.x, self.program.constants()[w.y as usize].bits, true)",
+   "outcome": "killed",
+   "expected": "killed",
+   "failing_tests": [
+    "every_executable_opcode_has_exactly_its_declared_effects_on_the_real_cpu_session"
+   ]
+  },
+  {
+   "name": "partition_bound_loosened",
+   "file": "src/runtime.rs",
+   "replaced": "if self.lane < r.partitions && offset < r.stride",
+   "with": "if self.lane < r.partitions && offset <= r.stride",
+   "outcome": "killed",
+   "expected": "killed",
+   "failing_tests": [
+    "every_executable_opcode_has_exactly_its_declared_effects_on_the_real_cpu_session"
+   ]
+  },
+  {
+   "name": "push_double_depth",
+   "file": "src/runtime.rs",
+   "replaced": "self.state.sp += 1;",
+   "with": "self.state.sp += 2;",
+   "outcome": "killed",
+   "expected": "killed",
+   "failing_tests": [
+    "every_executable_opcode_has_exactly_its_declared_effects_on_the_real_cpu_session"
+   ]
+  },
+  {
+   "name": "atomic_add_overwrites",
+   "file": "src/runtime.rs",
+   "replaced": "*value = value.wrapping_add(self.state.regs[w.x as usize]);",
+   "with": "*value = self.state.regs[w.x as usize];",
+   "outcome": "killed",
+   "expected": "killed",
+   "failing_tests": [
+    "every_executable_opcode_has_exactly_its_declared_effects_on_the_real_cpu_session"
+   ]
+  },
+  {
+   "name": "generated_dispatch_add_is_sub",
+   "file": "generated/cpu.rs",
+   "replaced": "9=>ctx.execute_operation(\"add\"",
+   "with": "9=>ctx.execute_operation(\"sub\"",
+   "outcome": "killed",
+   "expected": "killed",
+   "failing_tests": [
+    "every_executable_opcode_has_exactly_its_declared_effects_on_the_real_cpu_session",
+    "every_generated_artifact_is_drift_checked_and_a_missing_one_is_refused",
+    "generator_refuses_inconsistent_declarations_and_reproduces_the_shipped_outputs_from_a_clean_copy",
+    "schema_rows_agree_with_shipped_decoder_spec_and_generated_sources",
+    "the_effect_checker_rejects_a_wrong_declaration_for_every_effect_dimension"
+   ]
+  },
+  {
+   "name": "rotl_is_rotr",
+   "file": "src/runtime.rs",
+   "replaced": "\"rotl\" => Some(a.rotate_left(b))",
+   "with": "\"rotl\" => Some(a.rotate_right(b))",
+   "outcome": "killed",
+   "expected": "killed",
+   "failing_tests": [
+    "every_executable_opcode_has_exactly_its_declared_effects_on_the_real_cpu_session"
+   ]
+  },
+  {
+   "name": "branch_false_inverted",
+   "file": "src/runtime.rs",
+   "replaced": "if self.state.regs[w.x as usize] == 0 {\n                    self.state.pc = w.y;",
+   "with": "if self.state.regs[w.x as usize] != 0 {\n                    self.state.pc = w.y;",
+   "outcome": "killed",
+   "expected": "killed",
+   "failing_tests": [
+    "every_executable_opcode_has_exactly_its_declared_effects_on_the_real_cpu_session"
+   ]
+  },
+  {
+   "name": "trap_reports_wrong_fault",
+   "file": "src/runtime.rs",
+   "replaced": "\"trap\" => self.fault(FAULT_EXPLICIT_TRAP)",
+   "with": "\"trap\" => self.fault(FAULT_ILLEGAL_STATE)",
+   "outcome": "killed",
+   "expected": "killed",
+   "failing_tests": [
+    "every_executable_opcode_has_exactly_its_declared_effects_on_the_real_cpu_session"
+   ]
+  },
+  {
+   "name": "verifier_spec_flag_flipped",
+   "file": "generated/verifier.rs",
+   "replaced": "9=>Some(InstructionSpec{name:\"ADD_U32\",operation:\"add\",value_type:ValueType::U32,operands:[OperandKind::Write,OperandKin",
+   "with": "9=>Some(InstructionSpec{name:\"ADD_U32\",operation:\"add\",value_type:ValueType::U32,operands:[OperandKind::Write,OperandKin",
+   "outcome": "killed",
+   "expected": "killed",
+   "failing_tests": [
+    "every_generated_artifact_is_drift_checked_and_a_missing_one_is_refused",
+    "generator_refuses_inconsistent_declarations_and_reproduces_the_shipped_outputs_from_a_clean_copy",
+    "schema_rows_agree_with_shipped_decoder_spec_and_generated_sources"
+   ]
+  }
+ ],
+ "all_expected": true
+}

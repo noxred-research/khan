@@ -1,0 +1,838 @@
+{
+  "contract": {
+    "path": "evidence/web/registry/adversarial-contract-v1.json",
+    "sha256": "a50d043fbe8e9ba2eb7add0599573eb023412aa072076fa2462b7cdd1cad8f78"
+  },
+  "environment": {
+    "arch": "x86_64",
+    "os": "Linux-7.3.7-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "source_root": "/data/buildspace/workspace/khan-language/khan",
+    "tools": {
+      "cargo": {
+        "path": "/home/me/.cargo/bin/cargo",
+        "version": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+      },
+      "node": {
+        "path": "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+        "version": "v26.15.0"
+      },
+      "rustc": {
+        "path": "/home/me/.cargo/bin/rustc",
+        "version": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+      }
+    }
+  },
+  "families": [
+    {
+      "canaries": [
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^a granted kernel copies a STORAGE buffer out, while foreign, disposed and non-storage handles stay unreadable$",
+              "/tmp/khan-adversarial-4mmo9mdd/web/test/adversarial-gpu.test.mjs"
+            ],
+            "exit_code": 1,
+            "source_root": "/tmp/khan-adversarial-4mmo9mdd",
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: a granted kernel copies a STORAGE buffer out, while foreign, disposed and non-storage handles stay unreadable\nnot ok 1 - a granted kernel copies a STORAGE buffer out, while foreign, disposed and non-storage handles stay unreadable\n  ---\n  duration_ms: 5.609174\n  type: 'test'\n  location: '/tmp/khan-adversarial-4mmo9mdd/web/test/adversarial-gpu.test.mjs:16:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n      Comparison {\n    +   code: 'GPU_OPERATION_FAILED'\n    -   code: 'ROLE_MISMATCH'\n      }\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    code: 'ROLE_MISMATCH'\n  actual:\n  error: 'WebGPU operation failed'\n  stack: |-\n    failure (file:///tmp/khan-adversarial-4mmo9mdd/web/runtime.mjs:19:52)\n    file:///tmp/khan-adversarial-4mmo9mdd/web/runtime.mjs:221:69\n  operator: 'rejects'\n  stack: |-\n    async TestContext.<anonymous> (file:///tmp/khan-adversarial-4mmo9mdd/web/test/adversarial-gpu.test.mjs:34:3)\n    async Test.run (node:internal/test_runner/test:1454:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 68.82382\n",
+            "termination": "exited"
+          },
+          "id": "role-check-removed",
+          "mutant_sha256": "b744e25f01eddf72799af3d30f10e922d7d14b7b9e05bf3b5cf8250c1bcdb63b",
+          "original_sha256": "873796e840a68f2f9944f85e9c6182d73e5440f4ee55b76896114cdef9dd1869",
+          "test_id": "KSEC-gpu-exfil-001"
+        }
+      ],
+      "id": "gpu-handles-and-exfiltration",
+      "runner": "node",
+      "tests": [
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^a granted kernel copies a STORAGE buffer out, while foreign, disposed and non-storage handles stay unreadable$",
+              "/data/buildspace/workspace/khan-language/khan/web/test/adversarial-gpu.test.mjs"
+            ],
+            "exit_code": 0,
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: a granted kernel copies a STORAGE buffer out, while foreign, disposed and non-storage handles stay unreadable\nok 1 - a granted kernel copies a STORAGE buffer out, while foreign, disposed and non-storage handles stay unreadable\n  ---\n  duration_ms: 4.511863\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 75.611388\n",
+            "termination": "exited"
+          },
+          "id": "KSEC-gpu-exfil-001"
+        }
+      ]
+    },
+    {
+      "canaries": [
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^a createBuffer hook that adds COPY_SRC never turns a uniform buffer into a readable one$",
+              "/tmp/khan-adversarial-114ysap1/web/test/adversarial-gpu.test.mjs"
+            ],
+            "exit_code": 1,
+            "source_root": "/tmp/khan-adversarial-114ysap1",
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: a createBuffer hook that adds COPY_SRC never turns a uniform buffer into a readable one\nnot ok 1 - a createBuffer hook that adds COPY_SRC never turns a uniform buffer into a readable one\n  ---\n  duration_ms: 4.765049\n  type: 'test'\n  location: '/tmp/khan-adversarial-114ysap1/web/test/adversarial-gpu.test.mjs:44:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n      Comparison {\n    +   code: 'GPU_OPERATION_FAILED'\n    -   code: 'ROLE_MISMATCH'\n      }\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    code: 'ROLE_MISMATCH'\n  actual:\n  error: 'WebGPU operation failed'\n  stack: |-\n    failure (file:///tmp/khan-adversarial-114ysap1/web/runtime.mjs:19:52)\n    file:///tmp/khan-adversarial-114ysap1/web/runtime.mjs:221:69\n  operator: 'rejects'\n  stack: |-\n    async TestContext.<anonymous> (file:///tmp/khan-adversarial-114ysap1/web/test/adversarial-gpu.test.mjs:72:3)\n    async Test.run (node:internal/test_runner/test:1454:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 71.488845\n",
+            "termination": "exited"
+          },
+          "id": "readback-role-check-removed",
+          "mutant_sha256": "8be374adc53d0ff89b441ef264ef895aa1825b07b84f4c4917cef19efe06d55d",
+          "original_sha256": "873796e840a68f2f9944f85e9c6182d73e5440f4ee55b76896114cdef9dd1869",
+          "test_id": "KSEC-gpu-hooked-001"
+        }
+      ],
+      "id": "gpu-hooked-create-buffer",
+      "runner": "node",
+      "tests": [
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^a createBuffer hook that adds COPY_SRC never turns a uniform buffer into a readable one$",
+              "/data/buildspace/workspace/khan-language/khan/web/test/adversarial-gpu.test.mjs"
+            ],
+            "exit_code": 0,
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: a createBuffer hook that adds COPY_SRC never turns a uniform buffer into a readable one\nok 1 - a createBuffer hook that adds COPY_SRC never turns a uniform buffer into a readable one\n  ---\n  duration_ms: 3.303574\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 78.388923\n",
+            "termination": "exited"
+          },
+          "id": "KSEC-gpu-hooked-001"
+        }
+      ]
+    },
+    {
+      "canaries": [
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^requestDevice on a consumed or expired adapter fails typed, leaves the first runtime usable and a device lost at birth is terminal$",
+              "/tmp/khan-adversarial-80oiuh72/web/test/adversarial-gpu.test.mjs"
+            ],
+            "exit_code": 1,
+            "source_root": "/tmp/khan-adversarial-80oiuh72",
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: requestDevice on a consumed or expired adapter fails typed, leaves the first runtime usable and a device lost at birth is terminal\nnot ok 1 - requestDevice on a consumed or expired adapter fails typed, leaves the first runtime usable and a device lost at birth is terminal\n  ---\n  duration_ms: 1.59724\n  type: 'test'\n  location: '/tmp/khan-adversarial-80oiuh72/web/test/adversarial-gpu.test.mjs:93:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected rejection.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    code: 'DEVICE_REQUEST_FAILED'\n  operator: 'rejects'\n  stack: |-\n    async TestContext.<anonymous> (file:///tmp/khan-adversarial-80oiuh72/web/test/adversarial-gpu.test.mjs:97:3)\n    async Test.run (node:internal/test_runner/test:1454:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 60.684184\n",
+            "termination": "exited"
+          },
+          "id": "device-request-failure-swallowed",
+          "mutant_sha256": "b0993c99a1e5a76e8a14dc9f15e6dec9d05e29da6aa8d0bdca9c4749ece47771",
+          "original_sha256": "873796e840a68f2f9944f85e9c6182d73e5440f4ee55b76896114cdef9dd1869",
+          "test_id": "KSEC-gpu-adapter-001"
+        }
+      ],
+      "id": "gpu-consumed-and-expired-adapter",
+      "runner": "node",
+      "tests": [
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^requestDevice on a consumed or expired adapter fails typed, leaves the first runtime usable and a device lost at birth is terminal$",
+              "/data/buildspace/workspace/khan-language/khan/web/test/adversarial-gpu.test.mjs"
+            ],
+            "exit_code": 0,
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: requestDevice on a consumed or expired adapter fails typed, leaves the first runtime usable and a device lost at birth is terminal\nok 1 - requestDevice on a consumed or expired adapter fails typed, leaves the first runtime usable and a device lost at birth is terminal\n  ---\n  duration_ms: 3.463003\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 64.764557\n",
+            "termination": "exited"
+          },
+          "id": "KSEC-gpu-adapter-001"
+        }
+      ]
+    },
+    {
+      "canaries": [
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^a forged adapter or device cannot grant features or limits the runtime would otherwise require$",
+              "/tmp/khan-adversarial-ij7o__c8/web/test/adversarial-gpu.test.mjs"
+            ],
+            "exit_code": 1,
+            "source_root": "/tmp/khan-adversarial-ij7o__c8",
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: a forged adapter or device cannot grant features or limits the runtime would otherwise require\nnot ok 1 - a forged adapter or device cannot grant features or limits the runtime would otherwise require\n  ---\n  duration_ms: 1.971602\n  type: 'test'\n  location: '/tmp/khan-adversarial-ij7o__c8/web/test/adversarial-gpu.test.mjs:109:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected rejection.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    code: 'FEATURE_UNAVAILABLE'\n  operator: 'rejects'\n  stack: |-\n    async TestContext.<anonymous> (file:///tmp/khan-adversarial-ij7o__c8/web/test/adversarial-gpu.test.mjs:117:3)\n    async Test.run (node:internal/test_runner/test:1454:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 68.412568\n",
+            "termination": "exited"
+          },
+          "id": "granted-feature-check-removed",
+          "mutant_sha256": "3968794014149d72dc832298e723899ed37884fc7bc503af215ef9b3136536cd",
+          "original_sha256": "873796e840a68f2f9944f85e9c6182d73e5440f4ee55b76896114cdef9dd1869",
+          "test_id": "KSEC-gpu-downgrade-001"
+        },
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^a forged host environment cannot select a feature set whose requirements it does not satisfy$",
+              "/tmp/khan-adversarial-cdgv8vd4/web/test/adversarial-gpu.test.mjs"
+            ],
+            "exit_code": 1,
+            "source_root": "/tmp/khan-adversarial-cdgv8vd4",
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: a forged host environment cannot select a feature set whose requirements it does not satisfy\nnot ok 1 - a forged host environment cannot select a feature set whose requirements it does not satisfy\n  ---\n  duration_ms: 1.642424\n  type: 'test'\n  location: '/tmp/khan-adversarial-cdgv8vd4/web/test/adversarial-gpu.test.mjs:131:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected \"actual\" to be strictly unequal to:\n    \n    'threads'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 'threads'\n  actual: 'threads'\n  operator: 'notStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///tmp/khan-adversarial-cdgv8vd4/web/test/adversarial-gpu.test.mjs:142:10)\n    Test.runInAsyncScope (node:internal/test_runner/test:897:14)\n    Test.run (node:internal/test_runner/test:1447:25)\n    Test.start (node:internal/test_runner/test:1307:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 64.108786\n",
+            "termination": "exited"
+          },
+          "id": "isolation-requirement-bypassed",
+          "mutant_sha256": "ad7088337dfff8bee5cdd3d09cc9ae087c8242a492899a8a9aff0649ceeaf785",
+          "original_sha256": "ee3d85d0b4f3473e0777384e8b8b1bfaa8c42bd710a830fd752ae05205d9b182",
+          "test_id": "KSEC-wasm-downgrade-001"
+        }
+      ],
+      "id": "forged-environment-downgrade",
+      "runner": "node",
+      "tests": [
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^a forged adapter or device cannot grant features or limits the runtime would otherwise require$",
+              "/data/buildspace/workspace/khan-language/khan/web/test/adversarial-gpu.test.mjs"
+            ],
+            "exit_code": 0,
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: a forged adapter or device cannot grant features or limits the runtime would otherwise require\nok 1 - a forged adapter or device cannot grant features or limits the runtime would otherwise require\n  ---\n  duration_ms: 1.626665\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 70.669196\n",
+            "termination": "exited"
+          },
+          "id": "KSEC-gpu-downgrade-001"
+        },
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^a forged host environment cannot select a feature set whose requirements it does not satisfy$",
+              "/data/buildspace/workspace/khan-language/khan/web/test/adversarial-gpu.test.mjs"
+            ],
+            "exit_code": 0,
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: a forged host environment cannot select a feature set whose requirements it does not satisfy\nok 1 - a forged host environment cannot select a feature set whose requirements it does not satisfy\n  ---\n  duration_ms: 1.73028\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 66.550211\n",
+            "termination": "exited"
+          },
+          "id": "KSEC-wasm-downgrade-001"
+        }
+      ]
+    },
+    {
+      "canaries": [
+        {
+          "execution": {
+            "command": [
+              "/home/me/.cargo/bin/cargo",
+              "test",
+              "--offline",
+              "--manifest-path",
+              "/tmp/khan-adversarial-u5k4zuuw/vm/Cargo.toml",
+              "--test",
+              "adversarial_replay",
+              "an_accepted_snapshot_frame_cannot_be_replayed_against_a_later_checkpoint",
+              "--",
+              "--exact",
+              "--nocapture"
+            ],
+            "exit_code": 101,
+            "source_root": "/tmp/khan-adversarial-u5k4zuuw",
+            "stderr": "   Compiling typenum v1.20.1\n   Compiling zmij v1.0.23\n   Compiling cpufeatures v0.3.2\n   Compiling serde_core v1.0.230\n   Compiling const-oid v0.10.3\n   Compiling serde_json v1.0.157\n   Compiling cfg-if v1.0.5\n   Compiling memchr v2.8.4\n   Compiling itoa v1.0.19\n   Compiling hybrid-array v0.4.16\n   Compiling block-buffer v0.12.2\n   Compiling crypto-common v0.2.2\n   Compiling digest v0.11.3\n   Compiling sha2 v0.11.3\n   Compiling khan_common_vm v0.1.0 (/tmp/khan-adversarial-u5k4zuuw/vm)\nwarning: unexpected `cfg` condition value: `source`\n  --> src/lib.rs:82:7\n   |\n82 | #[cfg(feature = \"source\")]\n   |       ^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `feature` are: `default`, `mutations`, and `wasm-host`\n   = help: consider adding `source` as a feature in `Cargo.toml`\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n   = note: `#[warn(unexpected_cfgs)]` on by default\n\nwarning: unexpected `cfg` condition value: `source`\n  --> src/lib.rs:92:11\n   |\n92 | #[cfg(all(feature = \"source\", feature = \"wasm-host\", target_arch = \"wasm32\"))]\n   |           ^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `feature` are: `default`, `mutations`, and `wasm-host`\n   = help: consider adding `source` as a feature in `Cargo.toml`\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n\nwarning: unexpected `cfg` condition value: `source`\n  --> src/image.rs:21:11\n   |\n21 |     #[cfg(feature = \"source\")]\n   |           ^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `feature` are: `default`, `mutations`, and `wasm-host`\n   = help: consider adding `source` as a feature in `Cargo.toml`\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n\nwarning: unused variable: `snapshot`\n   --> src/runtime.rs:320:9\n    |\n320 |         snapshot: &[u8],\n    |         ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_snapshot`\n    |\n    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `khan_common_vm` (lib) generated 4 warnings (run `cargo fix --lib -p khan_common_vm` to apply 1 suggestion)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.55s\n     Running tests/adversarial_replay.rs (/tmp/khan-adversarial-u5k4zuuw/vm/target/debug/build/khan_common_vm/9be81cbd65db0907/out/adversarial_replay-9be81cbd65db0907)\n\nthread 'an_accepted_snapshot_frame_cannot_be_replayed_against_a_later_checkpoint' (3737237) panicked at tests/adversarial_replay.rs:59:10:\ncalled `Result::unwrap_err()` on an `Ok` value: DispatchOutcome { status: Yielded, fuel: 1, executed: 3, padding: 0, continuation: Some(Continuation { issuer: (), format: 1, profile: 1, program: [107, 47, 172, 71, 114, 190, 209, 226, 183, 48, 69, 162, 103, 208, 197, 60, 184, 68, 81, 122, 38, 200, 252, 201, 100, 1, 73, 125, 66, 192, 255, 223], generation: 1, revision: 3, fuel: 1, snapshot: [27, 167, 26, 236, 198, 175, 246, 4, 45, 181, 119, 168, 123, 142, 178, 216, 184, 11, 241, 227, 149, 192, 136, 221, 79, 129, 203, 84, 18, 17, 21, 86] }) }\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nerror: test failed, to rerun pass `--test adversarial_replay`\n",
+            "stdout": "\nrunning 1 test\ntest an_accepted_snapshot_frame_cannot_be_replayed_against_a_later_checkpoint ... FAILED\n\nfailures:\n\nfailures:\n    an_accepted_snapshot_frame_cannot_be_replayed_against_a_later_checkpoint\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\n",
+            "termination": "exited"
+          },
+          "id": "snapshot-comparison-removed",
+          "mutant_sha256": "c1b85b52b378fe5f524ea08d017e15be46d180e70653f711e94216e1713ce9c8",
+          "original_sha256": "bb395d150d6d1814474daea19a994c349231b8a7bfa3d75f7fcaeeb471eff635",
+          "test_id": "KSEC-vm-replay-001"
+        },
+        {
+          "execution": {
+            "command": [
+              "/home/me/.cargo/bin/cargo",
+              "test",
+              "--offline",
+              "--manifest-path",
+              "/tmp/khan-adversarial-l65k_qy0/vm/Cargo.toml",
+              "--test",
+              "adversarial_replay",
+              "a_completed_session_refuses_a_second_dispatch_and_keeps_its_result",
+              "--",
+              "--exact",
+              "--nocapture"
+            ],
+            "exit_code": 101,
+            "source_root": "/tmp/khan-adversarial-l65k_qy0",
+            "stderr": "   Compiling typenum v1.20.1\n   Compiling zmij v1.0.23\n   Compiling cpufeatures v0.3.2\n   Compiling serde_core v1.0.230\n   Compiling const-oid v0.10.3\n   Compiling serde_json v1.0.157\n   Compiling cfg-if v1.0.5\n   Compiling memchr v2.8.4\n   Compiling itoa v1.0.19\n   Compiling hybrid-array v0.4.16\n   Compiling block-buffer v0.12.2\n   Compiling crypto-common v0.2.2\n   Compiling digest v0.11.3\n   Compiling sha2 v0.11.3\n   Compiling khan_common_vm v0.1.0 (/tmp/khan-adversarial-l65k_qy0/vm)\nwarning: unexpected `cfg` condition value: `source`\n  --> src/lib.rs:82:7\n   |\n82 | #[cfg(feature = \"source\")]\n   |       ^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `feature` are: `default`, `mutations`, and `wasm-host`\n   = help: consider adding `source` as a feature in `Cargo.toml`\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n   = note: `#[warn(unexpected_cfgs)]` on by default\n\nwarning: unexpected `cfg` condition value: `source`\n  --> src/lib.rs:92:11\n   |\n92 | #[cfg(all(feature = \"source\", feature = \"wasm-host\", target_arch = \"wasm32\"))]\n   |           ^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `feature` are: `default`, `mutations`, and `wasm-host`\n   = help: consider adding `source` as a feature in `Cargo.toml`\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n\nwarning: unexpected `cfg` condition value: `source`\n  --> src/image.rs:21:11\n   |\n21 |     #[cfg(feature = \"source\")]\n   |           ^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `feature` are: `default`, `mutations`, and `wasm-host`\n   = help: consider adding `source` as a feature in `Cargo.toml`\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n\nwarning: `khan_common_vm` (lib) generated 3 warnings\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.52s\n     Running tests/adversarial_replay.rs (/tmp/khan-adversarial-l65k_qy0/vm/target/debug/build/khan_common_vm/9be81cbd65db0907/out/adversarial_replay-9be81cbd65db0907)\n\nthread 'a_completed_session_refuses_a_second_dispatch_and_keeps_its_result' (3739759) panicked at tests/adversarial_replay.rs:99:5:\na terminated session must refuse a second dispatch\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nerror: test failed, to rerun pass `--test adversarial_replay`\n",
+            "stdout": "\nrunning 1 test\ntest a_completed_session_refuses_a_second_dispatch_and_keeps_its_result ... FAILED\n\nfailures:\n\nfailures:\n    a_completed_session_refuses_a_second_dispatch_and_keeps_its_result\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\n",
+            "termination": "exited"
+          },
+          "id": "terminated-session-guard-removed",
+          "mutant_sha256": "bc743bd62904150b1c982f4f387ed3acfffbcea7ffadafd5681bc62b6c002738",
+          "original_sha256": "bb395d150d6d1814474daea19a994c349231b8a7bfa3d75f7fcaeeb471eff635",
+          "test_id": "KSEC-vm-replay-002"
+        }
+      ],
+      "id": "vm-continuation-replay",
+      "runner": "cargo-vm",
+      "tests": [
+        {
+          "discovery": {
+            "command": [
+              "/home/me/.cargo/bin/cargo",
+              "test",
+              "--offline",
+              "--locked",
+              "--manifest-path",
+              "/data/buildspace/workspace/khan-language/khan/vm/Cargo.toml",
+              "--test",
+              "adversarial_replay",
+              "an_accepted_snapshot_frame_cannot_be_replayed_against_a_later_checkpoint",
+              "--",
+              "--exact",
+              "--list"
+            ],
+            "exit_code": 0,
+            "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s\n     Running tests/adversarial_replay.rs (vm/target/debug/build/khan_common_vm/9be81cbd65db0907/out/adversarial_replay-9be81cbd65db0907)\n",
+            "stdout": "an_accepted_snapshot_frame_cannot_be_replayed_against_a_later_checkpoint: test\n\n1 test, 0 benchmarks\n",
+            "termination": "exited"
+          },
+          "execution": {
+            "command": [
+              "/home/me/.cargo/bin/cargo",
+              "test",
+              "--offline",
+              "--locked",
+              "--manifest-path",
+              "/data/buildspace/workspace/khan-language/khan/vm/Cargo.toml",
+              "--test",
+              "adversarial_replay",
+              "an_accepted_snapshot_frame_cannot_be_replayed_against_a_later_checkpoint",
+              "--",
+              "--exact",
+              "--nocapture"
+            ],
+            "exit_code": 0,
+            "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running tests/adversarial_replay.rs (vm/target/debug/build/khan_common_vm/9be81cbd65db0907/out/adversarial_replay-9be81cbd65db0907)\n",
+            "stdout": "\nrunning 1 test\ntest an_accepted_snapshot_frame_cannot_be_replayed_against_a_later_checkpoint ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\n",
+            "termination": "exited"
+          },
+          "id": "KSEC-vm-replay-001"
+        },
+        {
+          "discovery": {
+            "command": [
+              "/home/me/.cargo/bin/cargo",
+              "test",
+              "--offline",
+              "--locked",
+              "--manifest-path",
+              "/data/buildspace/workspace/khan-language/khan/vm/Cargo.toml",
+              "--test",
+              "adversarial_replay",
+              "a_completed_session_refuses_a_second_dispatch_and_keeps_its_result",
+              "--",
+              "--exact",
+              "--list"
+            ],
+            "exit_code": 0,
+            "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running tests/adversarial_replay.rs (vm/target/debug/build/khan_common_vm/9be81cbd65db0907/out/adversarial_replay-9be81cbd65db0907)\n",
+            "stdout": "a_completed_session_refuses_a_second_dispatch_and_keeps_its_result: test\n\n1 test, 0 benchmarks\n",
+            "termination": "exited"
+          },
+          "execution": {
+            "command": [
+              "/home/me/.cargo/bin/cargo",
+              "test",
+              "--offline",
+              "--locked",
+              "--manifest-path",
+              "/data/buildspace/workspace/khan-language/khan/vm/Cargo.toml",
+              "--test",
+              "adversarial_replay",
+              "a_completed_session_refuses_a_second_dispatch_and_keeps_its_result",
+              "--",
+              "--exact",
+              "--nocapture"
+            ],
+            "exit_code": 0,
+            "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running tests/adversarial_replay.rs (vm/target/debug/build/khan_common_vm/9be81cbd65db0907/out/adversarial_replay-9be81cbd65db0907)\n",
+            "stdout": "\nrunning 1 test\ntest a_completed_session_refuses_a_second_dispatch_and_keeps_its_result ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\n",
+            "termination": "exited"
+          },
+          "id": "KSEC-vm-replay-002"
+        }
+      ]
+    },
+    {
+      "canaries": [
+        {
+          "execution": {
+            "command": [
+              "/home/me/.cargo/bin/cargo",
+              "test",
+              "--offline",
+              "--manifest-path",
+              "/tmp/khan-adversarial-cmuiiv4p/vm/Cargo.toml",
+              "--test",
+              "adversarial_lanes",
+              "a_data_chosen_offset_cannot_move_a_write_into_another_lanes_partition",
+              "--",
+              "--exact",
+              "--nocapture"
+            ],
+            "exit_code": 101,
+            "source_root": "/tmp/khan-adversarial-cmuiiv4p",
+            "stderr": "   Compiling typenum v1.20.1\n   Compiling cpufeatures v0.3.2\n   Compiling serde_core v1.0.230\n   Compiling zmij v1.0.23\n   Compiling const-oid v0.10.3\n   Compiling serde_json v1.0.157\n   Compiling cfg-if v1.0.5\n   Compiling memchr v2.8.4\n   Compiling itoa v1.0.19\n   Compiling hybrid-array v0.4.16\n   Compiling block-buffer v0.12.2\n   Compiling crypto-common v0.2.2\n   Compiling digest v0.11.3\n   Compiling sha2 v0.11.3\n   Compiling khan_common_vm v0.1.0 (/tmp/khan-adversarial-cmuiiv4p/vm)\nwarning: unexpected `cfg` condition value: `source`\n  --> src/lib.rs:82:7\n   |\n82 | #[cfg(feature = \"source\")]\n   |       ^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `feature` are: `default`, `mutations`, and `wasm-host`\n   = help: consider adding `source` as a feature in `Cargo.toml`\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n   = note: `#[warn(unexpected_cfgs)]` on by default\n\nwarning: unexpected `cfg` condition value: `source`\n  --> src/lib.rs:92:11\n   |\n92 | #[cfg(all(feature = \"source\", feature = \"wasm-host\", target_arch = \"wasm32\"))]\n   |           ^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `feature` are: `default`, `mutations`, and `wasm-host`\n   = help: consider adding `source` as a feature in `Cargo.toml`\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n\nwarning: unexpected `cfg` condition value: `source`\n  --> src/image.rs:21:11\n   |\n21 |     #[cfg(feature = \"source\")]\n   |           ^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `feature` are: `default`, `mutations`, and `wasm-host`\n   = help: consider adding `source` as a feature in `Cargo.toml`\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n\nwarning: `khan_common_vm` (lib) generated 3 warnings\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.65s\n     Running tests/adversarial_lanes.rs (/tmp/khan-adversarial-cmuiiv4p/vm/target/debug/build/khan_common_vm/4f8dcf3c80a78091/out/adversarial_lanes-4f8dcf3c80a78091)\n\nthread 'a_data_chosen_offset_cannot_move_a_write_into_another_lanes_partition' (3741758) panicked at tests/adversarial_lanes.rs:65:5:\nassertion `left == right` failed\n  left: 0\n right: 4\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nerror: test failed, to rerun pass `--test adversarial_lanes`\n",
+            "stdout": "\nrunning 1 test\ntest a_data_chosen_offset_cannot_move_a_write_into_another_lanes_partition ... FAILED\n\nfailures:\n\nfailures:\n    a_data_chosen_offset_cannot_move_a_write_into_another_lanes_partition\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s\n\n",
+            "termination": "exited"
+          },
+          "id": "partition-bound-removed",
+          "mutant_sha256": "2410c939e8fe247f5b15ee18b97ec2a29b266cbc38d1e3cfd7c19c14b5e1b696",
+          "original_sha256": "bb395d150d6d1814474daea19a994c349231b8a7bfa3d75f7fcaeeb471eff635",
+          "test_id": "KSEC-vm-lane-001"
+        },
+        {
+          "execution": {
+            "command": [
+              "/home/me/.cargo/bin/cargo",
+              "test",
+              "--offline",
+              "--manifest-path",
+              "/tmp/khan-adversarial-sqx9opnv/vm/Cargo.toml",
+              "--test",
+              "adversarial_lanes",
+              "every_invocation_owns_exactly_its_own_partition_cell",
+              "--",
+              "--exact",
+              "--nocapture"
+            ],
+            "exit_code": 101,
+            "source_root": "/tmp/khan-adversarial-sqx9opnv",
+            "stderr": "   Compiling typenum v1.20.1\n   Compiling serde_core v1.0.230\n   Compiling zmij v1.0.23\n   Compiling cpufeatures v0.3.2\n   Compiling const-oid v0.10.3\n   Compiling serde_json v1.0.157\n   Compiling itoa v1.0.19\n   Compiling cfg-if v1.0.5\n   Compiling memchr v2.8.4\n   Compiling hybrid-array v0.4.16\n   Compiling block-buffer v0.12.2\n   Compiling crypto-common v0.2.2\n   Compiling digest v0.11.3\n   Compiling sha2 v0.11.3\n   Compiling khan_common_vm v0.1.0 (/tmp/khan-adversarial-sqx9opnv/vm)\nwarning: unexpected `cfg` condition value: `source`\n  --> src/lib.rs:82:7\n   |\n82 | #[cfg(feature = \"source\")]\n   |       ^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `feature` are: `default`, `mutations`, and `wasm-host`\n   = help: consider adding `source` as a feature in `Cargo.toml`\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n   = note: `#[warn(unexpected_cfgs)]` on by default\n\nwarning: unexpected `cfg` condition value: `source`\n  --> src/lib.rs:92:11\n   |\n92 | #[cfg(all(feature = \"source\", feature = \"wasm-host\", target_arch = \"wasm32\"))]\n   |           ^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `feature` are: `default`, `mutations`, and `wasm-host`\n   = help: consider adding `source` as a feature in `Cargo.toml`\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n\nwarning: unexpected `cfg` condition value: `source`\n  --> src/image.rs:21:11\n   |\n21 |     #[cfg(feature = \"source\")]\n   |           ^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `feature` are: `default`, `mutations`, and `wasm-host`\n   = help: consider adding `source` as a feature in `Cargo.toml`\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n\nwarning: `khan_common_vm` (lib) generated 3 warnings\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.73s\n     Running tests/adversarial_lanes.rs (/tmp/khan-adversarial-sqx9opnv/vm/target/debug/build/khan_common_vm/4f8dcf3c80a78091/out/adversarial_lanes-4f8dcf3c80a78091)\n\nthread 'every_invocation_owns_exactly_its_own_partition_cell' (3743130) panicked at tests/adversarial_lanes.rs:87:5:\nassertion `left == right` failed\n  left: [3, 9, 9, 9]\n right: [0, 1, 2, 3]\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nerror: test failed, to rerun pass `--test adversarial_lanes`\n",
+            "stdout": "\nrunning 1 test\ntest every_invocation_owns_exactly_its_own_partition_cell ... FAILED\n\nfailures:\n\nfailures:\n    every_invocation_owns_exactly_its_own_partition_cell\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s\n\n",
+            "termination": "exited"
+          },
+          "id": "lane-term-removed",
+          "mutant_sha256": "060f2122e087bb7cae9068e192d9b3c4ff133dfa520eb710c41d56c284afbb3c",
+          "original_sha256": "bb395d150d6d1814474daea19a994c349231b8a7bfa3d75f7fcaeeb471eff635",
+          "test_id": "KSEC-vm-lane-002"
+        },
+        {
+          "execution": {
+            "command": [
+              "/home/me/.cargo/bin/cargo",
+              "test",
+              "--offline",
+              "--manifest-path",
+              "/tmp/khan-adversarial-x94_ts7w/vm/Cargo.toml",
+              "--test",
+              "adversarial_lanes",
+              "launch_shapes_that_would_make_two_invocations_share_a_partition_are_refused_before_execution",
+              "--",
+              "--exact",
+              "--nocapture"
+            ],
+            "exit_code": 101,
+            "source_root": "/tmp/khan-adversarial-x94_ts7w",
+            "stderr": "   Compiling typenum v1.20.1\n   Compiling zmij v1.0.23\n   Compiling cpufeatures v0.3.2\n   Compiling serde_core v1.0.230\n   Compiling const-oid v0.10.3\n   Compiling serde_json v1.0.157\n   Compiling itoa v1.0.19\n   Compiling cfg-if v1.0.5\n   Compiling memchr v2.8.4\n   Compiling hybrid-array v0.4.16\n   Compiling block-buffer v0.12.2\n   Compiling crypto-common v0.2.2\n   Compiling digest v0.11.3\n   Compiling sha2 v0.11.3\n   Compiling khan_common_vm v0.1.0 (/tmp/khan-adversarial-x94_ts7w/vm)\nwarning: unexpected `cfg` condition value: `source`\n  --> src/lib.rs:82:7\n   |\n82 | #[cfg(feature = \"source\")]\n   |       ^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `feature` are: `default`, `mutations`, and `wasm-host`\n   = help: consider adding `source` as a feature in `Cargo.toml`\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n   = note: `#[warn(unexpected_cfgs)]` on by default\n\nwarning: unexpected `cfg` condition value: `source`\n  --> src/lib.rs:92:11\n   |\n92 | #[cfg(all(feature = \"source\", feature = \"wasm-host\", target_arch = \"wasm32\"))]\n   |           ^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `feature` are: `default`, `mutations`, and `wasm-host`\n   = help: consider adding `source` as a feature in `Cargo.toml`\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n\nwarning: unexpected `cfg` condition value: `source`\n  --> src/image.rs:21:11\n   |\n21 |     #[cfg(feature = \"source\")]\n   |           ^^^^^^^^^^^^^^^^^^\n   |\n   = note: expected values for `feature` are: `default`, `mutations`, and `wasm-host`\n   = help: consider adding `source` as a feature in `Cargo.toml`\n   = note: see <https://doc.rust-lang.org/nightly/rustc/check-cfg/cargo-specifics.html> for more information about checking conditional configuration\n\nwarning: `khan_common_vm` (lib) generated 3 warnings\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.66s\n     Running tests/adversarial_lanes.rs (/tmp/khan-adversarial-x94_ts7w/vm/target/debug/build/khan_common_vm/4f8dcf3c80a78091/out/adversarial_lanes-4f8dcf3c80a78091)\n\nthread 'launch_shapes_that_would_make_two_invocations_share_a_partition_are_refused_before_execution' (3744302) panicked at tests/adversarial_lanes.rs:108:5:\nassertion `left == right` failed\n  left: None\n right: Some(\"launch\")\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nerror: test failed, to rerun pass `--test adversarial_lanes`\n",
+            "stdout": "\nrunning 1 test\ntest launch_shapes_that_would_make_two_invocations_share_a_partition_are_refused_before_execution ... FAILED\n\nfailures:\n\nfailures:\n    launch_shapes_that_would_make_two_invocations_share_a_partition_are_refused_before_execution\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s\n\n",
+            "termination": "exited"
+          },
+          "id": "partition-count-check-removed",
+          "mutant_sha256": "0d22e4cd5cbe28b075e3fb9e9849a8d8d7e0b05c261351fdc218480259bb930a",
+          "original_sha256": "bb395d150d6d1814474daea19a994c349231b8a7bfa3d75f7fcaeeb471eff635",
+          "test_id": "KSEC-vm-lane-003"
+        }
+      ],
+      "id": "vm-lane-ownership",
+      "runner": "cargo-vm",
+      "tests": [
+        {
+          "discovery": {
+            "command": [
+              "/home/me/.cargo/bin/cargo",
+              "test",
+              "--offline",
+              "--locked",
+              "--manifest-path",
+              "/data/buildspace/workspace/khan-language/khan/vm/Cargo.toml",
+              "--test",
+              "adversarial_lanes",
+              "a_data_chosen_offset_cannot_move_a_write_into_another_lanes_partition",
+              "--",
+              "--exact",
+              "--list"
+            ],
+            "exit_code": 0,
+            "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running tests/adversarial_lanes.rs (vm/target/debug/build/khan_common_vm/4f8dcf3c80a78091/out/adversarial_lanes-4f8dcf3c80a78091)\n",
+            "stdout": "a_data_chosen_offset_cannot_move_a_write_into_another_lanes_partition: test\n\n1 test, 0 benchmarks\n",
+            "termination": "exited"
+          },
+          "execution": {
+            "command": [
+              "/home/me/.cargo/bin/cargo",
+              "test",
+              "--offline",
+              "--locked",
+              "--manifest-path",
+              "/data/buildspace/workspace/khan-language/khan/vm/Cargo.toml",
+              "--test",
+              "adversarial_lanes",
+              "a_data_chosen_offset_cannot_move_a_write_into_another_lanes_partition",
+              "--",
+              "--exact",
+              "--nocapture"
+            ],
+            "exit_code": 0,
+            "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running tests/adversarial_lanes.rs (vm/target/debug/build/khan_common_vm/4f8dcf3c80a78091/out/adversarial_lanes-4f8dcf3c80a78091)\n",
+            "stdout": "\nrunning 1 test\ntest a_data_chosen_offset_cannot_move_a_write_into_another_lanes_partition ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s\n\n",
+            "termination": "exited"
+          },
+          "id": "KSEC-vm-lane-001"
+        },
+        {
+          "discovery": {
+            "command": [
+              "/home/me/.cargo/bin/cargo",
+              "test",
+              "--offline",
+              "--locked",
+              "--manifest-path",
+              "/data/buildspace/workspace/khan-language/khan/vm/Cargo.toml",
+              "--test",
+              "adversarial_lanes",
+              "every_invocation_owns_exactly_its_own_partition_cell",
+              "--",
+              "--exact",
+              "--list"
+            ],
+            "exit_code": 0,
+            "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running tests/adversarial_lanes.rs (vm/target/debug/build/khan_common_vm/4f8dcf3c80a78091/out/adversarial_lanes-4f8dcf3c80a78091)\n",
+            "stdout": "every_invocation_owns_exactly_its_own_partition_cell: test\n\n1 test, 0 benchmarks\n",
+            "termination": "exited"
+          },
+          "execution": {
+            "command": [
+              "/home/me/.cargo/bin/cargo",
+              "test",
+              "--offline",
+              "--locked",
+              "--manifest-path",
+              "/data/buildspace/workspace/khan-language/khan/vm/Cargo.toml",
+              "--test",
+              "adversarial_lanes",
+              "every_invocation_owns_exactly_its_own_partition_cell",
+              "--",
+              "--exact",
+              "--nocapture"
+            ],
+            "exit_code": 0,
+            "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running tests/adversarial_lanes.rs (vm/target/debug/build/khan_common_vm/4f8dcf3c80a78091/out/adversarial_lanes-4f8dcf3c80a78091)\n",
+            "stdout": "\nrunning 1 test\ntest every_invocation_owns_exactly_its_own_partition_cell ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s\n\n",
+            "termination": "exited"
+          },
+          "id": "KSEC-vm-lane-002"
+        },
+        {
+          "discovery": {
+            "command": [
+              "/home/me/.cargo/bin/cargo",
+              "test",
+              "--offline",
+              "--locked",
+              "--manifest-path",
+              "/data/buildspace/workspace/khan-language/khan/vm/Cargo.toml",
+              "--test",
+              "adversarial_lanes",
+              "launch_shapes_that_would_make_two_invocations_share_a_partition_are_refused_before_execution",
+              "--",
+              "--exact",
+              "--list"
+            ],
+            "exit_code": 0,
+            "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running tests/adversarial_lanes.rs (vm/target/debug/build/khan_common_vm/4f8dcf3c80a78091/out/adversarial_lanes-4f8dcf3c80a78091)\n",
+            "stdout": "launch_shapes_that_would_make_two_invocations_share_a_partition_are_refused_before_execution: test\n\n1 test, 0 benchmarks\n",
+            "termination": "exited"
+          },
+          "execution": {
+            "command": [
+              "/home/me/.cargo/bin/cargo",
+              "test",
+              "--offline",
+              "--locked",
+              "--manifest-path",
+              "/data/buildspace/workspace/khan-language/khan/vm/Cargo.toml",
+              "--test",
+              "adversarial_lanes",
+              "launch_shapes_that_would_make_two_invocations_share_a_partition_are_refused_before_execution",
+              "--",
+              "--exact",
+              "--nocapture"
+            ],
+            "exit_code": 0,
+            "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running tests/adversarial_lanes.rs (vm/target/debug/build/khan_common_vm/4f8dcf3c80a78091/out/adversarial_lanes-4f8dcf3c80a78091)\n",
+            "stdout": "\nrunning 1 test\ntest launch_shapes_that_would_make_two_invocations_share_a_partition_are_refused_before_execution ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s\n\n",
+            "termination": "exited"
+          },
+          "id": "KSEC-vm-lane-003"
+        }
+      ]
+    },
+    {
+      "canaries": [
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^a wrong, truncated, throwing or non-byte executor fails and is never admitted$",
+              "/tmp/khan-adversarial-so6guen_/web/test/known-answer.test.mjs"
+            ],
+            "exit_code": 1,
+            "source_root": "/tmp/khan-adversarial-so6guen_",
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: a wrong, truncated, throwing or non-byte executor fails and is never admitted\nnot ok 1 - a wrong, truncated, throwing or non-byte executor fails and is never admitted\n  ---\n  duration_ms: 3.180943\n  type: 'test'\n  location: '/tmp/khan-adversarial-so6guen_/web/test/known-answer.test.mjs:22:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly deep-equal:\n    + actual - expected\n    \n      {\n        discovered: 3,\n        executed: 3,\n    +   failed: 0,\n    +   passed: 3,\n    -   failed: 3,\n    -   passed: 0,\n        skipped: 0,\n        vacuous: 0\n      }\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    discovered: 3\n    executed: 3\n    passed: 0\n    failed: 3\n    skipped: 0\n    vacuous: 0\n  actual:\n    discovered: 3\n    executed: 3\n    passed: 3\n    failed: 0\n    skipped: 0\n    vacuous: 0\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///tmp/khan-adversarial-so6guen_/web/test/known-answer.test.mjs:29:12)\n    async Test.run (node:internal/test_runner/test:1454:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 56.874971\n",
+            "termination": "exited"
+          },
+          "id": "comparison-bypassed",
+          "mutant_sha256": "2a5720960604c4e354897165eb0c8663bbd0c05e21e193fa353ecda4bb805d00",
+          "original_sha256": "a3fce47a0c51857bb0cf054eb4d33cdeadb13d5b9f4fb40bad6172c5ce06ab2f",
+          "test_id": "KSEC-kat-001"
+        },
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^a constant-output executor is vacuous even when it matches one vector$",
+              "/tmp/khan-adversarial-vy42bpia/web/test/known-answer.test.mjs"
+            ],
+            "exit_code": 1,
+            "source_root": "/tmp/khan-adversarial-vy42bpia",
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: a constant-output executor is vacuous even when it matches one vector\nnot ok 1 - a constant-output executor is vacuous even when it matches one vector\n  ---\n  duration_ms: 1.279303\n  type: 'test'\n  location: '/tmp/khan-adversarial-vy42bpia/web/test/known-answer.test.mjs:34:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    1 !== 0\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 0\n  actual: 1\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///tmp/khan-adversarial-vy42bpia/web/test/known-answer.test.mjs:37:10)\n    async Test.run (node:internal/test_runner/test:1454:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 47.52951\n",
+            "termination": "exited"
+          },
+          "id": "vacuity-detection-disabled",
+          "mutant_sha256": "5c168585f7a6f3c716e1e20f5a6797324ea6ccaa4c842ed5eebba26a41ffed91",
+          "original_sha256": "a3fce47a0c51857bb0cf054eb4d33cdeadb13d5b9f4fb40bad6172c5ce06ab2f",
+          "test_id": "KSEC-kat-002"
+        },
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^zero vectors and malformed vectors are refused and a one-nibble change of a published answer fails$",
+              "/tmp/khan-adversarial-z4pj68c_/web/test/known-answer.test.mjs"
+            ],
+            "exit_code": 1,
+            "source_root": "/tmp/khan-adversarial-z4pj68c_",
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: zero vectors and malformed vectors are refused and a one-nibble change of a published answer fails\nnot ok 1 - zero vectors and malformed vectors are refused and a one-nibble change of a published answer fails\n  ---\n  duration_ms: 1.550301\n  type: 'test'\n  location: '/tmp/khan-adversarial-z4pj68c_/web/test/known-answer.test.mjs:43:1'\n  failureType: 'testCodeFailure'\n  error: 'Missing expected rejection.'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n    code: 'KAT_EMPTY'\n  operator: 'rejects'\n  stack: |-\n    async TestContext.<anonymous> (file:///tmp/khan-adversarial-z4pj68c_/web/test/known-answer.test.mjs:44:3)\n    async Test.run (node:internal/test_runner/test:1454:7)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 55.935396\n",
+            "termination": "exited"
+          },
+          "id": "empty-suite-guard-removed",
+          "mutant_sha256": "330137d34da529ea45581206d22c73379887af9701cb500ed56f2621a220309a",
+          "original_sha256": "a3fce47a0c51857bb0cf054eb4d33cdeadb13d5b9f4fb40bad6172c5ce06ab2f",
+          "test_id": "KSEC-kat-003"
+        }
+      ],
+      "id": "known-answer-harness",
+      "runner": "node",
+      "tests": [
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^a wrong, truncated, throwing or non-byte executor fails and is never admitted$",
+              "/data/buildspace/workspace/khan-language/khan/web/test/known-answer.test.mjs"
+            ],
+            "exit_code": 0,
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: a wrong, truncated, throwing or non-byte executor fails and is never admitted\nok 1 - a wrong, truncated, throwing or non-byte executor fails and is never admitted\n  ---\n  duration_ms: 3.212522\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 58.30685\n",
+            "termination": "exited"
+          },
+          "id": "KSEC-kat-001"
+        },
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^a constant-output executor is vacuous even when it matches one vector$",
+              "/data/buildspace/workspace/khan-language/khan/web/test/known-answer.test.mjs"
+            ],
+            "exit_code": 0,
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: a constant-output executor is vacuous even when it matches one vector\nok 1 - a constant-output executor is vacuous even when it matches one vector\n  ---\n  duration_ms: 1.09703\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 46.321452\n",
+            "termination": "exited"
+          },
+          "id": "KSEC-kat-002"
+        },
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^zero vectors and malformed vectors are refused and a one-nibble change of a published answer fails$",
+              "/data/buildspace/workspace/khan-language/khan/web/test/known-answer.test.mjs"
+            ],
+            "exit_code": 0,
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: zero vectors and malformed vectors are refused and a one-nibble change of a published answer fails\nok 1 - zero vectors and malformed vectors are refused and a one-nibble change of a published answer fails\n  ---\n  duration_ms: 2.709859\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 56.146232\n",
+            "termination": "exited"
+          },
+          "id": "KSEC-kat-003"
+        }
+      ]
+    },
+    {
+      "canaries": [
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^the full seeded campaign finds only registered defects and every other outcome is a typed refusal or acceptance$",
+              "/tmp/khan-adversarial-f1w7dh4w/web/test/fuzz-validators.test.mjs"
+            ],
+            "exit_code": 1,
+            "source_root": "/tmp/khan-adversarial-f1w7dh4w",
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: the full seeded campaign finds only registered defects and every other outcome is a typed refusal or acceptance\nnot ok 1 - the full seeded campaign finds only registered defects and every other outcome is a typed refusal or acceptance\n  ---\n  duration_ms: 556.501474\n  type: 'test'\n  location: '/tmp/khan-adversarial-f1w7dh4w/web/test/fuzz-validators.test.mjs:31:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    a new defect: minimize it, report a production fix and register it in the corpus\n    + actual - expected\n    \n    + [\n    +   'web-manifest|defect:TypeError:array(...).forEach is not a function',\n    +   \"web-manifest|defect:TypeError:Cannot read properties of null (reading 'length')\",\n    +   'authority-manifest|defect:TypeError:array(...).forEach is not a function',\n    +   'authority-manifest|defect:TypeError:files.filter is not a function',\n    +   \"authority-manifest|defect:TypeError:Cannot read properties of null (reading 'length')\"\n    + ]\n    - []\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected:\n  actual:\n    0: 'web-manifest|defect:TypeError:array(...).forEach is not a function'\n    1: \"web-manifest|defect:TypeError:Cannot read properties of null (reading 'length')\"\n    2: 'authority-manifest|defect:TypeError:array(...).forEach is not a function'\n    3: 'authority-manifest|defect:TypeError:files.filter is not a function'\n    4: \"authority-manifest|defect:TypeError:Cannot read properties of null (reading 'length')\"\n  operator: 'deepStrictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///tmp/khan-adversarial-f1w7dh4w/web/test/fuzz-validators.test.mjs:37:10)\n    Test.runInAsyncScope (node:internal/test_runner/test:897:14)\n    Test.run (node:internal/test_runner/test:1447:25)\n    Test.start (node:internal/test_runner/test:1307:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 636.437032\n",
+            "termination": "exited"
+          },
+          "id": "array-type-check-removed",
+          "mutant_sha256": "b6058b2b888305f9127e525532eb2fb09169f05af7a2d15f9a67d17c8be604ef",
+          "original_sha256": "a28d2d1df884cdac8ab36c36a6796c8e547b957da0d9ae008706c36d8a0adf14",
+          "test_id": "KSEC-fuzz-001"
+        },
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^the retained corpus replays against the current entry points$",
+              "/tmp/khan-adversarial-eg03so3n/web/test/fuzz-validators.test.mjs"
+            ],
+            "exit_code": 1,
+            "source_root": "/tmp/khan-adversarial-eg03so3n",
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: the retained corpus replays against the current entry points\nnot ok 1 - the retained corpus replays against the current entry points\n  ---\n  duration_ms: 7.237301\n  type: 'test'\n  location: '/tmp/khan-adversarial-eg03so3n/web/test/fuzz-validators.test.mjs:42:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    wasm-feature-inspector: retained refused input changed outcome\n    + actual - expected\n    \n    + 'accepted'\n    - 'Error:F#: invalid Wasm header'\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 'Error:F#: invalid Wasm header'\n  actual: 'accepted'\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///tmp/khan-adversarial-eg03so3n/web/test/fuzz-validators.test.mjs:61:14)\n    Test.runInAsyncScope (node:internal/test_runner/test:897:14)\n    Test.run (node:internal/test_runner/test:1447:25)\n    Test.start (node:internal/test_runner/test:1307:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 77.925073\n",
+            "termination": "exited"
+          },
+          "id": "wasm-header-check-removed",
+          "mutant_sha256": "af9b8e906043df6248bfee8b48c5cea9c8295512868616e5c7e95165fcc3f70b",
+          "original_sha256": "ee3d85d0b4f3473e0777384e8b8b1bfaa8c42bd710a830fd752ae05205d9b182",
+          "test_id": "KSEC-fuzz-002"
+        }
+      ],
+      "id": "validator-fuzzing",
+      "runner": "node",
+      "tests": [
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^the full seeded campaign finds only registered defects and every other outcome is a typed refusal or acceptance$",
+              "/data/buildspace/workspace/khan-language/khan/web/test/fuzz-validators.test.mjs"
+            ],
+            "exit_code": 0,
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: the full seeded campaign finds only registered defects and every other outcome is a typed refusal or acceptance\nok 1 - the full seeded campaign finds only registered defects and every other outcome is a typed refusal or acceptance\n  ---\n  duration_ms: 1085.661211\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 1204.528362\n",
+            "termination": "exited"
+          },
+          "id": "KSEC-fuzz-001"
+        },
+        {
+          "execution": {
+            "command": [
+              "/home/me/.nvm/versions/node/v26.15.0/bin/node",
+              "--test",
+              "--test-reporter=tap",
+              "--test-concurrency=1",
+              "--test-name-pattern=^the retained corpus replays against the current entry points$",
+              "/data/buildspace/workspace/khan-language/khan/web/test/fuzz-validators.test.mjs"
+            ],
+            "exit_code": 0,
+            "stderr": "",
+            "stdout": "TAP version 13\n# Subtest: the retained corpus replays against the current entry points\nok 1 - the retained corpus replays against the current entry points\n  ---\n  duration_ms: 15.425028\n  type: 'test'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 114.36707\n",
+            "termination": "exited"
+          },
+          "id": "KSEC-fuzz-002"
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "vm/Cargo.lock": "855e99b24bd6a079c23516acefaf333e6da836e76e4ad65abd1ab9ce27801621",
+    "vm/Cargo.toml": "ad18a30169a8f25cb1ec302b6c54f4098ba4d0ac83a995547181dac9bc6d3288",
+    "vm/generated/malformed.json": "0fd0429158fc5d7cbbd15473f1a9cd125b960a1b906d16074d8b250accbbbf3e",
+    "vm/src/runtime.rs": "bb395d150d6d1814474daea19a994c349231b8a7bfa3d75f7fcaeeb471eff635",
+    "vm/tests/adversarial_lanes.rs": "132a4d3f78563c6f7eb3115738b6e02333c5e5d563b8e919d4feb9f49cb4b9bb",
+    "vm/tests/adversarial_replay.rs": "1994631ae44be406c65b5d56c9eefdf7e97cbffe6d7a9174699f5d0659f89405",
+    "web/bindings/fixtures/scalar.wasm": "ec34571a112ff59e7c8205469079ff6e6caf99abacbd9985f402071fad7e5e73",
+    "web/runtime.mjs": "873796e840a68f2f9944f85e9c6182d73e5440f4ee55b76896114cdef9dd1869",
+    "web/test/adversarial-gpu.test.mjs": "90b73973facd534af9d781cd4c8436654d5096ed8c27abfde5c345f522e8187b",
+    "web/test/fake-gpu.mjs": "cc07770ce811fadd03f79bbef77dc297978cedb4dc33a90753d98f693391df4b",
+    "web/test/fixtures/fuzz/corpus-v1.json": "fefb472aed172214f4847d833a567e387d9dfc8390b3e7741cd9b03835ba0877",
+    "web/test/fuzz-validators.mjs": "e74ac562ae61a32f0a9647506f36864d021ce14ba6bdcb043ec9259f84af85e8",
+    "web/test/fuzz-validators.test.mjs": "6be0f6a5ae87177435cdb554f8322195c11342328695bc68cd4762b1aa235fce",
+    "web/test/known-answer.mjs": "a3fce47a0c51857bb0cf054eb4d33cdeadb13d5b9f4fb40bad6172c5ce06ab2f",
+    "web/test/known-answer.test.mjs": "b360290c5fde49471826d97fadead9c6de4f6fa94a23741fe016710b3eb77ba2",
+    "web/wasm-features.mjs": "ee3d85d0b4f3473e0777384e8b8b1bfaa8c42bd710a830fd752ae05205d9b182",
+    "web/web-manifest.mjs": "a28d2d1df884cdac8ab36c36a6796c8e547b957da0d9ae008706c36d8a0adf14"
+  },
+  "kind": "khan-adversarial-runs",
+  "publication_authorized": false,
+  "schema_version": 1
+}

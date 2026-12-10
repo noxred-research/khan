@@ -1,0 +1,18 @@
+{
+  "command": "CUDA_DISABLE_PTX_JIT=1 KHAN_NATIVE_PROGRAM_DEBUG_BUNDLE=<new-dir> ncu --target-processes all --set basic --kernel-name 'regex:^khan_native_' --export <out> cargo test -j8 --test gpu_native_program_debug rtx5090 -- --ignored --nocapture",
+  "counterProfiling": false,
+  "denialLines": [
+    "==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM"
+  ],
+  "device": "NVIDIA GeForce RTX 5090 (sm_120)",
+  "driver": "620.70.06 (nvidia-smi driver_version)",
+  "exitCode": 1,
+  "kind": "khan-ncu-counter-permission-denial",
+  "ncuVersion": "NVIDIA (R) Nsight Compute Command Line Profiler; Version 2025.2.1.0 (build 35987062) (public-release)",
+  "output": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s\n     Running tests/gpu_native_program_debug.rs (/tmp/khan-tgt-gpudebug/debug/deps/gpu_native_program_debug-e06c252df62751f0)\n\nrunning 1 test\n==PROF== Connected to process 2987119 (/tmp/khan-tgt-gpudebug/debug/deps/gpu_native_program_debug-e06c252df62751f0)\n==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM\nhistogram: executed 2 debug-sealed image(s) [\"3900f720baec52e43f7fd90fbe28c4c33cc25d64f324f1d3b1127d7a8bf905ea\", \"4d288fb6e7fa1efbe47dd083e5e1455079a35365f6130265c7c46dc41a8cfdca\"]\nreduce: executed 1 debug-sealed image(s) [\"9b9389a7075e7c56b09ef797c47b7b7bfc23054f94726aaf3a0d47e28e780f5b\"]\nscan: executed 3 debug-sealed image(s) [\"3b24742955818822f856224004c61420c72b1e501062ec23a4dca010f52c52e7\", \"61a7c66c352ca4b0de07455ccd069f7feff768ea3ccf9990e272d752481c4b59\", \"fd7105941a5754c55b28ef9426db8b0362518ba294c1a9b43d7bfb5ce2b79f2f\"]\ntranspose: executed 1 debug-sealed image(s) [\"fff6434b16e84371fbaafa8ad712007899998cd722318a88b990a07eb203595a\"]\nsoftmax: executed 1 debug-sealed image(s) [\"4b159d7bf0e5f5edb478a4732b7060206b561fa23ebe50b3394b261c40be13e0\"]\ntile-matmul: executed 1 debug-sealed image(s) [\"be584aaea155f9d49053ba5d980efc6fd6595975c8a209f843b4cb5563e02938\"]\ntile-matmul-tiled-cpasync: executed 1 debug-sealed image(s) [\"5cce1380408a50c15cfcebe7daf85b51e32826107e5569f3e43664be16f002fd\"]\ntest rtx5090_debug_sealed_native_programs_match_cpu_references_with_inspected_cubin_digests ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 14.90s\n\n==PROF== Disconnected from process 2987119\n",
+  "outputSha256": "a99e9fabc407511f48a119dc8c21537a181ace2d390473f76d1788281d27ccb0",
+  "permissionBypass": false,
+  "result": "denied",
+  "schemaVersion": 1,
+  "scope": "permission denial retained as evidence; no counter data was collected"
+}

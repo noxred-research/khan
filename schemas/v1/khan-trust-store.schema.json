@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://khanlang.com/schemas/v1/khan-trust-store.json",
+  "title": "khan-trust-store",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "khan-trust-store"
+    },
+    "keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "release",
+              "owner",
+              "publication"
+            ]
+          },
+          "public_key_pem": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          },
+          "revoked": {
+            "type": "boolean"
+          },
+          "not_before": {
+            "type": "string",
+            "format": "utc-time"
+          },
+          "not_after": {
+            "type": "string",
+            "format": "utc-time"
+          }
+        },
+        "required": [
+          "key_id",
+          "role",
+          "public_key_pem",
+          "revoked",
+          "not_before",
+          "not_after"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 10000
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "keys"
+  ],
+  "additionalProperties": false
+}

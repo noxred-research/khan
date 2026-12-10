@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "kind": "khan-llvm-pin-review",
+  "pin": {
+    "id": "llvm-23.1.7",
+    "tag": "llvmorg-23.1.7",
+    "tag_object": "93e9f48a188da98f9a6d28aeed459da11f8a7c3f",
+    "commit": "6532c21545b74e8dbc62183785d397da73e2442e",
+    "source_archive_sha256": "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c",
+    "source_archive_bytes": 179158188,
+    "upstream_signature": "Tag object and source archive signatures verified locally with GnuPG (khan/bootstrap/upgrade/receipts/2026-12-10/upstream-signature.json); signer FFB3368980F3E6BB5737145A316C56D064CACBA5 (Douglas Yung) is listed in releases.llvm.org release-keys.asc and is the primary key of two independently fetched key copies (GitHub account key listing, keys.openpgp.org); no human has confirmed the fingerprints out of band"
+  },
+  "llvm": {
+    "release": "23.1.7",
+    "tag": "llvmorg-23.1.7",
+    "baseline_toolchain": "llvm-23.1.7-source-x86_64",
+    "other_cited_releases": [
+      {
+        "release": "22.1.8",
+        "tag": "llvmorg-22.1.8",
+        "status": "previous pin (baseline of khan/bootstrap/upgrade/reviews/llvm-22.1.8.json); kept as a registered candidate and compared against the 23.1.7 golden"
+      }
+    ]
+  },
+  "mlir": {
+    "release": "23.1.7 (MLIR is in the llvm-project tree at the pinned tag and has no separate release number)",
+    "pass_pipeline": "builtin.module(convert-math-to-llvm,convert-arith-to-llvm,convert-cf-to-llvm,convert-func-to-llvm,reconcile-unrealized-casts)",
+    "mlir_sys": "230.0.2",
+    "tools": [
+      "mlir-opt",
+      "mlir-translate"
+    ]
+  },
+  "cuda_toolkit": {
+    "release": "12.9",
+    "components": {
+      "ptxas": "12.9.86",
+      "nvdisasm": "12.9.88"
+    },
+    "source": "khan/src/gpu.rs version gates (ptxas 12.9.86, nvdisasm 12.9.88); khan/docs/spec/cuda.md and gpu-native-debug.md",
+    "adr_citation": "ADR-K010 cites PTX ISA 9.4 documentation and mutable 'latest' CUDA pages and requires the exact toolkit and driver to be pinned during implementation; the implementation pin above is what the code enforces.",
+    "open": "No review has reconciled the ADR-cited PTX ISA 9.4 with the toolkit 12.9 assembler's supported ISA; the driver range remains a per-environment-profile record."
+  },
+  "rocm": {
+    "release": "7.1.1",
+    "source": "khan/hip-abi-inputs.json (upstreamTag rocm-7.1.1, per-file URL and SHA-256); khan/docs/spec/gpu.md",
+    "adr_citation": "ADR-K011 footnote S039 cites ROCm Core SDK 10.1.0 / HIP 7.16.0 documentation observed 2026-10-09 and footnote S018 requires the AMDGPU user-guide release to be pinned under K007-AC04.",
+    "open": "The implementation HIP ABI pin (rocm-7.1.1) differs from the ADR-cited documentation release; this discrepancy is recorded, not resolved, and needs the pending human review."
+  },
+  "adapter_ownership": [
+    {
+      "adapter": "text-MLIR boundary (mlir-opt/mlir-translate driver and bootstrap runner)",
+      "owner_role": "implementation-coordinator",
+      "paths": [
+        "khan/src/mlir.rs",
+        "khan/bootstrap/run.py",
+        "khan/bootstrap/upgrade.py",
+        "khan/bootstrap/pins.json"
+      ]
+    },
+    {
+      "adapter": "direct LLVM IR native backend (clang/llc consumers)",
+      "owner_role": "implementation-coordinator",
+      "paths": [
+        "khan/src/native.rs"
+      ]
+    },
+    {
+      "adapter": "NVPTX/CUDA adapter (llc, ptxas, nvdisasm)",
+      "owner_role": "implementation-coordinator",
+      "paths": [
+        "khan/src/gpu.rs",
+        "khan/src/cuda.rs"
+      ]
+    },
+    {
+      "adapter": "AMDGPU/HIP adapter (LLVM AMDGPU, LLD, HIP module loading)",
+      "owner_role": "implementation-coordinator",
+      "paths": [
+        "khan/src/amdgpu.rs",
+        "khan/src/hip.rs",
+        "khan/hip-abi-inputs.json"
+      ]
+    }
+  ],
+  "adapter_ownership_note": "Roles are those recorded in .planning/implementation/tasks.json; no named human owner or deputy is recorded, and none is claimed here.",
+  "corpus": {
+    "manifest": "corpus/manifest.json",
+    "cases": 24,
+    "coverage": "scalar integer/float/bool edges, checked traps R001-R005, CFG/calls/multiple results, owned-buffer resource calls, two repository examples; x86-64 host execution only"
+  },
+  "golden": {
+    "directory": "upgrade/golden/llvm-23.1.7",
+    "policy": "Frozen input MLIR, lowered MLIR and LLVM IR from the baseline toolchain, digest-indexed. A replacement golden needs a reviewed repository change; regenerating goldens alone is not verification."
+  },
+  "compatibility": [
+    {
+      "toolchain": "llvm-23.1.7-source-x86_64",
+      "role": "baseline",
+      "receipt": "khan/bootstrap/upgrade/receipts/2026-12-10/baseline-verify.json",
+      "receipt_sha256": "05eec4e5277ece9f914da6d621ffa2afca8a85129ead78e711cf1b750e054edb",
+      "receipt_status": "passed",
+      "semantic_status": "pass",
+      "cases": 24,
+      "semantic_pass": 24,
+      "identical_to_golden": 24,
+      "approved_differences": 0,
+      "unexplained_differences": 0,
+      "note": "source-built LLVM 23.1.7 reproduces every golden byte and every oracle on x86-64 (golden recorded from this toolchain; 24/24 reference-evaluator and direct-LLVM matches)"
+    },
+    {
+      "toolchain": "llvm-22.1.8-source-x86_64",
+      "role": "candidate",
+      "receipt": "khan/bootstrap/upgrade/receipts/2026-12-10/candidate-previous-compare.json",
+      "receipt_sha256": "9ea648d5bad6c9d6bb9ea7bcfabfab392bfebb34e1730fb57e4df8e77d4d88fb",
+      "receipt_status": "ir-differences-unexplained",
+      "semantic_status": "pass",
+      "cases": 24,
+      "semantic_pass": 24,
+      "identical_to_golden": 19,
+      "approved_differences": 0,
+      "unexplained_differences": 14,
+      "note": "previous pin compared against the 23.1.7 golden: 24/24 semantic passes, lowered MLIR identical in every case, LLVM IR differs only where LLVM 23 prints floating-point literals in the new f0x/+inf/+qnan/decimal forms (14 hunks, 5 cases); the hunks are unexplained until a human review approves them"
+    }
+  ],
+  "approved_differences": [],
+  "pending_candidates": [],
+  "review": {
+    "status": "pending-human-review",
+    "reviewer": null,
+    "reviewed_at": null,
+    "trigger": "a recorded pin review is required at each new LLVM .1.0 release and before any pin change; this record is the pin change from 22.1.8 to 23.1.7",
+    "reviewed_release": null,
+    "note": "Automated evidence only. No human has reviewed the pin, the adapter ownership, the CUDA/ROCm reconciliation or any golden-IR difference."
+  },
+  "observed_behavior_changes": [
+    {
+      "area": "LLVM IR text",
+      "change": "floating-point constants print as f0x\u2026, +inf, +qnan and decimal forms",
+      "evidence": "candidate-previous-compare receipt: 14 hunks in 5 of 24 cases, lowered MLIR identical in all 24, 24/24 semantic passes",
+      "consequence": "IR goldens recorded from 23.1.7; the 14 hunks against 22.1.8 stay unexplained until a human review"
+    },
+    {
+      "area": "AMDGPU target id",
+      "change": "amdhsa.target and .amdgcn_target carry `unknown` as the triple environment instead of an empty one",
+      "evidence": "llc output of the same IR (amdgcn-amd-amdhsa-unknown-gfx1100 against amdgcn-amd-amdhsa--gfx1100)",
+      "consequence": "AmdArchitecture::canonical_target_id folds the two spellings; isa.rs skips the new .amdgcn_target directive"
+    },
+    {
+      "area": "AMDGPU code generation",
+      "change": "91 of 108 ISA evidence entries differ structurally from 2026-11-14 (17 differ only in digests): compare and branch selection (10 s_cmp_eq_u32 and 3 s_cbranch_vccnz replaced by 3 s_cmp_lg_u32, 3 s_cselect_b32, 2 s_cbranch_scc0 and 1 s_cbranch_scc1 per target), s_andn2_b64/b32 (s_and_not1_b32 on gfx11/12) replaced by s_and_b64/b32 (3 each), VOPC e64 to e32 encoding for v_cmpx_gt_u64 on gfx10/11/12, 9 fewer s_nop and 3 fewer v_mov_b32 on gfx90a/gfx942, 3 more s_delay_alu on gfx1100, 2 fewer VGPRs for the matmul kernels on gfx90a/gfx942, and an s_code_end padding count that follows the code size",
+      "evidence": "evidence/amd-ports/isa-2026-11-14.json against isa-2026-12-10.json; llc 22.1.8 against 23.1.7 on the same IR (vector-add-u32 on gfx1100: reordered s_or_b32, inverted s_cselect operands, codeLenInByte 392 to 388)",
+      "consequence": "net -45 non-padding instructions over 108 entries (instruction counts include the padding); no AMD device exists on this host, so nothing here executed on hardware; the AMD reference-model and structural tests pass on the new output"
+    },
+    {
+      "area": "NVPTX atomics",
+      "change": "monotonic system-scope atomicrmw prints atom.relaxed.sys.global.* where 22.1.8 printed atom.global.* (implicit gpu scope); SASS is REDG.E.ADD.STRONG.SYS where it was STRONG.GPU",
+      "evidence": "tests/gpu_native_collective.rs, gpu_atomic.rs, cli.rs; ptxas 12.9.86 on a minimal PTX",
+      "consequence": "stronger scope than before for the same IR; performance of system-scope reductions is unmeasured"
+    },
+    {
+      "area": "wasm-ld",
+      "change": "--export-all additionally exports the linker globals __rodata_start and __rodata_end (new in LLD 23) and __tls_base for the scalar and resource feature sets",
+      "evidence": "F020 refusals from the production build until web/abi/wasm-profile-pins.json was re-derived",
+      "consequence": "pins re-derived by web/abi/derive-profile-pins.mjs from real artifacts; the new symbols are pinned as emitted, not endorsed"
+    },
+    {
+      "area": "clang",
+      "change": "upstream clang links position-independent executables by default; the Fedora 22.1.8 clang did not",
+      "evidence": "host gcc objects failed to link (R_X86_64_32 against .rodata) in the C ABI tests",
+      "consequence": "the C ABI test harness links its gcc/g++ callers with -no-pie"
+    }
+  ]
+}

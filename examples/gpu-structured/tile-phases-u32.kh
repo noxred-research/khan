@@ -1,0 +1,15 @@
+# Proposed structured-workgroup-0: a barrier inside an `if` is legal when the condition is
+# launch-uniform. `twice` is a scalar parameter, identical for every invocation, so the
+# barrier inside the block is reached by the whole workgroup or by none of it.
+# y = twice ? reverse(x tile) + 1 : x
+kernel tile_phases(in x Buffer<u32>, inout y Buffer<u32>, twice bool) {
+    workgroup tile u32
+    tile gpu.local.index x gpu.index gpu.load gpu.workgroup.store
+    gpu.workgroup.barrier
+    twice if {
+        tile gpu.workgroup.size 1u32 gpu.sub.wrap gpu.local.index gpu.sub.wrap gpu.workgroup.load 1u32 gpu.add.wrap let flipped
+        gpu.workgroup.barrier
+        tile gpu.local.index flipped gpu.workgroup.store
+    }
+    y gpu.index tile gpu.local.index gpu.workgroup.load gpu.store
+}

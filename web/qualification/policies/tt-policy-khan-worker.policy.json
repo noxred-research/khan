@@ -1,0 +1,61 @@
+{
+ "client": {
+  "trusted_types": {
+   "policy": "khan-worker"
+  }
+ },
+ "description": "require-trusted-types-for 'script' with trusted-types khan-worker; the page creates trustedTypes.createPolicy('khan-worker', {createScriptURL}) and passes it as scriptUrlPolicy to loaded.runInWorker (and wraps its own probe Worker URL): the Worker runs and adds 40 + 2. A plain-URL new Worker is still refused. Engines without Trusted Types are recorded with the observed tt.supported.",
+ "expect": {
+  "doc.add": "42",
+  "doc.eval": "refused:*",
+  "doc.load": "ok",
+  "doc.loader_import": "ok",
+  "doc.manifest_fetch": "ok",
+  "doc.raw_compile": "ok",
+  "doc.streaming_compile": "ok",
+  "isolation.cross_origin_isolated": "false",
+  "tt.plain_worker": "refused:*",
+  "tt.policy_created": "ok",
+  "tt.policy_violation": "false",
+  "tt.sink_violation": "true",
+  "tt.supported": "true",
+  "violation.refused_has_event": "true",
+  "worker.add": "42",
+  "worker.load": "ok"
+ },
+ "expect_weakens": {},
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types khan-worker",
+   "x-content-type-options": "nosniff"
+  },
+  "worker": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "tt-policy-khan-worker",
+ "lint": {
+  "document": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "require_trusted_types": true,
+   "role": "compute-document"
+  },
+  "worker": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-worker"
+  }
+ },
+ "required": "csp-strict-compute-document",
+ "role": "compute-document+compute-worker",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {}
+ }
+}

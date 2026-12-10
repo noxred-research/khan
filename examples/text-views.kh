@@ -1,0 +1,7 @@
+# Private reference-only lexical UTF8 byte-range projection.
+fn count(in view Text) -> i64 effects [trap] { view text.scalars }
+fn main() effects [allocation trap host-io] {
+    "İ😀\0" let text
+    text 2 6 text.slice.with { count }
+    text text.len + println
+}

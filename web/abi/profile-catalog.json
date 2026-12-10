@@ -1,0 +1,113 @@
+{
+ "schema_version": 1,
+ "kind": "khan-wasm-profile-catalog",
+ "note": "One real `khan build --target wasm32-web` input per implemented Wasm package profile and feature set. Both khan/tests/wasm_release_scan.rs and khan/web/test/wasm-release-scan.test.mjs build these with the production CLI; wasm-profile-pins.json is derived from the artifacts (derive-profile-pins.mjs).",
+ "entries": [
+  {
+   "id": "scalar-mvp",
+   "profile": "scalar-wasm-0",
+   "feature_set": "mvp",
+   "flags": [],
+   "source": "fn square(x i64) -> i64 { x x * } fn fail() { 7 println 1 0 / drop } fn both(a bool, b bool) -> bool { a b and } fn either(a bool, b bool) -> bool { a b or } fn main() { 12 square println }"
+  },
+  {
+   "id": "scalar-simd128",
+   "profile": "scalar-wasm-0",
+   "feature_set": "simd128",
+   "flags": [
+    "--wasm-feature-set",
+    "simd128"
+   ],
+   "source": "fn square(x i64) -> i64 { x x * } fn fail() { 7 println 1 0 / drop } fn both(a bool, b bool) -> bool { a b and } fn either(a bool, b bool) -> bool { a b or } fn main() { 12 square println }"
+  },
+  {
+   "id": "scalar-threads",
+   "profile": "scalar-wasm-0",
+   "feature_set": "threads",
+   "flags": [
+    "--wasm-feature-set",
+    "threads"
+   ],
+   "source": "fn square(x i64) -> i64 { x x * } fn fail() { 7 println 1 0 / drop } fn both(a bool, b bool) -> bool { a b and } fn either(a bool, b bool) -> bool { a b or } fn main() { 12 square println }"
+  },
+  {
+   "id": "resource-mvp",
+   "profile": "resource-wasm-0",
+   "feature_set": "mvp",
+   "flags": [],
+   "source": "# Synchronous buffers: reference, experimental native and Wasm resource paths.\n# Expected output: 10, 4, 4 (each on its own line).\n\nfn fill(inout values Buffer<i64>) {\n    0\n    while { dup values buffer.len < } {\n        dup let index\n        values index index 1 + buffer.set\n        1 +\n    }\n    drop\n}\n\nfn sum(in values Buffer<i64>) -> i64 {\n    # Loop-carried stack: accumulated sum, next index.\n    0 0\n    while { dup values buffer.len < } {\n        dup let index\n        values index buffer.get\n        rot + swap\n        1 +\n    }\n    drop\n}\n\nfn transfer(take values Buffer<i64>) -> Buffer<i64> {\n    values\n}\n\nfn main() {\n    4 buffer.new let values\n    values fill\n    values sum println\n\n    # Ownership moves through transfer; values is unusable afterward.\n    values transfer let result\n    result buffer.len println\n    result 3 buffer.get println\n    # result is automatically destroyed at this lexical scope exit.\n}\n"
+  },
+  {
+   "id": "resource-simd128",
+   "profile": "resource-wasm-0",
+   "feature_set": "simd128",
+   "flags": [
+    "--wasm-feature-set",
+    "simd128"
+   ],
+   "source": "# Synchronous buffers: reference, experimental native and Wasm resource paths.\n# Expected output: 10, 4, 4 (each on its own line).\n\nfn fill(inout values Buffer<i64>) {\n    0\n    while { dup values buffer.len < } {\n        dup let index\n        values index index 1 + buffer.set\n        1 +\n    }\n    drop\n}\n\nfn sum(in values Buffer<i64>) -> i64 {\n    # Loop-carried stack: accumulated sum, next index.\n    0 0\n    while { dup values buffer.len < } {\n        dup let index\n        values index buffer.get\n        rot + swap\n        1 +\n    }\n    drop\n}\n\nfn transfer(take values Buffer<i64>) -> Buffer<i64> {\n    values\n}\n\nfn main() {\n    4 buffer.new let values\n    values fill\n    values sum println\n\n    # Ownership moves through transfer; values is unusable afterward.\n    values transfer let result\n    result buffer.len println\n    result 3 buffer.get println\n    # result is automatically destroyed at this lexical scope exit.\n}\n"
+  },
+  {
+   "id": "copy-records",
+   "profile": "copy-records-wasm-0",
+   "feature_set": "mvp",
+   "flags": [
+    "--language-profile",
+    "data-types-experiment-0"
+   ],
+   "source": "record R { n i64 } fn answer() -> i64 effects [] { 42 record.new R field.get R n } fn main() effects [] {}"
+  },
+  {
+   "id": "owning-records",
+   "profile": "owning-records-wasm-0",
+   "feature_set": "mvp",
+   "flags": [
+    "--language-profile",
+    "data-types-experiment-0"
+   ],
+   "source": "record Pair { left Buffer<i64>, right Buffer<i64> } fn pass(take x Pair) -> Pair effects [] { x } fn main() effects [] {}"
+  },
+  {
+   "id": "partial-records",
+   "profile": "partial-records-wasm-0",
+   "feature_set": "mvp",
+   "flags": [
+    "--language-profile",
+    "data-types-experiment-0"
+   ],
+   "source": "record R {data Buffer<i64>,marker i64} fn make(n i64)->R effects [allocation trap] {1 buffer.new n record.new R} fn partial(n i64)->i64 effects [allocation trap] {n make let p p field.take R marker let value 7 p field.init R marker value} fn main() effects [] {}"
+  },
+  {
+   "id": "text-bytes",
+   "profile": "text-bytes-wasm-0",
+   "feature_set": "mvp",
+   "flags": [
+    "--language-profile",
+    "text-bytes-experiment-0"
+   ],
+   "source": "record R {t Text,b Bytes,n Buffer<i64>} fn main() effects [allocation trap host-io] {\"abc\" b\"\\xff\\0\" 1 buffer.new record.new R let r r field.with R t in {text.print} r field.take R b bytes.len println b\"x\" r field.init R b r field.take R t text.len println}"
+  },
+  {
+   "id": "lexical-octets",
+   "profile": "lexical-octets-wasm-v1",
+   "feature_set": "mvp",
+   "flags": [
+    "--wasm-contract",
+    "lexical-octets-wasm-v1",
+    "--language-profile",
+    "text-views-experiment-0"
+   ],
+   "source": "fn main() effects[]{}"
+  },
+  {
+   "id": "returned-loans",
+   "profile": "returned-loans-wasm-v2",
+   "feature_set": "mvp",
+   "flags": [
+    "--language-profile",
+    "returned-loans-experiment-0"
+   ],
+   "source": "record Boxed { data Buffer<i64>, marker i64 }\nfn data_view(inout p Boxed) -> inout p.data Buffer<i64> effects [] {\n    p field.borrow Boxed data inout\n}\nfn text_view(in t Text) -> in t Text effects [] { t }\nfn main() effects [allocation trap host-io] {\n    1 buffer.new 42 record.new Boxed let p\n    p data_view let v\n    v 0 7 buffer.set\n    v 0 buffer.get println\n    v buffer.len println\n    v drop\n    p field.get Boxed marker println\n    \"\u03bbA\" let t\n    t text.len println\n    t 0 text.byte println\n    t text.scalars println\n    t 0 text.scalar println\n    t text.copy let copied\n    copied text.print\n    copied drop\n    t 0 2 text.slice.copy let sliced\n    sliced text.print\n    sliced drop\n    t text_view let tv\n    tv 0 2 text.slice.with { text.scalars println }\n    tv drop\n    t text.copy text.encode let b\n    b bytes.len println\n    b 0 bytes.get println\n    b bytes.copy bytes.decode let decoded\n    decoded text.print\n    decoded drop\n    b 0 2 bytes.slice.copy bytes.decode let short\n    short text.print\n    short drop\n    true println\n    1i32 println\n    1f32 println\n    1f64 println\n}\n"
+  }
+ ]
+}

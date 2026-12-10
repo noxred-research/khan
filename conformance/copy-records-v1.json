@@ -1,0 +1,864 @@
+{
+  "schema_version": 1,
+  "kind": "khan-production-conformance-corpus",
+  "corpus_version": "local-copy-records-1",
+  "policy": "Separate frozen data-profile corpus; original43cases and denominators remain unchanged. Actual CLI/reference/native/Wasm execution only, not target qualification.",
+  "cases": [
+    {
+      "id": "record-field-order",
+      "category": "copy-record-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Point {x i64,y i64} fn main() effects [trap host-io]{2 3 record.new Point field.get Point x println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Declaration order makes x=2 and y=3; x projection returns2.",
+        "expected_stdout": "2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "forward-nested-i32",
+      "category": "copy-record-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Outer {inner Inner} record Inner {value i32} fn main() effects [trap host-io]{41i32 record.new Inner record.new Outer field.get Outer inner field.get Inner value println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Two typed projections preserve the independently supplied i32 value41.",
+        "expected_stdout": "41\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "41\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "41\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "41\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "empty-nominal",
+      "category": "copy-record-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Empty {} fn main() effects []{record.new Empty dup drop drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Zero-field Copy construction and shuffles have no output.",
+        "expected_stdout": "",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "all-scalar-fields",
+      "category": "copy-record-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Scalars {a i64,b i32,c bool,d f32,e f64} fn main() effects [trap host-io]{-3 17i32 true 1.25f32 -2.5f64 record.new Scalars let s s field.get Scalars a println s field.get Scalars b println s field.get Scalars c println s field.get Scalars d println s field.get Scalars e println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Each declared scalar field returns its distinct original constant; widths and bool remain explicit.",
+        "expected_stdout": "-3\n17\ntrue\n1.25\n-2.5\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "-3\n17\ntrue\n1.25\n-2.5\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "-3\n17\ntrue\n1.25\n-2.5\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "-3\n17\ntrue\n1.25\n-2.5\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "record-call",
+      "category": "copy-record-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {n i64} fn make(n i64)->R effects []{n record.new R} fn read(r R)->i64 effects []{r field.get R n} fn main() effects [trap host-io]{7 make read println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Construction/projection across two typed calls preserves7.",
+        "expected_stdout": "7\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 3 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "7\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "7\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "7\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "record-inferred-row",
+      "category": "copy-record-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {n i64} word make infer {9 record.new R} word read infer {field.get R n} fn main() effects [trap host-io]{make read println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Inferred record suffixes carry the explicitly supplied constant9.",
+        "expected_stdout": "9\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 3 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "9\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "9\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "9\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "record-generic-copy",
+      "category": "copy-record-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {n i64} word copy generic [T] where [T Copy] [T -- T T] effects []{dup} fn main() effects [trap host-io]{13 record.new R generic.call copy [R] field.get R n println field.get R n println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The universal Copy word yields two equal immutable copies; each contains13.",
+        "expected_stdout": "13\n13\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "13\n13\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "13\n13\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "13\n13\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "record-branch",
+      "category": "copy-record-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {n i64} fn main() effects [trap host-io]{true if {5 record.new R} else {8 record.new R} field.get R n println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The independently literal true branch chooses5 rather than8.",
+        "expected_stdout": "5\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "5\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "5\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "5\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "record-loop",
+      "category": "copy-record-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {n i64} fn main() effects [trap host-io nontermination-possible]{0 record.new R while {dup field.get R n 3 <} {field.get R n 1 + record.new R} field.get R n println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Start0, increment once while n<3, then return3.",
+        "expected_stdout": "3\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "nested-record-generic",
+      "category": "copy-record-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Inner {value bool} record Outer {inner Inner} word copy generic [T] where [T Copy] [T -- T T] effects []{dup} fn main() effects [trap host-io]{true record.new Inner record.new Outer generic.call copy [Outer] field.get Outer inner field.get Inner value println field.get Outer inner field.get Inner value println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Both nested immutable copies project the original true scalar.",
+        "expected_stdout": "true\ntrue\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\ntrue\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\ntrue\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\ntrue\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "record-internal-buffer",
+      "category": "copy-record-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Pair {x i64,y i64} fn main() effects [allocation trap host-io]{2 buffer.new let b b 0 20 buffer.set b 1 22 buffer.set b 0 buffer.get b 1 buffer.get record.new Pair let p p field.get Pair x p field.get Pair y + println b buffer.drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The two checked buffer scalars20 and22 are copied into a record and independently sum42.",
+        "expected_stdout": "42\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "record-internal-multiple-results",
+      "category": "copy-record-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {n i64} fn split(r R)->(i64,i64) effects []{r field.get R n dup} fn main() effects [trap host-io]{4 record.new R split + println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Internal tuple results duplicate4; addition returns8. No aggregate/tuple public ABI is required.",
+        "expected_stdout": "8\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "duplicate-record-fields",
+      "category": "copy-record-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {x i64,x bool} fn main() effects []{}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Field names in a nominal record must be unique.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "DT001"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "DT001"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        }
+      }
+    },
+    {
+      "id": "cyclic-record",
+      "category": "copy-record-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {next R} fn main() effects []{}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Direct by-value recursion has no finite supported representation.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "DT001"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "DT001"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        }
+      }
+    },
+    {
+      "id": "unknown-record-type",
+      "category": "copy-record-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {value Missing} fn main() effects []{}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Every field type must resolve, including in an unused declaration.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "E0103"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0103"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        }
+      }
+    },
+    {
+      "id": "owned-record-field",
+      "category": "copy-record-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {value Buffer<i64>} fn main() effects []{}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "This explicit profile admits Copy fields only; owned buffer payloads remain unsupported.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "DT002"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "DT002"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        }
+      }
+    },
+    {
+      "id": "wrong-nominal-receiver",
+      "category": "copy-record-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record A {x i64} record B {x i64} fn main() effects []{1 record.new A field.get B x drop}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Identical field layouts do not make A and B interchangeable.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "E0205"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0205"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        }
+      }
+    },
+    {
+      "id": "wrong-record-field-order",
+      "category": "copy-record-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {n i64,b bool} fn main() effects []{true 2 record.new R drop}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Construction consumes exact declared field types in order.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "E0205"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0205"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        }
+      }
+    },
+    {
+      "id": "record-print-rejected",
+      "category": "copy-record-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {n i64} fn main() effects [trap host-io]{1 record.new R println}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Copy does not grant scalar printing for aggregate values.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "E0205"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0205"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        }
+      }
+    },
+    {
+      "id": "record-equality-rejected",
+      "category": "copy-record-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record R {n i64} fn main() effects []{1 record.new R dup == drop}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Copy does not grant source scalar equality for aggregate values.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "E0205"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0205"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Invalid source must be rejected at the compiler; it cannot produce a runnable artifact."
+        }
+      }
+    }
+  ]
+}

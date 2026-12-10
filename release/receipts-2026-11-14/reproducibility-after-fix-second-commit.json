@@ -1,0 +1,139 @@
+{
+ "all_identical": true,
+ "builds": {
+  "a": {
+   "base": "/tmp/rb-after2/build-a",
+   "command": [
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--target-dir",
+    "/tmp/rb-after2/build-a/target",
+    "--bin",
+    "khan",
+    "--bin",
+    "khan-macro-worker"
+   ],
+   "environment": {
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_ENCODED_RUSTFLAGS": "--remap-path-prefix=/tmp/rb-after2/build-a/src/khan=/build/khan\u001f--remap-path-prefix=/home/ws/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu=/rust-toolchain",
+    "CARGO_HOME": "/tmp/rb-after2/build-a/home-a/.cargo",
+    "CARGO_INCREMENTAL": "0",
+    "HOME": "/tmp/rb-after2/build-a/home-a",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "LOGNAME": "builder-a",
+    "RUSTUP_HOME": "/home/ws/.rustup",
+    "SOURCE_DATE_EPOCH": "1794623652",
+    "TMPDIR": "/tmp/rb-after2/build-a/tmp-a",
+    "TZ": "UTC",
+    "USER": "builder-a"
+   },
+   "finished_epoch": 1794623821.0328503,
+   "label": "a",
+   "outputs": {
+    "khan": {
+     "bytes": 33519120,
+     "path": "/tmp/rb-after2/build-a/target/release/khan",
+     "sha256": "f4bf456f26bf23ef210a75560387baa9b369f5b658f5ea49a5423762a8fab45d"
+    },
+    "khan-macro-worker": {
+     "bytes": 26233280,
+     "path": "/tmp/rb-after2/build-a/target/release/khan-macro-worker",
+     "sha256": "246b28ceaaebd046f8f89cce6c19e7c579c36637461087bd401a9207b3e37488"
+    }
+   },
+   "started_epoch": 1794623657.3044782,
+   "uid_in_build": 1000
+  },
+  "b": {
+   "base": "/tmp/rb-after2/other/deeper/path/build-b",
+   "command": [
+    "unshare",
+    "--user",
+    "--map-root-user",
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--target-dir",
+    "/tmp/rb-after2/other/deeper/path/build-b/target",
+    "--bin",
+    "khan",
+    "--bin",
+    "khan-macro-worker"
+   ],
+   "environment": {
+    "CARGO_BUILD_JOBS": "16",
+    "CARGO_ENCODED_RUSTFLAGS": "--remap-path-prefix=/tmp/rb-after2/other/deeper/path/build-b/src/khan=/build/khan\u001f--remap-path-prefix=/home/ws/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu=/rust-toolchain",
+    "CARGO_HOME": "/tmp/rb-after2/other/deeper/path/build-b/home-b/.cargo",
+    "CARGO_INCREMENTAL": "0",
+    "HOME": "/tmp/rb-after2/other/deeper/path/build-b/home-b",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "LOGNAME": "builder-b",
+    "RUSTUP_HOME": "/home/ws/.rustup",
+    "SOURCE_DATE_EPOCH": "1794623652",
+    "TMPDIR": "/tmp/rb-after2/other/deeper/path/build-b/tmp-b",
+    "TZ": "America/Los_Angeles",
+    "USER": "builder-b"
+   },
+   "finished_epoch": 1794623892.8302522,
+   "label": "b",
+   "outputs": {
+    "khan": {
+     "bytes": 33519120,
+     "path": "/tmp/rb-after2/other/deeper/path/build-b/target/release/khan",
+     "sha256": "f4bf456f26bf23ef210a75560387baa9b369f5b658f5ea49a5423762a8fab45d"
+    },
+    "khan-macro-worker": {
+     "bytes": 26233280,
+     "path": "/tmp/rb-after2/other/deeper/path/build-b/target/release/khan-macro-worker",
+     "sha256": "246b28ceaaebd046f8f89cce6c19e7c579c36637461087bd401a9207b3e37488"
+    }
+   },
+   "started_epoch": 1794623702.304695,
+   "uid_in_build": 0
+  }
+ },
+ "commit": {
+  "commit": "ccb97061ee5e72f2f56e08f764d56dff224fa9fb",
+  "source_date_epoch": 1794623652
+ },
+ "comparison": {
+  "all_identical": true,
+  "artifacts": {
+   "khan": {
+    "a_bytes": 33519120,
+    "a_sha256": "f4bf456f26bf23ef210a75560387baa9b369f5b658f5ea49a5423762a8fab45d",
+    "b_bytes": 33519120,
+    "b_sha256": "f4bf456f26bf23ef210a75560387baa9b369f5b658f5ea49a5423762a8fab45d",
+    "identical": true
+   },
+   "khan-macro-worker": {
+    "a_bytes": 26233280,
+    "a_sha256": "246b28ceaaebd046f8f89cce6c19e7c579c36637461087bd401a9207b3e37488",
+    "b_bytes": 26233280,
+    "b_sha256": "246b28ceaaebd046f8f89cce6c19e7c579c36637461087bd401a9207b3e37488",
+    "identical": true
+   }
+  }
+ },
+ "kind": "khan-reproducibility-comparison",
+ "limitations": [
+  "One physical user: the second build runs in a user namespace (uid 0 inside) rather than as another account.",
+  "Same host, kernel, glibc and Rust toolchain; the toolchain path inside the build is remapped but the toolchain itself is the same.",
+  "Wall-clock times differ by construction (staggered start) but no faked clock is used; SOURCE_DATE_EPOCH is the commit time.",
+  "Reproducibility is measured for this profile only (x86_64 Linux, release profile, default features)."
+ ],
+ "schema_version": 1,
+ "source_archive": {
+  "a_sha256": "e80362ec6ba2b9cb82b81e8b7c62049e9fb3ddda078340011c80b1e6543d13be",
+  "b_sha256": "e80362ec6ba2b9cb82b81e8b7c62049e9fb3ddda078340011c80b1e6543d13be",
+  "identical": true,
+  "path": "/tmp/rb-after2/source-a.tar.gz"
+ }
+}

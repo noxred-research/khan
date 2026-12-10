@@ -1,0 +1,10 @@
+# ADR-K014-AC01 repro: the barrier is under a comparison of the local invocation index, which
+# differs between the invocations of one workgroup. Expected: E0521 naming gpu.local.index.
+kernel bar(in x Buffer<u32>, inout y Buffer<u32>) {
+    workgroup tile u32
+    tile gpu.local.index x gpu.index gpu.load gpu.workgroup.store
+    gpu.local.index 4u32 < if {
+        gpu.workgroup.barrier
+    }
+    y gpu.index tile gpu.local.index gpu.workgroup.load gpu.store
+}

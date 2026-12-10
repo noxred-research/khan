@@ -1,0 +1,568 @@
+{
+ "schema_version": 1,
+ "kind": "khan-environment-profile-bundle",
+ "profile": {
+  "id": "system-epiphany-linux-x86_64",
+  "class": "browser",
+  "support_state": "experimental",
+  "description": "GNOME Web 50.6 on WebKitGTK, Linux x86-64; no WebGPU"
+ },
+ "bundle_binary": {
+  "schema_version": 1,
+  "kind": "khan-clean-checkout-binary",
+  "commit": "ad66df1596c544f2b326810cff378d8c627309b2",
+  "source_date_epoch": 1796899624,
+  "source": "git archive <commit>, locked crates vendored offline, cargo build --release --locked --offline --bin khan --bin khan-macro-worker",
+  "khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce",
+  "khan_bytes": 35316968,
+  "khan_macro_worker_sha256": "4eea070cfa3c163fe7b5ea8b561891a03be0d84d2f5684a5bceff7857f69258f",
+  "khan_path": "/var/tmp/khan-pb/a/target/release/khan",
+  "tools": {
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+  },
+  "reproduction": {
+   "second_build_path_length_differs": true,
+   "second_build_differs_in": {
+    "TZ": [
+     "UTC",
+     "Asia/Tokyo"
+    ],
+    "LANG": [
+     "C",
+     "en_US.UTF-8"
+    ],
+    "USER": [
+     "builder-a",
+     "builder-bundle-b"
+    ],
+    "CARGO_BUILD_JOBS": [
+     "8",
+     "3"
+    ]
+   },
+   "second_build_in_user_namespace_as_uid": 0,
+   "identical_bytes": {
+    "khan": true,
+    "khan-macro-worker": true
+   },
+   "second_build_khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce"
+  }
+ },
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "rows": [
+  {
+   "id": "abi.js-binding-scalar",
+   "dimension": "abi",
+   "title": "Generated scalar JS binding and release-artifact scan",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/bindings/system-epiphany.json",
+     "sha256": "815ba45b68429dc9af83d7c85bb8713468389aaf75968e171c4949dbe982d586"
+    }
+   ],
+   "identity": {
+    "engine": "Web 50.6",
+    "artifact": {
+     "compiler_sha256": "9f0f07ac99685a0d31f057889ee509c5ce87880bcf692bc7c43026c0eca0d582",
+     "generated_binding": [
+      {
+       "path": "web/bindings/generated/scalar/package.json",
+       "sha256": "8f7eb1ad4f798bd235d7bfed2cd65b05f87c560a2da48a4e5ae1c89bf6e698cd"
+      },
+      {
+       "path": "web/bindings/generated/scalar/scalar.d.mts",
+       "sha256": "247cd1a01ec298831f58b2923d75985730fdbb3a16c3f88ca16ce3cb5da8ff06"
+      },
+      {
+       "path": "web/bindings/generated/scalar/scalar.internal.mjs",
+       "sha256": "e0e82945e3d95e94aa826cba3183f2e45a3349847bc7ccc9a8838b1e20f6b6e1"
+      },
+      {
+       "path": "web/bindings/generated/scalar/scalar.mjs",
+       "sha256": "7e5cef84c0a90dd478f55ebfcb79cd521cfab804642d1b564c3cf222db94f0c3"
+      },
+      {
+       "path": "web/bindings/generated/scalar/scalar.unsafe.d.mts",
+       "sha256": "7d2f40fe68dc0b7fda75ed394c3945581f0c46d9008e032efc278a52922a8793"
+      },
+      {
+       "path": "web/bindings/generated/scalar/scalar.unsafe.mjs",
+       "sha256": "180751d0b286ad26300f8cf08fbf8a139cf924e41b512ba360f2a8a0dfc627ed"
+      }
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "recorded compiler/CLI digest 9f0f07ac99685a0d\u2026 differs from the bundle binary de17ee52d7e4b970\u2026; not re-run on the bundle binary",
+   "environment_class": "real-browser-sw",
+   "scope": "scalar ABI only; strings, handles, resources, memory-growth views and async lifetimes are not covered"
+  },
+  {
+   "id": "abi.web-dist-manifest",
+   "dimension": "abi",
+   "title": "Web-dist manifest, ABI version and artifact admission",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "vacuous": 0,
+    "discovered": 18
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/web-dist/system-epiphany.json",
+     "sha256": "06b2db970278869d1a57d471c46a408802a499dc9a0fb73502cf79bcd13cba05"
+    }
+   ],
+   "identity": {
+    "engine": "Web 50.6",
+    "host": {
+     "arch": "x64",
+     "display": "xvfb (headed)",
+     "kernel": "7.3.7-200.fc44.x86_64",
+     "os": "Fedora Linux 44 (i3)"
+    },
+    "artifact": {
+     "compiler_sha256": [
+      "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "collected with browser-matrix compiler build(s) 80f17fe15b8a\u2026, not the bundle binary; browser suites were not re-run",
+   "environment_class": "real-browser-sw",
+   "scope": "web-dist family, matrix state admitted-local-observation"
+  },
+  {
+   "id": "runtime.cpu-handoff",
+   "dimension": "runtime",
+   "title": "Safe CPU handoff corpus (direct and Worker)",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 110,
+    "passed": 110,
+    "failed": 0,
+    "skipped": 0,
+    "vacuous": 0,
+    "discovered": 110
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/cpu-handoff/system-epiphany.json",
+     "sha256": "65837ee9249a5cd1dff1a8ae6566fe047a76da8451e0be5450995498dd4e5507"
+    }
+   ],
+   "identity": {
+    "engine": "Web 50.6",
+    "host": {
+     "arch": "x64",
+     "display": "xvfb (headed)",
+     "kernel": "7.3.7-200.fc44.x86_64",
+     "os": "Fedora Linux 44 (i3)"
+    },
+    "artifact": {
+     "compiler_sha256": [
+      "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "collected with browser-matrix compiler build(s) 80f17fe15b8a\u2026, not the bundle binary; browser suites were not re-run",
+   "environment_class": "real-browser-sw",
+   "scope": "cpu-handoff family, matrix state admitted-local-observation"
+  },
+  {
+   "id": "runtime.offline-update",
+   "dimension": "runtime",
+   "title": "Offline cache and update protocol",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "vacuous": 0,
+    "discovered": 12
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/offline-update/system-epiphany.json",
+     "sha256": "a65c1e4ab661001bb875b01f9cde0151023510ed431e8126569848dbd71ebfa3"
+    }
+   ],
+   "identity": {
+    "engine": "Web 50.6",
+    "host": {
+     "arch": "x64",
+     "display": "xvfb (headed)",
+     "kernel": "7.3.7-200.fc44.x86_64",
+     "os": "Fedora Linux 44 (i3)"
+    },
+    "artifact": {
+     "compiler_sha256": [
+      "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "collected with browser-matrix compiler build(s) 80f17fe15b8a\u2026, not the bundle binary; browser suites were not re-run",
+   "environment_class": "real-browser-sw",
+   "scope": "offline-update family, matrix state admitted-local-observation"
+  },
+  {
+   "id": "runtime.bundlers",
+   "dimension": "runtime",
+   "title": "Bundler relocation corpus",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 180,
+    "passed": 180,
+    "failed": 0,
+    "skipped": 0,
+    "vacuous": 0,
+    "discovered": 180
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/bundlers/system-epiphany.json",
+     "sha256": "ccf9ee3b136633fb21d7e298cf3e7f65a6336406e9f6913754c2d4123f764a46"
+    }
+   ],
+   "identity": {
+    "engine": "Web 50.6",
+    "host": {
+     "arch": "x64",
+     "display": "xvfb (headed)",
+     "kernel": "7.3.7-200.fc44.x86_64",
+     "os": "Fedora Linux 44 (i3)"
+    },
+    "artifact": {
+     "compiler_sha256": [
+      "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "collected with browser-matrix compiler build(s) 80f17fe15b8a\u2026, not the bundle binary; browser suites were not re-run",
+   "environment_class": "real-browser-sw",
+   "scope": "bundlers family, matrix state admitted-local-observation"
+  },
+  {
+   "id": "runtime.webgpu-wgsl",
+   "dimension": "runtime",
+   "title": "WebGPU WGSL targets",
+   "status": "unsupported",
+   "counts": null,
+   "reason": "engine exposes no WebGPU adapter or did not launch",
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/webgpu-wgsl/system-epiphany.json",
+     "sha256": "58b6af135c5014633754fd497d935732d367856e5b1b0e1b28c2d593342cd73e"
+    }
+   ],
+   "identity": {
+    "engine": "Web 50.6"
+   },
+   "binding": "not-applicable",
+   "binding_note": null,
+   "environment_class": null,
+   "scope": null
+  },
+  {
+   "id": "runtime.wasm-spec-numeric-differential",
+   "dimension": "runtime",
+   "title": "Wasm spec-testsuite numeric differential replayed in the browser",
+   "status": "observed-recorded",
+   "counts": {
+    "executed": 7138,
+    "passed": 6503,
+    "failed": 0,
+    "skipped": 0,
+    "diverged": 43,
+    "class_only": 592
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/numeric-conformance/wasm-spec-bundle/browser-merge.json",
+     "sha256": "f079c68dd8b2794ca19d4a309dc4b25a6ca42cfed078f868a4e33df333e25c11"
+    },
+    {
+     "path": "evidence/web/numeric-conformance/wasm-spec-bundle/wasm-spec-numeric-observations.json.gz",
+     "sha256": "86dfa828ffbb93ff54174932ca45587677fc6c89d7af98b958cef90854c04b3a"
+    }
+   ],
+   "identity": {
+    "engine": "Web 50.6",
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+    "artifact": {
+     "khan_sha256": "e04b7e9833c578c51afafc090a9ab729cf48ba1df3eb93b5b1c364c82485d819"
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "recorded compiler/CLI digest e04b7e9833c578c5\u2026 differs from the bundle binary de17ee52d7e4b970\u2026; not re-run on the bundle binary",
+   "environment_class": "real-browser-sw",
+   "scope": "the identical Wasm artifacts the Node host ran; diverged = Khan traps where Wasm defines a value"
+  },
+  {
+   "id": "runtime.numeric-selftest-wgsl-builtins",
+   "dimension": "runtime",
+   "title": "numeric-selftest@v1: WGSL built-in accuracy",
+   "status": "unmeasured",
+   "counts": null,
+   "reason": "no usable WebGPU adapter: navigator.gpu is undefined",
+   "sources": [
+    {
+     "path": "evidence/web/numeric-conformance/numeric-selftest/system-epiphany.numeric-hardware.raw.json",
+     "sha256": "5cbdb88ffa28b7eeab68b27891a4bcc8896f93a5c72b0b62b4fe1e66d5c03a72"
+    }
+   ],
+   "identity": {
+    "engine": "Web 50.6"
+   },
+   "binding": "not-applicable",
+   "binding_note": null,
+   "environment_class": null,
+   "scope": null
+  },
+  {
+   "id": "runtime.numeric-selftest-khan-wgsl",
+   "dimension": "runtime",
+   "title": "numeric-selftest-khan-wgsl@v1: Khan-emitted WGSL arithmetic",
+   "status": "unmeasured",
+   "counts": null,
+   "reason": "no usable WebGPU adapter: navigator.gpu is undefined",
+   "sources": [
+    {
+     "path": "evidence/web/numeric-conformance/numeric-selftest-khan/system-epiphany.numeric-hardware.raw.json",
+     "sha256": "d2c8184dcb9ac3cd5cf778bfe1fcfbee57273bb7b50211d936ad5764b359d3be"
+    }
+   ],
+   "identity": {
+    "engine": "Web 50.6"
+   },
+   "binding": "not-applicable",
+   "binding_note": null,
+   "environment_class": null,
+   "scope": null
+  },
+  {
+   "id": "runtime.webgpu-cts-subset",
+   "dimension": "runtime",
+   "title": "WebGPU CTS subset (16 builtin queries)",
+   "status": "unmeasured",
+   "counts": null,
+   "reason": "no usable WebGPU adapter: navigator.gpu is undefined",
+   "sources": [
+    {
+     "path": "evidence/web/numeric-conformance/webgpu-cts/system-epiphany.cts-hardware.json",
+     "sha256": "ea5f512f9d38fd52e88fa800d8697dccdd07f2caa9777a9763aa09afa32c6fbb"
+    }
+   ],
+   "identity": {},
+   "binding": "not-applicable",
+   "binding_note": null,
+   "environment_class": null,
+   "scope": null
+  },
+  {
+   "id": "safety.host-authority",
+   "dimension": "safety",
+   "title": "Host-authority and capability fixtures",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 28,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "vacuous": 0,
+    "discovered": 28
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/host-authority/system-epiphany.json",
+     "sha256": "fddd3af6fc4d5cea8d62f1a94b6470b4e963725acab97382ea04332522af2300"
+    }
+   ],
+   "identity": {
+    "engine": "Web 50.6",
+    "host": {
+     "arch": "x64",
+     "display": "xvfb (headed)",
+     "kernel": "7.3.7-200.fc44.x86_64",
+     "os": "Fedora Linux 44 (i3)"
+    },
+    "artifact": {
+     "compiler_sha256": [
+      "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "collected with browser-matrix compiler build(s) 80f17fe15b8a\u2026, not the bundle binary; browser suites were not re-run",
+   "environment_class": "real-browser-sw",
+   "scope": "host-authority family, matrix state admitted-local-observation"
+  },
+  {
+   "id": "safety.policy",
+   "dimension": "safety",
+   "title": "Browser policy fixtures (CSP, isolation, headers)",
+   "status": "observed-failures",
+   "counts": {
+    "executed": 52,
+    "passed": 41,
+    "failed": 11,
+    "skipped": 0,
+    "vacuous": 0,
+    "discovered": 52
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/policy/system-epiphany.json",
+     "sha256": "713d73fc08f3e02155128c414e05bcbf534cfc0a2572597658e86593401ee564"
+    }
+   ],
+   "identity": {
+    "engine": "Web 50.6",
+    "host": {
+     "arch": "x64",
+     "display": "xvfb (headed)",
+     "kernel": "7.3.7-200.fc44.x86_64",
+     "os": "Fedora Linux 44 (i3)"
+    },
+    "artifact": {
+     "compiler_sha256": [
+      "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "collected with browser-matrix compiler build(s) 80f17fe15b8a\u2026, not the bundle binary; browser suites were not re-run",
+   "environment_class": "real-browser-sw",
+   "scope": "policy family, matrix state observed-failures"
+  },
+  {
+   "id": "performance.budgets",
+   "dimension": "performance",
+   "title": "Declared startup/memory/response budgets",
+   "status": "observed-failures",
+   "counts": {
+    "executed": 44,
+    "passed": 43,
+    "failed": 1,
+    "skipped": 10,
+    "vacuous": 0,
+    "discovered": 54
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/budgets/system-epiphany.json",
+     "sha256": "9631418d88e3f0c9c6be5bc90a5768a0334f3d093c7b9d280ebff412c3923d09"
+    }
+   ],
+   "identity": {
+    "engine": "Web 50.6",
+    "host": {
+     "arch": "x64",
+     "display": "xvfb (headed)",
+     "kernel": "7.3.7-200.fc44.x86_64",
+     "os": "Fedora Linux 44 (i3)"
+    },
+    "artifact": {
+     "compiler_sha256": [
+      "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "collected with browser-matrix compiler build(s) 80f17fe15b8a\u2026, not the bundle binary; browser suites were not re-run",
+   "environment_class": "real-browser-sw",
+   "scope": "budgets family, matrix state observed-failures"
+  }
+ ],
+ "summary": {
+  "abi": {
+   "rows": 2,
+   "statuses": {
+    "observed-passed": 2
+   },
+   "bound_to_bundle_binary": 0
+  },
+  "runtime": {
+   "rows": 8,
+   "statuses": {
+    "observed-passed": 3,
+    "observed-recorded": 1,
+    "unmeasured": 3,
+    "unsupported": 1
+   },
+   "bound_to_bundle_binary": 0
+  },
+  "safety": {
+   "rows": 2,
+   "statuses": {
+    "observed-passed": 1,
+    "observed-failures": 1
+   },
+   "bound_to_bundle_binary": 0
+  },
+  "performance": {
+   "rows": 1,
+   "statuses": {
+    "observed-failures": 1
+   },
+   "bound_to_bundle_binary": 0
+  }
+ }
+}

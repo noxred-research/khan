@@ -1,0 +1,462 @@
+{
+ "schema_version": 1,
+ "kind": "khan-environment-profile-bundle",
+ "profile": {
+  "id": "nvidia-rtx5080-sm120-linux-cuda",
+  "class": "cuda-gpu",
+  "support_state": "experimental",
+  "description": "NVIDIA GeForce RTX 5080 (sm_120), Linux, native-only CUDA images (no PTX JIT fallback)"
+ },
+ "bundle_binary": {
+  "schema_version": 1,
+  "kind": "khan-clean-checkout-binary",
+  "commit": "ad66df1596c544f2b326810cff378d8c627309b2",
+  "source_date_epoch": 1796899624,
+  "source": "git archive <commit>, locked crates vendored offline, cargo build --release --locked --offline --bin khan --bin khan-macro-worker",
+  "khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce",
+  "khan_bytes": 35316968,
+  "khan_macro_worker_sha256": "4eea070cfa3c163fe7b5ea8b561891a03be0d84d2f5684a5bceff7857f69258f",
+  "khan_path": "/var/tmp/khan-pb/a/target/release/khan",
+  "tools": {
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+  },
+  "reproduction": {
+   "second_build_path_length_differs": true,
+   "second_build_differs_in": {
+    "TZ": [
+     "UTC",
+     "Asia/Tokyo"
+    ],
+    "LANG": [
+     "C",
+     "en_US.UTF-8"
+    ],
+    "USER": [
+     "builder-a",
+     "builder-bundle-b"
+    ],
+    "CARGO_BUILD_JOBS": [
+     "8",
+     "3"
+    ]
+   },
+   "second_build_in_user_namespace_as_uid": 0,
+   "identical_bytes": {
+    "khan": true,
+    "khan-macro-worker": true
+   },
+   "second_build_khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce"
+  }
+ },
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "rows": [
+  {
+   "id": "abi.native-image-reproduction",
+   "dimension": "abi",
+   "title": "CUDA image reproduction by the bundle binary (sm_120): atomic, elementwise-port and structured-kernel images",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 65,
+    "passed": 65,
+    "failed": 0,
+    "skipped": 0,
+    "emitted_twice_identical": 74,
+    "nondeterministic": 0
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/cubin-reproduction.json",
+     "sha256": "f562d54aff79b505a96cdc5d83658ae3edab668e79f903b643bc4c4d866d0d0a"
+    },
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/host-capabilities.json",
+     "sha256": "e933b480ccc580c0e0a679fd6cb8e083f1d1a7131d098e979b74c6342d028ff9"
+    },
+    {
+     "path": "evidence/gpu-ports/rtx5080-atomic-receipt-2026-12-10.json",
+     "sha256": "38bf43282e07e52e2430f0236a0671df9544c660c2eb5ed511284dea682e99be"
+    },
+    {
+     "path": "evidence/gpu-ports/rtx5080-native-aot-receipt-2026-12-10.json",
+     "sha256": "e1d9d1ff55447c705959b954046b27152e4f2bf36f444fb1910cd1c63353c237"
+    },
+    {
+     "path": "evidence/gpu-structured/rtx5080-structured-receipt-2026-12-10.json",
+     "sha256": "0d55afb6331f505f050bfabf9065ee0279da53eba8b6840acc6d1dc84609864b"
+    }
+   ],
+   "identity": {
+    "artifact": {
+     "khan_binary_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce"
+    },
+    "device": "NVIDIA GeForce RTX 5080, sm_120"
+   },
+   "binding": "reproduced-artifact",
+   "binding_note": null,
+   "environment_class": "hardware",
+   "scope": "the bundle binary re-emits the exact CUDA images the NVIDIA GeForce RTX 5080 receipts executed, and every emitted image is re-emitted from another directory, time zone, locale and temporary directory and must match; the hardware run itself is the receipt"
+  },
+  {
+   "id": "abi.tile-matmul-image-reproduction",
+   "dimension": "abi",
+   "title": "CUDA image reproduction by the bundle binary (sm_120): tile matmul",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 2,
+    "emitted_twice_identical": 4,
+    "nondeterministic": 0
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/cubin-reproduction.json",
+     "sha256": "f562d54aff79b505a96cdc5d83658ae3edab668e79f903b643bc4c4d866d0d0a"
+    },
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/host-capabilities.json",
+     "sha256": "e933b480ccc580c0e0a679fd6cb8e083f1d1a7131d098e979b74c6342d028ff9"
+    },
+    {
+     "path": "evidence/gpu-ports/rtx5080-tile-matmul-receipt-2026-12-10.json",
+     "sha256": "bb0d7db9c8b599af8070a698445a363dff2dcd7b53c86a66b90999e932aa5e76"
+    },
+    {
+     "path": "evidence/gpu-ports/tile-matmul-cli-reproduction-2026-12-10.json",
+     "sha256": "fe79ecf83aab5623b35c0543e14e07e2604ef06c20e83eb0f9e848cd24815677"
+    }
+   ],
+   "identity": {
+    "artifact": {
+     "khan_binary_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce"
+    },
+    "device": "NVIDIA GeForce RTX 5080, sm_120"
+   },
+   "binding": "reproduced-artifact",
+   "binding_note": null,
+   "environment_class": "hardware",
+   "scope": "the bundle binary re-emits the exact CUDA images the NVIDIA GeForce RTX 5080 receipts executed, and every emitted image is re-emitted from another directory, time zone, locale and temporary directory and must match; the hardware run itself is the receipt; 2 receipt images are skipped because no CLI source expresses them: reproduced only by the IR-only transposed-right-layout program; source `tile::compile` always builds RightLayout::Stored, so no `a b c gpu.tensor.matmul[.relu]` source spells it"
+  },
+  {
+   "id": "runtime.gpu-ports-hardware",
+   "dimension": "runtime",
+   "title": "Native AOT elementwise ports, atomics, histogram, tensors, tile matmul and structured kernels on the RTX 5080",
+   "status": "observed-recorded",
+   "counts": {
+    "executed": 2651,
+    "passed": 2651,
+    "failed": 0,
+    "skipped": 0
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/gpu-ports/rtx5080-native-aot-receipt-2026-12-10.json",
+     "sha256": "e1d9d1ff55447c705959b954046b27152e4f2bf36f444fb1910cd1c63353c237"
+    },
+    {
+     "path": "evidence/gpu-ports/rtx5080-atomic-receipt-2026-12-10.json",
+     "sha256": "38bf43282e07e52e2430f0236a0671df9544c660c2eb5ed511284dea682e99be"
+    },
+    {
+     "path": "evidence/gpu-ports/rtx5080-histogram-receipt-2026-12-10.json",
+     "sha256": "b31ef2263118dd530231b0ed0d14c048b81371b79698bc8cf7c1befc6df36c5e"
+    },
+    {
+     "path": "evidence/gpu-ports/rtx5080-tensors-receipt-2026-12-10.json",
+     "sha256": "0a65359903b3d00c293169591866f182bf8e8d40741388a06c51c1cef4980a22"
+    },
+    {
+     "path": "evidence/gpu-ports/rtx5080-tile-matmul-receipt-2026-12-10.json",
+     "sha256": "bb0d7db9c8b599af8070a698445a363dff2dcd7b53c86a66b90999e932aa5e76"
+    },
+    {
+     "path": "evidence/gpu-structured/rtx5080-structured-receipt-2026-12-10.json",
+     "sha256": "0d55afb6331f505f050bfabf9065ee0279da53eba8b6840acc6d1dc84609864b"
+    },
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/host-capabilities.json",
+     "sha256": "e933b480ccc580c0e0a679fd6cb8e083f1d1a7131d098e979b74c6342d028ff9"
+    }
+   ],
+   "identity": {
+    "device": [
+     "{\"computeCapability\": [12, 0], \"driverVersion\": 13050}"
+    ],
+    "host_observed_device": "NVIDIA GeForce RTX 5080",
+    "artifact": "CUDA image digests are listed in each receipt and re-derived in the abi.* image-reproduction rows",
+    "tool": "ptxas 12.9.86 pinned by the compiler; driver and device inside each receipt"
+   },
+   "binding": "other-artifact",
+   "binding_note": "written by an asserting `cargo test` on the RTX 5080 (the receipt exists only when every cell matched its independent oracle); the test build is not the bundle binary",
+   "environment_class": "hardware",
+   "scope": "cell counts are the receipt's own itemised cells; pass is the writer test's assertion, not a field in the receipt"
+  },
+  {
+   "id": "runtime.gpu-schedules-softmax-hardware",
+   "dimension": "runtime",
+   "title": "Exact tile schedules, exact-space sweep, MMA tolerance/fault and softmax on the RTX 5080",
+   "status": "observed-recorded",
+   "counts": {
+    "executed": 11185,
+    "passed": 11185,
+    "failed": 0,
+    "skipped": 0
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/gpu-sched/rtx5080-exact-schedules-receipt-2026-12-10.json",
+     "sha256": "6d78a4c288a945d6191934fd9ee19827dcdc85b96c2d05a2cc96732b3c9ed087"
+    },
+    {
+     "path": "evidence/gpu-sched/rtx5080-exact-space-sweep-receipt-2026-12-10.json",
+     "sha256": "7e81312a0a15d31f6436cff7c57cf9467b52a2230b3fa53d3e8fa91f4921b6ca"
+    },
+    {
+     "path": "evidence/gpu-sched/rtx5080-mma-tolerance-receipt-2026-12-10.json",
+     "sha256": "2172f5cf6561bed5e3c6f36f43fb386595f3641b0db229c1c23287216833fc24"
+    },
+    {
+     "path": "evidence/gpu-sched/rtx5080-mma-fault-receipt-2026-12-10.json",
+     "sha256": "2e71172a358f84c1e800348f5aa8271365a7c15eee7d2574ff1f44b05ae336b4"
+    },
+    {
+     "path": "evidence/gpu-softmax/rtx5080-softmax-receipt-2026-12-10.json",
+     "sha256": "b1b2d56c1d9d0b90c2e2fcfaf62f53ab366d1ce5b40490742d42e04bd80833d1"
+    },
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/host-capabilities.json",
+     "sha256": "e933b480ccc580c0e0a679fd6cb8e083f1d1a7131d098e979b74c6342d028ff9"
+    }
+   ],
+   "identity": {
+    "device": [
+     "\"NVIDIA GeForce RTX 5080\"",
+     "null"
+    ],
+    "host_observed_device": "NVIDIA GeForce RTX 5080",
+    "artifact": "CUDA image digests are listed in each receipt and re-derived in the abi.* image-reproduction rows",
+    "tool": "ptxas 12.9.86 pinned by the compiler; driver and device inside each receipt"
+   },
+   "binding": "other-artifact",
+   "binding_note": "written by an asserting `cargo test` on the RTX 5080 (the receipt exists only when every cell matched its independent oracle); the test build is not the bundle binary",
+   "environment_class": "hardware",
+   "scope": "cell counts are the receipt's own itemised cells; pass is the writer test's assertion, not a field in the receipt"
+  },
+  {
+   "id": "safety.compute-sanitizer",
+   "dimension": "safety",
+   "title": "NVIDIA Compute Sanitizer memcheck/racecheck/synccheck/initcheck over the port, softmax, async-job and structured-kernel targets",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 17,
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/gpu-ports/sanitizer-summary-2026-12-10.json",
+     "sha256": "1b8adf2976514b27404b93dacf08677c43da13caa80a6b31d3d427ac7195a580"
+    },
+    {
+     "path": "evidence/gpu-softmax/softmax-initcheck-2026-12-10.log",
+     "sha256": "27b63579e5fa465d3b834d61b7f57f38c972af66738b590779432cd5bb4003ab"
+    },
+    {
+     "path": "evidence/gpu-softmax/softmax-memcheck-2026-12-10.log",
+     "sha256": "40226f0f55377ee62ac4cc578ad54fa59de0df47a272d33c04f631600481c509"
+    },
+    {
+     "path": "evidence/gpu-softmax/softmax-racecheck-2026-12-10.log",
+     "sha256": "6816077feeb00bc805968740c0222cf4f084585afac91b290e61145ff94fa7be"
+    },
+    {
+     "path": "evidence/gpu-softmax/softmax-racecheck-full-2026-12-10.log",
+     "sha256": "9cb11e56d0d77c03ac1a647f3fa5c4973e8a89e26959eb1e3cb3384c025e7011"
+    },
+    {
+     "path": "evidence/gpu-softmax/softmax-synccheck-2026-12-10.log",
+     "sha256": "4867741e485a8789c9e39a9f92af4993919857e2b371fe65973b8073d92e41a4"
+    },
+    {
+     "path": "evidence/gpu-async/async-jobs-initcheck-2026-12-10.log",
+     "sha256": "4968680824a2711def61bab4861ae5db157222e5e6e9d44e923374b5343efe2c"
+    },
+    {
+     "path": "evidence/gpu-async/async-jobs-memcheck-2026-12-10.log",
+     "sha256": "28fed9b5ca077d5f6b52e659632e78225610bfa979872c103a343d0a982d7419"
+    },
+    {
+     "path": "evidence/gpu-async/async-jobs-racecheck-2026-12-10.log",
+     "sha256": "6307af173f895e132331f98a4fd5c898847d788b057ca950c03b7f29dd2fae64"
+    },
+    {
+     "path": "evidence/gpu-async/async-jobs-synccheck-2026-12-10.log",
+     "sha256": "79d9d924add7b5a48bd2a9ef9b8ca6033b73541d69a08c8d6c7b388d5d9b8b47"
+    },
+    {
+     "path": "evidence/gpu-structured/sanitizer-summary-2026-12-10.json",
+     "sha256": "582279419ee8314254586e51e688835c9986465732027cb87112abca56477dbb"
+    },
+    {
+     "path": "evidence/gpu-structured/compute-sanitizer-memcheck-2026-12-10.log",
+     "sha256": "baf71dc27c2220de68bc62ea35d56f0e2d68870b938c341cfae14dca9af14233"
+    },
+    {
+     "path": "evidence/gpu-structured/compute-sanitizer-racecheck-2026-12-10.log",
+     "sha256": "676d10d7295d9857502280d549de28054b371992275ccd1c712f53c5954fc350"
+    },
+    {
+     "path": "evidence/gpu-structured/compute-sanitizer-synccheck-2026-12-10.log",
+     "sha256": "16f944638ad3590442670734aee2a8bf4e16e29b9bc42c4615be90877fa9970a"
+    },
+    {
+     "path": "evidence/gpu-structured/compute-sanitizer-initcheck-2026-12-10.log",
+     "sha256": "01e7d49367e780341a235f1c3530bdc6f71cff59fa96105b6de0e495dbd857af"
+    }
+   ],
+   "identity": {
+    "tool": "NVIDIA Compute Sanitizer 2025.2.1.0 (build 35969825), /usr/local/cuda/bin",
+    "device": "NVIDIA GeForce RTX 5080, compute capability 12.0, driver API version 13050"
+   },
+   "binding": "other-artifact",
+   "binding_note": "sanitised the cargo test binary of the receipt run, not the bundle binary",
+   "environment_class": "hardware",
+   "scope": "each counted run is one tool over one target; retained failed/non-final runs stay in the sanitizer summary and are not counted"
+  },
+  {
+   "id": "safety.fault-cells-hardware",
+   "dimension": "safety",
+   "title": "Deterministic fault-protocol cells executed on hardware (atomic, histogram, transpose, tile-matmul, schedule, softmax, MMA and structured-kernel faults)",
+   "status": "observed-recorded",
+   "counts": {
+    "executed": 484,
+    "passed": 484,
+    "failed": 0,
+    "skipped": 0
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/gpu-ports/rtx5080-atomic-receipt-2026-12-10.json",
+     "sha256": "38bf43282e07e52e2430f0236a0671df9544c660c2eb5ed511284dea682e99be"
+    },
+    {
+     "path": "evidence/gpu-ports/rtx5080-histogram-receipt-2026-12-10.json",
+     "sha256": "b31ef2263118dd530231b0ed0d14c048b81371b79698bc8cf7c1befc6df36c5e"
+    },
+    {
+     "path": "evidence/gpu-ports/rtx5080-tensors-receipt-2026-12-10.json",
+     "sha256": "0a65359903b3d00c293169591866f182bf8e8d40741388a06c51c1cef4980a22"
+    },
+    {
+     "path": "evidence/gpu-ports/rtx5080-tile-matmul-receipt-2026-12-10.json",
+     "sha256": "bb0d7db9c8b599af8070a698445a363dff2dcd7b53c86a66b90999e932aa5e76"
+    },
+    {
+     "path": "evidence/gpu-sched/rtx5080-exact-schedules-receipt-2026-12-10.json",
+     "sha256": "6d78a4c288a945d6191934fd9ee19827dcdc85b96c2d05a2cc96732b3c9ed087"
+    },
+    {
+     "path": "evidence/gpu-sched/rtx5080-mma-fault-receipt-2026-12-10.json",
+     "sha256": "2e71172a358f84c1e800348f5aa8271365a7c15eee7d2574ff1f44b05ae336b4"
+    },
+    {
+     "path": "evidence/gpu-softmax/rtx5080-softmax-receipt-2026-12-10.json",
+     "sha256": "b1b2d56c1d9d0b90c2e2fcfaf62f53ab366d1ce5b40490742d42e04bd80833d1"
+    },
+    {
+     "path": "evidence/gpu-structured/rtx5080-structured-receipt-2026-12-10.json",
+     "sha256": "0d55afb6331f505f050bfabf9065ee0279da53eba8b6840acc6d1dc84609864b"
+    },
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/host-capabilities.json",
+     "sha256": "e933b480ccc580c0e0a679fd6cb8e083f1d1a7131d098e979b74c6342d028ff9"
+    }
+   ],
+   "identity": {
+    "device": [
+     "\"NVIDIA GeForce RTX 5080\"",
+     "null",
+     "{\"computeCapability\": [12, 0], \"driverVersion\": 13050}"
+    ],
+    "host_observed_device": "NVIDIA GeForce RTX 5080",
+    "artifact": "CUDA image digests are listed in each receipt and re-derived in the abi.* image-reproduction rows",
+    "tool": "ptxas 12.9.86 pinned by the compiler; driver and device inside each receipt"
+   },
+   "binding": "other-artifact",
+   "binding_note": "written by an asserting `cargo test` on the RTX 5080 (the receipt exists only when every cell matched its independent oracle); the test build is not the bundle binary",
+   "environment_class": "hardware",
+   "scope": "cell counts are the receipt's own itemised cells; pass is the writer test's assertion, not a field in the receipt"
+  },
+  {
+   "id": "performance.gpu-schedule-timing",
+   "dimension": "performance",
+   "title": "Tile-schedule tuner timing (wall time per production invocation)",
+   "status": "observed-recorded",
+   "counts": {
+    "executed": 2,
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/gpu-sched/rtx5080-tuner-receipt-2026-12-10.json",
+     "sha256": "ae76a8d914923150c82a8a022a592438c7126edf2264735da5ca67d01c6e2b53"
+    },
+    {
+     "path": "evidence/gpu-sched/rtx5080-exploratory-schedule-timing-2026-12-10.json",
+     "sha256": "3a73ba2386d75f3836bab15b436e1985c0a4b0336bc3c13c32e48d02de957fa4"
+    }
+   ],
+   "identity": {
+    "device": "NVIDIA GeForce RTX 5080"
+   },
+   "binding": "other-artifact",
+   "binding_note": "wall-time heuristic validation; the exploratory sweep is labelled EXPLORATORY in its own receipt",
+   "environment_class": "hardware",
+   "scope": "no benchmark claim: single-device wall time, no competitor, no variance gate"
+  }
+ ],
+ "summary": {
+  "abi": {
+   "rows": 2,
+   "statuses": {
+    "observed-passed": 2
+   },
+   "bound_to_bundle_binary": 2
+  },
+  "runtime": {
+   "rows": 2,
+   "statuses": {
+    "observed-recorded": 2
+   },
+   "bound_to_bundle_binary": 0
+  },
+  "safety": {
+   "rows": 2,
+   "statuses": {
+    "observed-passed": 1,
+    "observed-recorded": 1
+   },
+   "bound_to_bundle_binary": 0
+  },
+  "performance": {
+   "rows": 1,
+   "statuses": {
+    "observed-recorded": 1
+   },
+   "bound_to_bundle_binary": 0
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "description": "Two enforced Content-Security-Policy headers, the second without wasm-unsafe-eval: effective policy is the intersection, so the document realm refuses; the Worker script response is clean and still runs.",
+ "expect": {
+  "doc.load": "refused:CompileError",
+  "doc.loader_import": "ok",
+  "doc.raw_compile": "refused:CompileError",
+  "worker.add": "42",
+  "worker.load": "ok"
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": [
+    "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+    "script-src 'self'"
+   ],
+   "x-content-type-options": "nosniff"
+  },
+  "worker": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "csp-two-enforced-headers-intersection",
+ "lint": {
+  "document": {
+   "expect_codes": [
+    "CSP_WASM_UNSAFE_EVAL_MISSING"
+   ],
+   "expect_ok": false,
+   "role": "compute-document"
+  },
+  "worker": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-worker"
+  }
+ },
+ "role": "compute-document",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {}
+ }
+}

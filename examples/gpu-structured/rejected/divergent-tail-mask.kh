@@ -1,0 +1,7 @@
+# K014-AC03 masked-tail fixture: `gpu.active` is false for the tail invocations of the last
+# workgroup, so a barrier guarded by it is not reached by the whole workgroup.
+# Expected: E0521 naming gpu.active as the source.
+kernel bar(in x Buffer<u32>, inout y Buffer<u32>) {
+    gpu.active if { gpu.workgroup.barrier }
+    y gpu.index x gpu.index gpu.load gpu.store
+}

@@ -1,0 +1,50 @@
+{
+ "schema_version": 1,
+ "kind": "khan-host-authority-policy",
+ "id": "khan-host-authority-world-v1",
+ "world": "khan-web-host-v1",
+ "description": "Deployment policy of the khan-web-host-v1 host-authority world and of the component adapter route: the document, the sandboxed plugin frame, the Worker script, the static assets and the two granted fetch origins. Placeholders {{origin.main}}, {{origin.cors}} and {{origin.nocors}} are replaced by the serving origins; the file itself (placeholders included) is what ships and what its SHA-256 identifies. Every same-origin script response (Worker scripts and static assets alike) carries the connect-src restriction, because a Worker takes its CSP from the response of its own script, not from the document that created it. JSON data assets (the manifests, descriptors and the opcode table that the loader imports as a JSON module) are a separate set without nosniff: a Worker whose JSON module import is served with X-Content-Type-Options: nosniff stalls in Firefox 159/160 and fails to load in GNOME Web 50.6 (measured with a minimal page, not in Chromium or Edge), and a JSON response cannot be a Worker or script entry point.",
+ "placeholders": [
+  "origin.cors",
+  "origin.main",
+  "origin.nocors"
+ ],
+ "headers": {
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' {{origin.cors}} {{origin.nocors}}; frame-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+   "cross-origin-opener-policy": "same-origin",
+   "cross-origin-resource-policy": "same-origin",
+   "permissions-policy": "accelerometer=(), bluetooth=(), camera=(), clipboard-read=(), clipboard-write=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), sync-xhr=(), usb=(), xr-spatial-tracking=()",
+   "referrer-policy": "no-referrer",
+   "x-content-type-options": "nosniff"
+  },
+  "plugin": {
+   "content-security-policy": "sandbox allow-scripts; default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'",
+   "permissions-policy": "accelerometer=(), bluetooth=(), camera=(), clipboard-read=(), clipboard-write=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), sync-xhr=(), usb=(), xr-spatial-tracking=()",
+   "referrer-policy": "no-referrer",
+   "x-content-type-options": "nosniff"
+  },
+  "worker": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "cross-origin-resource-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "assets": {
+   "access-control-allow-origin": "*",
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "x-content-type-options": "nosniff"
+  },
+  "data": {
+   "access-control-allow-origin": "*"
+  },
+  "granted_origin": {
+   "access-control-allow-origin": "{{origin.main}}",
+   "cross-origin-resource-policy": "cross-origin",
+   "vary": "origin",
+   "x-content-type-options": "nosniff"
+  },
+  "nocors_origin": {
+   "x-content-type-options": "nosniff"
+  }
+ }
+}

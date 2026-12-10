@@ -1,0 +1,11 @@
+module dep;
+pub enum Choice { Empty i64, Full Text }
+pub fn measure(take choice Choice)->i64 effects [trap] {
+    choice enum.match Choice {Empty {let v v} Full {let v v text.len}}
+}
+pub fn total()->i64 effects [allocation trap] {
+    5 local.shared.new[i64] local.shared.try_unwrap.match[i64] { let kept kept } { local.shared.drop[i64] 0 }
+}
+pub fn sample()->i64 effects [allocation trap] {
+    7 enum.new Choice Empty measure "héλ" enum.new Choice Full measure +
+}

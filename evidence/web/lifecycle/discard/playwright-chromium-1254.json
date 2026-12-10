@@ -1,0 +1,255 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-discard-receipt",
+ "profile_id": "playwright-chromium-1254",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "real browser tab discard (chrome.tabs.discard from a probe extension) of the production lifecycle and offline-cache pages; one Linux host, synthetic loopback http",
+ "measured_at_utc": "2026-11-14T22:08:44.633Z",
+ "flags": [
+  "--disable-gpu",
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--disable-sync",
+  "--disable-background-networking",
+  "--proxy-server=http://127.0.0.1:9",
+  "--proxy-bypass-list=<-loopback>;127.0.0.1",
+  "--user-data-dir=<private profile>",
+  "--remote-debugging-port=0",
+  "--remote-debugging-address=127.0.0.1",
+  "--load-extension=<probe extension>",
+  "--disable-features=DisableLoadExtensionCommandLineSwitch"
+ ],
+ "status": "observed-all-passed",
+ "engine": {
+  "family": "chromium",
+  "source": "Playwright cache chromium-1254",
+  "executable": "~/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome",
+  "version_output": "Google Chrome for Testing 158.0.8127.18"
+ },
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "scenarios": [
+  {
+   "id": "discarded-tab-delivers-no-late-success-and-restores-a-clean-document",
+   "status": "passed",
+   "checks": [
+    {
+     "name": "control: an undisturbed child job reports its completion (the detector can fire)",
+     "ok": true,
+     "observed": true,
+     "expected": true
+    },
+    {
+     "name": "the child document started a 6 s job",
+     "ok": true,
+     "observed": true,
+     "expected": true
+    },
+    {
+     "name": "the lifecycle tab is in the background and not yet discarded",
+     "ok": true,
+     "observed": {
+      "active": false,
+      "discarded": false
+     },
+     "expected": {
+      "active": false,
+      "discarded": false
+     }
+    },
+    {
+     "name": "chrome.tabs.discard unloads the tab (the browser reports it discarded)",
+     "ok": true,
+     "observed": {
+      "returned": true,
+      "queried": true
+     },
+     "expected": {
+      "returned": true,
+      "queried": true
+     }
+    },
+    {
+     "name": "the discard happened while the job was still running (under half of its planned duration)",
+     "ok": true,
+     "observed": true,
+     "expected": true
+    },
+    {
+     "name": "the server never saw a completion from the discarded document",
+     "ok": true,
+     "observed": false,
+     "expected": false
+    },
+    {
+     "name": "activating the discarded tab reloads it into a page target",
+     "ok": true,
+     "observed": true,
+     "expected": true
+    },
+    {
+     "name": "the restored tab is a new document, not the old one resumed",
+     "ok": true,
+     "observed": true,
+     "expected": true
+    },
+    {
+     "name": "the restored document starts with no Worker and no inherited job",
+     "ok": true,
+     "observed": 0,
+     "expected": 0
+    },
+    {
+     "name": "a fresh queue in the restored document completes with one agreed value",
+     "ok": true,
+     "observed": {
+      "statuses": {
+       "success": 6
+      },
+      "distinct_values": 1
+     },
+     "expected": {
+      "statuses": {
+       "success": 6
+      },
+      "distinct_values": 1
+     }
+    },
+    {
+     "name": "still no completion from the discarded document after the restore",
+     "ok": true,
+     "observed": false,
+     "expected": false
+    }
+   ],
+   "tab_id_changed_by_discard": false,
+   "discarded_after_start_ms": 107,
+   "live_page_targets_while_discarded": 1,
+   "restore": {
+    "id": 464859843,
+    "active": true,
+    "discarded": false
+   },
+   "pings": [
+    {
+     "name": "child-started",
+     "after_start_ms": 0
+    }
+   ],
+   "duration_ms": 10889
+  },
+  {
+   "id": "discarded-tab-reloads-the-retained-release-offline-without-network",
+   "status": "passed",
+   "checks": [
+    {
+     "name": "the service worker registers and release A stages",
+     "ok": true,
+     "observed": true,
+     "expected": true
+    },
+    {
+     "name": "an A document boots under the worker before the discard",
+     "ok": true,
+     "observed": {
+      "booted": true,
+      "value": "42",
+      "controlled": true
+     },
+     "expected": {
+      "booted": true,
+      "value": "42",
+      "controlled": true
+     }
+    },
+    {
+     "name": "exactly one background tab at the origin to discard",
+     "ok": true,
+     "observed": {
+      "count": 2,
+      "background": true
+     },
+     "expected": {
+      "count": 2,
+      "background": true
+     }
+    },
+    {
+     "name": "chrome.tabs.discard unloads the tab holding the A document",
+     "ok": true,
+     "observed": true,
+     "expected": true
+    },
+    {
+     "name": "the discarded tab reloaded with the network cut (the page itself came from the worker or the cache)",
+     "ok": true,
+     "observed": true,
+     "expected": true
+    },
+    {
+     "name": "the reloaded page finds the existing registration (no second install is needed)",
+     "ok": true,
+     "observed": true,
+     "expected": true
+    },
+    {
+     "name": "release A is still the active release after the discard",
+     "ok": true,
+     "observed": "r-0c97e522e045",
+     "expected": "r-0c97e522e045"
+    },
+    {
+     "name": "an A document boots again with the network cut",
+     "ok": true,
+     "observed": {
+      "booted": true,
+      "value": "42",
+      "controlled": true
+     },
+     "expected": {
+      "booted": true,
+      "value": "42",
+      "controlled": true
+     }
+    },
+    {
+     "name": "no release byte was served by the network after the discard",
+     "ok": true,
+     "observed": 0,
+     "expected": 0
+    },
+    {
+     "name": "no Access or authentication header is in any cache",
+     "ok": true,
+     "observed": 0,
+     "expected": 0
+    }
+   ],
+   "tab_id_changed_by_discard": false,
+   "release": "r-0c97e522e045",
+   "caches": [
+    1,
+    32
+   ],
+   "requests_after_discard": {
+    "total": 0,
+    "served": 0,
+    "refused": 0
+   },
+   "duration_ms": 672
+  }
+ ],
+ "counts": {
+  "scenarios": 2,
+  "passed": 2,
+  "failed": 0,
+  "unmeasured": 0,
+  "checks": 21,
+  "checks_passed": 21
+ }
+}

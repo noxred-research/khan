@@ -1,0 +1,864 @@
+{
+  "schema_version": 1,
+  "kind": "khan-production-conformance-corpus",
+  "corpus_version": "local-constructor-applications-1",
+  "policy": "Separate frozen constructor corpus. Original43-case and20-case Copy-record corpora stay byte-for-byte unchanged. Actual CLI/reference/native/Wasm observations are local implementation evidence, not target qualification.",
+  "cases": [
+    {
+      "id": "constructor-i64",
+      "category": "constructor-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {value T} fn main() effects [trap host-io] {41 record.new Box[i64] field.get Box[i64] value println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The ordered field stores the independently supplied integer41.",
+        "expected_stdout": "41\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "41\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "41\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "41\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "constructor-bool",
+      "category": "constructor-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {value T} fn main() effects [trap host-io] {true record.new Box[bool] field.get Box[bool] value println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The bool field preserves true.",
+        "expected_stdout": "true\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "constructor-nested",
+      "category": "constructor-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {value T} fn main() effects [trap host-io] {7 record.new Box[i64] record.new Box[Box[i64]] field.get Box[Box[i64]] value field.get Box[i64] value println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Two typed nesting projections preserve integer7.",
+        "expected_stdout": "7\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "7\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "7\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "7\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "constructor-pair-first",
+      "category": "constructor-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Pair generic [T U] where [T Copy U Copy] {first T,second U} fn main() effects [trap host-io] {9 true record.new Pair[i64 bool] field.get Pair[i64 bool] first println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The first ordered argument and field are i64 with value9.",
+        "expected_stdout": "9\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "9\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "9\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "9\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "constructor-pair-second",
+      "category": "constructor-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Pair generic [T U] where [T Copy U Copy] {first T,second U} fn main() effects [trap host-io] {false 10 record.new Pair[bool i64] field.get Pair[bool i64] second println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Swapping type arguments changes the second field to i64 with value10.",
+        "expected_stdout": "10\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "10\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "10\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "10\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "constructor-phantom-zst",
+      "category": "constructor-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Tag generic [T] where [T Copy] {} fn main() effects [trap host-io] {record.new Tag[i64] drop record.new Tag[bool] dup drop drop 1 println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Distinct zero-field applications remain initialized Copy values; scalar1 follows balanced drops.",
+        "expected_stdout": "1\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "constructor-forward",
+      "category": "constructor-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Outer generic [T] where [T Copy] {inner Box[T]} record Box generic [T] where [T Copy] {value T} fn main() effects [trap host-io] {true record.new Box[bool] record.new Outer[bool] field.get Outer[bool] inner field.get Box[bool] value println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Forward constructor lookup and nested field substitution preserve true.",
+        "expected_stdout": "true\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "constructor-ground-helper",
+      "category": "constructor-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {value T} fn produce()->Box[i32] effects [] {11i32 record.new Box[i32]} fn main() effects [trap host-io] {produce field.get Box[i32] value println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The declared helper returns Box[i32], whose field is independently11.",
+        "expected_stdout": "11\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "11\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "11\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "11\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "constructor-carried-loop",
+      "category": "constructor-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {value T} fn main() effects [trap host-io nontermination-possible] {0 record.new Box[i64] while {dup field.get Box[i64] value 3 <} {field.get Box[i64] value 1 + record.new Box[i64]} field.get Box[i64] value println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Three integer increments carried through one nominal application yield3.",
+        "expected_stdout": "3\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "constructor-universal-two-instances",
+      "category": "constructor-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {value T} word box generic [T] where [T Copy] [T -- Box[T]] effects [] {record.new Box[T]} word unbox generic [T] where [T Copy] [Box[T] -- T] effects [] {field.get Box[T] value} fn main() effects [trap host-io] {41 generic.call box [i64] generic.call unbox [i64] 1 + println true generic.call box [bool] generic.call unbox [bool] println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Two independent ground tuples specialize both universally checked words; arithmetic41+1 and booltrue.",
+        "expected_stdout": "42\ntrue\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 5 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\ntrue\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\ntrue\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\ntrue\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "constructor-universal-nested",
+      "category": "constructor-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {value T} word box generic [T] where [T Copy] [T -- Box[T]] effects [] {record.new Box[T]} word unbox generic [T] where [T Copy] [Box[T] -- T] effects [] {field.get Box[T] value} fn main() effects [trap host-io] {23 generic.call box [i64] generic.call box [Box[i64]] generic.call unbox [Box[i64]] generic.call unbox [i64] println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Four specializations construct and project two nested application layers without changing23.",
+        "expected_stdout": "23\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 5 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "23\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "23\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "23\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "constructor-unused-universal",
+      "category": "constructor-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {value T} word make generic [T] where [T Copy] [T -- Box[T]] effects [] {record.new Box[T]} fn main() effects [trap host-io] {42 println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "An unused universally valid constructor word has no runtime instance; main independentlyprints42.",
+        "expected_stdout": "42\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "constructor-wrong-arity",
+      "category": "constructor-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {value T} fn main() effects [] {1 true record.new Box[i64 bool] drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "One-binder Box rejects two arguments.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "DT001"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "DT001"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "constructor-primitive-application",
+      "category": "constructor-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {value T} fn main() effects [] {1 record.new i64[i64] drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "A primitive is not a declared nominal constructor.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "DT001"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "DT001"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "constructor-bound-numeric",
+      "category": "constructor-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Only generic [T] where [T Numeric] {value T} fn main() effects [] {true record.new Only[bool] drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Bool does not satisfy Numeric.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "G002"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "G002"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "constructor-unused-invalid-word",
+      "category": "constructor-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {value T} word bad generic [T] where [T Copy] [Box[T] -- T] effects [] {field.get Box[T] value dup +} fn main() effects [] {}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "An unused Copy-bounded universal word cannot prove arithmetic from its field.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "G002"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "G002"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "constructor-owned-argument",
+      "category": "constructor-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {value T} fn main() effects [trap] {1 buffer.new record.new Box[Buffer<i64>] drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "An affine Buffer does not satisfy the constructor Copy bound.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "G002"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "G002"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "constructor-phantom-nominal-mismatch",
+      "category": "constructor-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Tag generic [T] where [T Copy] {} fn consume(x Tag[i64]) effects [] {x drop} fn main() effects [] {record.new Tag[bool] consume}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Phantom ordered arguments participate in nominal identity even without fields.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "E0205"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0205"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "constructor-changing-recursive-tuple",
+      "category": "constructor-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Box generic [T] where [T Copy] {value T} word grow generic [T] where [T Copy] [T --] effects [nontermination-possible] {record.new Box[T] generic.call grow [Box[T]]} fn main() effects [] {}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The universally well-typed unused recursive word changes its argument tuple.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "G005"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "G005"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    },
+    {
+      "id": "constructor-unused-invalid-field",
+      "category": "constructor-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record Wants generic [T] where [T Numeric] {value T} record Bad generic [U] where [U Copy] {inner Wants[U]} fn main() effects [] {}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The unused field application cannot prove Numeric from a Copy binder.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "G002"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "G002"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Rejected source has no admitted runtime artifact."
+        }
+      }
+    }
+  ]
+}

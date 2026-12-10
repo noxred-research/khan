@@ -1,0 +1,13 @@
+fn view(in b Buffer<i64>) -> in b Buffer<i64> effects [] {
+    b
+}
+
+fn main() effects [allocation trap host-io] {
+    1 buffer.new let b
+    b 0 7 buffer.set
+    b view let v
+    v 0 buffer.get println
+    v drop
+    b 0 9 buffer.set
+    b 0 buffer.get println
+}

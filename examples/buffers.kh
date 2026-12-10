@@ -1,0 +1,40 @@
+# Synchronous buffers: reference, experimental native and Wasm resource paths.
+# Expected output: 10, 4, 4 (each on its own line).
+
+fn fill(inout values Buffer<i64>) {
+    0
+    while { dup values buffer.len < } {
+        dup let index
+        values index index 1 + buffer.set
+        1 +
+    }
+    drop
+}
+
+fn sum(in values Buffer<i64>) -> i64 {
+    # Loop-carried stack: accumulated sum, next index.
+    0 0
+    while { dup values buffer.len < } {
+        dup let index
+        values index buffer.get
+        rot + swap
+        1 +
+    }
+    drop
+}
+
+fn transfer(take values Buffer<i64>) -> Buffer<i64> {
+    values
+}
+
+fn main() {
+    4 buffer.new let values
+    values fill
+    values sum println
+
+    # Ownership moves through transfer; values is unusable afterward.
+    values transfer let result
+    result buffer.len println
+    result 3 buffer.get println
+    # result is automatically destroyed at this lexical scope exit.
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "khan-proposed-performance-threshold-registry",
+  "status": "proposed-not-approved-for-qualification",
+  "source": "Design KHAN_PLANS_V2 section 4 threshold registry, revision 4 (2026-10-10); P006-T05",
+  "metrics": {
+    "PERF-CPU": {
+      "definition": "geometric mean of per-case median baseline process latency divided by median Khan process latency over the frozen correct comparable CPU set",
+      "stages": {
+        "alpha": 0.8,
+        "beta": 0.9,
+        "1.0": 0.95
+      }
+    }
+  },
+  "canonical_snapshot": {
+    "source": "KHAN_PLANS_V2.md#benchmarks",
+    "captured_utc_date": "2026-10-10",
+    "source_file_sha256": "ef83042c23641f2460ef545c27b76181e824f8452221fd7e8c3279162f606f7c",
+    "statement": "**Threshold registry.** The following are proposed thresholds, pending the benchmark RFC and a frozen workload definition; listing a number here does not record owner approval. Release performance gates cite these ids; ranges such as \"90\u201395%\" are deleted. PERF-CPU: geometric mean of baseline_time/khan_time over the frozen correct CPU set \u2014 alpha \u22650.80, beta \u22650.90, 1.0 \u22650.95. PERF-GPU-PORT: alpha geometric mean \u22650.70 and beta geometric mean \u22650.85 over the predefined comparable correct set; 1.0 requires ratio \u22650.95 on at least 0.80 of all frozen cases. PERF-GPU-SPEC: each named major tensor case has ratio \u22650.80 at alpha, \u22650.92 at beta and \u22650.98 at 1.0. These are different aggregation rules and must not be interchanged. Report a separate result against each independently pinned applicable baseline. Failed or unsupported Khan cases stay in the 1.0 coverage denominator, with no successful timing assigned; baseline-unavailable exclusions require a predeclared rule, not post hoc selection. The CPU workload list is frozen by P002-T06 before the first run and GPU workload lists before P004-T05's first timing; P006-T05 may extend but not re-baseline them.",
+    "statement_sha256": "a7a0648a00b1fc62d394345e141db81c6946bd06221ba2bc4f33e590ef7106d7"
+  }
+}

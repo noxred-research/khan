@@ -1,0 +1,232 @@
+{
+ "$comment": "Minimal JSON-Schema subset enforced by tools/scorecard.py: type, enum, const, required, properties, additionalProperties, items, pattern.",
+ "type": "object",
+ "required": [
+  "schema",
+  "task",
+  "date",
+  "qualification",
+  "publication_authorized",
+  "universal_claims",
+  "summary",
+  "reports",
+  "suites",
+  "counts",
+  "rows",
+  "known_limitations"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "khan-cross-target-scorecard-v1"
+  },
+  "task": {
+   "const": "P008-T05"
+  },
+  "date": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "qualification": {
+   "const": "not-qualified"
+  },
+  "publication_authorized": {
+   "const": false
+  },
+  "universal_claims": {
+   "const": "none"
+  },
+  "summary": {
+   "type": "string"
+  },
+  "counts": {
+   "type": "object"
+  },
+  "reports": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "suite",
+     "path",
+     "sha256"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "suite": {
+      "enum": [
+       "cpu-ports",
+       "web",
+       "vm-promotion",
+       "scalar-process"
+      ]
+     },
+     "path": {
+      "type": "string"
+     },
+     "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+     }
+    }
+   }
+  },
+  "suites": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "reports",
+     "row_count"
+    ]
+   }
+  },
+  "rows": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "suite",
+     "report",
+     "kind",
+     "subject",
+     "state",
+     "verdict",
+     "admitted",
+     "reason",
+     "result",
+     "report_pointer",
+     "raw"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "suite": {
+      "enum": [
+       "cpu-ports",
+       "web",
+       "vm-promotion",
+       "scalar-process"
+      ]
+     },
+     "report": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "group",
+       "aggregate",
+       "port",
+       "comparison",
+       "control",
+       "support",
+       "stage"
+      ]
+     },
+     "subject": {
+      "type": "object"
+     },
+     "state": {
+      "enum": [
+       "measured",
+       "failed",
+       "unmeasured",
+       "unsupported",
+       "baseline-unavailable",
+       "passing"
+      ]
+     },
+     "verdict": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "admitted": {
+      "type": "boolean"
+     },
+     "reason": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "result": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "report_pointer": {
+      "type": "string",
+      "pattern": "^/"
+     },
+     "raw": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "type": {
+        "enum": [
+         "series-digest",
+         "paired-observations",
+         "embedded-observations"
+        ]
+       },
+       "file": {
+        "type": "string"
+       },
+       "file_sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       }
+      },
+      "required": [
+       "type",
+       "file",
+       "file_sha256"
+      ]
+     }
+    }
+   }
+  },
+  "known_limitations": {
+   "type": "object",
+   "required": [
+    "semantics_audit",
+    "profile_bundles",
+    "benchmark"
+   ],
+   "properties": {
+    "semantics_audit": {
+     "type": [
+      "object",
+      "null"
+     ]
+    },
+    "profile_bundles": {
+     "type": "array"
+    },
+    "benchmark": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "report",
+       "text"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

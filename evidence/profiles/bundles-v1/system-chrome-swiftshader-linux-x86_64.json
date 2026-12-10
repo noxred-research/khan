@@ -1,0 +1,392 @@
+{
+ "schema_version": 1,
+ "kind": "khan-environment-profile-bundle",
+ "profile": {
+  "id": "system-chrome-swiftshader-linux-x86_64",
+  "class": "browser-software-adapter",
+  "support_state": "experimental",
+  "description": "Google Chrome 158 on the SwiftShader software WebGPU adapter (fallback-software; never a hardware claim)"
+ },
+ "bundle_binary": {
+  "schema_version": 1,
+  "kind": "khan-clean-checkout-binary",
+  "commit": "ad66df1596c544f2b326810cff378d8c627309b2",
+  "source_date_epoch": 1796899624,
+  "source": "git archive <commit>, locked crates vendored offline, cargo build --release --locked --offline --bin khan --bin khan-macro-worker",
+  "khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce",
+  "khan_bytes": 35316968,
+  "khan_macro_worker_sha256": "4eea070cfa3c163fe7b5ea8b561891a03be0d84d2f5684a5bceff7857f69258f",
+  "khan_path": "/var/tmp/khan-pb/a/target/release/khan",
+  "tools": {
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+  },
+  "reproduction": {
+   "second_build_path_length_differs": true,
+   "second_build_differs_in": {
+    "TZ": [
+     "UTC",
+     "Asia/Tokyo"
+    ],
+    "LANG": [
+     "C",
+     "en_US.UTF-8"
+    ],
+    "USER": [
+     "builder-a",
+     "builder-bundle-b"
+    ],
+    "CARGO_BUILD_JOBS": [
+     "8",
+     "3"
+    ]
+   },
+   "second_build_in_user_namespace_as_uid": 0,
+   "identical_bytes": {
+    "khan": true,
+    "khan-macro-worker": true
+   },
+   "second_build_khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce"
+  }
+ },
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "rows": [
+  {
+   "id": "runtime.webgpu-wgsl",
+   "dimension": "runtime",
+   "title": "WebGPU WGSL targets on the SwiftShader adapter",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 118,
+    "passed": 118,
+    "failed": 0,
+    "skipped": 0,
+    "vacuous": 0,
+    "discovered": 118
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/webgpu-wgsl/system-chrome-sw-adapter.json",
+     "sha256": "806f5ca09ebf951033e832fe8530ccdf0938fbea6fa015a3d8ffdb5bd414d7ad"
+    }
+   ],
+   "identity": {
+    "engine": "Google Chrome 158.0.8127.107",
+    "host": {
+     "arch": "x64",
+     "display": "headless",
+     "kernel": "7.3.7-200.fc44.x86_64",
+     "os": "Fedora Linux 44 (i3)"
+    },
+    "artifact": {
+     "compiler_sha256": [
+      "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "collected with browser-matrix compiler build(s) 80f17fe15b8a\u2026, not the bundle binary; browser suites were not re-run",
+   "environment_class": "real-browser-sw",
+   "scope": "webgpu-wgsl family, matrix state admitted-local-observation"
+  },
+  {
+   "id": "runtime.numeric-selftest-wgsl-builtins",
+   "dimension": "runtime",
+   "title": "numeric-selftest@v1: WGSL built-in accuracy",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 8,
+    "passed": 8,
+    "failed": 0,
+    "skipped": 8,
+    "operations_differing_from_correctly_rounded": 7,
+    "unstable": 0
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/numeric-conformance/numeric-selftest/system-chrome.numeric-fallback-software.raw.json",
+     "sha256": "3657cae8d7bce3dea710267c96f6c2aa7f59b6b8bd1b19fcf2de8aad1bdc2076"
+    }
+   ],
+   "identity": {
+    "engine": "Google Chrome 157.0.8103.78",
+    "adapter": {
+     "vendor": "google",
+     "architecture": "swiftshader",
+     "device": "",
+     "description": "",
+     "isFallbackAdapter": true
+    },
+    "artifact": {
+     "corpus_sha256": "052fc0c1e0f98ea3a344abab4572df08f80fa6988e6e3b3a4a649f7f6d9d13b0"
+    }
+   },
+   "binding": "not-applicable",
+   "binding_note": "no Khan artifact: the corpus WGSL is written by the harness",
+   "environment_class": "real-browser-sw",
+   "scope": "3 fresh launches x 5 passes; `spec-violation` rows block qualification; an operation without its feature is skipped/unmeasured"
+  },
+  {
+   "id": "runtime.numeric-selftest-khan-wgsl",
+   "dimension": "runtime",
+   "title": "numeric-selftest-khan-wgsl@v1: Khan-emitted WGSL arithmetic",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "operations_differing_from_correctly_rounded": 1,
+    "unstable": 0
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/numeric-conformance/numeric-selftest-khan/system-chrome.numeric-fallback-software.raw.json",
+     "sha256": "bdd99bf2dfef33ea8c4bae397bf0baa41d5355c742fe1fa798456fced9024a91"
+    }
+   ],
+   "identity": {
+    "engine": "Google Chrome 157.0.8103.78",
+    "adapter": {
+     "vendor": "google",
+     "architecture": "swiftshader",
+     "device": "",
+     "description": "",
+     "isFallbackAdapter": true
+    },
+    "artifact": {
+     "corpus_sha256": "3c0568a9d9840747bca006e11f8b75636f540dbe70d57de2d7bc02df8220192c",
+     "khan_wgsl": {
+      "khan_binary_sha256": "e04b7e9833c578c51afafc090a9ab729cf48ba1df3eb93b5b1c364c82485d819",
+      "khan_binary": "/buildspace/workspace/khan-offline-toolchains-2026-10-14/bundle-build-a/target/release/khan",
+      "kernels": {
+       "khan.add.f32": {
+        "wgsl_sha256": "dbbd184c15907bbe777a82c84b255fcd0cc6247b0c456882eaa0cd75186f5181",
+        "reflection_sha256": "90e88a7fd86b77cde845eee1694c5f902dd40e1cf1aef1409e428a6fec9f6b82",
+        "kernel_source_sha256": "45d9ad9908a637a8289fae7a0e28acdc0f06fe4c3f30b12912002d3f8de26789"
+       },
+       "khan.sub.f32": {
+        "wgsl_sha256": "2e63ed31706c34737dfe49b8583bfbf5f33252872987a1645654ce6a0c8316c9",
+        "reflection_sha256": "42675c5ec16b9dce65e6d21882573c1d792d2ff4ac39fc39a7aa90907b850135",
+        "kernel_source_sha256": "6e9f2a8967337841ca6f3eeadbc4be945eb2618f8df6da7aaa01da2e2cc434f6"
+       },
+       "khan.mul.f32": {
+        "wgsl_sha256": "29d2ec175a3468c4eda5bc9868071bdb151fc2c705d5679e8220acbab5781a79",
+        "reflection_sha256": "d06514aab21f74f20d395d18ed5d3c30a73b88a49e3acd34faa103fafcdc10bc",
+        "kernel_source_sha256": "61dcb3720b66c34c3cec2b7ba8c6ea540c6de694a0c22a362e8b90081978046e"
+       },
+       "khan.muladd.f32": {
+        "wgsl_sha256": "a57dd436bfe36cff271b3401a259436801b347de4df8043b14feb2d23637b3bd",
+        "reflection_sha256": "00ecc29616c02d214ffcc99783fc82f13b2b49e11d436fcca5676e227df2e06b",
+        "kernel_source_sha256": "10b7e3ced086f11706db4ed11e20f5d557762b5089ffd70a1baa0c4ccd489c9d"
+       }
+      }
+     }
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "Khan binary differs from the bundle binary",
+   "environment_class": "real-browser-sw",
+   "scope": "3 fresh launches x 5 passes; `spec-violation` rows block qualification; an operation without its feature is skipped/unmeasured"
+  },
+  {
+   "id": "runtime.webgpu-cts-subset",
+   "dimension": "runtime",
+   "title": "WebGPU CTS subset (16 builtin queries)",
+   "status": "observed-recorded",
+   "counts": {
+    "executed": 256,
+    "passed": 128,
+    "failed": 0,
+    "skipped": 128,
+    "discovered": 256
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/numeric-conformance/webgpu-cts/system-chrome.cts-fallback-software.json",
+     "sha256": "27b6c70c9f0a79dd9084a5b8026ee642836089b1d1becff6acea8fc1f6f610c1"
+    }
+   ],
+   "identity": {
+    "engine": "Google Chrome 157.0.8103.78",
+    "adapter": {
+     "available": true,
+     "requestOptions": {
+      "forceFallbackAdapter": true
+     },
+     "isFallbackAdapter": false,
+     "vendor": "google",
+     "architecture": "swiftshader",
+     "device": "",
+     "description": "",
+     "features": [
+      "bgra8unorm-storage",
+      "chromium-experimental-sampling-resource-table",
+      "chromium-experimental-timestamp-query-inside-passes",
+      "clip-distances",
+      "core-features-and-limits",
+      "depth-clip-control",
+      "depth32float-stencil8",
+      "float32-blendable",
+      "float32-filterable",
+      "indirect-first-instance",
+      "rg11b10ufloat-renderable",
+      "subgroup-size-control",
+      "subgroups",
+      "texture-component-swizzle",
+      "texture-compression-astc",
+      "texture-compression-astc-sliced-3d",
+      "texture-compression-bc",
+      "texture-compression-bc-sliced-3d",
+      "texture-compression-etc2",
+      "texture-compression-unaligned",
+      "timestamp-query"
+     ],
+     "limits": {
+      "maxTextureDimension1D": 8192,
+      "maxTextureDimension2D": 8192,
+      "maxTextureDimension3D": 2048,
+      "maxTextureArrayLayers": 256,
+      "maxBindGroups": 4,
+      "maxBindGroupsPlusVertexBuffers": 24,
+      "maxBindingsPerBindGroup": 1000,
+      "maxDynamicUniformBuffersPerPipelineLayout": 8,
+      "maxDynamicStorageBuffersPerPipelineLayout": 4,
+      "maxSampledTexturesPerShaderStage": 16,
+      "maxSamplersPerShaderStage": 16,
+      "maxStorageBuffersPerShaderStage": 10,
+      "maxStorageTexturesPerShaderStage": 4,
+      "maxUniformBuffersPerShaderStage": 12,
+      "maxUniformBufferBindingSize": 65536,
+      "maxStorageBufferBindingSize": 1073741824,
+      "minUniformBufferOffsetAlignment": 256,
+      "minStorageBufferOffsetAlignment": 256,
+      "maxVertexBuffers": 8,
+      "maxBufferSize": 1073741824,
+      "maxVertexAttributes": 16,
+      "maxVertexBufferArrayStride": 2048,
+      "maxInterStageShaderVariables": 28,
+      "maxColorAttachments": 8,
+      "maxColorAttachmentBytesPerSample": 128,
+      "maxComputeWorkgroupStorageSize": 32768,
+      "maxComputeInvocationsPerWorkgroup": 256,
+      "maxComputeWorkgroupSizeX": 256,
+      "maxComputeWorkgroupSizeY": 256,
+      "maxComputeWorkgroupSizeZ": 64,
+      "maxComputeWorkgroupsPerDimension": 65535,
+      "maxImmediateSize": 64,
+      "maxStorageBuffersInFragmentStage": 10,
+      "maxStorageTexturesInFragmentStage": 4,
+      "maxStorageBuffersInVertexStage": 10,
+      "maxStorageTexturesInVertexStage": 4
+     }
+    },
+    "artifact": {
+     "cts_commit": "e18f9fbfea25ff9419b5fa8355c68a61592c915c",
+     "queries_sha256": "cc1cfd4ef31dc53529fc73071420eab80a344b75aa6986273a890f7364cca061"
+    }
+   },
+   "binding": "not-applicable",
+   "binding_note": "upstream suite; no Khan artifact",
+   "environment_class": "real-browser-sw",
+   "scope": "CTS success is not Khan language soundness proof"
+  },
+  {
+   "id": "abi.not-run",
+   "dimension": "abi",
+   "title": "abi evidence on the software adapter",
+   "status": "unmeasured",
+   "counts": null,
+   "reason": "the software-adapter profile was exercised for WebGPU rows only; software results are never hardware or performance claims",
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    }
+   ],
+   "identity": {},
+   "binding": "not-applicable",
+   "binding_note": null,
+   "environment_class": null,
+   "scope": null
+  },
+  {
+   "id": "safety.not-run",
+   "dimension": "safety",
+   "title": "safety evidence on the software adapter",
+   "status": "unmeasured",
+   "counts": null,
+   "reason": "the software-adapter profile was exercised for WebGPU rows only; software results are never hardware or performance claims",
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    }
+   ],
+   "identity": {},
+   "binding": "not-applicable",
+   "binding_note": null,
+   "environment_class": null,
+   "scope": null
+  },
+  {
+   "id": "performance.not-run",
+   "dimension": "performance",
+   "title": "performance evidence on the software adapter",
+   "status": "unmeasured",
+   "counts": null,
+   "reason": "the software-adapter profile was exercised for WebGPU rows only; software results are never hardware or performance claims",
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    }
+   ],
+   "identity": {},
+   "binding": "not-applicable",
+   "binding_note": null,
+   "environment_class": null,
+   "scope": null
+  }
+ ],
+ "summary": {
+  "abi": {
+   "rows": 1,
+   "statuses": {
+    "unmeasured": 1
+   },
+   "bound_to_bundle_binary": 0
+  },
+  "runtime": {
+   "rows": 4,
+   "statuses": {
+    "observed-passed": 3,
+    "observed-recorded": 1
+   },
+   "bound_to_bundle_binary": 0
+  },
+  "safety": {
+   "rows": 1,
+   "statuses": {
+    "unmeasured": 1
+   },
+   "bound_to_bundle_binary": 0
+  },
+  "performance": {
+   "rows": 1,
+   "statuses": {
+    "unmeasured": 1
+   },
+   "bound_to_bundle_binary": 0
+  }
+ }
+}

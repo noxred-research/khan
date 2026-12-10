@@ -1,0 +1,559 @@
+{
+ "schema_version": 1,
+ "kind": "khan-soundness-dossier",
+ "dossier_id": "ownership-heap-owner-loans-1",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "Scoped ownership soundness dossier for P003-T06, P001-T04 and P008-T03; acceptance links K003-AC03, K004-AC04, K006-AC02, K006-AC04, K017-AC01 are only partly addressed.",
+ "rule_index": "khan/verification/rule-fixture-index.json",
+ "claims": [
+  {
+   "id": "C01",
+   "claim_class": "tested",
+   "statement": "The closed reachable graph of the heap-owner/flat-loan model (3 places, 2 loan identifiers, 637 states, 39 actions per state) and of the typed handle-token and returned-loan-view model (14,635 states, 147 actions per state, reborrows skipped) agree with khan::ownership::verify on every checked action, preserve their invariants, and reach the empty state by cleanup from every state; four-block branch/join and loop programs over every straight-line state agree with the verifier on joins and backedges; a guard-removal canary per construct is killed.",
+   "scope": "Finite model heap-owner-loans-2 with its typed-handles-views-1 closure and control-flow programs",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "MC",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "J01",
+    "J02",
+    "L01"
+   ],
+   "assumptions": [
+    "Rust toolchain, linker and host are trusted (T1, T4)",
+    "One retained shortest witness per abstract state represents the state (T2)"
+   ],
+   "exclusions": [
+    "Source semantics, runtime allocation, FFI, browser and device execution",
+    "Constructs listed as exclusions X01-X13 in rule-fixture-index.json"
+   ],
+   "evidence": [
+    {
+     "kind": "fixture",
+     "file": "tests/spec_ownership.rs",
+     "test": "finite_model_closes_with_the_documented_measurements_against_production_verify"
+    },
+    {
+     "kind": "fixture",
+     "file": "tests/spec_ownership.rs",
+     "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan"
+    },
+    {
+     "kind": "fixture",
+     "file": "tests/spec_ownership.rs",
+     "test": "model_gate_accepts_the_real_executable_and_rejects_stale_or_vacuous_reports"
+    },
+    {
+     "kind": "fixture",
+     "file": "tests/spec_ownership.rs",
+     "test": "typed_and_control_flow_models_close_with_the_documented_measurements"
+    },
+    {
+     "kind": "fixture",
+     "file": "tests/spec_ownership.rs",
+     "test": "new_construct_canaries_exit_nonzero_with_the_production_code"
+    },
+    {
+     "kind": "gate",
+     "path": "tools/ownership_model.py",
+     "command": "cargo build --locked --offline --example ownership_model && python3 khan/tools/ownership_model.py --binary <executable>"
+    }
+   ],
+   "contributes_to": [
+    "K004-AC04",
+    "K006-AC04"
+   ]
+  },
+  {
+   "id": "C02",
+   "claim_class": "tested",
+   "statement": "Separately written transition systems derived from the ownership-model.md rule table reproduce the compiled straight-line, typed and control-flow denominators exactly (states, accepted, rejected and skipped transitions, witness depth, cleanup progress, join and backedge counts), give every rule M01-M10, T01-T06, V01-V04, J01 and L01 at least one accepted and one rejected case, and detect the conflicting-loan mutant by invariant violation.",
+   "scope": "Independent replicas in tools/ownership_model.py",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "MC",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "J01",
+    "J02",
+    "L01"
+   ],
+   "assumptions": [
+    "The rule table in ownership-model.md states the intended rules (T5)",
+    "The replica does not call the production verifier"
+   ],
+   "exclusions": [
+    "Source semantics, runtime allocation, FFI, browser and device execution",
+    "Constructs listed as exclusions X01-X13 in rule-fixture-index.json"
+   ],
+   "evidence": [
+    {
+     "kind": "gate",
+     "path": "tools/ownership_model.py",
+     "command": "python3 khan/tools/ownership_model.py --binary <executable>"
+    },
+    {
+     "kind": "fixture",
+     "file": "tests/spec_ownership.rs",
+     "test": "model_gate_accepts_the_real_executable_and_rejects_stale_or_vacuous_reports"
+    }
+   ],
+   "contributes_to": [
+    "K004-AC04"
+   ]
+  },
+  {
+   "id": "C03",
+   "claim_class": "proved",
+   "statement": "In the Lean calculi over owner bindings, flat loans, handle tokens and views of unbounded finite support, every admitted transition M01-M10, T01-T06 and V01-V04 preserves its invariant and finite support, and every finite-support state reaches empty by ending views, then loans, then dropping owners; a joined diamond state is valid, occupies the places and loans of both arms and keeps finite support, and an exact backedge lets a loop body iterate with the header state fixed; a guard-removal mutant per construct fails its preservation or coverage attempt.",
+   "scope": "khan/proofs/OwnerLoans.lean and OwnerLoansConflictMutant.lean checked by the pinned Lean 4.36.0 at trust level 0",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "MC",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "J01",
+    "L01"
+   ],
+   "assumptions": [
+    "Lean kernel, elaborator and standard foundations (propext, Quot.sound, Classical.choice) are trusted (T3)",
+    "The calculus models the intended rules (T5)",
+    "Nothing proves the production verifier refines the calculus (finding F001)"
+   ],
+   "exclusions": [
+    "Source semantics, runtime allocation, FFI, browser and device execution",
+    "Constructs listed as exclusions X01-X13 in rule-fixture-index.json"
+   ],
+   "evidence": [
+    {
+     "kind": "proof",
+     "theorems": [
+      "backedge_covers",
+      "cleanup_progress",
+      "cleanup_reaches_empty",
+      "exclusive_shared_separation",
+      "finite_preservation",
+      "join_finite",
+      "join_invariant",
+      "join_plan_applies",
+      "join_shape",
+      "live_owner_for_every_loan",
+      "loop_exit_cleanup",
+      "loop_header_fixed",
+      "loop_invariant_iterated",
+      "one_occupant_per_place",
+      "preservation",
+      "reachable_cleanup",
+      "reachable_finite",
+      "reachable_invariant",
+      "unique_live_owners",
+      "view_loan_agreement",
+      "views_cleanup"
+     ],
+     "checker_pin": "proofs/toolchain.json",
+     "command": "python3 khan/tools/check_ownership_proof.py --lean <pinned lean> --sdk-manifest <manifest> --output <new dir>"
+    }
+   ],
+   "contributes_to": [
+    "K004-AC04",
+    "K006-AC04"
+   ]
+  },
+  {
+   "id": "C04",
+   "claim_class": "tested",
+   "statement": "Every rule row of ownership-model.md, every operation row and every diagnostic code of ownership-core.md has an index entry; each covered entry names executable compiler fixtures whose bodies contain the declared markers, its covered constructs, trusted components and exclusions; an unindexed row, a missing fixture or a stale checker or model input identity fails the gate.",
+   "scope": "khan/verification/rule-fixture-index.json checked by verification/check_rule_fixtures.py",
+   "rules": [],
+   "assumptions": [
+    "Marker presence shows a fixture exercises the construct, not that it is sufficient (T5)",
+    "Fixture execution is separately observed with --run"
+   ],
+   "exclusions": [
+    "Source semantics, runtime allocation, FFI, browser and device execution",
+    "Constructs listed as exclusions X01-X13 in rule-fixture-index.json"
+   ],
+   "evidence": [
+    {
+     "kind": "gate",
+     "path": "verification/check_rule_fixtures.py",
+     "command": "python3 khan/verification/check_rule_fixtures.py [--run]"
+    }
+   ],
+   "contributes_to": [
+    "K003-AC03",
+    "K004-AC04",
+    "K006-AC02"
+   ]
+  },
+  {
+   "id": "C05",
+   "claim_class": "argued",
+   "statement": "Each model rule M01-M10 describes the production operation named in the correspondence table for every concrete history that reaches the corresponding abstract state, not only the retained shortest witnesses.",
+   "scope": "Correspondence between the finite model and the production verifier",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10"
+   ],
+   "assumptions": [
+    "Allocation identities that bind CFG operation origins are interchangeable with abstract labels",
+    "No interface inputs, regions, jobs or joins occur in the history (exclusions X01, X02, X03, X08)"
+   ],
+   "exclusions": [
+    "Source semantics, runtime allocation, FFI, browser and device execution",
+    "Constructs listed as exclusions X01-X13 in rule-fixture-index.json"
+   ],
+   "evidence": [
+    {
+     "kind": "review",
+     "path": "khan/docs/spec/ownership-model.md",
+     "section": "Production correspondence",
+     "reviewer": null
+    }
+   ],
+   "contributes_to": [],
+   "closes_acceptance": false
+  },
+  {
+   "id": "C06",
+   "claim_class": "argued",
+   "statement": "The job, lease, completion and quarantine rules of the abstract verifier are sound with respect to a runtime that associates each completion with the correct submission generation.",
+   "scope": "Asynchronous operations Submit, Spawn, Complete, Fail, Abandon, Reinitialize at the abstract-IR level",
+   "rules": [
+    "OP-submit-spawn",
+    "OP-complete",
+    "OP-fail-completion-known",
+    "OP-fail-completion-unknown",
+    "OP-abandon",
+    "OP-reinitialize"
+   ],
+   "assumptions": [
+    "Runtime lowering authenticates completion events (T7)",
+    "Capabilities are supplied by trusted lowering (T6)"
+   ],
+   "exclusions": [
+    "Source semantics, runtime allocation, FFI, browser and device execution",
+    "Constructs listed as exclusions X01-X13 in rule-fixture-index.json"
+   ],
+   "evidence": [
+    {
+     "kind": "review",
+     "path": "khan/docs/spec/ownership-core.md",
+     "section": "Operations",
+     "reviewer": null
+    }
+   ],
+   "contributes_to": [],
+   "closes_acceptance": false
+  }
+ ],
+ "threats": [
+  {
+   "id": "TH01",
+   "claim_class": "tested",
+   "threat": "A cloned authenticated source call or payload operation replays through a public raw verifier route.",
+   "mitigation": "Authenticated certificates are sealed; every public raw route rejects a cloned authentic operation before reachability.",
+   "evidence": [
+    {
+     "file": "tests/owning_ownership.rs",
+     "test": "cloned_authenticated_source_call_cannot_replay_through_any_public_raw_verifier",
+     "markers": [
+      "Op::SourceAffineCall"
+     ]
+    },
+    {
+     "file": "src/ownership.rs",
+     "doctest_marker": "compile_fail"
+    }
+   ],
+   "findings": []
+  },
+  {
+   "id": "TH02",
+   "claim_class": "tested",
+   "threat": "The finite model silently drops a loan-conflict guard.",
+   "mitigation": "The canary removes the guard and must be rejected by production verification; the Lean mutant must fail at the preservation attempt; the replica must observe an invariant violation.",
+   "evidence": [
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan",
+     "markers": [
+      "MODEL_MISMATCH"
+     ]
+    }
+   ],
+   "findings": [
+    "F001"
+   ]
+  },
+  {
+   "id": "TH03",
+   "claim_class": "tested",
+   "threat": "A proof or finite-model input is edited while an old receipt or index is reused.",
+   "mitigation": "Index pins and receipt inputs are digest-compared; any drift fails as a stale proof identity.",
+   "evidence": [
+    {
+     "python_test": "test_stale_proof_identity_fails",
+     "file": "verification/test_rule_fixtures.py"
+    }
+   ],
+   "findings": [
+    "F002"
+   ]
+  },
+  {
+   "id": "TH04",
+   "claim_class": "tested",
+   "threat": "A rule is dropped from the specification or fixtures are deleted while the gate still passes.",
+   "mitigation": "Unindexed specification rows, missing or renamed fixtures and absent markers fail the gate.",
+   "evidence": [
+    {
+     "python_test": "test_missing_fixture_fails",
+     "file": "verification/test_rule_fixtures.py"
+    },
+    {
+     "python_test": "test_unindexed_specification_row_fails",
+     "file": "verification/test_rule_fixtures.py"
+    }
+   ],
+   "findings": []
+  },
+  {
+   "id": "TH05",
+   "claim_class": "argued",
+   "threat": "Hostile Lean source runs code through the proof checker.",
+   "mitigation": "Trusted local proof inputs only, macro trust level 0, warnings as errors, bounded memory and output; the gate is documented as not a sandbox.",
+   "evidence": [],
+   "findings": [
+    "F002"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "title": "No refinement proof from the production verifier to the Lean calculus",
+   "severity": "release-blocking",
+   "claim_class": "argued",
+   "status": "open",
+   "release_blocker": true,
+   "sources": [
+    {
+     "path": "khan/docs/spec/owner-loans-proof.md",
+     "quote": "There is no Lean proof that translates production Rust functions, source programs, or every concrete history into `Step`."
+    }
+   ],
+   "regression": {
+    "file": "tests/spec_ownership.rs",
+    "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan"
+   },
+   "impact": "Blocks any release statement that the compiler verifier is formally proved sound; only the labelled calculus and bounded correspondence claims are available."
+  },
+  {
+   "id": "F002",
+   "title": "Lean toolchain has no independent signature or reproducibility verification",
+   "severity": "major",
+   "claim_class": "argued",
+   "status": "open",
+   "release_blocker": true,
+   "sources": [
+    {
+     "path": "khan/proofs/toolchain.json",
+     "quote": "\"independent_signature_verified\": false"
+    },
+    {
+     "path": "khan/proofs/toolchain.json",
+     "quote": "\"reproducible_toolchain_verified\": false"
+    }
+   ],
+   "regression": null,
+   "impact": "The proved class rests on publisher HTTPS delivery and a recorded digest only."
+  },
+  {
+   "id": "F003",
+   "title": "Diagnostics do not yet name the consuming or loaning operation with its source binding",
+   "severity": "major",
+   "claim_class": "argued",
+   "status": "open",
+   "release_blocker": true,
+   "sources": [
+    {
+     "path": "khan/docs/spec/ownership-core.md",
+     "quote": "a diagnostic containing a stable code, block ID and operation index"
+    },
+    {
+     "path": "docs/Khan_Plans_and_ADRs/adrs/ADR-K003-named-parameters-over-anonymous-deep-stack-programming.md",
+     "quote": "A diagnostic identifies both the source-level value and the consuming/loaning operation."
+    }
+   ],
+   "regression": null,
+   "impact": "K003-AC03 is not satisfied; reserved for the checker repair that owns provenance."
+  },
+  {
+   "id": "F004",
+   "title": "Join and backedge rules still require numeric root revisions, correlated masks and replacement-backedge receipts",
+   "severity": "major",
+   "claim_class": "tested",
+   "status": "open",
+   "release_blocker": true,
+   "sources": [
+    {
+     "path": "khan/docs/spec/ownership-core.md",
+     "quote": "Numeric root revisions, correlated branch masks and authentic replacement-backedge receipts remain required"
+    }
+   ],
+   "regression": {
+    "file": "tests/partial_transitions.rs",
+    "test": "loop_backedge_cannot_alpha_rename_new_replacement_allocations"
+   },
+   "impact": "Exact backedge agreement stays strict; relaxing it needs the named receipts."
+  },
+  {
+   "id": "F005",
+   "title": "The verifier cannot authenticate forged or stale external completion events",
+   "severity": "major",
+   "claim_class": "argued",
+   "status": "open",
+   "release_blocker": true,
+   "sources": [
+    {
+     "path": "khan/docs/spec/ownership-core.md",
+     "quote": "This verifier cannot authenticate a stale or forged external completion event from a driver callback"
+    }
+   ],
+   "regression": {
+    "file": "tests/ownership.rs",
+    "test": "unknown_completion_remains_quarantined_even_after_abandonment"
+   },
+   "impact": "Authentic completion is a runtime-lowering obligation (T7) not yet discharged for any backend."
+  },
+  {
+   "id": "F006",
+   "title": "Model correspondence covers one retained witness per abstract state, not every concrete history",
+   "severity": "major",
+   "claim_class": "tested",
+   "status": "open",
+   "release_blocker": true,
+   "sources": [
+    {
+     "path": "khan/docs/spec/ownership-model.md",
+     "quote": "This checks every finite model edge against its retained witness, not all concrete histories reaching an abstract state."
+    }
+   ],
+   "regression": {
+    "file": "tests/spec_ownership.rs",
+    "test": "model_actions_correspond_to_production_with_one_empty_exit_or_candidate_index_rejection"
+   },
+   "impact": "Claim C05 stays argued."
+  },
+  {
+   "id": "F008",
+   "title": "Returned-loan join normalization is compared only for one returned borrow and two branches",
+   "severity": "major",
+   "claim_class": "tested",
+   "status": "mitigated",
+   "release_blocker": true,
+   "sources": [
+    {
+     "path": "khan/docs/spec/ownership-model.md",
+     "quote": "that normalization is compared only through J02's source-level cases, not for several results, nested paths or loops."
+    }
+   ],
+   "regression": {
+    "file": "tests/spec_ownership.rs",
+    "test": "typed_and_control_flow_models_close_with_the_documented_measurements"
+   },
+   "impact": "J02 compares 576 two-branch functions with the source pipeline; multi-result, nested-path and loop normalization remain checked only by KIR and source fixtures."
+  },
+  {
+   "id": "F007",
+   "title": "Proof gate rejected the pinned checker under a symlinked workspace path",
+   "severity": "minor",
+   "claim_class": "tested",
+   "status": "closed",
+   "release_blocker": false,
+   "sources": [
+    {
+     "path": "khan/tools/check_ownership_proof.py",
+     "quote": "prefix.resolve() != Path(identity['prefix']).resolve()"
+    }
+   ],
+   "regression": {
+    "python_test": "test_checker_prefix_is_compared_by_real_path",
+    "file": "verification/test_rule_fixtures.py"
+   },
+   "resolution": "check_sdk now compares real paths of the checker prefix and the recorded identity prefix; executable and every declaration/library digest are still verified. Found 2026-11-14 when /buildspace resolved to /data/buildspace.",
+   "impact": "The gate failed closed; no unsound acceptance occurred."
+  }
+ ],
+ "review": {
+  "status": "unsigned",
+  "authors": [
+   "implementation-coordinator"
+  ],
+  "reviewer": null,
+  "signature": null,
+  "required": "A named independent reviewer who is not an author must examine this dossier and sign its digest; unresolved findings stay release blockers until closed with regression fixtures."
+ }
+}

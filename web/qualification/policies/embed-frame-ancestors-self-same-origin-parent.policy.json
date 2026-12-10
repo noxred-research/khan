@@ -1,0 +1,30 @@
+{
+ "description": "Child document with frame-ancestors 'self' embedded by a same-origin parent page; the child posts a handshake to the parent (timeout means blocked).",
+ "expect": {
+  "frame.loaded": "loaded"
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "embed-frame-ancestors-self-same-origin-parent",
+ "lint": {
+  "document": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-document"
+  }
+ },
+ "role": "compute-document",
+ "scenario": "embed",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {},
+  "parent_origin": "same"
+ }
+}

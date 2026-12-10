@@ -1,0 +1,3591 @@
+{
+ "cpu_modules": {
+  "assemblyscript|collatz-sum": {
+   "build": {
+    "command": "asc -O3 --runtime stub --noAssert",
+    "source": {
+     "path": "cpu/as/collatz-sum.ts",
+     "sha256": "daab8b553ec964aa00cb7440b9ffbfb741b0e17ad7460f66e97b38dbb2dba575"
+    }
+   },
+   "bytes": 136,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "run:function",
+    "memory:memory"
+   ],
+   "file": "cpu-assemblyscript-collatz-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    5,
+    7,
+    10
+   ],
+   "sha256": "ab49d40c11cd79b55698ab845725851b74388d5409796609bd591c868bb618c2",
+   "target_features": null
+  },
+  "assemblyscript|gcd-sum": {
+   "build": {
+    "command": "asc -O3 --runtime stub --noAssert",
+    "source": {
+     "path": "cpu/as/gcd-sum.ts",
+     "sha256": "1c21089f1a787618cfb52396dbbd37c4e466212ab8248bd70a09479aee02439f"
+    }
+   },
+   "bytes": 115,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "run:function",
+    "memory:memory"
+   ],
+   "file": "cpu-assemblyscript-gcd-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    5,
+    7,
+    10
+   ],
+   "sha256": "9a08408d2d5393eb36d03c53ea28a7330b5e37e4a67f755ce4b8975ec8f2fc94",
+   "target_features": null
+  },
+  "assemblyscript|square-sum": {
+   "build": {
+    "command": "asc -O3 --runtime stub --noAssert",
+    "source": {
+     "path": "cpu/as/square-sum.ts",
+     "sha256": "cd6a864b30cbb1ff9ee8034c8912c872b010b7188ecd3c23f9fb3cf94b59707b"
+    }
+   },
+   "bytes": 87,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "run:function",
+    "memory:memory"
+   ],
+   "file": "cpu-assemblyscript-square-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    5,
+    7,
+    10
+   ],
+   "sha256": "6e5a27795deff07687e970ac069f48e03f7e713970d6839da4b4ed5292eb9fcc",
+   "target_features": null
+  },
+  "c-emscripten|collatz-sum": {
+   "build": {
+    "command": "emcc -O3 -sSTANDALONE_WASM=1 --no-entry -sEXPORTED_FUNCTIONS=_run",
+    "source": {
+     "path": "cpu/c/collatz-sum.c",
+     "sha256": "7b0b7079d004383df2cb84c6ee92898aaa1cd128baa4574f96a4e94814f7dff8"
+    }
+   },
+   "bytes": 304,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function",
+    "_initialize:function",
+    "__indirect_function_table:table",
+    "_emscripten_stack_restore:function",
+    "emscripten_stack_get_current:function"
+   ],
+   "file": "cpu-c-emscripten-collatz-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10
+   ],
+   "sha256": "e385b87245f5c29cf10b62a27a0f250cbcdcbf156bbe260d409cdd9e1202cecc",
+   "target_features": null
+  },
+  "c-emscripten|gcd-sum": {
+   "build": {
+    "command": "emcc -O3 -sSTANDALONE_WASM=1 --no-entry -sEXPORTED_FUNCTIONS=_run",
+    "source": {
+     "path": "cpu/c/gcd-sum.c",
+     "sha256": "b083236b8022773490532a02f6de3db096b7b7cdfc2427ca105f9751330f5236"
+    }
+   },
+   "bytes": 378,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function",
+    "_initialize:function",
+    "__indirect_function_table:table",
+    "_emscripten_stack_restore:function",
+    "emscripten_stack_get_current:function"
+   ],
+   "file": "cpu-c-emscripten-gcd-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10
+   ],
+   "sha256": "6bfbe2daa0f950d3d74adb0eadfca91f450cb34cc1a79a4e4fa3449e2c5ebcef",
+   "target_features": null
+  },
+  "c-emscripten|square-sum": {
+   "build": {
+    "command": "emcc -O3 -sSTANDALONE_WASM=1 --no-entry -sEXPORTED_FUNCTIONS=_run",
+    "source": {
+     "path": "cpu/c/square-sum.c",
+     "sha256": "ab762820aa8bec1043f54de52e2afaab1d97326067a27fa1ee6ef88333434764"
+    }
+   },
+   "bytes": 274,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function",
+    "_initialize:function",
+    "__indirect_function_table:table",
+    "_emscripten_stack_restore:function",
+    "emscripten_stack_get_current:function"
+   ],
+   "file": "cpu-c-emscripten-square-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10
+   ],
+   "sha256": "241c2353f4b1067087289198eb43fa7072a2cbbb37b400ec128fbb9d51981bb0",
+   "target_features": null
+  },
+  "khan-wasm-opt|collatz-sum": {
+   "build": {
+    "command": "khan build --target wasm32-web; wasm-opt -O3",
+    "post": "wasm-opt -O3 (default feature set)",
+    "source": {
+     "path": "cpu/khan/collatz-sum.kh",
+     "sha256": "47b4f6f3ad21734ced33d9518c5d21814c5275d42c8966c30b61698aa3a12ce1"
+    }
+   },
+   "bytes": 803,
+   "custom_sections": [
+    "khan.abi"
+   ],
+   "export": "khan_6d61696e",
+   "exports": [
+    "memory:memory",
+    "__wasm_call_ctors:function",
+    "khan_636f6c6c61747a:function",
+    "khan_6d61696e:function",
+    "__dso_handle:global",
+    "__data_end:global",
+    "__stack_low:global",
+    "__stack_high:global",
+    "__global_base:global",
+    "__heap_base:global",
+    "__heap_end:global",
+    "__memory_base:global",
+    "__table_base:global",
+    "__wasm_first_page_end:global"
+   ],
+   "file": "cpu-khan-wasm-opt-collatz-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    0,
+    1,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "sha256": "0b80941e286e760a24b6acfa75b264d8b8c26de848573564dc107e47399372c1",
+   "target_features": null
+  },
+  "khan-wasm-opt|gcd-sum": {
+   "build": {
+    "command": "khan build --target wasm32-web; wasm-opt -O3",
+    "post": "wasm-opt -O3 (default feature set)",
+    "source": {
+     "path": "cpu/khan/gcd-sum.kh",
+     "sha256": "f93a7806b7247642a25dee4dea7c56ab6dee8ee2bcecb343b44d413a0cb570fa"
+    }
+   },
+   "bytes": 661,
+   "custom_sections": [
+    "khan.abi"
+   ],
+   "export": "khan_6d61696e",
+   "exports": [
+    "memory:memory",
+    "__wasm_call_ctors:function",
+    "khan_6d61696e:function",
+    "__dso_handle:global",
+    "__data_end:global",
+    "__stack_low:global",
+    "__stack_high:global",
+    "__global_base:global",
+    "__heap_base:global",
+    "__heap_end:global",
+    "__memory_base:global",
+    "__table_base:global",
+    "__wasm_first_page_end:global"
+   ],
+   "file": "cpu-khan-wasm-opt-gcd-sum.wasm",
+   "imports": [
+    "env.khan_fail:function"
+   ],
+   "section_ids": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "sha256": "ec0b072143111c100f928da964f51d7fd68774e9359f048ba2696819ee147206",
+   "target_features": null
+  },
+  "khan-wasm-opt|square-sum": {
+   "build": {
+    "command": "khan build --target wasm32-web; wasm-opt -O3",
+    "post": "wasm-opt -O3 (default feature set)",
+    "source": {
+     "path": "cpu/khan/square-sum.kh",
+     "sha256": "b3a134d066d89c0d4a8011b90f65118223454380298754de704ae05bc687efe8"
+    }
+   },
+   "bytes": 585,
+   "custom_sections": [
+    "khan.abi"
+   ],
+   "export": "khan_6d61696e",
+   "exports": [
+    "memory:memory",
+    "__wasm_call_ctors:function",
+    "khan_6d61696e:function",
+    "__dso_handle:global",
+    "__data_end:global",
+    "__stack_low:global",
+    "__stack_high:global",
+    "__global_base:global",
+    "__heap_base:global",
+    "__heap_end:global",
+    "__memory_base:global",
+    "__table_base:global",
+    "__wasm_first_page_end:global"
+   ],
+   "file": "cpu-khan-wasm-opt-square-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    0,
+    1,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "sha256": "531d876a380f8fd7f0c342c6b7ca511fb0026f150b00026ad98eafd5f91c950e",
+   "target_features": null
+  },
+  "khan|collatz-sum": {
+   "build": {
+    "command": "khan build --target wasm32-web",
+    "post": "none",
+    "source": {
+     "path": "cpu/khan/collatz-sum.kh",
+     "sha256": "47b4f6f3ad21734ced33d9518c5d21814c5275d42c8966c30b61698aa3a12ce1"
+    }
+   },
+   "bytes": 931,
+   "custom_sections": [
+    "khan.abi",
+    "name"
+   ],
+   "export": "khan_6d61696e",
+   "exports": [
+    "memory:memory",
+    "__wasm_call_ctors:function",
+    "khan_636f6c6c61747a:function",
+    "khan_6d61696e:function",
+    "__dso_handle:global",
+    "__data_end:global",
+    "__stack_low:global",
+    "__stack_high:global",
+    "__global_base:global",
+    "__heap_base:global",
+    "__heap_end:global",
+    "__memory_base:global",
+    "__table_base:global",
+    "__wasm_first_page_end:global"
+   ],
+   "file": "cpu-khan-collatz-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    0,
+    1,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "sha256": "c1f369fbf37e86bd0df4c23d4d149228574ef9ba9a80d25ff225db27b93e4413",
+   "target_features": null
+  },
+  "khan|gcd-sum": {
+   "build": {
+    "command": "khan build --target wasm32-web",
+    "post": "none",
+    "source": {
+     "path": "cpu/khan/gcd-sum.kh",
+     "sha256": "f93a7806b7247642a25dee4dea7c56ab6dee8ee2bcecb343b44d413a0cb570fa"
+    }
+   },
+   "bytes": 773,
+   "custom_sections": [
+    "khan.abi",
+    "name"
+   ],
+   "export": "khan_6d61696e",
+   "exports": [
+    "memory:memory",
+    "__wasm_call_ctors:function",
+    "khan_6d61696e:function",
+    "__dso_handle:global",
+    "__data_end:global",
+    "__stack_low:global",
+    "__stack_high:global",
+    "__global_base:global",
+    "__heap_base:global",
+    "__heap_end:global",
+    "__memory_base:global",
+    "__table_base:global",
+    "__wasm_first_page_end:global"
+   ],
+   "file": "cpu-khan-gcd-sum.wasm",
+   "imports": [
+    "env.khan_fail:function"
+   ],
+   "section_ids": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "sha256": "431cc69c2f306f038cce41f51e49ae734b556bf343c49c577d3fd4df5d6a57e7",
+   "target_features": null
+  },
+  "khan|square-sum": {
+   "build": {
+    "command": "khan build --target wasm32-web",
+    "post": "none",
+    "source": {
+     "path": "cpu/khan/square-sum.kh",
+     "sha256": "b3a134d066d89c0d4a8011b90f65118223454380298754de704ae05bc687efe8"
+    }
+   },
+   "bytes": 676,
+   "custom_sections": [
+    "khan.abi",
+    "name"
+   ],
+   "export": "khan_6d61696e",
+   "exports": [
+    "memory:memory",
+    "__wasm_call_ctors:function",
+    "khan_6d61696e:function",
+    "__dso_handle:global",
+    "__data_end:global",
+    "__stack_low:global",
+    "__stack_high:global",
+    "__global_base:global",
+    "__heap_base:global",
+    "__heap_end:global",
+    "__memory_base:global",
+    "__table_base:global",
+    "__wasm_first_page_end:global"
+   ],
+   "file": "cpu-khan-square-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    0,
+    1,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "sha256": "980b538f5440150b769c2815cb83f8f0e1dfed3c2f35bf091e18093b34f3dc2e",
+   "target_features": null
+  },
+  "rust-checked|collatz-sum": {
+   "build": {
+    "command": "rustc --edition 2024 --target wasm32-unknown-unknown --crate-type cdylib -C opt-level=3 -C panic=abort -C overflow-checks=on -C strip=symbols -C codegen-units=1",
+    "source": {
+     "path": "cpu/rust/collatz-sum.rs",
+     "sha256": "17afdf67af205a9dabd3dda922b8a8ae7591a85afe7a84f92c48eaff2781dbe4"
+    }
+   },
+   "bytes": 679,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function"
+   ],
+   "file": "cpu-rust-checked-collatz-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11
+   ],
+   "sha256": "bfbdc7eab612df51cfb20fb799702ca0a03c689b2817e37f3225775d5da57cea",
+   "target_features": null
+  },
+  "rust-checked|gcd-sum": {
+   "build": {
+    "command": "rustc --edition 2024 --target wasm32-unknown-unknown --crate-type cdylib -C opt-level=3 -C panic=abort -C overflow-checks=on -C strip=symbols -C codegen-units=1",
+    "source": {
+     "path": "cpu/rust/gcd-sum.rs",
+     "sha256": "c08dd6f6c4cdeb858525b1587343b7464e437482d37e113a7e1c505af4b306df"
+    }
+   },
+   "bytes": 469,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function"
+   ],
+   "file": "cpu-rust-checked-gcd-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11
+   ],
+   "sha256": "8cfaf5014c230b94ae156dbed30e910deae6b4e04508f513b63fde299880cdd1",
+   "target_features": null
+  },
+  "rust-checked|square-sum": {
+   "build": {
+    "command": "rustc --edition 2024 --target wasm32-unknown-unknown --crate-type cdylib -C opt-level=3 -C panic=abort -C overflow-checks=on -C strip=symbols -C codegen-units=1",
+    "source": {
+     "path": "cpu/rust/square-sum.rs",
+     "sha256": "1b1b51662f1b111257d33edd61b7d12eef9fdb3d2d4c360cfcc2d6fef32c26dc"
+    }
+   },
+   "bytes": 572,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function"
+   ],
+   "file": "cpu-rust-checked-square-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11
+   ],
+   "sha256": "4571864053b8c535fdae15e7478996b5290ca76fc4f81245b8d5611587f87155",
+   "target_features": null
+  },
+  "rust-wrapping|collatz-sum": {
+   "build": {
+    "command": "rustc --edition 2024 --target wasm32-unknown-unknown --crate-type cdylib -C opt-level=3 -C panic=abort -C overflow-checks=off -C strip=symbols -C codegen-units=1",
+    "source": {
+     "path": "cpu/rust/collatz-sum.rs",
+     "sha256": "17afdf67af205a9dabd3dda922b8a8ae7591a85afe7a84f92c48eaff2781dbe4"
+    }
+   },
+   "bytes": 162,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function"
+   ],
+   "file": "cpu-rust-wrapping-collatz-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "sha256": "0696b2966b8b37775be79fbb4bdfb99612b967439ef50f3ecbc7c49db79ff059",
+   "target_features": null
+  },
+  "rust-wrapping|gcd-sum": {
+   "build": {
+    "command": "rustc --edition 2024 --target wasm32-unknown-unknown --crate-type cdylib -C opt-level=3 -C panic=abort -C overflow-checks=off -C strip=symbols -C codegen-units=1",
+    "source": {
+     "path": "cpu/rust/gcd-sum.rs",
+     "sha256": "c08dd6f6c4cdeb858525b1587343b7464e437482d37e113a7e1c505af4b306df"
+    }
+   },
+   "bytes": 457,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function"
+   ],
+   "file": "cpu-rust-wrapping-gcd-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11
+   ],
+   "sha256": "65890a7d8799863ff3c9101f911c29f0bd908062dae11593897b799fd0e68e0d",
+   "target_features": null
+  },
+  "rust-wrapping|square-sum": {
+   "build": {
+    "command": "rustc --edition 2024 --target wasm32-unknown-unknown --crate-type cdylib -C opt-level=3 -C panic=abort -C overflow-checks=off -C strip=symbols -C codegen-units=1",
+    "source": {
+     "path": "cpu/rust/square-sum.rs",
+     "sha256": "1b1b51662f1b111257d33edd61b7d12eef9fdb3d2d4c360cfcc2d6fef32c26dc"
+    }
+   },
+   "bytes": 107,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function"
+   ],
+   "file": "cpu-rust-wrapping-square-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "sha256": "a81bbbbd605db4128819245249c385069ab5706bc5d61e78fc917793cd5e99b0",
+   "target_features": null
+  }
+ },
+ "environments": {
+  "node": {
+   "browser": null,
+   "budget_exhausted": [],
+   "controls": {
+    "control-double-cpu": "measured",
+    "control-sensitivity-cpu": "measured"
+   },
+   "environment": "node",
+   "memory": {
+    "gpu_requested_allocation_bytes": {},
+    "js_heap": {
+     "available": true,
+     "baseline_first_bytes": 8896600,
+     "domain": "node-process",
+     "final_bytes": 57098312,
+     "meaning": "heap used at bind points and after the schedule; coarse, not a peak tracker",
+     "method": "process.memoryUsage()",
+     "peak_observed_bytes": 59399944,
+     "samples": 19
+    },
+    "process_and_gpu_driver_memory": "unmeasured: no instrumentation exists in these engines; Wasm linear memory, JS heap and requested GPU bytes do not substitute for it",
+    "wasm_linear_memory": {
+     "assemblyscript|collatz-sum": {
+      "bytes_after_schedule": 0,
+      "bytes_at_bind": 0,
+      "module_bytes": 136
+     },
+     "assemblyscript|gcd-sum": {
+      "bytes_after_schedule": 0,
+      "bytes_at_bind": 0,
+      "module_bytes": 115
+     },
+     "assemblyscript|square-sum": {
+      "bytes_after_schedule": 0,
+      "bytes_at_bind": 0,
+      "module_bytes": 87
+     },
+     "c-emscripten|collatz-sum": {
+      "bytes_after_schedule": 16908288,
+      "bytes_at_bind": 16908288,
+      "module_bytes": 304
+     },
+     "c-emscripten|gcd-sum": {
+      "bytes_after_schedule": 16908288,
+      "bytes_at_bind": 16908288,
+      "module_bytes": 378
+     },
+     "c-emscripten|square-sum": {
+      "bytes_after_schedule": 16908288,
+      "bytes_at_bind": 16908288,
+      "module_bytes": 274
+     },
+     "khan-wasm-opt|collatz-sum": {
+      "bytes_after_schedule": 2097152,
+      "bytes_at_bind": 2097152,
+      "module_bytes": 803
+     },
+     "khan-wasm-opt|gcd-sum": {
+      "bytes_after_schedule": 2097152,
+      "bytes_at_bind": 2097152,
+      "module_bytes": 661
+     },
+     "khan-wasm-opt|square-sum": {
+      "bytes_after_schedule": 2097152,
+      "bytes_at_bind": 2097152,
+      "module_bytes": 585
+     },
+     "khan|collatz-sum": {
+      "bytes_after_schedule": 2097152,
+      "bytes_at_bind": 2097152,
+      "module_bytes": 931
+     },
+     "khan|gcd-sum": {
+      "bytes_after_schedule": 2097152,
+      "bytes_at_bind": 2097152,
+      "module_bytes": 773
+     },
+     "khan|square-sum": {
+      "bytes_after_schedule": 2097152,
+      "bytes_at_bind": 2097152,
+      "module_bytes": 676
+     },
+     "rust-checked|collatz-sum": {
+      "bytes_after_schedule": 1114112,
+      "bytes_at_bind": 1114112,
+      "module_bytes": 679
+     },
+     "rust-checked|gcd-sum": {
+      "bytes_after_schedule": 1114112,
+      "bytes_at_bind": 1114112,
+      "module_bytes": 469
+     },
+     "rust-checked|square-sum": {
+      "bytes_after_schedule": 1114112,
+      "bytes_at_bind": 1114112,
+      "module_bytes": 572
+     },
+     "rust-wrapping|collatz-sum": {
+      "bytes_after_schedule": 1048576,
+      "bytes_at_bind": 1048576,
+      "module_bytes": 162
+     },
+     "rust-wrapping|gcd-sum": {
+      "bytes_after_schedule": 1114112,
+      "bytes_at_bind": 1114112,
+      "module_bytes": 457
+     },
+     "rust-wrapping|square-sum": {
+      "bytes_after_schedule": 1048576,
+      "bytes_at_bind": 1048576,
+      "module_bytes": 107
+     }
+    }
+   },
+   "null_claims_permitted": true,
+   "page_errors": [],
+   "pilots": {
+    "assemblyscript|collatz-sum": {
+     "arm": "assemblyscript",
+     "batch": 4096,
+     "kind": "pilot",
+     "median_region_ns": 128124138,
+     "minimum_region_ns": 100000000,
+     "sequence": 4,
+     "status": "calibrated",
+     "workload": "collatz-sum"
+    },
+    "assemblyscript|gcd-sum": {
+     "arm": "assemblyscript",
+     "batch": 16384,
+     "kind": "pilot",
+     "median_region_ns": 149227406,
+     "minimum_region_ns": 100000000,
+     "sequence": 8,
+     "status": "calibrated",
+     "workload": "gcd-sum"
+    },
+    "assemblyscript|square-sum": {
+     "arm": "assemblyscript",
+     "batch": 262144,
+     "kind": "pilot",
+     "median_region_ns": 134977146,
+     "minimum_region_ns": 100000000,
+     "sequence": 12,
+     "status": "calibrated",
+     "workload": "square-sum"
+    },
+    "c-emscripten|collatz-sum": {
+     "arm": "c-emscripten",
+     "batch": 4096,
+     "kind": "pilot",
+     "median_region_ns": 130978478,
+     "minimum_region_ns": 100000000,
+     "sequence": 16,
+     "status": "calibrated",
+     "workload": "collatz-sum"
+    },
+    "c-emscripten|gcd-sum": {
+     "arm": "c-emscripten",
+     "batch": 16384,
+     "kind": "pilot",
+     "median_region_ns": 133291471,
+     "minimum_region_ns": 100000000,
+     "sequence": 20,
+     "status": "calibrated",
+     "workload": "gcd-sum"
+    },
+    "c-emscripten|square-sum": {
+     "arm": "c-emscripten",
+     "batch": 524288,
+     "kind": "pilot",
+     "median_region_ns": 190365623,
+     "minimum_region_ns": 100000000,
+     "sequence": 24,
+     "status": "calibrated",
+     "workload": "square-sum"
+    },
+    "khan-wasm-opt|collatz-sum": {
+     "arm": "khan-wasm-opt",
+     "batch": 4096,
+     "kind": "pilot",
+     "median_region_ns": 133722992,
+     "minimum_region_ns": 100000000,
+     "sequence": 28,
+     "status": "calibrated",
+     "workload": "collatz-sum"
+    },
+    "khan-wasm-opt|gcd-sum": {
+     "arm": "khan-wasm-opt",
+     "batch": 16384,
+     "kind": "pilot",
+     "median_region_ns": 142020182,
+     "minimum_region_ns": 100000000,
+     "sequence": 32,
+     "status": "calibrated",
+     "workload": "gcd-sum"
+    },
+    "khan-wasm-opt|square-sum": {
+     "arm": "khan-wasm-opt",
+     "batch": 262144,
+     "kind": "pilot",
+     "median_region_ns": 179530438,
+     "minimum_region_ns": 100000000,
+     "sequence": 36,
+     "status": "calibrated",
+     "workload": "square-sum"
+    },
+    "khan|collatz-sum": {
+     "arm": "khan",
+     "batch": 4096,
+     "kind": "pilot",
+     "median_region_ns": 130074100,
+     "minimum_region_ns": 100000000,
+     "sequence": 40,
+     "status": "calibrated",
+     "workload": "collatz-sum"
+    },
+    "khan|gcd-sum": {
+     "arm": "khan",
+     "batch": 16384,
+     "kind": "pilot",
+     "median_region_ns": 135567034,
+     "minimum_region_ns": 100000000,
+     "sequence": 44,
+     "status": "calibrated",
+     "workload": "gcd-sum"
+    },
+    "khan|square-sum": {
+     "arm": "khan",
+     "batch": 262144,
+     "kind": "pilot",
+     "median_region_ns": 159819985,
+     "minimum_region_ns": 100000000,
+     "sequence": 48,
+     "status": "calibrated",
+     "workload": "square-sum"
+    },
+    "rust-checked|collatz-sum": {
+     "arm": "rust-checked",
+     "batch": 4096,
+     "kind": "pilot",
+     "median_region_ns": 111092967,
+     "minimum_region_ns": 100000000,
+     "sequence": 52,
+     "status": "calibrated",
+     "workload": "collatz-sum"
+    },
+    "rust-checked|gcd-sum": {
+     "arm": "rust-checked",
+     "batch": 16384,
+     "kind": "pilot",
+     "median_region_ns": 135816152,
+     "minimum_region_ns": 100000000,
+     "sequence": 56,
+     "status": "calibrated",
+     "workload": "gcd-sum"
+    },
+    "rust-checked|square-sum": {
+     "arm": "rust-checked",
+     "batch": 131072,
+     "kind": "pilot",
+     "median_region_ns": 137003592,
+     "minimum_region_ns": 100000000,
+     "sequence": 60,
+     "status": "calibrated",
+     "workload": "square-sum"
+    },
+    "rust-wrapping|collatz-sum": {
+     "arm": "rust-wrapping",
+     "batch": 4096,
+     "kind": "pilot",
+     "median_region_ns": 131462728,
+     "minimum_region_ns": 100000000,
+     "sequence": 64,
+     "status": "calibrated",
+     "workload": "collatz-sum"
+    },
+    "rust-wrapping|gcd-sum": {
+     "arm": "rust-wrapping",
+     "batch": 16384,
+     "kind": "pilot",
+     "median_region_ns": 134961867,
+     "minimum_region_ns": 100000000,
+     "sequence": 68,
+     "status": "calibrated",
+     "workload": "gcd-sum"
+    },
+    "rust-wrapping|square-sum": {
+     "arm": "rust-wrapping",
+     "batch": 262144,
+     "kind": "pilot",
+     "median_region_ns": 180074680,
+     "minimum_region_ns": 100000000,
+     "sequence": 72,
+     "status": "calibrated",
+     "workload": "square-sum"
+    }
+   },
+   "probe": {
+    "heap": {
+     "available": true,
+     "domain": "node-process",
+     "heap_used_bytes": 7993552,
+     "method": "process.memoryUsage()",
+     "rss_bytes": 65019904
+    },
+    "kind": "probe",
+    "sequence": 0,
+    "timer": {
+     "clock": "performance.now",
+     "effective_resolution_ns": 40,
+     "method": "minimum positive observed step of consecutive performance.now() calls; includes clock-call cost",
+     "observed_min_positive_step_ns": 40,
+     "positive_steps": 20000
+    },
+    "webgpu": {
+     "available": false,
+     "reason": "navigator.gpu is undefined in this engine"
+    }
+   },
+   "profile_id": "node-24-host-native-cpu-v1",
+   "scale_probes": {
+    "assemblyscript|collatz-sum": {
+     "factor": 2.527090871277517,
+     "label": "scales",
+     "median_full_ns": 33393.04016113281,
+     "median_half_ns": 13214.024291992188,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "assemblyscript|gcd-sum": {
+     "factor": 2.0615967627204674,
+     "label": "scales",
+     "median_full_ns": 9397.735931396484,
+     "median_half_ns": 4558.474334716797,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "assemblyscript|square-sum": {
+     "factor": 1.284339509759313,
+     "label": "does-not-scale-loop-elimination-or-constant-work-suspected",
+     "median_full_ns": 889.5336723327637,
+     "median_half_ns": 692.6000995635986,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "c-emscripten|collatz-sum": {
+     "factor": 2.2690274544813884,
+     "label": "scales",
+     "median_full_ns": 34399.76965332031,
+     "median_half_ns": 15160.578857421875,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "c-emscripten|gcd-sum": {
+     "factor": 2.1156009075978015,
+     "label": "scales",
+     "median_full_ns": 9000.629791259766,
+     "median_half_ns": 4254.408172607422,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "c-emscripten|square-sum": {
+     "factor": 1.0390953743228482,
+     "label": "does-not-scale-loop-elimination-or-constant-work-suspected",
+     "median_full_ns": 438.2795305252075,
+     "median_half_ns": 421.789511680603,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "khan-wasm-opt|collatz-sum": {
+     "factor": 2.2940438258420865,
+     "label": "scales",
+     "median_full_ns": 31004.265258789062,
+     "median_half_ns": 13515.114624023438,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "khan-wasm-opt|gcd-sum": {
+     "factor": 2.1356838954236457,
+     "label": "scales",
+     "median_full_ns": 8573.047393798828,
+     "median_half_ns": 4014.1930236816406,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "khan-wasm-opt|square-sum": {
+     "factor": 1.2678155181134592,
+     "label": "does-not-scale-loop-elimination-or-constant-work-suspected",
+     "median_full_ns": 636.4889144897461,
+     "median_half_ns": 502.0359077453613,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "khan|collatz-sum": {
+     "factor": 2.283010887502343,
+     "label": "scales",
+     "median_full_ns": 31306.743530273438,
+     "median_half_ns": 13712.919067382812,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "khan|gcd-sum": {
+     "factor": 2.0951899167157833,
+     "label": "scales",
+     "median_full_ns": 8050.680999755859,
+     "median_half_ns": 3842.4588317871094,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "khan|square-sum": {
+     "factor": 1.2595238435206098,
+     "label": "does-not-scale-loop-elimination-or-constant-work-suspected",
+     "median_full_ns": 627.732177734375,
+     "median_half_ns": 498.38848304748535,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "rust-checked|collatz-sum": {
+     "factor": 2.345856052854972,
+     "label": "scales",
+     "median_full_ns": 27809.34375,
+     "median_half_ns": 11854.667602539062,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "rust-checked|gcd-sum": {
+     "factor": 2.1429210093125675,
+     "label": "scales",
+     "median_full_ns": 8319.390533447266,
+     "median_half_ns": 3882.2665405273438,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "rust-checked|square-sum": {
+     "factor": 1.5787472523131476,
+     "label": "does-not-scale-loop-elimination-or-constant-work-suspected",
+     "median_full_ns": 1056.1955947875977,
+     "median_half_ns": 669.0086669921875,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "rust-wrapping|collatz-sum": {
+     "factor": 2.3057449453406202,
+     "label": "scales",
+     "median_full_ns": 30864.679321289062,
+     "median_half_ns": 13385.990234375,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "rust-wrapping|gcd-sum": {
+     "factor": 2.1111592371945713,
+     "label": "scales",
+     "median_full_ns": 7980.421844482422,
+     "median_half_ns": 3780.1136474609375,
+     "regions_each": 30,
+     "state": "measured"
+    },
+    "rust-wrapping|square-sum": {
+     "factor": 1.3216856864849942,
+     "label": "does-not-scale-loop-elimination-or-constant-work-suspected",
+     "median_full_ns": 642.2908420562744,
+     "median_half_ns": 485.96337890625,
+     "regions_each": 30,
+     "state": "measured"
+    }
+   },
+   "series": {
+    "control-double-cpu": {
+     "baseline": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 16384,
+      "candidate": 16384
+     },
+     "candidate": {
+      "arm": "khan",
+      "transform": "double"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 983040000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 1966080000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 1966080000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "control": {
+      "actual_delay_fraction": null,
+      "calibrated": true,
+      "cv": [
+       0.09404882557948363,
+       0.06312130529318098
+      ],
+      "detected": true,
+      "scope": "in-engine timing-harness control; no device or timing-independence claim",
+      "slowdown": {
+       "efficiency": 2.015522263822441,
+       "interval95": [
+        1.9939335308784627,
+        2.041366406482213
+       ],
+       "median_baseline_ns": 267386907.0,
+       "median_candidate_ns": 132663832.0,
+       "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+       "resamples": 10000
+      },
+      "state": "measured"
+     },
+     "cv": [
+      0.09404882902335616,
+      0.06312130826424987
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 12454.1025390625,
+       "median": 8097.15771484375,
+       "min": 7828.439025878906,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 9245.050537109375
+      },
+      "candidate": {
+       "max": 22438.94921875,
+       "median": 16320.001647949219,
+       "min": 15678.6474609375,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 18243.924743652344
+      }
+     },
+     "domain": "cpu",
+     "id": "control-double-cpu",
+     "kind": "double",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 7878.586730957031
+      },
+      "candidate": {
+       "execute_ns": 15823.243743896484
+      }
+     },
+     "ratio": {
+      "efficiency": 0.49614929557908727,
+      "interval95": [
+       0.4898679402865161,
+       0.5015212363338606
+      ],
+      "median_baseline_ns": 8097157.0,
+      "median_candidate_ns": 16320001.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "267aa5a251be6782f95dbfa15499a719b48f71b8521f2613726420eed88c205b",
+     "reason": null,
+     "state": "measured",
+     "workload": "gcd-sum"
+    },
+    "control-sensitivity-cpu": {
+     "baseline": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 16384,
+      "candidate": 16384
+     },
+     "candidate": {
+      "arm": "khan",
+      "delay_fraction": 0.03,
+      "transform": "delay"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 983040000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 983040000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "control": {
+      "actual_delay_fraction": 0.030194183645158437,
+      "calibrated": true,
+      "cv": [
+       0.08304117361419379,
+       0.07161238406623494
+      ],
+      "detected": true,
+      "scope": "in-engine timing-harness control; no device or timing-independence claim",
+      "slowdown": {
+       "efficiency": 1.0326859502597465,
+       "interval95": [
+        1.0175888523236747,
+        1.043503201972465
+       ],
+       "median_baseline_ns": 137352843.0,
+       "median_candidate_ns": 133005434.0,
+       "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+       "resamples": 10000
+      },
+      "state": "measured"
+     },
+     "cv": [
+      0.08304117539784972,
+      0.07161238735053219
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 11239.131896972656,
+       "median": 8118.0074462890625,
+       "min": 7807.3802490234375,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 9951.597595214844
+      },
+      "candidate": {
+       "max": 10675.636657714844,
+       "median": 8383.352233886719,
+       "min": 8070.844909667969,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 9880.124328613281
+      }
+     },
+     "domain": "cpu",
+     "id": "control-sensitivity-cpu",
+     "kind": "sensitivity",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 7910.129089355469
+      },
+      "candidate": {
+       "execute_ns": 7922.04638671875
+      }
+     },
+     "ratio": {
+      "efficiency": 0.9683485794226462,
+      "interval95": [
+       0.9583104059796098,
+       0.9827151138198305
+      ],
+      "median_baseline_ns": 8118007.0,
+      "median_candidate_ns": 8383352.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "58dce5850bc3cc1e8df30b30e77a40a52bc3221400e0fe7b62d82130356b46b8",
+     "reason": null,
+     "state": "measured",
+     "workload": "gcd-sum"
+    },
+    "khan-vs-assemblyscript@collatz-sum": {
+     "baseline": {
+      "arm": "assemblyscript",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 4096,
+      "candidate": 4096
+     },
+     "candidate": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 245760000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 245760000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 245760000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 245760000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "cv": [
+      0.10516646951885598,
+      0.09390212375705598
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 41773.054443359375,
+       "median": 27486.35791015625,
+       "min": 26359.477783203125,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 33817.583740234375
+      },
+      "candidate": {
+       "max": 47301.042236328125,
+       "median": 31041.755004882812,
+       "min": 30271.337158203125,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 38669.95947265625
+      }
+     },
+     "domain": "cpu",
+     "id": "khan-vs-assemblyscript@collatz-sum",
+     "kind": "comparison",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 27134.707153320312
+      },
+      "candidate": {
+       "execute_ns": 30875.792358398438
+      }
+     },
+     "ratio": {
+      "efficiency": 0.8854640448883132,
+      "interval95": [
+       0.8735427601056498,
+       0.8966799393050361
+      ],
+      "median_baseline_ns": 27486357.5,
+      "median_candidate_ns": 31041754.5,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "d3ee8293ba13d994843d12b4864ea861399184d9f47f45e05c518c6030cb891d",
+     "reason": null,
+     "state": "measured",
+     "state_before_controls": "measured",
+     "verdict": "candidate_slower",
+     "workload": "collatz-sum"
+    },
+    "khan-vs-assemblyscript@gcd-sum": {
+     "baseline": {
+      "arm": "assemblyscript",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 16384,
+      "candidate": 16384
+     },
+     "candidate": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 983040000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 983040000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "cv": [
+      0.09024649012572153,
+      0.1902801130945584
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 12061.034729003906,
+       "median": 8208.010437011719,
+       "min": 7818.369445800781,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 9605.408020019531
+      },
+      "candidate": {
+       "max": 17831.34637451172,
+       "median": 8149.388702392578,
+       "min": 7778.0147705078125,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 9199.355651855469
+      }
+     },
+     "domain": "cpu",
+     "id": "khan-vs-assemblyscript@gcd-sum",
+     "kind": "comparison",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 7938.8505859375
+      },
+      "candidate": {
+       "execute_ns": 7951.863525390625
+      }
+     },
+     "ratio": {
+      "efficiency": 1.0071933618086806,
+      "interval95": [
+       0.9893268626522566,
+       1.015244116467283
+      ],
+      "median_baseline_ns": 8208010.0,
+      "median_candidate_ns": 8149388.5,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "b9317fea8da3ad94f07342788a946b31447cc5a96ea642e1ce49826e7389f82f",
+     "reason": null,
+     "state": "measured",
+     "state_before_controls": "measured",
+     "verdict": "unresolved",
+     "workload": "gcd-sum"
+    },
+    "khan-vs-assemblyscript@square-sum": {
+     "baseline": {
+      "arm": "assemblyscript",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 262144,
+      "candidate": 262144
+     },
+     "candidate": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 15728640000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 15728640000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 15728640000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 15728640000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "cv": [
+      0.19303922066001059,
+      0.18299205842415045
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 1070.6718254089355,
+       "median": 589.6761360168457,
+       "min": 498.8390426635742,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 867.5099143981934
+      },
+      "candidate": {
+       "max": 1058.5093994140625,
+       "median": 586.6100196838379,
+       "min": 488.9998970031738,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 842.7089729309082
+      }
+     },
+     "domain": "cpu",
+     "id": "khan-vs-assemblyscript@square-sum",
+     "kind": "comparison",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 284.62841415405273
+      },
+      "candidate": {
+       "execute_ns": 285.6239204406738
+      }
+     },
+     "ratio": {
+      "efficiency": 1.0052266456646202,
+      "interval95": [
+       0.9616402556829026,
+       1.0391968827872389
+      ],
+      "median_baseline_ns": 589675.5,
+      "median_candidate_ns": 586609.5,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "78ed5164331ac052ebd35daec08b72b7759c63e84e5bb19d3f9d4c904511803d",
+     "reason": null,
+     "state": "measured",
+     "state_before_controls": "measured",
+     "verdict": "unresolved",
+     "workload": "square-sum"
+    },
+    "khan-vs-c-emscripten@collatz-sum": {
+     "baseline": {
+      "arm": "c-emscripten",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 4096,
+      "candidate": 4096
+     },
+     "candidate": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 245760000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 245760000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 245760000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 245760000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "cv": [
+      0.04516696352436121,
+      0.03809797362865639
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 37260.9052734375,
+       "median": 30825.432006835938,
+       "min": 30003.713134765625,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 34426.314697265625
+      },
+      "candidate": {
+       "max": 35160.48388671875,
+       "median": 30783.01708984375,
+       "min": 29964.975830078125,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 33497.3046875
+      }
+     },
+     "domain": "cpu",
+     "id": "khan-vs-c-emscripten@collatz-sum",
+     "kind": "comparison",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 30668.307006835938
+      },
+      "candidate": {
+       "execute_ns": 30607.283325195312
+      }
+     },
+     "ratio": {
+      "efficiency": 1.0013778701642186,
+      "interval95": [
+       0.9894909725211972,
+       1.0134798463750403
+      ],
+      "median_baseline_ns": 30825431.5,
+      "median_candidate_ns": 30783016.5,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "c13b7397e99cf75e8e9b6e395438dfa3d87cac9dfca042ba51a83755f4fd9183",
+     "reason": null,
+     "state": "measured",
+     "state_before_controls": "measured",
+     "verdict": "unresolved",
+     "workload": "collatz-sum"
+    },
+    "khan-vs-c-emscripten@gcd-sum": {
+     "baseline": {
+      "arm": "c-emscripten",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 16384,
+      "candidate": 16384
+     },
+     "candidate": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 983040000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 983040000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "cv": [
+      0.11249533183771385,
+      0.05806891820681716
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 14268.048278808594,
+       "median": 8027.116882324219,
+       "min": 7792.474304199219,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 8890.794616699219
+      },
+      "candidate": {
+       "max": 10009.78125,
+       "median": 8054.860626220703,
+       "min": 7838.625427246094,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 9035.055419921875
+      }
+     },
+     "domain": "cpu",
+     "id": "khan-vs-c-emscripten@gcd-sum",
+     "kind": "comparison",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 7835.686950683594
+      },
+      "candidate": {
+       "execute_ns": 7849.559906005859
+      }
+     },
+     "ratio": {
+      "efficiency": 0.9965556819112933,
+      "interval95": [
+       0.9853781946786102,
+       1.0109711362851463
+      ],
+      "median_baseline_ns": 8027116.5,
+      "median_candidate_ns": 8054860.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "8ed60287a80380cf3c4ff8046e3ae3f4f97808837622799d02cb10da0835420f",
+     "reason": null,
+     "state": "measured",
+     "state_before_controls": "measured",
+     "verdict": "unresolved",
+     "workload": "gcd-sum"
+    },
+    "khan-vs-c-emscripten@square-sum": {
+     "baseline": {
+      "arm": "c-emscripten",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 524288,
+      "candidate": 262144
+     },
+     "candidate": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 31457280000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 31457280000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 15728640000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 15728640000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "cv": [
+      0.21024557784910086,
+      0.14731207175324598
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 620.9171676635742,
+       "median": 360.00884437561035,
+       "min": 264.15804290771484,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 530.3689098358154
+      },
+      "candidate": {
+       "max": 926.9546508789062,
+       "median": 606.8430976867676,
+       "min": 510.0411834716797,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 793.9547424316406
+      }
+     },
+     "domain": "cpu",
+     "id": "khan-vs-c-emscripten@square-sum",
+     "kind": "comparison",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 36.890000343322754
+      },
+      "candidate": {
+       "execute_ns": 289.9398880004883
+      }
+     },
+     "ratio": {
+      "efficiency": 0.593248660072424,
+      "interval95": [
+       0.5641117957644711,
+       0.6272611242154904
+      ],
+      "median_baseline_ns": 360008.5,
+      "median_candidate_ns": 606842.5,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "5cc32768f40393e93539a484b3fc0d4a13858b4ed222c1aed261930d793faa8c",
+     "reason": null,
+     "state": "measured",
+     "state_before_controls": "measured",
+     "verdict": "candidate_slower",
+     "workload": "square-sum"
+    },
+    "khan-vs-khan-wasm-opt@collatz-sum": {
+     "baseline": {
+      "arm": "khan-wasm-opt",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 4096,
+      "candidate": 4096
+     },
+     "candidate": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 245760000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 245760000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 245760000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 245760000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "cv": [
+      0.11574532429712314,
+      0.11739410831059083
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 54773.528564453125,
+       "median": 31082.276611328125,
+       "min": 30153.58203125,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 35601.9697265625
+      },
+      "candidate": {
+       "max": 57000.5888671875,
+       "median": 30947.577758789062,
+       "min": 29985.35107421875,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 36647.744384765625
+      }
+     },
+     "domain": "cpu",
+     "id": "khan-vs-khan-wasm-opt@collatz-sum",
+     "kind": "comparison",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 30910.358520507812
+      },
+      "candidate": {
+       "execute_ns": 30708.69140625
+      }
+     },
+     "ratio": {
+      "efficiency": 1.0043524893725928,
+      "interval95": [
+       0.9917785663281693,
+       1.0145340141160097
+      ],
+      "median_baseline_ns": 31082276.0,
+      "median_candidate_ns": 30947577.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "09693fe730aa7f08d887430b002bb4034fbd3422e5a37895e4ee1d2f32bc2929",
+     "reason": null,
+     "state": "measured",
+     "state_before_controls": "measured",
+     "verdict": "unresolved",
+     "workload": "collatz-sum"
+    },
+    "khan-vs-khan-wasm-opt@gcd-sum": {
+     "baseline": {
+      "arm": "khan-wasm-opt",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 16384,
+      "candidate": 16384
+     },
+     "candidate": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 983040000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 983040000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "cv": [
+      0.13862296079877057,
+      0.10591510884545004
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 14979.233581542969,
+       "median": 8495.80337524414,
+       "min": 8205.265441894531,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 11019.461608886719
+      },
+      "candidate": {
+       "max": 12313.061279296875,
+       "median": 8098.655944824219,
+       "min": 7797.966796875,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 9912.511779785156
+      }
+     },
+     "domain": "cpu",
+     "id": "khan-vs-khan-wasm-opt@gcd-sum",
+     "kind": "comparison",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 8251.259399414062
+      },
+      "candidate": {
+       "execute_ns": 7831.81787109375
+      }
+     },
+     "ratio": {
+      "efficiency": 1.0490386953735715,
+      "interval95": [
+       1.037141412798568,
+       1.0667470621462338
+      ],
+      "median_baseline_ns": 8495803.0,
+      "median_candidate_ns": 8098655.5,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "6c4a0524f9d09ca7689d580ce51590ef8d6030863a33756827869bd075370f3b",
+     "reason": null,
+     "state": "measured",
+     "state_before_controls": "measured",
+     "verdict": "candidate_faster",
+     "workload": "gcd-sum"
+    },
+    "khan-vs-khan-wasm-opt@square-sum": {
+     "baseline": {
+      "arm": "khan-wasm-opt",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 262144,
+      "candidate": 262144
+     },
+     "candidate": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 15728640000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 15728640000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 15728640000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 15728640000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "cv": [
+      0.17122231860176437,
+      0.22494757408680882
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 971.0349235534668,
+       "median": 574.2076377868652,
+       "min": 500.33431243896484,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 844.9180145263672
+      },
+      "candidate": {
+       "max": 1238.9883003234863,
+       "median": 593.758623123169,
+       "min": 502.68449783325195,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 875.6858978271484
+      }
+     },
+     "domain": "cpu",
+     "id": "khan-vs-khan-wasm-opt@square-sum",
+     "kind": "comparison",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 282.72118377685547
+      },
+      "candidate": {
+       "execute_ns": 285.0684814453125
+      }
+     },
+     "ratio": {
+      "efficiency": 0.9670732857494131,
+      "interval95": [
+       0.9224045727475786,
+       1.023969079236172
+      ],
+      "median_baseline_ns": 574207.5,
+      "median_candidate_ns": 593758.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "f3c12a681d7455d87dc94368181b322b321e8fcfb1783cee9f5f51d44c33166d",
+     "reason": null,
+     "state": "measured",
+     "state_before_controls": "measured",
+     "verdict": "unresolved",
+     "workload": "square-sum"
+    },
+    "khan-vs-rust-checked@collatz-sum": {
+     "baseline": {
+      "arm": "rust-checked",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 4096,
+      "candidate": 4096
+     },
+     "candidate": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 245760000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 245760000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 245760000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 245760000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "cv": [
+      0.10252095584777988,
+      0.05183401211355617
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 36414.310546875,
+       "median": 26710.45654296875,
+       "min": 25700.48388671875,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 34553.54345703125
+      },
+      "candidate": {
+       "max": 35842.680419921875,
+       "median": 31233.28759765625,
+       "min": 30124.572509765625,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 35144.303466796875
+      }
+     },
+     "domain": "cpu",
+     "id": "khan-vs-rust-checked@collatz-sum",
+     "kind": "comparison",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 26547.237548828125
+      },
+      "candidate": {
+       "execute_ns": 31058.940063476562
+      }
+     },
+     "ratio": {
+      "efficiency": 0.8551919623445332,
+      "interval95": [
+       0.8456442740179183,
+       0.8775375199352646
+      ],
+      "median_baseline_ns": 26710456.0,
+      "median_candidate_ns": 31233287.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "3704da9f984974eae2dccedd225f33df6395363bf98d5ce550ef24ac3a467ab2",
+     "reason": null,
+     "state": "measured",
+     "state_before_controls": "measured",
+     "verdict": "candidate_slower",
+     "workload": "collatz-sum"
+    },
+    "khan-vs-rust-checked@gcd-sum": {
+     "baseline": {
+      "arm": "rust-checked",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 16384,
+      "candidate": 16384
+     },
+     "candidate": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 983040000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 983040000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "cv": [
+      0.0906290431081237,
+      0.10446062593656398
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 12302.721496582031,
+       "median": 8113.531555175781,
+       "min": 7811.16357421875,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 9400.839904785156
+      },
+      "candidate": {
+       "max": 13736.820617675781,
+       "median": 8110.6669921875,
+       "min": 7807.704284667969,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 9393.889587402344
+      }
+     },
+     "domain": "cpu",
+     "id": "khan-vs-rust-checked@gcd-sum",
+     "kind": "comparison",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 7895.872375488281
+      },
+      "candidate": {
+       "execute_ns": 7900.492095947266
+      }
+     },
+     "ratio": {
+      "efficiency": 1.0003531768936622,
+      "interval95": [
+       0.9846289971255411,
+       1.0141715394059982
+      ],
+      "median_baseline_ns": 8113531.0,
+      "median_candidate_ns": 8110666.5,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "825ee1444d36583433c49d6ca114bd8001cfd9e88f942305cc505749d75c917c",
+     "reason": null,
+     "state": "measured",
+     "state_before_controls": "measured",
+     "verdict": "unresolved",
+     "workload": "gcd-sum"
+    },
+    "khan-vs-rust-checked@square-sum": {
+     "baseline": {
+      "arm": "rust-checked",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 131072,
+      "candidate": 262144
+     },
+     "candidate": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 7864320000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 7864320000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 15728640000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 15728640000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "cv": [
+      0.18121631052868564,
+      0.15708747712564805
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 2244.929962158203,
+       "median": 1044.3472938537598,
+       "min": 947.7392654418945,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 1474.2899856567383
+      },
+      "candidate": {
+       "max": 1042.6928062438965,
+       "median": 597.4042720794678,
+       "min": 495.1590766906738,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 762.6064338684082
+      }
+     },
+     "domain": "cpu",
+     "id": "khan-vs-rust-checked@square-sum",
+     "kind": "comparison",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 759.6590156555176
+      },
+      "candidate": {
+       "execute_ns": 284.40985679626465
+      }
+     },
+     "ratio": {
+      "efficiency": 1.7481434240006963,
+      "interval95": [
+       1.6934412923793039,
+       1.8340111276865931
+      ],
+      "median_baseline_ns": 1044347.0,
+      "median_candidate_ns": 597403.5,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "dd85fdb8961d60b740366fb8b21bb6da43a1a7349e10410da8314ebeb4616238",
+     "reason": null,
+     "state": "measured",
+     "state_before_controls": "measured",
+     "verdict": "candidate_faster",
+     "workload": "square-sum"
+    },
+    "khan-vs-rust-wrapping@collatz-sum": {
+     "baseline": {
+      "arm": "rust-wrapping",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 4096,
+      "candidate": 4096
+     },
+     "candidate": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 245760000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 245760000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 245760000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 245760000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "cv": [
+      0.13748926416053756,
+      0.13174432355640903
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 61043.0771484375,
+       "median": 31055.115112304688,
+       "min": 30171.79736328125,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 36873.490478515625
+      },
+      "candidate": {
+       "max": 60079.92578125,
+       "median": 30942.817993164062,
+       "min": 30116.88232421875,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 35879.910888671875
+      }
+     },
+     "domain": "cpu",
+     "id": "khan-vs-rust-wrapping@collatz-sum",
+     "kind": "comparison",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 30890.333862304688
+      },
+      "candidate": {
+       "execute_ns": 30771.60546875
+      }
+     },
+     "ratio": {
+      "efficiency": 1.0036291782414448,
+      "interval95": [
+       0.9955310734340451,
+       1.0185965598621636
+      ],
+      "median_baseline_ns": 31055114.5,
+      "median_candidate_ns": 30942817.5,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "9b73a0e8e2283de9ad51468013fcbef8e5b0eba19a98ece0d6833fe968854291",
+     "reason": null,
+     "state": "measured",
+     "state_before_controls": "measured",
+     "verdict": "unresolved",
+     "workload": "collatz-sum"
+    },
+    "khan-vs-rust-wrapping@gcd-sum": {
+     "baseline": {
+      "arm": "rust-wrapping",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 16384,
+      "candidate": 16384
+     },
+     "candidate": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 983040000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 983040000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 983040000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "cv": [
+      0.1880593271377768,
+      0.14689794189533156
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 17457.02227783203,
+       "median": 8127.707336425781,
+       "min": 7826.2742919921875,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 9775.756591796875
+      },
+      "candidate": {
+       "max": 14060.32666015625,
+       "median": 8148.496551513672,
+       "min": 7780.573303222656,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 11625.469543457031
+      }
+     },
+     "domain": "cpu",
+     "id": "khan-vs-rust-wrapping@gcd-sum",
+     "kind": "comparison",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 7899.493560791016
+      },
+      "candidate": {
+       "execute_ns": 7945.260955810547
+      }
+     },
+     "ratio": {
+      "efficiency": 0.9974487316432382,
+      "interval95": [
+       0.9890542964091479,
+       1.0177972659272634
+      ],
+      "median_baseline_ns": 8127707.0,
+      "median_candidate_ns": 8148496.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "4a7739e2361dccce6d46254ae95d9c5baedcadcdb19b7bc995c6596fd36a5581",
+     "reason": null,
+     "state": "measured",
+     "state_before_controls": "measured",
+     "verdict": "unresolved",
+     "workload": "gcd-sum"
+    },
+    "khan-vs-rust-wrapping@square-sum": {
+     "baseline": {
+      "arm": "rust-wrapping",
+      "transform": "single"
+     },
+     "batch": {
+      "baseline": 262144,
+      "candidate": 262144
+     },
+     "candidate": {
+      "arm": "khan",
+      "transform": "single"
+     },
+     "completed_work": {
+      "baseline": {
+       "completed": 15728640000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 15728640000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      },
+      "candidate": {
+       "completed": 15728640000,
+       "completed_equals_requested": true,
+       "duration_unit": "ns",
+       "numerator_kind": "algorithm outer-loop iterations",
+       "requested": 15728640000,
+       "timed_region": "complete invocation(s) incl. every phase listed in phase_median_ns_per_invocation; verification excluded"
+      }
+     },
+     "cv": [
+      0.20705291879674925,
+      0.1937311607298869
+     ],
+     "cv_ceiling": 0.75,
+     "distribution_per_invocation_ns": {
+      "baseline": {
+       "max": 1106.3918952941895,
+       "median": 590.5172939300537,
+       "min": 503.890567779541,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 946.6159019470215
+      },
+      "candidate": {
+       "max": 1102.3842468261719,
+       "median": 590.739631652832,
+       "min": 499.3331718444824,
+       "note": "per-invocation ns over admitted regions; nearest-rank percentile; no outlier removal",
+       "p95_nearest_rank": 891.3966255187988
+      }
+     },
+     "domain": "cpu",
+     "id": "khan-vs-rust-wrapping@square-sum",
+     "kind": "comparison",
+     "phase_median_ns_per_invocation": {
+      "baseline": {
+       "execute_ns": 286.01960945129395
+      },
+      "candidate": {
+       "execute_ns": 284.94898986816406
+      }
+     },
+     "ratio": {
+      "efficiency": 0.9996241995195848,
+      "interval95": [
+       0.9658520304716769,
+       1.0480866024859656
+      ],
+      "median_baseline_ns": 590517.0,
+      "median_candidate_ns": 590739.0,
+      "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+      "resamples": 10000,
+      "unit": "ratio of median per-invocation durations (baseline/candidate); >1 means the candidate arm is faster"
+     },
+     "raw_samples_sha256": "82ac58bc0b15d66bc39976a3850626f7ab2fd5b68652fd59b148b2ab11169f0a",
+     "reason": null,
+     "state": "measured",
+     "state_before_controls": "measured",
+     "verdict": "unresolved",
+     "workload": "square-sum"
+    }
+   },
+   "startup": {
+    "assemblyscript|collatz-sum": {
+     "compile_ns": {
+      "max": 157476,
+      "median": 8446.0,
+      "min": 5240,
+      "p95_nearest_rank": 28303
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 79099,
+      "median": 62662.0,
+      "min": 35957,
+      "p95_nearest_rank": 67917
+     },
+     "first_sample_total_ns": 90470,
+     "instantiate_ns": {
+      "max": 28373,
+      "median": 9051.5,
+      "min": 5170,
+      "p95_nearest_rank": 22582
+     },
+     "module_bytes": 136,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 249949,
+      "median": 80210.0,
+      "min": 48260,
+      "p95_nearest_rank": 113683
+     }
+    },
+    "assemblyscript|gcd-sum": {
+     "compile_ns": {
+      "max": 60413,
+      "median": 8470.5,
+      "min": 5270,
+      "p95_nearest_rank": 21821
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 23534,
+      "median": 20157.0,
+      "min": 10129,
+      "p95_nearest_rank": 21219
+     },
+     "first_sample_total_ns": 119704,
+     "instantiate_ns": {
+      "max": 38302,
+      "median": 8942.0,
+      "min": 4929,
+      "p95_nearest_rank": 24436
+     },
+     "module_bytes": 115,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 119704,
+      "median": 37605.0,
+      "min": 21080,
+      "p95_nearest_rank": 67978
+     }
+    },
+    "assemblyscript|square-sum": {
+     "compile_ns": {
+      "max": 477728,
+      "median": 7624.5,
+      "min": 4900,
+      "p95_nearest_rank": 19486
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 1233,
+      "median": 491.0,
+      "min": 370,
+      "p95_nearest_rank": 1142
+     },
+     "first_sample_total_ns": 19346,
+     "instantiate_ns": {
+      "max": 33172,
+      "median": 8170.0,
+      "min": 4870,
+      "p95_nearest_rank": 21791
+     },
+     "module_bytes": 87,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 512092,
+      "median": 16501.5,
+      "min": 10581,
+      "p95_nearest_rank": 40146
+     }
+    },
+    "c-emscripten|collatz-sum": {
+     "compile_ns": {
+      "max": 1095657,
+      "median": 17537.5,
+      "min": 8766,
+      "p95_nearest_rank": 31820
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 48170,
+      "median": 39028.0,
+      "min": 33703,
+      "p95_nearest_rank": 40546
+     },
+     "first_sample_total_ns": 92012,
+     "instantiate_ns": {
+      "max": 1949441,
+      "median": 17528.0,
+      "min": 8085,
+      "p95_nearest_rank": 266080
+     },
+     "module_bytes": 304,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 3084291,
+      "median": 77411.0,
+      "min": 54863,
+      "p95_nearest_rank": 326543
+     }
+    },
+    "c-emscripten|gcd-sum": {
+     "compile_ns": {
+      "max": 1626263,
+      "median": 18099.0,
+      "min": 9638,
+      "p95_nearest_rank": 36429
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 24315,
+      "median": 20588.5,
+      "min": 11952,
+      "p95_nearest_rank": 21500
+     },
+     "first_sample_total_ns": 95479,
+     "instantiate_ns": {
+      "max": 1367197,
+      "median": 18965.0,
+      "min": 8836,
+      "p95_nearest_rank": 256532
+     },
+     "module_bytes": 378,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 1665377,
+      "median": 61014.5,
+      "min": 33192,
+      "p95_nearest_rank": 328257
+     }
+    },
+    "c-emscripten|square-sum": {
+     "compile_ns": {
+      "max": 1516628,
+      "median": 16170.5,
+      "min": 9177,
+      "p95_nearest_rank": 30908
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 651,
+      "median": 210.5,
+      "min": 140,
+      "p95_nearest_rank": 441
+     },
+     "first_sample_total_ns": 60233,
+     "instantiate_ns": {
+      "max": 1433091,
+      "median": 21249.5,
+      "min": 8276,
+      "p95_nearest_rank": 895903
+     },
+     "module_bytes": 274,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 1542497,
+      "median": 39949.5,
+      "min": 17593,
+      "p95_nearest_rank": 1149769
+     }
+    },
+    "khan-wasm-opt|collatz-sum": {
+     "compile_ns": {
+      "max": 481083,
+      "median": 17693.5,
+      "min": 8456,
+      "p95_nearest_rank": 81092
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 60794,
+      "median": 39074.0,
+      "min": 35807,
+      "p95_nearest_rank": 40415
+     },
+     "first_sample_total_ns": 139823,
+     "instantiate_ns": {
+      "max": 557166,
+      "median": 17553.0,
+      "min": 9007,
+      "p95_nearest_rank": 43973
+     },
+     "module_bytes": 803,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 608673,
+      "median": 74490.0,
+      "min": 55935,
+      "p95_nearest_rank": 370455
+     }
+    },
+    "khan-wasm-opt|gcd-sum": {
+     "compile_ns": {
+      "max": 66344,
+      "median": 15199.0,
+      "min": 7975,
+      "p95_nearest_rank": 39734
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 25197,
+      "median": 19055.5,
+      "min": 10390,
+      "p95_nearest_rank": 20028
+     },
+     "first_sample_total_ns": 88656,
+     "instantiate_ns": {
+      "max": 63589,
+      "median": 23775.0,
+      "min": 10499,
+      "p95_nearest_rank": 47048
+     },
+     "module_bytes": 661,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 121628,
+      "median": 57788.5,
+      "min": 32051,
+      "p95_nearest_rank": 102574
+     }
+    },
+    "khan-wasm-opt|square-sum": {
+     "compile_ns": {
+      "max": 429116,
+      "median": 12914.0,
+      "min": 7074,
+      "p95_nearest_rank": 110367
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 2064,
+      "median": 586.0,
+      "min": 391,
+      "p95_nearest_rank": 1062
+     },
+     "first_sample_total_ns": 109816,
+     "instantiate_ns": {
+      "max": 150022,
+      "median": 14778.0,
+      "min": 9658,
+      "p95_nearest_rank": 33012
+     },
+     "module_bytes": 585,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 453893,
+      "median": 27521.5,
+      "min": 18034,
+      "p95_nearest_rank": 160441
+     }
+    },
+    "khan|collatz-sum": {
+     "compile_ns": {
+      "max": 2846726,
+      "median": 14702.5,
+      "min": 8596,
+      "p95_nearest_rank": 25868
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 55224,
+      "median": 38973.5,
+      "min": 30567,
+      "p95_nearest_rank": 41017
+     },
+     "first_sample_total_ns": 87605,
+     "instantiate_ns": {
+      "max": 163968,
+      "median": 14096.0,
+      "min": 9869,
+      "p95_nearest_rank": 33022
+     },
+     "module_bytes": 931,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 2919142,
+      "median": 66811.0,
+      "min": 50244,
+      "p95_nearest_rank": 131979
+     }
+    },
+    "khan|gcd-sum": {
+     "compile_ns": {
+      "max": 552908,
+      "median": 15293.0,
+      "min": 9147,
+      "p95_nearest_rank": 53280
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 23053,
+      "median": 19872.5,
+      "min": 11883,
+      "p95_nearest_rank": 20668
+     },
+     "first_sample_total_ns": 48312,
+     "instantiate_ns": {
+      "max": 145934,
+      "median": 18861.0,
+      "min": 11131,
+      "p95_nearest_rank": 54653
+     },
+     "module_bytes": 773,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 602030,
+      "median": 54778.5,
+      "min": 36007,
+      "p95_nearest_rank": 169539
+     }
+    },
+    "khan|square-sum": {
+     "compile_ns": {
+      "max": 236905,
+      "median": 14081.5,
+      "min": 8065,
+      "p95_nearest_rank": 24787
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 1292,
+      "median": 606.0,
+      "min": 411,
+      "p95_nearest_rank": 952
+     },
+     "first_sample_total_ns": 49021,
+     "instantiate_ns": {
+      "max": 2929691,
+      "median": 16370.5,
+      "min": 8596,
+      "p95_nearest_rank": 188975
+     },
+     "module_bytes": 676,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 2946974,
+      "median": 32240.5,
+      "min": 19847,
+      "p95_nearest_rank": 219874
+     }
+    },
+    "rust-checked|collatz-sum": {
+     "compile_ns": {
+      "max": 385013,
+      "median": 18645.5,
+      "min": 10921,
+      "p95_nearest_rank": 56176
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 70823,
+      "median": 63630.0,
+      "min": 41257,
+      "p95_nearest_rank": 66084
+     },
+     "first_sample_total_ns": 104225,
+     "instantiate_ns": {
+      "max": 50936,
+      "median": 18630.5,
+      "min": 10950,
+      "p95_nearest_rank": 36479
+     },
+     "module_bytes": 679,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 476494,
+      "median": 99627.0,
+      "min": 73968,
+      "p95_nearest_rank": 161664
+     }
+    },
+    "rust-checked|gcd-sum": {
+     "compile_ns": {
+      "max": 1482003,
+      "median": 17858.5,
+      "min": 9298,
+      "p95_nearest_rank": 45796
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 21721,
+      "median": 20147.5,
+      "min": 11321,
+      "p95_nearest_rank": 21049
+     },
+     "first_sample_total_ns": 57649,
+     "instantiate_ns": {
+      "max": 38813,
+      "median": 17859.0,
+      "min": 10109,
+      "p95_nearest_rank": 33473
+     },
+     "module_bytes": 469,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 1535754,
+      "median": 55524.0,
+      "min": 32602,
+      "p95_nearest_rank": 96671
+     }
+    },
+    "rust-checked|square-sum": {
+     "compile_ns": {
+      "max": 983857,
+      "median": 18354.0,
+      "min": 8706,
+      "p95_nearest_rank": 52719
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 1583,
+      "median": 1102.0,
+      "min": 911,
+      "p95_nearest_rank": 1503
+     },
+     "first_sample_total_ns": 85370,
+     "instantiate_ns": {
+      "max": 41227,
+      "median": 17353.0,
+      "min": 9368,
+      "p95_nearest_rank": 34755
+     },
+     "module_bytes": 572,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 1023652,
+      "median": 36458.5,
+      "min": 19106,
+      "p95_nearest_rank": 87624
+     }
+    },
+    "rust-wrapping|collatz-sum": {
+     "compile_ns": {
+      "max": 628610,
+      "median": 8235.0,
+      "min": 5390,
+      "p95_nearest_rank": 39344
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 60183,
+      "median": 38983.5,
+      "min": 31480,
+      "p95_nearest_rank": 41999
+     },
+     "first_sample_total_ns": 73579,
+     "instantiate_ns": {
+      "max": 191039,
+      "median": 9828.5,
+      "min": 5570,
+      "p95_nearest_rank": 33243
+     },
+     "module_bytes": 162,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 701497,
+      "median": 56260.5,
+      "min": 45695,
+      "p95_nearest_rank": 244751
+     }
+    },
+    "rust-wrapping|gcd-sum": {
+     "compile_ns": {
+      "max": 910931,
+      "median": 17838.5,
+      "min": 9077,
+      "p95_nearest_rank": 238458
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 23555,
+      "median": 19997.5,
+      "min": 9308,
+      "p95_nearest_rank": 20739
+     },
+     "first_sample_total_ns": 73918,
+     "instantiate_ns": {
+      "max": 223249,
+      "median": 18199.0,
+      "min": 10439,
+      "p95_nearest_rank": 55224
+     },
+     "module_bytes": 457,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 964201,
+      "median": 55929.5,
+      "min": 31940,
+      "p95_nearest_rank": 282290
+     }
+    },
+    "rust-wrapping|square-sum": {
+     "compile_ns": {
+      "max": 802768,
+      "median": 9653.0,
+      "min": 5721,
+      "p95_nearest_rank": 24115
+     },
+     "failures": [],
+     "first_call_ns": {
+      "max": 2405,
+      "median": 531.0,
+      "min": 371,
+      "p95_nearest_rank": 981
+     },
+     "first_sample_total_ns": 155823,
+     "instantiate_ns": {
+      "max": 155371,
+      "median": 11477.0,
+      "min": 6873,
+      "p95_nearest_rank": 28554
+     },
+     "module_bytes": 107,
+     "samples_ok": 60,
+     "samples_requested": 60,
+     "scope": "engine-internal cold construction (fresh module/device/pipeline) inside an already running process; not a cold page load; engine-level compile caches may be warm after the first sample (first_sample_total_ns retained)",
+     "state": "measured",
+     "total_ns": {
+      "max": 829528,
+      "median": 22171.5,
+      "min": 13686,
+      "p95_nearest_rank": 62257
+     }
+    }
+   },
+   "support_matrix": {
+    "assemblyscript|collatz-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 165901,
+      "instantiate_ns": 45125
+     }
+    },
+    "assemblyscript|gcd-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 920078,
+      "instantiate_ns": 48281
+     }
+    },
+    "assemblyscript|square-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 2296201,
+      "instantiate_ns": 79269
+     }
+    },
+    "c-emscripten|collatz-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 224161,
+      "instantiate_ns": 85500
+     }
+    },
+    "c-emscripten|gcd-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 177363,
+      "instantiate_ns": 73739
+     }
+    },
+    "c-emscripten|square-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 969110,
+      "instantiate_ns": 64451
+     }
+    },
+    "khan-wasm-opt|collatz-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 226255,
+      "instantiate_ns": 95479
+     }
+    },
+    "khan-wasm-opt|gcd-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 155933,
+      "instantiate_ns": 76614
+     }
+    },
+    "khan-wasm-opt|square-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 626055,
+      "instantiate_ns": 245721
+     }
+    },
+    "khan|collatz-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 158407,
+      "instantiate_ns": 83307
+     }
+    },
+    "khan|gcd-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 204184,
+      "instantiate_ns": 114385
+     }
+    },
+    "khan|square-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 166833,
+      "instantiate_ns": 65954
+     }
+    },
+    "rust-checked|collatz-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 1093844,
+      "instantiate_ns": 82365
+     }
+    },
+    "rust-checked|gcd-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 1815980,
+      "instantiate_ns": 81824
+     }
+    },
+    "rust-checked|square-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 338566,
+      "instantiate_ns": 123261
+     }
+    },
+    "rust-wrapping|collatz-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 171752,
+      "instantiate_ns": 58019
+     }
+    },
+    "rust-wrapping|gcd-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 204955,
+      "instantiate_ns": 65112
+     }
+    },
+    "rust-wrapping|square-sum": {
+     "supported": true,
+     "timings": {
+      "compile_ns": 178525,
+      "instantiate_ns": 68038
+     }
+    }
+   }
+  }
+ },
+ "gpu_kernels": {
+  "saxpy-relu-f32": {
+   "hand": {
+    "entry_point": "main",
+    "source_sha256": "98a11358ce9461ca7fcb7e653ac9f75470c109ba1b3fb0be7b723ebbb0c97c72",
+    "wgsl": "gpu-hand-saxpy-relu-f32.wgsl",
+    "wgsl_sha256": "98a11358ce9461ca7fcb7e653ac9f75470c109ba1b3fb0be7b723ebbb0c97c72",
+    "workgroup_size": [
+     64,
+     1,
+     1
+    ]
+   },
+   "khan": {
+    "entry_point": "khan_kernel_73617870795f72656c75",
+    "numeric_contract": {
+     "comparison": "algorithm-declared-tolerance",
+     "domainProof": "not-proved",
+     "finiteDomain": [
+      "inputs",
+      "intermediates",
+      "outputs"
+     ],
+     "floatMode": "portable-finite-f32",
+     "integerMode": "explicit-wrapping",
+     "requiresFloatDomain": true,
+     "shaderFaultCoverage": "bounds-only",
+     "signedZero": "numeric-equivalence"
+    },
+    "reflection": "gpu-khan-saxpy-relu-f32.reflect.json",
+    "reflection_sha256": "00f0f7ea9bf9c94a60bb061a36ce54fb18e4562fc36f67c2f4ce4913c151b46b",
+    "required_features": [],
+    "required_limits": {
+     "maxBindingsPerBindGroup": 4,
+     "maxComputeInvocationsPerWorkgroup": 64,
+     "maxComputeWorkgroupSizeX": 64,
+     "maxStorageBuffersPerShaderStage": 3,
+     "maxUniformBufferBindingSize": 16,
+     "maxUniformBuffersPerShaderStage": 1
+    },
+    "source_sha256": "154b6aac8b5cc0b87c51fb2c42cdd6e85a3fdc7d1e2666135fe9e78660b73c30",
+    "wgsl": "gpu-khan-saxpy-relu-f32.wgsl",
+    "wgsl_sha256": "5c963735af4bdf0105c0c7bfe3a671f87aae32bd793f4d96c97843a119dc5b97",
+    "workgroup_size": [
+     64,
+     1,
+     1
+    ]
+   },
+   "layout": {
+    "data_buffers": [
+     "x",
+     "y"
+    ],
+    "element_type": "f32",
+    "output_index": 1
+   },
+   "scalar": 3.0
+  },
+  "vector-add-f32": {
+   "hand": {
+    "entry_point": "main",
+    "source_sha256": "dccff16ad9cc01c9cccfecc0d03e724bba526a86c0b60ed548618fb5a6e306db",
+    "wgsl": "gpu-hand-vector-add-f32.wgsl",
+    "wgsl_sha256": "dccff16ad9cc01c9cccfecc0d03e724bba526a86c0b60ed548618fb5a6e306db",
+    "workgroup_size": [
+     64,
+     1,
+     1
+    ]
+   },
+   "khan": {
+    "entry_point": "khan_kernel_766563746f725f6164645f663332",
+    "numeric_contract": {
+     "comparison": "algorithm-declared-tolerance",
+     "domainProof": "not-proved",
+     "finiteDomain": [
+      "inputs",
+      "intermediates",
+      "outputs"
+     ],
+     "floatMode": "portable-finite-f32",
+     "integerMode": "explicit-wrapping",
+     "requiresFloatDomain": true,
+     "shaderFaultCoverage": "bounds-only",
+     "signedZero": "numeric-equivalence"
+    },
+    "reflection": "gpu-khan-vector-add-f32.reflect.json",
+    "reflection_sha256": "da672c89749899c133dcd7583126e032fc37702c9c3275cee450008784070e52",
+    "required_features": [],
+    "required_limits": {
+     "maxBindingsPerBindGroup": 5,
+     "maxComputeInvocationsPerWorkgroup": 64,
+     "maxComputeWorkgroupSizeX": 64,
+     "maxStorageBuffersPerShaderStage": 4,
+     "maxUniformBufferBindingSize": 16,
+     "maxUniformBuffersPerShaderStage": 1
+    },
+    "source_sha256": "db862bd335f70b4c5a4b3de35969bfeb0e3b3e642ec1b2e5d54932a40a1f5b0d",
+    "wgsl": "gpu-khan-vector-add-f32.wgsl",
+    "wgsl_sha256": "476e42e7d8dbc4d9fa302c5cef0604acebc143ba5ac755feff891956cc2eb25a",
+    "workgroup_size": [
+     64,
+     1,
+     1
+    ]
+   },
+   "layout": {
+    "data_buffers": [
+     "a",
+     "b",
+     "c"
+    ],
+    "element_type": "f32",
+    "output_index": 2
+   },
+   "scalar": null
+  },
+  "vector-add-u32": {
+   "hand": {
+    "entry_point": "main",
+    "source_sha256": "591d83a43ae71ab81fada844dbad0365e27c0b62765271fe72c72fa9733c4723",
+    "wgsl": "gpu-hand-vector-add-u32.wgsl",
+    "wgsl_sha256": "591d83a43ae71ab81fada844dbad0365e27c0b62765271fe72c72fa9733c4723",
+    "workgroup_size": [
+     64,
+     1,
+     1
+    ]
+   },
+   "khan": {
+    "entry_point": "khan_kernel_766563746f725f6164645f753332",
+    "numeric_contract": {
+     "comparison": "algorithm-declared-tolerance",
+     "domainProof": "not-proved",
+     "finiteDomain": [
+      "inputs",
+      "intermediates",
+      "outputs"
+     ],
+     "floatMode": "portable-finite-f32",
+     "integerMode": "explicit-wrapping",
+     "requiresFloatDomain": false,
+     "shaderFaultCoverage": "bounds-only",
+     "signedZero": "numeric-equivalence"
+    },
+    "reflection": "gpu-khan-vector-add-u32.reflect.json",
+    "reflection_sha256": "5008d2094a4ce5762e9a7fe7f326d9b0f3e83653f6d1cdc94a650bf54c3acd3a",
+    "required_features": [],
+    "required_limits": {
+     "maxBindingsPerBindGroup": 5,
+     "maxComputeInvocationsPerWorkgroup": 64,
+     "maxComputeWorkgroupSizeX": 64,
+     "maxStorageBuffersPerShaderStage": 4,
+     "maxUniformBufferBindingSize": 16,
+     "maxUniformBuffersPerShaderStage": 1
+    },
+    "source_sha256": "63cac6bae6d844b35bd38a7a48558125f861eb5c2e24a8458631eccc758797d5",
+    "wgsl": "gpu-khan-vector-add-u32.wgsl",
+    "wgsl_sha256": "61b0f6aa4c8ee569b59109d4a34bba8e3333febe27008846677669c69fade108",
+    "workgroup_size": [
+     64,
+     1,
+     1
+    ]
+   },
+   "layout": {
+    "data_buffers": [
+     "a",
+     "b",
+     "c"
+    ],
+    "element_type": "u32",
+    "output_index": 2
+   },
+   "scalar": null
+  }
+ },
+ "kind": "khan-web-bench-report",
+ "protocol_sha256": "b5f37baeedeb91072e11225e971ad72375cfd6d3079d7970b2074eb791a85bcf",
+ "publication_authorized": false,
+ "qualification": false,
+ "raw": {
+  "node": {
+   "file": "raw-node.jsonl",
+   "rows": 6315,
+   "sha256": "cbc949763c11a52ed92d10e3b2ed8d3f3f1c1dc874b9860cf7d6de27f0834bdb"
+  }
+ },
+ "schema_version": 1,
+ "scorecard": [
+  {
+   "comparison": "khan-vs-khan-wasm-opt",
+   "environment": "node-24-host-native-cpu-v1",
+   "raw_samples_sha256": "f3c12a681d7455d87dc94368181b322b321e8fcfb1783cee9f5f51d44c33166d",
+   "state": "measured",
+   "support_maturity": "experimental",
+   "verdict": "unresolved",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "khan-vs-khan-wasm-opt",
+   "environment": "node-24-host-native-cpu-v1",
+   "raw_samples_sha256": "6c4a0524f9d09ca7689d580ce51590ef8d6030863a33756827869bd075370f3b",
+   "state": "measured",
+   "support_maturity": "experimental",
+   "verdict": "candidate_faster",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "khan-vs-khan-wasm-opt",
+   "environment": "node-24-host-native-cpu-v1",
+   "raw_samples_sha256": "09693fe730aa7f08d887430b002bb4034fbd3422e5a37895e4ee1d2f32bc2929",
+   "state": "measured",
+   "support_maturity": "experimental",
+   "verdict": "unresolved",
+   "workload": "collatz-sum"
+  },
+  {
+   "comparison": "khan-vs-rust-wrapping",
+   "environment": "node-24-host-native-cpu-v1",
+   "raw_samples_sha256": "82ac58bc0b15d66bc39976a3850626f7ab2fd5b68652fd59b148b2ab11169f0a",
+   "state": "measured",
+   "support_maturity": "experimental",
+   "verdict": "unresolved",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "khan-vs-rust-wrapping",
+   "environment": "node-24-host-native-cpu-v1",
+   "raw_samples_sha256": "4a7739e2361dccce6d46254ae95d9c5baedcadcdb19b7bc995c6596fd36a5581",
+   "state": "measured",
+   "support_maturity": "experimental",
+   "verdict": "unresolved",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "khan-vs-rust-wrapping",
+   "environment": "node-24-host-native-cpu-v1",
+   "raw_samples_sha256": "9b73a0e8e2283de9ad51468013fcbef8e5b0eba19a98ece0d6833fe968854291",
+   "state": "measured",
+   "support_maturity": "experimental",
+   "verdict": "unresolved",
+   "workload": "collatz-sum"
+  },
+  {
+   "comparison": "khan-vs-rust-checked",
+   "environment": "node-24-host-native-cpu-v1",
+   "raw_samples_sha256": "dd85fdb8961d60b740366fb8b21bb6da43a1a7349e10410da8314ebeb4616238",
+   "state": "measured",
+   "support_maturity": "experimental",
+   "verdict": "candidate_faster",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "khan-vs-rust-checked",
+   "environment": "node-24-host-native-cpu-v1",
+   "raw_samples_sha256": "825ee1444d36583433c49d6ca114bd8001cfd9e88f942305cc505749d75c917c",
+   "state": "measured",
+   "support_maturity": "experimental",
+   "verdict": "unresolved",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "khan-vs-rust-checked",
+   "environment": "node-24-host-native-cpu-v1",
+   "raw_samples_sha256": "3704da9f984974eae2dccedd225f33df6395363bf98d5ce550ef24ac3a467ab2",
+   "state": "measured",
+   "support_maturity": "experimental",
+   "verdict": "candidate_slower",
+   "workload": "collatz-sum"
+  },
+  {
+   "comparison": "khan-vs-c-emscripten",
+   "environment": "node-24-host-native-cpu-v1",
+   "raw_samples_sha256": "5cc32768f40393e93539a484b3fc0d4a13858b4ed222c1aed261930d793faa8c",
+   "state": "measured",
+   "support_maturity": "experimental",
+   "verdict": "candidate_slower",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "khan-vs-c-emscripten",
+   "environment": "node-24-host-native-cpu-v1",
+   "raw_samples_sha256": "8ed60287a80380cf3c4ff8046e3ae3f4f97808837622799d02cb10da0835420f",
+   "state": "measured",
+   "support_maturity": "experimental",
+   "verdict": "unresolved",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "khan-vs-c-emscripten",
+   "environment": "node-24-host-native-cpu-v1",
+   "raw_samples_sha256": "c13b7397e99cf75e8e9b6e395438dfa3d87cac9dfca042ba51a83755f4fd9183",
+   "state": "measured",
+   "support_maturity": "experimental",
+   "verdict": "unresolved",
+   "workload": "collatz-sum"
+  },
+  {
+   "comparison": "khan-vs-assemblyscript",
+   "environment": "node-24-host-native-cpu-v1",
+   "raw_samples_sha256": "78ed5164331ac052ebd35daec08b72b7759c63e84e5bb19d3f9d4c904511803d",
+   "state": "measured",
+   "support_maturity": "experimental",
+   "verdict": "unresolved",
+   "workload": "square-sum"
+  },
+  {
+   "comparison": "khan-vs-assemblyscript",
+   "environment": "node-24-host-native-cpu-v1",
+   "raw_samples_sha256": "b9317fea8da3ad94f07342788a946b31447cc5a96ea642e1ce49826e7389f82f",
+   "state": "measured",
+   "support_maturity": "experimental",
+   "verdict": "unresolved",
+   "workload": "gcd-sum"
+  },
+  {
+   "comparison": "khan-vs-assemblyscript",
+   "environment": "node-24-host-native-cpu-v1",
+   "raw_samples_sha256": "d3ee8293ba13d994843d12b4864ea861399184d9f47f45e05c518c6030cb891d",
+   "state": "measured",
+   "support_maturity": "experimental",
+   "verdict": "candidate_slower",
+   "workload": "collatz-sum"
+  }
+ ],
+ "task": "P013-T04"
+}

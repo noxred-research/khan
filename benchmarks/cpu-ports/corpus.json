@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "kind": "khan-cpu-port-extension-corpus",
+  "set_id": "cpu-ports-v1-extended-1",
+  "numeric_contract": "signed i64 unless a case says f64; every chosen intermediate fits so the C and Rust ports have no signed-overflow behaviour; the f64 port uses exactly representable grid points and explicit operation order",
+  "policy": "extends the frozen two-case corpus without re-baselining it: corpus.json, its reports and protocols stay unchanged; supplemental cases are a separately versioned set",
+  "base_corpus": {
+    "path": "../corpus.json",
+    "sha256": "73ab92fa012a4ad2d1df7c66651caa34faad36fda82d2f1e59da7ce5c697ba6e",
+    "case_ids": [
+      "sum-squares-30000",
+      "gcd-sum-1000"
+    ],
+    "rust_sources": {
+      "sum-squares-30000": "rust/sum-squares.rs",
+      "gcd-sum-1000": "rust/gcd-sum.rs"
+    },
+    "edits": {
+      "sum-squares-30000": {
+        "literal_from": "30000",
+        "literal_to": "30001",
+        "oracle_overrides": {
+          "n": 30001
+        },
+        "expected_stdout": "9001350065001\n"
+      },
+      "gcd-sum-1000": {
+        "literal_from": "1000",
+        "literal_to": "1001",
+        "oracle_overrides": {
+          "n": 1001
+        },
+        "expected_stdout": "3817\n"
+      }
+    }
+  },
+  "floor": {
+    "c_source": "c/startup-floor.c",
+    "expected_stdout": "0\n"
+  },
+  "cases": [
+    {
+      "id": "collatz-sum-600000",
+      "khan_source": "khan/collatz-sum.kh",
+      "c_source": "c/collatz-sum.c",
+      "rust_source": "rust/collatz-sum.rs",
+      "expected_stdout": "75668736\n",
+      "expected_check_stdout": "checked 2 functions\n",
+      "oracle": {
+        "kind": "collatz_sum",
+        "n": 600000
+      },
+      "reference": {
+        "admitted": false,
+        "steps": 2000000,
+        "returncode": 1,
+        "diagnostic_codes": [
+          "R100"
+        ]
+      },
+      "edit": {
+        "literal_from": "600000",
+        "literal_to": "600001",
+        "oracle_overrides": {
+          "n": 600001
+        },
+        "expected_stdout": "75668825\n"
+      },
+      "description": "Sum of Collatz step counts for starts 1..600000 (about 76 million data-dependent iterations).",
+      "size_rationale": "Sum of Collatz step counts for starts 1..600000 (about 76 million data-dependent iterations)."
+    },
+    {
+      "id": "sieve-count-2000000",
+      "khan_source": "khan/sieve-count.kh",
+      "c_source": "c/sieve-count.c",
+      "rust_source": "rust/sieve-count.rs",
+      "expected_stdout": "148933\n",
+      "expected_check_stdout": "checked 2 functions\n",
+      "oracle": {
+        "kind": "sieve_count",
+        "n": 2000000
+      },
+      "reference": {
+        "admitted": false,
+        "steps": 2000000,
+        "returncode": 1,
+        "diagnostic_codes": [
+          "R100"
+        ]
+      },
+      "edit": {
+        "literal_from": "2000000",
+        "literal_to": "2000003",
+        "oracle_overrides": {
+          "n": 2000003
+        },
+        "expected_stdout": "148934\n"
+      },
+      "description": "Primes up to 2000000 over a 16 MiB Buffer<i64>; the buffer allocation budget (2^21 elements) bounds the size.",
+      "size_rationale": "Primes up to 2000000 over a 16 MiB Buffer<i64>; the buffer allocation budget (2^21 elements) bounds the size."
+    },
+    {
+      "id": "lcg-histogram-8000000",
+      "khan_source": "khan/lcg-histogram.kh",
+      "c_source": "c/lcg-histogram.c",
+      "rust_source": "rust/lcg-histogram.rs",
+      "expected_stdout": "16393861090\n",
+      "expected_check_stdout": "checked 3 functions\n",
+      "oracle": {
+        "kind": "lcg_histogram",
+        "n": 8000000,
+        "buckets": 4096,
+        "divisor": 65536,
+        "seed": 12345,
+        "multiplier": 1103515245,
+        "increment": 12345,
+        "modulus": 2147483648
+      },
+      "reference": {
+        "admitted": false,
+        "steps": 2000000,
+        "returncode": 1,
+        "diagnostic_codes": [
+          "R100"
+        ]
+      },
+      "edit": {
+        "literal_from": "8000000",
+        "literal_to": "8000001",
+        "oracle_overrides": {
+          "n": 8000001
+        },
+        "expected_stdout": "16393861547\n"
+      },
+      "description": "Eight million data-dependent scattered read-modify-writes into 4096 buckets.",
+      "size_rationale": "Eight million data-dependent scattered read-modify-writes into 4096 buckets."
+    },
+    {
+      "id": "insertion-sort-9000",
+      "khan_source": "khan/insertion-sort.kh",
+      "c_source": "c/insertion-sort.c",
+      "rust_source": "rust/insertion-sort.rs",
+      "expected_stdout": "2695260740965\n",
+      "expected_check_stdout": "checked 4 functions\n",
+      "oracle": {
+        "kind": "insertion_sort",
+        "n": 9000,
+        "value_modulus": 100003,
+        "seed": 12345,
+        "multiplier": 1103515245,
+        "increment": 12345,
+        "modulus": 2147483648
+      },
+      "reference": {
+        "admitted": false,
+        "steps": 2000000,
+        "returncode": 1,
+        "diagnostic_codes": [
+          "R100"
+        ]
+      },
+      "edit": {
+        "literal_from": "100003",
+        "literal_to": "100019",
+        "oracle_overrides": {
+          "value_modulus": 100019
+        },
+        "expected_stdout": "2686209223467\n"
+      },
+      "description": "Insertion sort of 9000 values: about 20 million checked inner iterations.",
+      "size_rationale": "Insertion sort of 9000 values: about 20 million checked inner iterations."
+    },
+    {
+      "id": "matmul-256",
+      "khan_source": "khan/matmul.kh",
+      "c_source": "c/matmul.c",
+      "rust_source": "rust/matmul.rs",
+      "expected_stdout": "42775352515\n167084121\n",
+      "expected_check_stdout": "checked 5 functions\n",
+      "oracle": {
+        "kind": "matmul",
+        "n": 256,
+        "a": [
+          31,
+          17,
+          101
+        ],
+        "b": [
+          13,
+          7,
+          103
+        ]
+      },
+      "reference": {
+        "admitted": false,
+        "steps": 2000000,
+        "returncode": 1,
+        "diagnostic_codes": [
+          "R100"
+        ]
+      },
+      "edit": {
+        "literal_from": "103",
+        "literal_to": "107",
+        "oracle_overrides": {
+          "b": [
+            13,
+            7,
+            107
+          ]
+        },
+        "expected_stdout": "44457142671\n173684649\n"
+      },
+      "description": "256 x 256 integer matrix product: 16.7 million multiply-accumulates over flat buffers.",
+      "size_rationale": "256 x 256 integer matrix product: 16.7 million multiply-accumulates over flat buffers."
+    },
+    {
+      "id": "mandelbrot-320",
+      "khan_source": "khan/mandelbrot.kh",
+      "c_source": "c/mandelbrot.c",
+      "rust_source": "rust/mandelbrot.rs",
+      "expected_stdout": "4259519\n",
+      "expected_check_stdout": "checked 2 functions\n",
+      "oracle": {
+        "kind": "mandelbrot",
+        "size": 320,
+        "cap": 150,
+        "scale": 128,
+        "x_offset": 2.0,
+        "y_offset": 1.25
+      },
+      "reference": {
+        "admitted": false,
+        "steps": 2000000,
+        "returncode": 1,
+        "diagnostic_codes": [
+          "R100"
+        ]
+      },
+      "edit": {
+        "literal_from": "150",
+        "literal_to": "151",
+        "oracle_overrides": {
+          "cap": 151
+        },
+        "expected_stdout": "4284708\n"
+      },
+      "description": "Escape iterations over a 320 x 320 exactly representable f64 grid; the only floating-point port.",
+      "size_rationale": "Escape iterations over a 320 x 320 exactly representable f64 grid; the only floating-point port."
+    },
+    {
+      "id": "modpow-sum-1000000",
+      "khan_source": "khan/modpow-sum.kh",
+      "c_source": "c/modpow-sum.c",
+      "rust_source": "rust/modpow-sum.rs",
+      "expected_stdout": "500000550197\n",
+      "expected_check_stdout": "checked 2 functions\n",
+      "oracle": {
+        "kind": "modpow_sum",
+        "n": 1000000,
+        "exponent": 65537,
+        "modulus": 1000003
+      },
+      "reference": {
+        "admitted": false,
+        "steps": 2000000,
+        "returncode": 1,
+        "diagnostic_codes": [
+          "R100"
+        ]
+      },
+      "edit": {
+        "literal_from": "1000000",
+        "literal_to": "1000001",
+        "oracle_overrides": {
+          "n": 1000001
+        },
+        "expected_stdout": "500001500001\n"
+      },
+      "description": "One million modular exponentiations by square-and-multiply: remainder-heavy scalar code.",
+      "size_rationale": "One million modular exponentiations by square-and-multiply: remainder-heavy scalar code."
+    }
+  ],
+  "refusals": [
+    {
+      "id": "refuse-oob-index",
+      "khan_source": "khan/refuse-oob-index.kh",
+      "rust_source": "rust/refuse-oob-index.rs",
+      "expected_stdout": "7\n",
+      "khan_stderr": "R005: buffer index out of bounds\n",
+      "diagnostic_code": "R005",
+      "rust_returncode": 101,
+      "rust_stderr_contains": "index out of bounds",
+      "c_baseline": {
+        "state": "unavailable",
+        "reason": "an unchecked C array read past the end is undefined behaviour with no defined refusal"
+      },
+      "description": "Index one past the end of a four-element buffer."
+    },
+    {
+      "id": "refuse-overflow-stride",
+      "khan_source": "khan/refuse-overflow-stride.kh",
+      "rust_source": "rust/refuse-overflow-stride.rs",
+      "expected_stdout": "5\n",
+      "khan_stderr": "R005: buffer index out of bounds\n",
+      "diagnostic_code": "R005",
+      "rust_returncode": 101,
+      "rust_stderr_contains": "index out of bounds",
+      "c_baseline": {
+        "state": "unavailable",
+        "reason": "signed multiplication overflow and the out-of-range index are undefined behaviour in C"
+      },
+      "description": "Index produced by a wrapping product (3 * 2^62); the wrapped value must be refused, never accepted as an in-range index."
+    },
+    {
+      "id": "refuse-min-divide",
+      "khan_source": "khan/refuse-min-divide.kh",
+      "rust_source": "rust/refuse-min-divide.rs",
+      "expected_stdout": "3\n",
+      "khan_stderr": "R002: signed division or remainder overflow\n",
+      "diagnostic_code": "R002",
+      "rust_returncode": 101,
+      "rust_stderr_contains": "attempt to divide with overflow",
+      "c_baseline": {
+        "state": "unavailable",
+        "reason": "INT64_MIN / -1 is undefined behaviour in C (it traps on x86-64 only by accident)"
+      },
+      "description": "Minimum i64 divided by -1 must trap instead of wrapping."
+    }
+  ],
+  "unsupported": [
+    {
+      "id": "check-elimination-evidence",
+      "reason": "The compiler has no range analysis or check-elimination pass and emits no instrumentation: every Buffer<i64> access is a runtime-checked call (khan_buffer_get / khan_buffer_set), so there is no elimination evidence to measure. Checks are retained, not proven away; this is not counted as passing.",
+      "probe": {
+        "kind": "llvm-runtime-check-sites",
+        "source_path": "khan/sieve-count.kh",
+        "call_sites": {
+          "khan_buffer_get": 1,
+          "khan_buffer_set": 1
+        }
+      }
+    },
+    {
+      "id": "buffer-f64-kernels",
+      "reason": "Buffer<T> has only the i64 element type, so floating-point array kernels (stencils, dot products, n-body) cannot be written; check rejects the element store.",
+      "probe": {
+        "kind": "khan-check-diagnostic",
+        "source_path": "unsupported/buffer-f64.kh",
+        "returncode": 1,
+        "diagnostic_code": "E0205"
+      }
+    }
+  ]
+}

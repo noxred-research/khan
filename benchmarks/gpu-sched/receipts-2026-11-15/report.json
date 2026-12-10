@@ -1,0 +1,517 @@
+{
+  "analyzed_utc": "2026-11-14T22:43:52+00:00",
+  "budget_exhausted": [],
+  "claim": "none unless a series state is measured; a non-quiet environment never yields a performance claim",
+  "environment": {
+    "controls_valid": false,
+    "host_snapshots": [
+      {
+        "compute_processes": [
+          "4280, /usr/libexec/gnome-remote-desktop-daemon, 504",
+          "2963, /usr/local/lib/kyc-inference/test/kyc-inference, 10258",
+          "3020047, /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --disable-breakpad --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --use-angle=gl --enable-unsafe-swiftshader --crashpad-handler-pid=3020002 --enable-crash-reporter=? --user-data-dir=/workspace/tmp/spatial-cmp-prof-O00RZG --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAAAhAAAGAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --use-gl=angle --shared-files --metrics-shmem-handle=4?i?5449329956189314242?1839138298717434975?262144 --field-trial-handle=3?i?1008100295860491408?2146019478129119238?262144 --enable-features=CDPScreenshotNewSurface?SkipListAccountsWithoutGaiaCookies --disable-features=AimEnabled?AvoidCorsURLLoaderRestartOnRedirect?AvoidUnnecessaryBeforeUnloadCheckSync?DestroyProfileOnBrowserClose?HttpsFirstBalancedModeAutoEnable?HttpsUpgrades?LensOverlay?MediaRouter?NetworkTimeServiceQuerying?OptimizationHints?PaintHolding?PreconnectToSearch?TcpPortRandomizationWin?ThirdPartyStoragePartitioning?msEdgeUpdateLaunchServicesPreferredVersion?msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7?i?4730555324216921868?13139133539154803393?4 --trace-process-track-uuid=3190708988185955192, 1285",
+          "3537908, /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --no-sandbox --ozone-platform=x11 --use-angle=vulkan --crashpad-handler-pid=3537870 --enable-crash-reporter=? --user-data-dir=/tmp/khan-qual-CW7oNW --disable-breakpad --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAACgAAAmAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --metrics-shmem-handle=4?i?16461461873894083727?2487880282253592689?262144 --field-trial-handle=3?i?5147749131406722645?3038811257374640812?262144 --enable-features=Vulkan --variations-seed-version --pseudonymization-salt-handle=7?i?9377031403437219594?15430753855426661215?4 --trace-process-track-uuid=3190708988185955192, 144"
+        ],
+        "gpu_util_percent": 19,
+        "load1": 14.16,
+        "ok": true,
+        "power_w": 101.69,
+        "sm_clock_max_mhz": 3090,
+        "sm_clock_mhz": 2670,
+        "temperature_c": 53
+      }
+    ],
+    "quiet": false,
+    "rule": {
+      "gpu_util_max_percent": 5,
+      "load1_max": 6.0
+    }
+  },
+  "kind": "khan-gpu-sched-benchmark-report",
+  "limitations": [
+    "Wall-clock regions inside one process per repetition on a shared host and a shared GPU; no clock locking, power or thermal control is available to this user. A quiet verdict needs the registered load and idle-GPU conditions at every pair.",
+    "Khan and cuBLAS timed regions have different scopes (Khan includes the private fault-word readback and runtime admission); the external pair is a library-dispatch comparison and its ratio is not a kernel-only ratio.",
+    "Exact f32 means separately rounded multiply then add in ascending K order; cuBLAS uses its own accumulation order, so its results are validated by tolerance against an f64 reference, never by bit equality.",
+    "Three shapes only (one square, one ragged, one batched); nothing is said about other shapes, dtypes, tensor-core modes, devices or drivers.",
+    "No outlier removal. A series whose variance ceiling, controls or quiet condition fails is reported unmeasured, never as a win or a loss.",
+    "The RTX 5090 is shared with a desktop session and other users; the recorded GPU utilization and compute-process list are snapshots, not isolation."
+  ],
+  "protocol_sha256": "51ab015928673783d50f58553525b286e3cddf83a69268b43d126d74d039036c",
+  "raw_sha256": "07df80885cb72f3781a74d4d5eb5ba68b717148603b1b77f03d73e738909e858",
+  "schema_version": 1,
+  "series": {
+    "control-double": {
+      "baseline": {
+        "arm": "khan-heuristic-exact",
+        "transform": "single"
+      },
+      "candidate": {
+        "arm": "khan-heuristic-exact",
+        "transform": "double"
+      },
+      "case": "sq1024",
+      "control": {
+        "actual_delay_fraction": null,
+        "calibrated": true,
+        "cv": [
+          0.7062895045677687,
+          0.7671596064106999
+        ],
+        "detected": true,
+        "scope": "real whole-process control around the heuristic arm on the device; no timing-independence claim",
+        "slowdown": {
+          "efficiency": 1.9082035693800676,
+          "interval95": [
+            1.6581785663939639,
+            2.4168179886367804
+          ],
+          "median_baseline_ns": 141679480.0,
+          "median_candidate_ns": 74247571.0,
+          "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+          "resamples": 10000
+        },
+        "state": "failed"
+      },
+      "cv": [
+        0.7062895058979264,
+        0.7671596076135848
+      ],
+      "cv_ceiling": 0.2,
+      "id": "control-double",
+      "iterations": {
+        "baseline": 448,
+        "candidate": 448
+      },
+      "kind": "double",
+      "median_per_invocation_ns": {
+        "baseline": 165731.185,
+        "candidate": 158124.4195
+      },
+      "quiet_pairs": {
+        "observed": 30,
+        "quiet": 0,
+        "required_all": true
+      },
+      "ratio": {
+        "efficiency": 1.0481062034823787,
+        "interval95": [
+          0.8275343891636894,
+          1.2061427167806895
+        ],
+        "median_baseline_ns": 165731185.0,
+        "median_candidate_ns": 158124419.5,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+        "resamples": 10000,
+        "unit": "baseline median per-invocation duration divided by candidate median; greater than 1 means the candidate arm is faster"
+      },
+      "raw_samples_sha256": "7b1243157921593c9d93d78ababc40f3d69794abb25bcaa602d43dd18a30b588",
+      "scope": "control",
+      "state": "failed",
+      "state_inputs": {
+        "all_pairs_quiet": false,
+        "stable": false
+      }
+    },
+    "control-sensitivity": {
+      "baseline": {
+        "arm": "khan-heuristic-exact",
+        "transform": "single"
+      },
+      "candidate": {
+        "arm": "khan-heuristic-exact",
+        "delay_fraction": 0.03,
+        "delay_ns": 6703,
+        "transform": "delay"
+      },
+      "case": "sq1024",
+      "control": {
+        "actual_delay_fraction": 0.04217768048607655,
+        "calibrated": false,
+        "cv": [
+          0.5139764482433695,
+          0.6666988162390884
+        ],
+        "detected": false,
+        "scope": "real whole-process control around the heuristic arm on the device; no timing-independence claim",
+        "slowdown": {
+          "efficiency": 1.0025534294805165,
+          "interval95": [
+            0.8096668768544334,
+            1.0469642147181972
+          ],
+          "median_baseline_ns": 71884300.5,
+          "median_candidate_ns": 71701216.5,
+          "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+          "resamples": 10000
+        },
+        "state": "unmeasured"
+      },
+      "cv": [
+        0.5139764493914887,
+        0.6666988174588425
+      ],
+      "cv_ceiling": 0.2,
+      "id": "control-sensitivity",
+      "iterations": {
+        "baseline": 448,
+        "candidate": 448
+      },
+      "kind": "sensitivity",
+      "median_per_invocation_ns": {
+        "baseline": 160047.358,
+        "candidate": 160456.0275
+      },
+      "quiet_pairs": {
+        "observed": 30,
+        "quiet": 0,
+        "required_all": true
+      },
+      "ratio": {
+        "efficiency": 0.997453074799574,
+        "interval95": [
+          0.955142482002462,
+          1.2350758395134334
+        ],
+        "median_baseline_ns": 160047358.0,
+        "median_candidate_ns": 160456027.5,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+        "resamples": 10000,
+        "unit": "baseline median per-invocation duration divided by candidate median; greater than 1 means the candidate arm is faster"
+      },
+      "raw_samples_sha256": "6ac110905dad5639f8f15fd808a4fd02716a667bec1629163f62876e16934d8d",
+      "scope": "control",
+      "state": "unmeasured",
+      "state_inputs": {
+        "all_pairs_quiet": false,
+        "stable": false
+      }
+    },
+    "khan-heuristic-vs-cublas-sgemm@batched16x256": {
+      "baseline": {
+        "arm": "cublas-sgemm",
+        "transform": "single"
+      },
+      "candidate": {
+        "arm": "khan-heuristic-exact",
+        "transform": "single"
+      },
+      "case": "batched16x256",
+      "cv": [
+        0.15162816539630844,
+        0.91668887444823
+      ],
+      "cv_ceiling": 0.2,
+      "id": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "iterations": {
+        "baseline": 4000,
+        "candidate": 1044
+      },
+      "kind": "comparison",
+      "median_per_invocation_ns": {
+        "baseline": 22049.732,
+        "candidate": 91097.47
+      },
+      "quiet_pairs": {
+        "observed": 30,
+        "quiet": 0,
+        "required_all": true
+      },
+      "ratio": {
+        "efficiency": 0.24204549259161642,
+        "interval95": [
+          0.15006785175332385,
+          0.27210557763007104
+        ],
+        "median_baseline_ns": 22049732.0,
+        "median_candidate_ns": 91097470.0,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+        "resamples": 10000,
+        "unit": "baseline median per-invocation duration divided by candidate median; greater than 1 means the candidate arm is faster"
+      },
+      "raw_samples_sha256": "d1ea2286de0f699bacaa34643919a95a2c50de875a7a946305640139c6734bed",
+      "reason": "host or GPU not quiet during collection (registered load and idle-GPU rule); variance ceiling exceeded; timing controls did not both pass; ratio retained as an observation, not admitted, no performance claim",
+      "scope": "external-library-dispatch",
+      "state": "unmeasured",
+      "state_inputs": {
+        "all_pairs_quiet": false,
+        "stable": false
+      },
+      "threshold": {
+        "id": "PERF-GPU-SPEC",
+        "ratio": 0.8,
+        "stage": "alpha",
+        "status": "proposed-not-approved",
+        "verdict": "unmeasured"
+      }
+    },
+    "khan-heuristic-vs-cublas-sgemm@ragged1000": {
+      "baseline": {
+        "arm": "cublas-sgemm",
+        "transform": "single"
+      },
+      "candidate": {
+        "arm": "khan-heuristic-exact",
+        "transform": "single"
+      },
+      "case": "ragged1000",
+      "cv": [
+        0.1429130230561108,
+        0.8539543911039121
+      ],
+      "cv_ceiling": 0.2,
+      "id": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "iterations": {
+        "baseline": 1879,
+        "candidate": 582
+      },
+      "kind": "comparison",
+      "median_per_invocation_ns": {
+        "baseline": 46734.619,
+        "candidate": 153494.721
+      },
+      "quiet_pairs": {
+        "observed": 30,
+        "quiet": 0,
+        "required_all": true
+      },
+      "ratio": {
+        "efficiency": 0.3044705296412116,
+        "interval95": [
+          0.2553192243445208,
+          0.31490030840027244
+        ],
+        "median_baseline_ns": 46734619.0,
+        "median_candidate_ns": 153494721.0,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+        "resamples": 10000,
+        "unit": "baseline median per-invocation duration divided by candidate median; greater than 1 means the candidate arm is faster"
+      },
+      "raw_samples_sha256": "19f25f1904ed54553577261f4bcd0b8222538d57370412e6673c8efbeb9c5292",
+      "reason": "host or GPU not quiet during collection (registered load and idle-GPU rule); variance ceiling exceeded; timing controls did not both pass; ratio retained as an observation, not admitted, no performance claim",
+      "scope": "external-library-dispatch",
+      "state": "unmeasured",
+      "state_inputs": {
+        "all_pairs_quiet": false,
+        "stable": false
+      },
+      "threshold": {
+        "id": "PERF-GPU-SPEC",
+        "ratio": 0.8,
+        "stage": "alpha",
+        "status": "proposed-not-approved",
+        "verdict": "unmeasured"
+      }
+    },
+    "khan-heuristic-vs-cublas-sgemm@sq1024": {
+      "baseline": {
+        "arm": "cublas-sgemm",
+        "transform": "single"
+      },
+      "candidate": {
+        "arm": "khan-heuristic-exact",
+        "transform": "single"
+      },
+      "case": "sq1024",
+      "cv": [
+        0.1598723821254104,
+        0.787950435006413
+      ],
+      "cv_ceiling": 0.2,
+      "id": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "iterations": {
+        "baseline": 2089,
+        "candidate": 448
+      },
+      "kind": "comparison",
+      "median_per_invocation_ns": {
+        "baseline": 48235.999,
+        "candidate": 153714.66
+      },
+      "quiet_pairs": {
+        "observed": 30,
+        "quiet": 0,
+        "required_all": true
+      },
+      "ratio": {
+        "efficiency": 0.313802203381252,
+        "interval95": [
+          0.23545118985802302,
+          0.32484038046585556
+        ],
+        "median_baseline_ns": 48235999.0,
+        "median_candidate_ns": 153714660.0,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+        "resamples": 10000,
+        "unit": "baseline median per-invocation duration divided by candidate median; greater than 1 means the candidate arm is faster"
+      },
+      "raw_samples_sha256": "95f0cf2fb3a573319d7ede4673e61644030414bd2654da064da20a7f6c09a48f",
+      "reason": "host or GPU not quiet during collection (registered load and idle-GPU rule); variance ceiling exceeded; timing controls did not both pass; ratio retained as an observation, not admitted, no performance claim",
+      "scope": "external-library-dispatch",
+      "state": "unmeasured",
+      "state_inputs": {
+        "all_pairs_quiet": false,
+        "stable": false
+      },
+      "threshold": {
+        "id": "PERF-GPU-SPEC",
+        "ratio": 0.8,
+        "stage": "alpha",
+        "status": "proposed-not-approved",
+        "verdict": "unmeasured"
+      }
+    },
+    "khan-heuristic-vs-khan-baseline@batched16x256": {
+      "baseline": {
+        "arm": "khan-baseline-8x8",
+        "transform": "single"
+      },
+      "candidate": {
+        "arm": "khan-heuristic-exact",
+        "transform": "single"
+      },
+      "case": "batched16x256",
+      "cv": [
+        0.7938248101901643,
+        0.9971151652760629
+      ],
+      "cv_ceiling": 0.2,
+      "id": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "iterations": {
+        "baseline": 449,
+        "candidate": 1044
+      },
+      "kind": "comparison",
+      "median_per_invocation_ns": {
+        "baseline": 158545.8195,
+        "candidate": 84400.5245
+      },
+      "quiet_pairs": {
+        "observed": 30,
+        "quiet": 0,
+        "required_all": true
+      },
+      "ratio": {
+        "efficiency": 1.8784932965671322,
+        "interval95": [
+          1.7440647884006224,
+          4.257467396607227
+        ],
+        "median_baseline_ns": 158545819.5,
+        "median_candidate_ns": 84400524.5,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+        "resamples": 10000,
+        "unit": "baseline median per-invocation duration divided by candidate median; greater than 1 means the candidate arm is faster"
+      },
+      "raw_samples_sha256": "67c768bcf221da8fe4ca88f7f27612abef74d78963665bc12d9519aeb8a51a4b",
+      "reason": "host or GPU not quiet during collection (registered load and idle-GPU rule); variance ceiling exceeded; timing controls did not both pass; ratio retained as an observation, not admitted, no performance claim",
+      "scope": "internal",
+      "state": "unmeasured",
+      "state_inputs": {
+        "all_pairs_quiet": false,
+        "stable": false
+      }
+    },
+    "khan-heuristic-vs-khan-baseline@ragged1000": {
+      "baseline": {
+        "arm": "khan-baseline-8x8",
+        "transform": "single"
+      },
+      "candidate": {
+        "arm": "khan-heuristic-exact",
+        "transform": "single"
+      },
+      "case": "ragged1000",
+      "cv": [
+        0.5485283239069982,
+        0.6330587175143442
+      ],
+      "cv_ceiling": 0.2,
+      "id": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "iterations": {
+        "baseline": 159,
+        "candidate": 582
+      },
+      "kind": "comparison",
+      "median_per_invocation_ns": {
+        "baseline": 524897.638,
+        "candidate": 205388.1995
+      },
+      "quiet_pairs": {
+        "observed": 30,
+        "quiet": 0,
+        "required_all": true
+      },
+      "ratio": {
+        "efficiency": 2.5556367857443534,
+        "interval95": [
+          2.14108735326365,
+          3.32393701776676
+        ],
+        "median_baseline_ns": 524897638.0,
+        "median_candidate_ns": 205388199.5,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+        "resamples": 10000,
+        "unit": "baseline median per-invocation duration divided by candidate median; greater than 1 means the candidate arm is faster"
+      },
+      "raw_samples_sha256": "0d62538c86ed196e2ec80283ec6dfb905046f2b6ee4f415141541cfd77b553f9",
+      "reason": "host or GPU not quiet during collection (registered load and idle-GPU rule); variance ceiling exceeded; timing controls did not both pass; ratio retained as an observation, not admitted, no performance claim",
+      "scope": "internal",
+      "state": "unmeasured",
+      "state_inputs": {
+        "all_pairs_quiet": false,
+        "stable": false
+      }
+    },
+    "khan-heuristic-vs-khan-baseline@sq1024": {
+      "baseline": {
+        "arm": "khan-baseline-8x8",
+        "transform": "single"
+      },
+      "candidate": {
+        "arm": "khan-heuristic-exact",
+        "transform": "single"
+      },
+      "case": "sq1024",
+      "cv": [
+        0.5971764630431268,
+        0.7242824678989043
+      ],
+      "cv_ceiling": 0.2,
+      "id": "khan-heuristic-vs-khan-baseline@sq1024",
+      "iterations": {
+        "baseline": 160,
+        "candidate": 448
+      },
+      "kind": "comparison",
+      "median_per_invocation_ns": {
+        "baseline": 446904.9655,
+        "candidate": 157523.803
+      },
+      "quiet_pairs": {
+        "observed": 30,
+        "quiet": 0,
+        "required_all": true
+      },
+      "ratio": {
+        "efficiency": 2.8370630786510405,
+        "interval95": [
+          2.589474818906175,
+          2.9933650051548986
+        ],
+        "median_baseline_ns": 446904965.5,
+        "median_candidate_ns": 157523803.0,
+        "method": "paired percentile bootstrap of ratio of medians; no outlier removal",
+        "resamples": 10000,
+        "unit": "baseline median per-invocation duration divided by candidate median; greater than 1 means the candidate arm is faster"
+      },
+      "raw_samples_sha256": "b9ffc665265bd99099403cdf5dc3e7beff303f1ece41728ae73ec83f2b6e9659",
+      "reason": "host or GPU not quiet during collection (registered load and idle-GPU rule); variance ceiling exceeded; timing controls did not both pass; ratio retained as an observation, not admitted, no performance claim",
+      "scope": "internal",
+      "state": "unmeasured",
+      "state_inputs": {
+        "all_pairs_quiet": false,
+        "stable": false
+      }
+    }
+  }
+}

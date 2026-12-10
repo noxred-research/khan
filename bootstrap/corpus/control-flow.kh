@@ -1,0 +1,29 @@
+# Loops, nested branches and loop-carried stack values.
+fn collatz(n i64) -> i64 {
+    0 n
+    while { dup 1 != } {
+        dup 2 % 0 == if { 2 / } else { 3 * 1 + }
+        swap 1 + swap
+    }
+    drop
+}
+fn sum_to(n i64) -> i64 {
+    0 1
+    while { dup n <= } {
+        dup rot + swap 1 +
+    }
+    drop
+}
+fn classify(x i64) -> i64 {
+    x 0 < if { -1 } else { x 0 == if { 0 } else { x 100 > if { 2 } else { 1 } } }
+}
+fn main() {
+    27 collatz println
+    1 collatz println
+    6 collatz println
+    100 sum_to println
+    -5 classify println
+    0 classify println
+    50 classify println
+    500 classify println
+}

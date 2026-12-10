@@ -1,0 +1,206 @@
+{
+ "schema_version": 1,
+ "kind": "khan-gpu-image-reproduction",
+ "source_commit": "11425cab7015095c2dd060dad23d6e009d8eb17e",
+ "khan_binary_sha256": "e04b7e9833c578c51afafc090a9ab729cf48ba1df3eb93b5b1c364c82485d819",
+ "command": "khan build <kernel.kh> --target nvptx64 --gpu-arch sm_120 --emit cubin [--workgroup-size N] -o <out>",
+ "note": "A reproduced digest shows the bundle binary emits the exact image the hardware receipt ran; it is not a new hardware run.",
+ "receipts": [
+  {
+   "receipt": {
+    "path": "khan/evidence/gpu-ports/rtx5090-atomic-receipt-2026-11-14.json",
+    "sha256": "213d495d2d4ff37578272ea4aa6283e4f6f927bb6962e089e231ab159244aa88"
+   },
+   "expected_cubins": [
+    "0ddb88c29a77a3abde863c36c30736cadd7a14a43dc3e34eab596d8fe3c9b869",
+    "68f5672cc0c721a310d0a1a492003f6f6a58f20adca38128cd1e67c05951bd58",
+    "d31a2f0c91567d070f0448303e4fd68e99a8cf3d7f5f2c4ebf24e0ccb1fdfeb2"
+   ],
+   "reproduced": {
+    "68f5672cc0c721a310d0a1a492003f6f6a58f20adca38128cd1e67c05951bd58": {
+     "source": "khan/examples/gpu-ports/atomic-histogram-u32.kh",
+     "source_sha256": "627a6ed114e8b2148ba199aa7ae76fc82e8d2642fa830aada344abe21aedef2f",
+     "workgroup_size": 64
+    },
+    "d31a2f0c91567d070f0448303e4fd68e99a8cf3d7f5f2c4ebf24e0ccb1fdfeb2": {
+     "source": "khan/examples/gpu-ports/atomic-scatter-add-i32.kh",
+     "source_sha256": "507ee267f07471334a2563d3e3fa05aa90b279350021c7bf117e01ab8da9b5cc",
+     "workgroup_size": 64
+    },
+    "0ddb88c29a77a3abde863c36c30736cadd7a14a43dc3e34eab596d8fe3c9b869": {
+     "source": "khan/examples/gpu-ports/atomic-scatter-add-u32.kh",
+     "source_sha256": "55aa26bb2d4869053a3dca4228f53271c0646715b2fbe547efce37728ab779d7",
+     "workgroup_size": 64
+    }
+   },
+   "not_reproduced": [],
+   "unbuilt_sources": [],
+   "build_failures": []
+  },
+  {
+   "receipt": {
+    "path": "khan/evidence/gpu-ports/rtx5090-native-aot-receipt-2026-11-14.json",
+    "sha256": "c8068af010b9ecf69f05b8cb4e29a24d93cdc7d50e54597eefc34c5d70187a90"
+   },
+   "expected_cubins": [
+    "01cf84e952ce5cda889cab34fbce9edcfbc8f45f5524a252246d8f1f0ea8bbc6",
+    "024b9c432971d0bed9569dfa6aa07ccf80f0c4a8fdc6722955b5d0ab2d28f8d9",
+    "2f06c4d94319b0c096b10d1598083b297456f9f0d24f064cfc8c549aa36ba05d",
+    "2f25f17a9fa68293fb7de5835dcd24f60b4aecd010545f39f6daf0d10576c595",
+    "2fd54b47208379c09737c3464a784e4f5b116c8e164df165ae86b5b74e330881",
+    "45ea66518f2d00c4248dd28f9b16339fd1eb8b5a15a63f65d5cfe950ac4062ad",
+    "4f5ea07fb500bd70f63463941a9852c90e735252893c443d75924e8cdbe373e6",
+    "71a71d2f023d499ad649126e3561fbbe3fc216266696d2a3e00295f764ac879d",
+    "8e26a176a694446565b75465db97a4f4cad172cfbae30d78f708fa1ce31459b8",
+    "9ee5453fcd2dee8366a27c80ca5b521bd722bd7acc43f075580d0c49ba379e46",
+    "a2c7813db34586782ef246a7cf00564b643379b30b69f701d0f018aa4b69d0db",
+    "a425f22f155cdcb3e7b53e1f198c4555f2a54bbff4531e28671b5990b58c1575",
+    "d66183a0a09b910f68a5d40239d0c2e235d4b142e28caa0338a709d9c50b79f2",
+    "e4de60c94c5a184fa28784e4628b741aab0d19651c3159f1387a47fd4bad2479",
+    "f9f1f4662b1b2959cefa48ad44d803b17d126e61752729938a691cf7399b2926"
+   ],
+   "reproduced": {
+    "d66183a0a09b910f68a5d40239d0c2e235d4b142e28caa0338a709d9c50b79f2": {
+     "source": "khan/examples/gpu-ports/vector-add-f32.kh",
+     "source_sha256": "db862bd335f70b4c5a4b3de35969bfeb0e3b3e642ec1b2e5d54932a40a1f5b0d",
+     "workgroup_size": 1
+    },
+    "2f06c4d94319b0c096b10d1598083b297456f9f0d24f064cfc8c549aa36ba05d": {
+     "source": "khan/examples/gpu-ports/vector-add-f32.kh",
+     "source_sha256": "db862bd335f70b4c5a4b3de35969bfeb0e3b3e642ec1b2e5d54932a40a1f5b0d",
+     "workgroup_size": 64
+    },
+    "a2c7813db34586782ef246a7cf00564b643379b30b69f701d0f018aa4b69d0db": {
+     "source": "khan/examples/gpu-ports/vector-add-f32.kh",
+     "source_sha256": "db862bd335f70b4c5a4b3de35969bfeb0e3b3e642ec1b2e5d54932a40a1f5b0d",
+     "workgroup_size": 256
+    },
+    "a425f22f155cdcb3e7b53e1f198c4555f2a54bbff4531e28671b5990b58c1575": {
+     "source": "khan/examples/gpu-ports/vector-add-u32.kh",
+     "source_sha256": "63cac6bae6d844b35bd38a7a48558125f861eb5c2e24a8458631eccc758797d5",
+     "workgroup_size": 1
+    },
+    "9ee5453fcd2dee8366a27c80ca5b521bd722bd7acc43f075580d0c49ba379e46": {
+     "source": "khan/examples/gpu-ports/vector-add-u32.kh",
+     "source_sha256": "63cac6bae6d844b35bd38a7a48558125f861eb5c2e24a8458631eccc758797d5",
+     "workgroup_size": 64
+    },
+    "71a71d2f023d499ad649126e3561fbbe3fc216266696d2a3e00295f764ac879d": {
+     "source": "khan/examples/gpu-ports/vector-add-u32.kh",
+     "source_sha256": "63cac6bae6d844b35bd38a7a48558125f861eb5c2e24a8458631eccc758797d5",
+     "workgroup_size": 256
+    },
+    "f9f1f4662b1b2959cefa48ad44d803b17d126e61752729938a691cf7399b2926": {
+     "source": "khan/examples/gpu-ports/vector-add-i32.kh",
+     "source_sha256": "22d8912b827ea55365567506b291fbe915fcc73b8ba1d82b535607796806a5b9",
+     "workgroup_size": 1
+    },
+    "4f5ea07fb500bd70f63463941a9852c90e735252893c443d75924e8cdbe373e6": {
+     "source": "khan/examples/gpu-ports/vector-add-i32.kh",
+     "source_sha256": "22d8912b827ea55365567506b291fbe915fcc73b8ba1d82b535607796806a5b9",
+     "workgroup_size": 64
+    },
+    "024b9c432971d0bed9569dfa6aa07ccf80f0c4a8fdc6722955b5d0ab2d28f8d9": {
+     "source": "khan/examples/gpu-ports/vector-add-i32.kh",
+     "source_sha256": "22d8912b827ea55365567506b291fbe915fcc73b8ba1d82b535607796806a5b9",
+     "workgroup_size": 256
+    },
+    "e4de60c94c5a184fa28784e4628b741aab0d19651c3159f1387a47fd4bad2479": {
+     "source": "khan/examples/saxpy.kh",
+     "source_sha256": "512ea62e9d6041eaf0b399b6b330c4758fec5ee475c5700a28fc80dda1457e7e",
+     "workgroup_size": 1
+    },
+    "45ea66518f2d00c4248dd28f9b16339fd1eb8b5a15a63f65d5cfe950ac4062ad": {
+     "source": "khan/examples/saxpy.kh",
+     "source_sha256": "512ea62e9d6041eaf0b399b6b330c4758fec5ee475c5700a28fc80dda1457e7e",
+     "workgroup_size": 64
+    },
+    "8e26a176a694446565b75465db97a4f4cad172cfbae30d78f708fa1ce31459b8": {
+     "source": "khan/examples/saxpy.kh",
+     "source_sha256": "512ea62e9d6041eaf0b399b6b330c4758fec5ee475c5700a28fc80dda1457e7e",
+     "workgroup_size": 256
+    },
+    "01cf84e952ce5cda889cab34fbce9edcfbc8f45f5524a252246d8f1f0ea8bbc6": {
+     "source": "khan/examples/gpu-ports/saxpy-relu.kh",
+     "source_sha256": "154b6aac8b5cc0b87c51fb2c42cdd6e85a3fdc7d1e2666135fe9e78660b73c30",
+     "workgroup_size": 1
+    },
+    "2fd54b47208379c09737c3464a784e4f5b116c8e164df165ae86b5b74e330881": {
+     "source": "khan/examples/gpu-ports/saxpy-relu.kh",
+     "source_sha256": "154b6aac8b5cc0b87c51fb2c42cdd6e85a3fdc7d1e2666135fe9e78660b73c30",
+     "workgroup_size": 64
+    },
+    "2f25f17a9fa68293fb7de5835dcd24f60b4aecd010545f39f6daf0d10576c595": {
+     "source": "khan/examples/gpu-ports/saxpy-relu.kh",
+     "source_sha256": "154b6aac8b5cc0b87c51fb2c42cdd6e85a3fdc7d1e2666135fe9e78660b73c30",
+     "workgroup_size": 256
+    }
+   },
+   "not_reproduced": [],
+   "unbuilt_sources": [],
+   "build_failures": []
+  },
+  {
+   "receipt": {
+    "path": "khan/evidence/gpu-ports/rtx5090-tile-matmul-receipt-2026-11-14.json",
+    "sha256": "86bda9a35abc05e986697aeee417352cd5e02aaf1bd64e6018b61717e30f8d8d"
+   },
+   "expected_cubins": [
+    "7d39dca101a24302abd7214d878445243c5c66ac00aee20b08d22c979bd4cbe9",
+    "8a6528ea7f0ec245729827d0ce45a320656d1a95b479ce59ca8f24fd7b30d963",
+    "b420b643a95aa5ef1454159096f83b1868d6038ff43356f4fc1ceecc964129d2",
+    "c0c6df0c82a9c66f12bfa76749659e416c507ae17b166019c0209331f7e8f3a5"
+   ],
+   "reproduced": {},
+   "not_reproduced": [
+    "7d39dca101a24302abd7214d878445243c5c66ac00aee20b08d22c979bd4cbe9",
+    "8a6528ea7f0ec245729827d0ce45a320656d1a95b479ce59ca8f24fd7b30d963",
+    "b420b643a95aa5ef1454159096f83b1868d6038ff43356f4fc1ceecc964129d2",
+    "c0c6df0c82a9c66f12bfa76749659e416c507ae17b166019c0209331f7e8f3a5"
+   ],
+   "unbuilt_sources": [],
+   "build_failures": [
+    {
+     "source": "khan/examples/gpu-ports/tile-matmul.kh",
+     "workgroup_size": null,
+     "stderr_tail": "/data/buildspace/workspace/khan-language/khan/examples/gpu-ports/tile-matmul.kh:6:11: E0503: unsupported GPU word/call/collective: gpu.tensor.matmul"
+    },
+    {
+     "source": "khan/examples/gpu-ports/tile-matmul.kh",
+     "workgroup_size": 1,
+     "stderr_tail": "/data/buildspace/workspace/khan-language/khan/examples/gpu-ports/tile-matmul.kh:6:11: E0503: unsupported GPU word/call/collective: gpu.tensor.matmul"
+    },
+    {
+     "source": "khan/examples/gpu-ports/tile-matmul.kh",
+     "workgroup_size": 64,
+     "stderr_tail": "/data/buildspace/workspace/khan-language/khan/examples/gpu-ports/tile-matmul.kh:6:11: E0503: unsupported GPU word/call/collective: gpu.tensor.matmul"
+    },
+    {
+     "source": "khan/examples/gpu-ports/tile-matmul.kh",
+     "workgroup_size": 256,
+     "stderr_tail": "/data/buildspace/workspace/khan-language/khan/examples/gpu-ports/tile-matmul.kh:6:11: E0503: unsupported GPU word/call/collective: gpu.tensor.matmul"
+    },
+    {
+     "source": "khan/examples/gpu-ports/tile-matmul-relu.kh",
+     "workgroup_size": null,
+     "stderr_tail": "/data/buildspace/workspace/khan-language/khan/examples/gpu-ports/tile-matmul-relu.kh:4:11: E0503: unsupported GPU word/call/collective: gpu.tensor.matmul.relu"
+    },
+    {
+     "source": "khan/examples/gpu-ports/tile-matmul-relu.kh",
+     "workgroup_size": 1,
+     "stderr_tail": "/data/buildspace/workspace/khan-language/khan/examples/gpu-ports/tile-matmul-relu.kh:4:11: E0503: unsupported GPU word/call/collective: gpu.tensor.matmul.relu"
+    },
+    {
+     "source": "khan/examples/gpu-ports/tile-matmul-relu.kh",
+     "workgroup_size": 64,
+     "stderr_tail": "/data/buildspace/workspace/khan-language/khan/examples/gpu-ports/tile-matmul-relu.kh:4:11: E0503: unsupported GPU word/call/collective: gpu.tensor.matmul.relu"
+    },
+    {
+     "source": "khan/examples/gpu-ports/tile-matmul-relu.kh",
+     "workgroup_size": 256,
+     "stderr_tail": "/data/buildspace/workspace/khan-language/khan/examples/gpu-ports/tile-matmul-relu.kh:4:11: E0503: unsupported GPU word/call/collective: gpu.tensor.matmul.relu"
+    }
+   ]
+  }
+ ]
+}

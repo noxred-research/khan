@@ -1,0 +1,10 @@
+# Khan scalar profile: structured declarations, postfix composition.
+fn square(x i64) -> i64 {
+    x x *
+}
+word twice [i64 -- i64] {
+    dup +
+}
+fn main() {
+    12 square twice println
+}

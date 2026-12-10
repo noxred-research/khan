@@ -1,0 +1,17 @@
+record Pair { left Buffer<i64>, right Buffer<i64> }
+
+fn split(inout p Pair) -> (inout p.left Buffer<i64>, inout p.right Buffer<i64>) effects [] {
+    p field.borrow Pair left inout
+    p field.borrow Pair right inout
+}
+
+fn main() effects [allocation trap host-io] {
+    1 buffer.new 1 buffer.new record.new Pair let p
+    p split let right let left
+    left 0 11 buffer.set
+    right 0 22 buffer.set
+    left drop
+    right drop
+    p field.with Pair left in { 0 buffer.get println }
+    p field.with Pair right in { 0 buffer.get println }
+}

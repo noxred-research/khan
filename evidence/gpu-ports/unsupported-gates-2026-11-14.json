@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 1,
+  "kind": "khan-gpu-port-unsupported-gates",
+  "task": "P004-T05",
+  "compiler": "khan build at working-tree commit c4be275+local (diagnostics also pinned exactly by khan/tests/gpu_kernel_ports.rs)",
+  "gates": [
+    {
+      "id": "histogram-atomics",
+      "kernel": "K008-AC01 colliding histogram with atomics",
+      "source": "examples/gpu-ports/unsupported/histogram-atomics.kh",
+      "sourceSha256": "219cfccb0775e98ce2d7ce66ca048efa7f4b6d34d3b7ed9c18803a6d66b88cc8",
+      "targets": {
+        "nvptx64-sm_120-cubin": {
+          "exit": 1,
+          "stderr": "examples/gpu-ports/unsupported/histogram-atomics.kh:3:41: E0503: unsupported GPU word/call/collective: gpu.atomic.add"
+        },
+        "webgpu-wgsl": {
+          "exit": 1,
+          "stderr": "examples/gpu-ports/unsupported/histogram-atomics.kh:3:41: E0503: unsupported GPU word/call/collective: gpu.atomic.add"
+        }
+      }
+    },
+    {
+      "id": "scatter-add",
+      "kernel": "K008-AC01 colliding scatter-add",
+      "source": "examples/gpu-ports/unsupported/scatter-add.kh",
+      "sourceSha256": "b24c25f499d26e81d67dc4efa3e4e53e1817386e0280b39ab4df4a884ca65f18",
+      "targets": {
+        "nvptx64-sm_120-cubin": {
+          "exit": 1,
+          "stderr": "examples/gpu-ports/unsupported/scatter-add.kh:4:36: E0503: GPU accesses require the proved gpu.index; arbitrary/scatter indexing is unsupported"
+        },
+        "webgpu-wgsl": {
+          "exit": 1,
+          "stderr": "examples/gpu-ports/unsupported/scatter-add.kh:4:36: E0503: GPU accesses require the proved gpu.index; arbitrary/scatter indexing is unsupported"
+        }
+      }
+    },
+    {
+      "id": "block-reduce-barrier",
+      "kernel": "workgroup-barrier block reduction",
+      "source": "examples/gpu-ports/unsupported/block-reduce-barrier.kh",
+      "sourceSha256": "6a3a895283dd1d4d60ad072e4217d6a643c8b9402e165511a60392661b73c23f",
+      "targets": {
+        "nvptx64-sm_120-cubin": {
+          "exit": 1,
+          "stderr": "examples/gpu-ports/unsupported/block-reduce-barrier.kh:3:5: E0503: unsupported GPU word/call/collective: gpu.workgroup.barrier"
+        },
+        "webgpu-wgsl": {
+          "exit": 1,
+          "stderr": "examples/gpu-ports/unsupported/block-reduce-barrier.kh:3:5: E0503: unsupported GPU word/call/collective: gpu.workgroup.barrier"
+        }
+      }
+    },
+    {
+      "id": "softmax",
+      "kernel": "softmax (exp/division)",
+      "source": "examples/gpu-ports/unsupported/softmax.kh",
+      "sourceSha256": "46ebeb94a787a6dc09ca90a278fcecbdcd1226f27f30d9cd4595c2fc2ca42f9b",
+      "targets": {
+        "nvptx64-sm_120-cubin": {
+          "exit": 1,
+          "stderr": "examples/gpu-ports/unsupported/softmax.kh:3:38: E0503: unsupported GPU word/call/collective: gpu.exp"
+        },
+        "webgpu-wgsl": {
+          "exit": 1,
+          "stderr": "examples/gpu-ports/unsupported/softmax.kh:3:38: E0503: unsupported GPU word/call/collective: gpu.exp"
+        }
+      }
+    },
+    {
+      "id": "matmul-tiled",
+      "kernel": "tiled f32 matmul",
+      "source": "examples/gpu-ports/unsupported/matmul-tiled.kh",
+      "sourceSha256": "e22210acbfcfe30be75685c753d1a035fec82507b24b1e802b13f4481517361b",
+      "targets": {
+        "nvptx64-sm_120-cubin": {
+          "exit": 1,
+          "stderr": "examples/gpu-ports/unsupported/matmul-tiled.kh:3:5: E0503: unsupported GPU word/call/collective: gpu.tile.load"
+        },
+        "webgpu-wgsl": {
+          "exit": 1,
+          "stderr": "examples/gpu-ports/unsupported/matmul-tiled.kh:3:5: E0503: unsupported GPU word/call/collective: gpu.tile.load"
+        }
+      }
+    },
+    {
+      "id": "collective-reduce",
+      "kernel": "whole-tensor reduction",
+      "source": "tests/fixtures/collective-reduce.kh",
+      "sourceSha256": "7b5e28341df9a26bfc53d85c143c4db9e0cc139919ad4b3adbd9d5936829ef8f",
+      "targets": {
+        "nvptx64-sm_120-cubin": {
+          "exit": 1,
+          "stderr": "tests/fixtures/collective-reduce.kh:3:16: E0503: unsupported GPU word/call/collective: tensor.reduce.add.wrap"
+        },
+        "webgpu-wgsl": {
+          "exit": 1,
+          "stderr": "tests/fixtures/collective-reduce.kh:3:16: E0503: unsupported GPU word/call/collective: tensor.reduce.add.wrap"
+        }
+      }
+    },
+    {
+      "id": "collective-scan",
+      "kernel": "whole-tensor exclusive scan",
+      "source": "tests/fixtures/collective-scan.kh",
+      "sourceSha256": "2f601c11b299a34ae4ccda7542ab161e36e9ee9e090546a2c5459a7439fa25dc",
+      "targets": {
+        "nvptx64-sm_120-cubin": {
+          "exit": 1,
+          "stderr": "tests/fixtures/collective-scan.kh:4:14: E0503: unsupported GPU word/call/collective: tensor.scan.exclusive.add.wrap"
+        },
+        "webgpu-wgsl": {
+          "exit": 1,
+          "stderr": "tests/fixtures/collective-scan.kh:4:14: E0503: unsupported GPU word/call/collective: tensor.scan.exclusive.add.wrap"
+        }
+      }
+    },
+    {
+      "id": "transpose-f32",
+      "kernel": "finite-f32 transpose",
+      "source": "tests/fixtures/transpose-f32.kh",
+      "sourceSha256": "e5296d401e2764fe94789e26077e2c76fb9fc7fa40868de3c7505acc7bfbfeb2",
+      "targets": {
+        "nvptx64-sm_120-cubin": {
+          "exit": 1,
+          "stderr": "tests/fixtures/transpose-f32.kh:2:9: E0503: unsupported GPU word/call/collective: tensor.transpose"
+        },
+        "webgpu-wgsl": {
+          "exit": 1,
+          "stderr": "tests/fixtures/transpose-f32.kh:2:9: E0503: unsupported GPU word/call/collective: tensor.transpose"
+        }
+      }
+    }
+  ],
+  "dedicatedWgslOnlyTargets": [
+    {
+      "id": "collective-reduce",
+      "target": "webgpu-collective-dag",
+      "exit": 0,
+      "stdout": "built /tmp/gk-out/gate.json (sha256 9cd09f40e28740bf5a299277382b2edd84d6190ce6fb35821eb125d70011b56c; source-checked modular WGSL package; no device execution implied)",
+      "note": "package emission only; no WGSL device execution in this evidence"
+    },
+    {
+      "id": "collective-scan",
+      "target": "webgpu-collective-dag",
+      "exit": 0,
+      "stdout": "built /tmp/gk-out/gate.json (sha256 40905b186698ae5a4272068b8b1e6846fedcfcc9451f8a4c5b5d0f69ec27878c; source-checked modular WGSL package; no device execution implied)",
+      "note": "package emission only; no WGSL device execution in this evidence"
+    },
+    {
+      "id": "transpose-f32",
+      "target": "webgpu-transpose",
+      "exit": 0,
+      "stdout": "built /tmp/gk-out/gate.json (sha256 89fba18b211caeef33939c07440ca5fc18e9e2589c2a5e156c2012180c1bf985; source-checked finite-f32 transpose; no device execution implied)",
+      "note": "package emission only; no WGSL device execution in this evidence"
+    }
+  ]
+}

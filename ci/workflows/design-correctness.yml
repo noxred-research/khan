@@ -1,0 +1,60 @@
+{
+  "name": "Khan design private correctness (provisioning required)",
+  "on": {
+    "pull_request": {},
+    "push": {
+      "branches": [
+        "main"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "correctness": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 30,
+      "steps": [
+        {
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Exact python identity",
+          "run": "test \"$(python3 --version)\" = \"Python 3.14.11\""
+        },
+        {
+          "name": "Documentation graph check",
+          "run": "python3 scripts/check_docs.py"
+        },
+        {
+          "name": "Documentation checker tests",
+          "run": "python3 scripts/test_check_docs.py"
+        }
+      ]
+    },
+    "qualification-report": {
+      "needs": [
+        "correctness"
+      ],
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 10,
+      "steps": [
+        {
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Qualification report (not evaluated)",
+          "run": "printf '%s\\n' 'qualification: not-evaluated' 'remote_qualification: not-performed' 'publication_authorized: false'"
+        }
+      ]
+    }
+  }
+}

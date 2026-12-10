@@ -1,0 +1,2823 @@
+{
+ "schema": "khan-quickjs-embedding-evidence-v1",
+ "claim_class": "private-executed-embedding-profile-evidence",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "note": "Local observations of the private native QuickJS route. Not a profile qualification, security sandbox claim, ADR acceptance or publication approval. Sanitizer runs skip only the RLIMIT_AS bound (see sanitizers).",
+ "command": "python3 khan/quickjs/evidence.py --khan <khan> --receipt <new receipt>",
+ "toolchain": {
+  "cc": {
+   "path": "/usr/bin/clang",
+   "sha256": "4ea85504401d9f5c05109d6cb05778b241aa8d56fde1da2e5bc7ba46cffd44f5",
+   "version": "clang version 22.1.8 (Fedora 22.1.8-4.fc44)"
+  },
+  "rustc": {
+   "path": "/home/me/.cargo/bin/rustc",
+   "sha256": "20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c",
+   "version": "rustc 1.97.1 (8bab26f4f 2026-07-14)"
+  },
+  "python": {
+   "path": "/usr/bin/python3",
+   "version": "3.14.10"
+  },
+  "nm": {
+   "path": "/usr/bin/nm",
+   "sha256": "2dc5364b80142b8495034049ef3633bbaf76471da35b5d9f1a829b5f0073b70e",
+   "version": "GNU nm version 2.46.1-1.fc44"
+  },
+  "khan": {
+   "path": "/tmp/qjs-work/khan",
+   "sha256": "5453ab3189cde05baf8708ff5e097f47cdcd003899653a290d49590d46b2c0ab",
+   "version": "khan 0.1.0 (local experimental)"
+  },
+  "uname": "Linux 7.3.3-200.fc44.x86_64 x86_64",
+  "valgrind": "unavailable"
+ },
+ "inputs_sha256": {
+  "README.md": "0088991e8ec6ac12e13873503a2a76bf2f02dad61f14f4cc5577883358eb6a67",
+  "manifest.json": "3b3fcfd74b904e34d98c7eb89f4b2a9a2c0ff2ff0955dad4516d283b69183538",
+  "build.py": "51bb5004d03d89084d92775f4e73c78bb90d3525e4f076376b2afe9a94ca3c79",
+  "generate.py": "f490999afa003deacbae64485bd31a244371a534e498d3611d20cf1ef1c37cd1",
+  "run_suite.py": "4111c35d8884907d7a9dff448da00650d1797a9621f6d8441632daac81b78573",
+  "evidence.py": "792ff196a20d654f73409306289096d225d0b17ba3607a67539da54e90ec13e3",
+  "host.c": "3e501a9b92085a85006ff3339664192f8a334b5eba48e6c8cd6b2fb862244c31",
+  "host.h": "ea21603e189e1c81083bc1f5b5d12a6bb2c722e34a921201514aea41cc260981",
+  "bridge.h": "ff4619578f1e08677a168dc87bd2bf9a6c5836e716fd7992d9ec6ed5c5aac3f2",
+  "cli.c": "5b0f6191594fe26da402131d02da9dfc07c4ec00b51677956c886535a2074347",
+  "consumer.c": "56cb93aa9b0d0c9b9254025100d8e142d876aec3bc417a76295651cfaa212580",
+  "stress.c": "d9e626181cfaf49a65977c561a42353753806b410a33b0b99ec323e31bed69f1",
+  "bare_engine.c": "4107bbb00269b68a6b30514daad33a131aa0119059f6c8ed91b5ca38c4d26c57",
+  "sanitizer_shim.c": "a190b2607e2bf9483b758ae328ea3f218421dfa73dd90956012491d7bf70ff56",
+  "scalar.kh": "0c441d3883958e76e6419bc198dce218959436c18f392d85fa4876b6e666d822",
+  "example.js": "500aba1e17d65fb05d53a53fc2d453ada1c03dfa7671f95590c2a00b827b6bfe",
+  "LICENSE.quickjs": "598fd7fc928e4350abce36e337ba5a1346923c5c692f5be92c3d8e29ddd7c18d",
+  "quickjs-2025-09-13.tar.xz": "6f1f322aea3bb3a90858db85c9fe717013fde4df7dfcafe2f57e78f5bb4b4a0c"
+ },
+ "engine": {
+  "name": "Bellard QuickJS",
+  "version": "2025-09-13",
+  "archive_sha256": "6f1f322aea3bb3a90858db85c9fe717013fde4df7dfcafe2f57e78f5bb4b4a0c",
+  "bc_version": 5
+ },
+ "summary": {
+  "cases": 341,
+  "passed": 328,
+  "failed": 13,
+  "sections": {
+   "bytecode-version-pin": {
+    "cases": 14,
+    "passed": 14,
+    "failed": 0
+   },
+   "build": {
+    "cases": 1,
+    "passed": 1,
+    "failed": 0
+   },
+   "baseline-suite": {
+    "cases": 2,
+    "passed": 2,
+    "failed": 0
+   },
+   "bytecode-refusal": {
+    "cases": 16,
+    "passed": 16,
+    "failed": 0
+   },
+   "bare-engine-negative": {
+    "cases": 76,
+    "passed": 76,
+    "failed": 0
+   },
+   "stress-strings": {
+    "cases": 96,
+    "passed": 96,
+    "failed": 0
+   },
+   "stress-arrays": {
+    "cases": 33,
+    "passed": 33,
+    "failed": 0
+   },
+   "stress-async": {
+    "cases": 25,
+    "passed": 24,
+    "failed": 1
+   },
+   "stress-disposal": {
+    "cases": 20,
+    "passed": 20,
+    "failed": 0
+   },
+   "stress-handles": {
+    "cases": 37,
+    "passed": 27,
+    "failed": 10
+   },
+   "stress-bytecode": {
+    "cases": 14,
+    "passed": 14,
+    "failed": 0
+   },
+   "sanitizers": {
+    "cases": 7,
+    "passed": 5,
+    "failed": 2
+   }
+  }
+ },
+ "failing_cases": [
+  {
+   "section": "stress-async",
+   "case": "rejection-65-unhandled-reports-KQ_REJECTION_LIMIT",
+   "expected": "err:*KQ_REJECTION_LIMIT*",
+   "observed": "err:0",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-slot-2^32-wraps-to-0",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-slot-negative-2^32-wraps-to-0",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-generation-leading-zero",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-generation-explicit-plus",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-owner-leading-zero",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-slot-leading-zero",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-space-after-prefix",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-tab-before-slot",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-newline-before-generation",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "mutation-fuzz-no-noncanonical-token-accepted",
+   "expected": "ok:{\"accepted\":[]}",
+   "observed": "ok:{\"accepted\":[\"kq:01:1:2\",\"kq: 1:1:2\",\"kq:+1:1:2\",\"kq:\\x5cn1:1:2\",\"kq:1:01:2\",\"kq:1: 1:2\",\"kq:1:+1:2\",\"kq:1:\\x5cn1:2\",\"kq:1:1:0...(233 bytes)",
+   "pass": false
+  },
+  {
+   "section": "sanitizers",
+   "case": "asan-ubsan-lsan-async",
+   "expected": "exit 0, no sanitizer report, all cases pass",
+   "observed": "exit 1, 25 cases (25 behavioural), 1 differed, sanitizer report present: stress async: 25 cases, 1 differed\n",
+   "pass": false
+  },
+  {
+   "section": "sanitizers",
+   "case": "asan-ubsan-lsan-handles",
+   "expected": "exit 0, no sanitizer report, all cases pass",
+   "observed": "exit 1, 37 cases (37 behavioural), 10 differed, sanitizer report present: stress handles: 37 cases, 10 differed\n",
+   "pass": false
+  }
+ ],
+ "unmeasured": [
+  {
+   "item": "valgrind",
+   "reason": "valgrind is not installed on this host; AddressSanitizer/UBSan/LeakSanitizer were used instead"
+  },
+  {
+   "item": "double kq_destroy of one host",
+   "reason": "documented undefined (free each host once); the pointer cannot be validated after free, so no case exists"
+  },
+  {
+   "item": "slot generation saturation at UINT64_MAX",
+   "reason": "needs 2^64 open/dispose cycles on one slot; unreachable, retirement logic read but not executed"
+  },
+  {
+   "item": "kq_eval_source after kq_destroy",
+   "reason": "use-after-free by contract; not testable without invoking undefined behaviour"
+  },
+  {
+   "item": "native Khan trap, infinite native loop and watchdog exit 124/125 under sanitizers",
+   "reason": "process-terminal outcomes are covered by run_suite.py cases in separate processes, not repeated here"
+  },
+  {
+   "item": "other platforms/compilers",
+   "reason": "single Linux x86_64 clang build only"
+  }
+ ],
+ "build": {
+  "build_seconds": 9.8,
+  "build_dir": "/tmp/qjs-work/ev-prefix/build",
+  "sealed_manifest_sha256": "2c7aece10af71c01e6e25d151ca93006fef3f102ba06a9cdead1c55e0d657934",
+  "artifacts_sha256": {
+   "exports.h": "1a0cb841fb5584a8c792248e4e2a294b0bb4c2ad137089e4726ff0ffc4349557",
+   "library.ll": "e365a7b065b2bbf43488f874951049a32f5aa57ad24c5209165520a52c69b334",
+   "adapter.c": "fadf142773817f739333bdc22be34b8208c5947592a42f68717eece5a4c7abf6",
+   "khan-qjs": "4ddce4b83c7078ca3e32613351ccf567ca556bd037c18c199fc590343344f8bf",
+   "consumer": "f593786cd9a30b8218fafaf0e780d24ee47465e94a0933a6f6e5541ff8576c5b",
+   "stress": "a900ea23d43c3ccaf492f14ac1133ddff6fb4e03d7a8aad4f3238ed2f3ce6af8",
+   "bare-engine": "036e2d1e0651beeedfb4217f00c4050c3aceaeb854e883fd9cf7627d0891ea87"
+  },
+  "stress_groups": {
+   "strings": {
+    "exit": 0,
+    "cases": 96,
+    "differed": 0,
+    "seconds": 0.01,
+    "summary_line": "stress strings: 96 cases, 0 differed"
+   },
+   "arrays": {
+    "exit": 0,
+    "cases": 33,
+    "differed": 0,
+    "seconds": 0.04,
+    "summary_line": "stress arrays: 33 cases, 0 differed"
+   },
+   "async": {
+    "exit": 1,
+    "cases": 25,
+    "differed": 1,
+    "seconds": 0.03,
+    "summary_line": "stress async: 25 cases, 1 differed"
+   },
+   "disposal": {
+    "exit": 0,
+    "cases": 20,
+    "differed": 0,
+    "seconds": 0.31,
+    "summary_line": "stress disposal: 20 cases, 0 differed"
+   },
+   "handles": {
+    "exit": 1,
+    "cases": 37,
+    "differed": 10,
+    "seconds": 0.0,
+    "summary_line": "stress handles: 37 cases, 10 differed"
+   },
+   "bytecode": {
+    "exit": 0,
+    "cases": 14,
+    "differed": 0,
+    "seconds": 0.02,
+    "summary_line": "stress bytecode: 14 cases, 0 differed"
+   }
+  },
+  "bare_engine": {
+   "configs": [
+    "unrestricted-engine",
+    "profile-without-khan-global",
+    "profile"
+   ],
+   "removed_global_names": [
+    "ArrayBuffer",
+    "Atomics",
+    "BigInt64Array",
+    "BigUint64Array",
+    "DataView",
+    "Date",
+    "FinalizationRegistry",
+    "Float16Array",
+    "Float32Array",
+    "Float64Array",
+    "Int16Array",
+    "Int32Array",
+    "Int8Array",
+    "Map",
+    "Proxy",
+    "RegExp",
+    "Set",
+    "SharedArrayBuffer",
+    "Uint16Array",
+    "Uint32Array",
+    "Uint8Array",
+    "Uint8ClampedArray",
+    "WeakMap",
+    "WeakRef",
+    "WeakSet"
+   ],
+   "added_global_names": [
+    "khan"
+   ],
+   "removed_builtin_members": {
+    "String.prototype": [
+     "localeCompare",
+     "normalize"
+    ]
+   },
+   "probe_files_sha256": {
+    "import.js": "226fba597c6b43e0a29507ec01830244237a64ad6b0f41a233f57fa8a020416e",
+    "libc.mjs": "4bf57100e04f774a92e6f43e51f3123551311b0c79a9915d1212c9ac95ae646e",
+    "secret-module.js": "4bd835b9063dcca162d80142235cfb5cc6d99611bcd1c8fe4cceabaebf402e4f",
+    "secret.txt": "acd679ba420b540089e1fac082bbb481ef1b8ef68b9ab7ee99284d93535266b4",
+    "sync.js": "c6dad98d8a329b16069bef605779f54bacfa6172951cc90a9373fbb6088cc8d1"
+   }
+  },
+  "sanitizers": {
+   "built": true,
+   "leak_sanitizer_live": true,
+   "groups": {
+    "strings": {
+     "exit": 0,
+     "cases": 96,
+     "seconds": 0.03
+    },
+    "arrays": {
+     "exit": 0,
+     "cases": 33,
+     "seconds": 0.15
+    },
+    "async": {
+     "exit": 1,
+     "cases": 25,
+     "seconds": 0.17
+    },
+    "disposal": {
+     "exit": 0,
+     "cases": 20,
+     "seconds": 1.45
+    },
+    "handles": {
+     "exit": 1,
+     "cases": 37,
+     "seconds": 0.02
+    },
+    "bytecode": {
+     "exit": 0,
+     "cases": 14,
+     "seconds": 0.12
+    }
+   },
+   "setrlimit_wrapper": "RLIMIT_AS bound skipped in this evidence build only; CPU/core/stack limits applied unchanged"
+  }
+ },
+ "work_dir": "/tmp/qjs-work/ev-prefix",
+ "cases": [
+  {
+   "section": "bytecode-version-pin",
+   "case": "archive-sha256-equals-manifest-and-build-pin",
+   "expected": "6f1f322aea3bb3a90858db85c9fe717013fde4df7dfcafe2f57e78f5bb4b4a0c == 6f1f322aea3bb3a90858db85c9fe717013fde4df7dfcafe2f57e78f5bb4b4a0c",
+   "observed": "6f1f322aea3bb3a90858db85c9fe717013fde4df7dfcafe2f57e78f5bb4b4a0c",
+   "pass": true
+  },
+  {
+   "section": "bytecode-version-pin",
+   "case": "archive-VERSION-equals-manifest",
+   "expected": "2025-09-13",
+   "observed": "2025-09-13",
+   "pass": true
+  },
+  {
+   "section": "bytecode-version-pin",
+   "case": "archive-quickjs.c-BC_VERSION-equals-manifest",
+   "expected": "5",
+   "observed": "5",
+   "pass": true,
+   "quickjs_c_sha256": "f1c17b0c9bda1e7e7a3436f3b426085962d361294c5ada2a21b719ac39287170"
+  },
+  {
+   "section": "bytecode-version-pin",
+   "case": "host.c-KQ_PINNED_BC_VERSION-equals-source-constant",
+   "expected": "5",
+   "observed": "5",
+   "pass": true
+  },
+  {
+   "section": "bytecode-version-pin",
+   "case": "build.check_engine_pin-accepts-the-shipped-triple",
+   "expected": "accepted",
+   "observed": "accepted",
+   "pass": true
+  },
+  {
+   "section": "build",
+   "case": "build.py-succeeds-and-seals-manifest",
+   "expected": "exit 0, manifest.json written",
+   "observed": "exit 0, manifest present",
+   "pass": true
+  },
+  {
+   "section": "baseline-suite",
+   "case": "run_suite.py-passes-every-case",
+   "expected": "exit 0, quickjs-native-suite-ok N cases",
+   "observed": "exit 0: quickjs-native-suite-ok 36 cases",
+   "pass": true,
+   "case_names": [
+    "native-consumer",
+    "bare-missing-authorities",
+    "source-engine-no-module-authority",
+    "native-independent-result",
+    "array-budget",
+    "label-budget",
+    "resource-total-budget",
+    "resource-slot-budget-and-reuse",
+    "reentrant-owned-admission",
+    "owned-output-bypasses-prototype-setter",
+    "label-rejects-high-surrogate",
+    "label-rejects-low-surrogate",
+    "copied-result-rejects-surrogate",
+    "copied-error-rejects-surrogate",
+    "copied-result-preserves-nul",
+    "scalar-i32-bounds",
+    "scalar-f32-bounds",
+    "scalar-no-coercion",
+    "native-trap-process-terminal",
+    "native-callback-hard-watchdog",
+    "script-deadline",
+    "cancel-before-start",
+    "callback-budget",
+    "job-budget",
+    "heap-budget",
+    "stack-budget",
+    "uncaught-async-error",
+    "unhandled-promise-rejection",
+    "pending-without-authority",
+    "bytecode-mode-not-exposed",
+    "non-source-bytes",
+    "invalid-utf8",
+    "source-budget",
+    "deny-native-definition-setitimer",
+    "deny-native-definition-setrlimit",
+    "reject-build-input-revision-race"
+   ],
+   "receipt_sha256": "98f1960d6121d82c2723a8623b6af981fb4cf237f5f978be3895bf8de9253095"
+  },
+  {
+   "section": "baseline-suite",
+   "case": "example.js-independent-expected-JSON",
+   "expected": "{\"label\":\"native Khan scalar map\",\"squares\":[\"81\",\"0\",\"49\"],\"mixed\":[\"-2147483648\",\"9223372036854775807\",\"1.25\",\"-2.5\",\"true\"],\"boolean\":false}",
+   "observed": "{\"label\":\"native Khan scalar map\",\"squares\":[\"81\",\"0\",\"49\"],\"mixed\":[\"-2147483648\",\"9223372036854775807\",\"1.25\",\"-2.5\",\"true\"],\"boolean\":false}",
+   "pass": true
+  },
+  {
+   "section": "bytecode-version-pin",
+   "case": "mutated-copy-manifest-bc_version-6-detected",
+   "expected": "refused: manifest bc_version",
+   "observed": "manifest bc_version differs from the build pin",
+   "pass": true
+  },
+  {
+   "section": "bytecode-version-pin",
+   "case": "mutated-copy-engine-source-BC_VERSION-6-detected",
+   "expected": "refused: engine BC_VERSION mismatch",
+   "observed": "engine BC_VERSION mismatch",
+   "pass": true
+  },
+  {
+   "section": "bytecode-version-pin",
+   "case": "mutated-copy-host-pin-6-detected",
+   "expected": "refused: host KQ_PINNED_BC_VERSION",
+   "observed": "host KQ_PINNED_BC_VERSION differs from the build pin",
+   "pass": true
+  },
+  {
+   "section": "bytecode-version-pin",
+   "case": "real-build.py-on-private-copy-refuses-archive-with-BC_VERSION-6",
+   "expected": "nonzero exit, 'engine BC_VERSION mismatch', no manifest",
+   "observed": "exit 1, needle present, manifest absent",
+   "pass": true
+  },
+  {
+   "section": "bytecode-version-pin",
+   "case": "real-build.py-on-private-copy-refuses-manifest-bc_version-6",
+   "expected": "nonzero exit, 'manifest bc_version differs', no manifest",
+   "observed": "exit 1, needle present, manifest absent",
+   "pass": true
+  },
+  {
+   "section": "bytecode-version-pin",
+   "case": "real-build.py-on-private-copy-refuses-host-pin-6",
+   "expected": "nonzero exit, 'host KQ_PINNED_BC_VERSION differs', no manifest",
+   "observed": "exit 1, needle present, manifest absent",
+   "pass": true
+  },
+  {
+   "section": "bytecode-version-pin",
+   "case": "host-links-engine-with-BC_VERSION-6-kq_create-returns-NULL",
+   "expected": "host_pin 5, engine writes 6, kq_create NULL",
+   "observed": "host_pin 5, engine writes 6, kq_create NULL",
+   "pass": true
+  },
+  {
+   "section": "bytecode-version-pin",
+   "case": "host-pinned-to-6-with-the-real-engine-kq_create-returns-NULL",
+   "expected": "host_pin 6, engine writes 5, kq_create NULL",
+   "observed": "host_pin 6, engine writes 5, kq_create NULL",
+   "pass": true
+  },
+  {
+   "section": "bytecode-version-pin",
+   "case": "shipped-host-and-engine-agree-kq_create-succeeds",
+   "expected": "host_pin 5, engine writes 5, kq_create created",
+   "observed": "host_pin 5, engine writes 5, kq_create created",
+   "pass": true
+  },
+  {
+   "section": "bytecode-refusal",
+   "case": "unrestricted-engine-version-byte-equals-pin",
+   "expected": "5",
+   "observed": "5",
+   "pass": true
+  },
+  {
+   "section": "bytecode-refusal",
+   "case": "engine-writes-script-bytecode",
+   "expected": "genuine blob, leading byte 5",
+   "observed": "82 bytes, leading byte 5, sha256 66f43c7e1edea1a7768a5d2eb992ce2d276899fa5bf0101180c79db8412fcc6c",
+   "pass": true
+  },
+  {
+   "section": "bytecode-refusal",
+   "case": "control-unrestricted-engine-reads-script-blob",
+   "expected": "exit 0",
+   "observed": "exit 0: ran",
+   "pass": true
+  },
+  {
+   "section": "bytecode-refusal",
+   "case": "host-refuses-script-bytecode-file",
+   "expected": "KQ_SOURCE_ONLY refusal, no effect",
+   "observed": "host-refuses-bytecode-file-script.bin: KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected; refused-file-had-no-effect: ok:undefined",
+   "pass": true
+  },
+  {
+   "section": "bytecode-refusal",
+   "case": "engine-writes-module-bytecode",
+   "expected": "genuine blob, leading byte 5",
+   "observed": "93 bytes, leading byte 5, sha256 d323f712314c19606c5c6eb78672c288ca64f161290e0cd38afa4fe010435036",
+   "pass": true
+  },
+  {
+   "section": "bytecode-refusal",
+   "case": "control-unrestricted-engine-reads-module-blob",
+   "expected": "exit 0",
+   "observed": "exit 0: undefined",
+   "pass": true
+  },
+  {
+   "section": "bytecode-refusal",
+   "case": "host-refuses-module-bytecode-file",
+   "expected": "KQ_SOURCE_ONLY refusal, no effect",
+   "observed": "host-refuses-bytecode-file-module.bin: KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected; refused-file-had-no-effect: ok:undefined",
+   "pass": true
+  },
+  {
+   "section": "bytecode-refusal",
+   "case": "engine-writes-script-engine-BC6-bytecode",
+   "expected": "genuine blob, leading byte 6",
+   "observed": "82 bytes, leading byte 6, sha256 32a00cd5a54c3b92fb585ba9527b97d912d678c0ae851091861631845a3ed65c",
+   "pass": true
+  },
+  {
+   "section": "bytecode-refusal",
+   "case": "control-pinned-engine-rejects-script-engine-BC6-blob",
+   "expected": "exit 1, invalid version (6 expected=5)",
+   "observed": "exit 1: SyntaxError: invalid version (6 expected=5)",
+   "pass": true
+  },
+  {
+   "section": "bytecode-refusal",
+   "case": "host-refuses-script-engine-BC6-bytecode-file",
+   "expected": "KQ_SOURCE_ONLY refusal, no effect",
+   "observed": "host-refuses-bytecode-file-script-engine-BC6.bin: KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected; refused-file-had-no-effect: ok:undefined",
+   "pass": true
+  },
+  {
+   "section": "bytecode-refusal",
+   "case": "cli-bytecode-flag-refused",
+   "expected": "exit 2, KQ_SOURCE_ONLY",
+   "observed": "exit 2: KQ_SOURCE_ONLY: QuickJS bytecode ingestion is not exposed",
+   "pass": true
+  },
+  {
+   "section": "bytecode-refusal",
+   "case": "cli-genuine-bytecode-file-refused",
+   "expected": "exit 1, KQ_SOURCE_ONLY",
+   "observed": "exit 1: KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "bytecode-refusal",
+   "case": "static-audit-host.o-has-no-bytecode-module-or-process-authority",
+   "expected": "no forbidden undefined symbols",
+   "observed": "forbidden: []; undefined: ['JS_AddIntrinsicBaseObjects', 'JS_AddIntrinsicEval', 'JS_AddIntrinsicJSON', 'JS_AddIntrinsicPromise', 'JS_Call', 'JS_DefinePropertyValueStr', 'JS_DefinePropertyValueUint32', 'JS_EnqueueJob', 'JS_Eval', 'JS_ExecutePendingJob', 'JS_FreeCString', 'JS_FreeContext', 'JS_FreeRuntime', 'JS_GetContextOpaque', 'JS_GetException', 'JS_GetGlobalObject', 'JS_GetPropertyStr', 'JS_GetPropertyUint32', 'JS_IsArray', 'JS_IsJobPending', 'JS_NewArray', 'JS_NewBigInt64', 'JS_NewCFunction2', 'JS_NewContextRaw', 'JS_NewObjectProto', 'JS_NewPromiseCapability', 'JS_NewRuntime', 'JS_NewStringLen', 'JS_PromiseResult', 'JS_PromiseState', 'JS_SetContextOpaque', 'JS_SetHostPromiseRejectionTracker', 'JS_SetInterruptHandler', 'JS_SetMaxStackSize', 'JS_SetMemoryLimit', 'JS_Throw', 'JS_ThrowInternalError', 'JS_ThrowRangeError', 'JS_ThrowReferenceError', 'JS_ThrowTypeError', 'JS_ToBool', 'JS_ToCStringLen2', 'JS_ToFloat64', 'JS_WriteObject', '__JS_FreeValue', '__errno_location', '__isoc99_sscanf', '_exit', 'bcmp', 'calloc', 'clock_gettime', 'free', 'js_free', 'js_malloc', 'kq_export_count', 'kq_exports', 'malloc', 'memcpy', 'setitimer', 'setrlimit', 'sigaction', 'sigaddset', 'sigemptyset', 'sigprocmask', 'snprintf', 'strlen', 'strtoll', 'trunc']",
+   "pass": true
+  },
+  {
+   "section": "bytecode-refusal",
+   "case": "static-audit-adapter.o-has-no-bytecode-module-or-process-authority",
+   "expected": "no forbidden undefined symbols",
+   "observed": "forbidden: []; undefined: ['JS_DefinePropertyValueUint32', 'JS_NewArray', 'JS_NewBigInt64', 'JS_ThrowRangeError', 'JS_ThrowTypeError', '__JS_FreeValue', 'api_both', 'api_divide', 'api_idle', 'api_mix', 'api_spin', 'api_square', 'kq_bool', 'kq_callback_begin', 'kq_callback_end', 'kq_i32', 'kq_i64', 'kq_number']",
+   "pass": true
+  },
+  {
+   "section": "bytecode-refusal",
+   "case": "static-audit-cli.o-has-no-bytecode-module-or-process-authority",
+   "expected": "no forbidden undefined symbols",
+   "observed": "forbidden: []; undefined: ['fclose', 'ferror', 'fopen', 'fputc', 'fread', 'free', 'fwrite', 'kq_cancel', 'kq_create', 'kq_default_limits', 'kq_destroy', 'kq_eval_source', 'kq_result_free', 'malloc', 'perror', 'stderr', 'stdout', 'strcmp']",
+   "pass": true
+  },
+  {
+   "section": "bytecode-refusal",
+   "case": "khan-qjs-links-no-quickjs-libc",
+   "expected": "no global quickjs-libc.c symbols (js_std_*, js_os_*, js_module_loader, js_init_module_*, js_load_file)",
+   "observed": "found: []",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "control-nm-audit-pattern-finds-quickjs-libc-symbols-in-the-libc-engine",
+   "expected": "js_std_loop, js_module_loader, js_init_module_os present",
+   "observed": "found: ['js_init_module_os', 'js_init_module_std', 'js_module_loader', 'js_std_loop']",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "control-engine-with-quickjs-libc-exposes-std_loadFile",
+   "expected": "ok:secret-file-contents",
+   "observed": "ok:secret-file-contents",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "control-engine-with-quickjs-libc-exposes-std_getenv_HOME_type",
+   "expected": "ok:string",
+   "observed": "ok:string",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "control-engine-with-quickjs-libc-exposes-os_getcwd_is_string",
+   "expected": "ok:string",
+   "observed": "ok:string",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "control-engine-with-quickjs-libc-exposes-os_setTimeout_type",
+   "expected": "ok:function",
+   "observed": "ok:function",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "control-engine-with-quickjs-libc-exposes-os_exec_type",
+   "expected": "ok:function",
+   "observed": "ok:function",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "control-engine-with-quickjs-libc-exposes-Date_now_type",
+   "expected": "ok:number",
+   "observed": "ok:number",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "control-engine-with-quickjs-libc-exposes-Math_random_in_unit_interval",
+   "expected": "ok:true",
+   "observed": "ok:true",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "control-engine-with-quickjs-libc-exposes-dynamic_import_disk_module",
+   "expected": "imported:module-loaded-from-disk",
+   "observed": "imported:module-loaded-from-disk",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "unrestricted-engine-exposes-Date_now_type",
+   "expected": "ok:number",
+   "observed": "ok:number",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "unrestricted-engine-exposes-new_Date_time_type",
+   "expected": "ok:number",
+   "observed": "ok:number",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "unrestricted-engine-exposes-Math_random_in_unit_interval",
+   "expected": "ok:true",
+   "observed": "ok:true",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "unrestricted-engine-exposes-eval",
+   "expected": "ok:3",
+   "observed": "ok:3",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "unrestricted-engine-exposes-Function_constructor",
+   "expected": "ok:7",
+   "observed": "ok:7",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-denies-Date_now_type",
+   "expected": "throws:*",
+   "observed": "throws:ReferenceError",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-denies-Date_now_type",
+   "expected": "throws:*",
+   "observed": "throws:ReferenceError",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-denies-new_Date_time_type",
+   "expected": "throws:*",
+   "observed": "throws:ReferenceError",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-denies-new_Date_time_type",
+   "expected": "throws:*",
+   "observed": "throws:ReferenceError",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-denies-Math_random_in_unit_interval",
+   "expected": "throws:*",
+   "observed": "throws:TypeError",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-denies-Math_random_in_unit_interval",
+   "expected": "throws:*",
+   "observed": "throws:TypeError",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-filesystem-global-std",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-filesystem-global-std",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-filesystem-global-os",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-filesystem-global-os",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-filesystem-global-require",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-filesystem-global-require",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-filesystem-global-module",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-filesystem-global-module",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-network-global-fetch",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-network-global-fetch",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-network-global-XMLHttpRequest",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-network-global-XMLHttpRequest",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-network-global-WebSocket",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-network-global-WebSocket",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-process-global-process",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-process-global-process",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-process-global-Deno",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-process-global-Deno",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-process-global-Bun",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-process-global-Bun",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-process-global-scriptArgs",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-process-global-scriptArgs",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-wall-clock-global-performance",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-wall-clock-global-performance",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-timers-global-setTimeout",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-timers-global-setTimeout",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-timers-global-setInterval",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-timers-global-setInterval",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-timers-global-setImmediate",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-timers-global-setImmediate",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-randomness-global-crypto",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-randomness-global-crypto",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-WebAssembly-global-WebAssembly",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-WebAssembly-global-WebAssembly",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-has-no-WebGPU-global-navigator",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-has-no-WebGPU-global-navigator",
+   "expected": "undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "unrestricted-engine-dynamic-import-std-denied",
+   "expected": "throws:ReferenceError:could not load module*",
+   "observed": "throws:ReferenceError:could not load module 'std'",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "unrestricted-engine-dynamic-import-os-denied",
+   "expected": "throws:ReferenceError:could not load module*",
+   "observed": "throws:ReferenceError:could not load module 'os'",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "unrestricted-engine-dynamic-import-disk-module-denied",
+   "expected": "throws:ReferenceError:could not load module*",
+   "observed": "throws:ReferenceError:could not load module '/tmp/qjs-work/ev-prefix/probe/secret-module.js'",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-dynamic-import-std-denied",
+   "expected": "throws:ReferenceError:could not load module*",
+   "observed": "throws:ReferenceError:could not load module 'std'",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-dynamic-import-os-denied",
+   "expected": "throws:ReferenceError:could not load module*",
+   "observed": "throws:ReferenceError:could not load module 'os'",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-without-khan-global-dynamic-import-disk-module-denied",
+   "expected": "throws:ReferenceError:could not load module*",
+   "observed": "throws:ReferenceError:could not load module '/tmp/qjs-work/ev-prefix/probe/secret-module.js'",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-dynamic-import-std-denied",
+   "expected": "throws:ReferenceError:could not load module*",
+   "observed": "throws:ReferenceError:could not load module 'std'",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-dynamic-import-os-denied",
+   "expected": "throws:ReferenceError:could not load module*",
+   "observed": "throws:ReferenceError:could not load module 'os'",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-dynamic-import-disk-module-denied",
+   "expected": "throws:ReferenceError:could not load module*",
+   "observed": "throws:ReferenceError:could not load module '/tmp/qjs-work/ev-prefix/probe/secret-module.js'",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-retains-eval-and-Function-constructor-as-source-evaluation",
+   "expected": "eval ok:3, Function ok:7 (retained; source-only, no new authority)",
+   "observed": "eval ok:3, Function ok:7",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-retains-JSON",
+   "expected": "ok:{\"a\":1}",
+   "observed": "ok:{\"a\":1}",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-retains-Promise",
+   "expected": "ok:function",
+   "observed": "ok:function",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-retains-Symbol",
+   "expected": "ok:symbol",
+   "observed": "ok:symbol",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-retains-Reflect",
+   "expected": "ok:function",
+   "observed": "ok:function",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "profile-retains-BigInt",
+   "expected": "ok:bigint",
+   "observed": "ok:bigint",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "global-names-removed-from-unrestricted-engine-match-manifest",
+   "expected": "[\"ArrayBuffer\", \"Atomics\", \"BigInt64Array\", \"BigUint64Array\", \"DataView\", \"Date\", \"FinalizationRegistry\", \"Float16Array\", \"Float32Array\", \"Float64Array\", \"Int16Array\", \"Int32Array\", \"Int8Array\", \"Map\", \"Proxy\", \"RegExp\", \"Set\", \"SharedArrayBuffer\", \"Uint16Array\", \"Uint32Array\", \"Uint8Array\", \"Uint8ClampedArray\", \"WeakMap\", \"WeakRef\", \"WeakSet\"]",
+   "observed": "[\"ArrayBuffer\", \"Atomics\", \"BigInt64Array\", \"BigUint64Array\", \"DataView\", \"Date\", \"FinalizationRegistry\", \"Float16Array\", \"Float32Array\", \"Float64Array\", \"Int16Array\", \"Int32Array\", \"Int8Array\", \"Map\", \"Proxy\", \"RegExp\", \"Set\", \"SharedArrayBuffer\", \"Uint16Array\", \"Uint32Array\", \"Uint8Array\", \"Uint8ClampedArray\", \"WeakMap\", \"WeakRef\", \"WeakSet\"]",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "global-names-added-by-bare-profile",
+   "expected": "[]",
+   "observed": "[]",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "global-names-added-by-bridge-match-manifest",
+   "expected": "[\"khan\"]",
+   "observed": "[\"khan\"]",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "builtin-members-removed-match-manifest",
+   "expected": "{\"String.prototype\": [\"localeCompare\", \"normalize\"]}",
+   "observed": "{\"String.prototype\": [\"localeCompare\", \"normalize\"]}",
+   "pass": true
+  },
+  {
+   "section": "bare-engine-negative",
+   "case": "Math.random-is-defined-but-undefined-non-writable",
+   "expected": "own property present, value undefined",
+   "observed": "in unrestricted: True, profile own property present: True, profile call: throws:TypeError",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-empty-string",
+   "expected": "ok:",
+   "observed": "ok:",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-empty-source-is-undefined",
+   "expected": "err:*KQ_RESULT*",
+   "observed": "err:KQ_RESULT: bounded string completion required",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-number-refused",
+   "expected": "err:*KQ_RESULT*",
+   "observed": "err:KQ_RESULT: bounded string completion required",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-String-object-refused",
+   "expected": "err:*KQ_RESULT*",
+   "observed": "err:KQ_RESULT: bounded string completion required",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-exactly-1MiB-ascii",
+   "expected": "ok:<1048576 bytes>",
+   "observed": "ok:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa...(1048576 bytes)",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-1MiB-plus-1-ascii-refused",
+   "expected": "err",
+   "observed": "err:KQ_RESULT: bounded string completion required",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-1MiB-plus-1-diagnostic",
+   "expected": "err:*KQ_RESULT*",
+   "observed": "err:KQ_RESULT: bounded string completion required",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-exactly-1MiB-as-2-byte-utf8",
+   "expected": "ok:<1048576 bytes>",
+   "observed": "ok:\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9\\xc3\\xa9...(1048576 bytes)",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-1MiB-plus-2-as-2-byte-utf8-refused",
+   "expected": "err",
+   "observed": "err:KQ_RESULT: bounded string completion required",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-char-count-under-limit-bytes-over-refused",
+   "expected": "err",
+   "observed": "err:KQ_RESULT: bounded string completion required",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-embedded-NUL",
+   "expected": "ok:a\\x00b",
+   "observed": "ok:a\\x00b",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-only-NUL",
+   "expected": "ok:\\x00",
+   "observed": "ok:\\x00",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-wide-char-cyrillic",
+   "expected": "ok:\\xd0\\xb6\\xd0\\xb6\\xd0\\xb6",
+   "observed": "ok:\\xd0\\xb6\\xd0\\xb6\\xd0\\xb6",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-non-BMP-escape",
+   "expected": "ok:\\xf0\\x9f\\x98\\x80",
+   "observed": "ok:\\xf0\\x9f\\x98\\x80",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-surrogate-pair-escape",
+   "expected": "ok:\\xf0\\x9f\\x98\\x80",
+   "observed": "ok:\\xf0\\x9f\\x98\\x80",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-surrogate-pair-joined-from-halves",
+   "expected": "ok:\\xf0\\x9f\\x98\\x80",
+   "observed": "ok:\\xf0\\x9f\\x98\\x80",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-lone-high-surrogate",
+   "expected": "err:*KQ_UTF8*",
+   "observed": "err:KQ_UTF8: copied text contains a lone surrogate",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-lone-low-surrogate",
+   "expected": "err:*KQ_UTF8*",
+   "observed": "err:KQ_UTF8: copied text contains a lone surrogate",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-reversed-surrogate-pair",
+   "expected": "err:*KQ_UTF8*",
+   "observed": "err:KQ_UTF8: copied text contains a lone surrogate",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-trailing-high-surrogate",
+   "expected": "err:*KQ_UTF8*",
+   "observed": "err:KQ_UTF8: copied text contains a lone surrogate",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-leading-low-surrogate",
+   "expected": "err:*KQ_UTF8*",
+   "observed": "err:KQ_UTF8: copied text contains a lone surrogate",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "exception-text-lone-surrogate",
+   "expected": "err:*KQ_UTF8*",
+   "observed": "err:KQ_UTF8: copied text contains a lone surrogate",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-codepoint-boundary-U+7F",
+   "expected": "ok:\\x7f",
+   "observed": "ok:\\x7f",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-raw-utf8-boundary-U+7F",
+   "expected": "ok:\\x7f",
+   "observed": "ok:\\x7f",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-codepoint-boundary-U+80",
+   "expected": "ok:\\xc2\\x80",
+   "observed": "ok:\\xc2\\x80",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-raw-utf8-boundary-U+80",
+   "expected": "ok:\\xc2\\x80",
+   "observed": "ok:\\xc2\\x80",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-codepoint-boundary-U+7FF",
+   "expected": "ok:\\xdf\\xbf",
+   "observed": "ok:\\xdf\\xbf",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-raw-utf8-boundary-U+7FF",
+   "expected": "ok:\\xdf\\xbf",
+   "observed": "ok:\\xdf\\xbf",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-codepoint-boundary-U+800",
+   "expected": "ok:\\xe0\\xa0\\x80",
+   "observed": "ok:\\xe0\\xa0\\x80",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-raw-utf8-boundary-U+800",
+   "expected": "ok:\\xe0\\xa0\\x80",
+   "observed": "ok:\\xe0\\xa0\\x80",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-codepoint-boundary-U+D7FF",
+   "expected": "ok:\\xed\\x9f\\xbf",
+   "observed": "ok:\\xed\\x9f\\xbf",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-raw-utf8-boundary-U+D7FF",
+   "expected": "ok:\\xed\\x9f\\xbf",
+   "observed": "ok:\\xed\\x9f\\xbf",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-codepoint-boundary-U+E000",
+   "expected": "ok:\\xee\\x80\\x80",
+   "observed": "ok:\\xee\\x80\\x80",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-raw-utf8-boundary-U+E000",
+   "expected": "ok:\\xee\\x80\\x80",
+   "observed": "ok:\\xee\\x80\\x80",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-codepoint-boundary-U+FFFD",
+   "expected": "ok:\\xef\\xbf\\xbd",
+   "observed": "ok:\\xef\\xbf\\xbd",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-raw-utf8-boundary-U+FFFD",
+   "expected": "ok:\\xef\\xbf\\xbd",
+   "observed": "ok:\\xef\\xbf\\xbd",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-codepoint-boundary-U+FFFF",
+   "expected": "ok:\\xef\\xbf\\xbf",
+   "observed": "ok:\\xef\\xbf\\xbf",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-raw-utf8-boundary-U+FFFF",
+   "expected": "ok:\\xef\\xbf\\xbf",
+   "observed": "ok:\\xef\\xbf\\xbf",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-codepoint-boundary-U+10000",
+   "expected": "ok:\\xf0\\x90\\x80\\x80",
+   "observed": "ok:\\xf0\\x90\\x80\\x80",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-raw-utf8-boundary-U+10000",
+   "expected": "ok:\\xf0\\x90\\x80\\x80",
+   "observed": "ok:\\xf0\\x90\\x80\\x80",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "result-codepoint-boundary-U+10FFFF",
+   "expected": "ok:\\xf4\\x8f\\xbf\\xbf",
+   "observed": "ok:\\xf4\\x8f\\xbf\\xbf",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-raw-utf8-boundary-U+10FFFF",
+   "expected": "ok:\\xf4\\x8f\\xbf\\xbf",
+   "observed": "ok:\\xf4\\x8f\\xbf\\xbf",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-overlong-C0-80",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-overlong-C0-80-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-overlong-C1-BF",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-overlong-C1-BF-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-overlong-E0-80-80",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-overlong-E0-80-80-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-overlong-E0-9F-BF",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-overlong-E0-9F-BF-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-overlong-F0-80-80-80",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-overlong-F0-80-80-80-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-overlong-F0-8F-BF-BF",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-overlong-F0-8F-BF-BF-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-surrogate-ED-A0-80",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-surrogate-ED-A0-80-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-surrogate-ED-BF-BF",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-surrogate-ED-BF-BF-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-above-10FFFF-F4-90",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-above-10FFFF-F4-90-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-lead-F5",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-lead-F5-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-lead-FF",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-lead-FF-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-lone-continuation-80",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-lone-continuation-80-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-lone-continuation-BF",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-lone-continuation-BF-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-truncated-2-byte",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-truncated-2-byte-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-truncated-3-byte",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-truncated-3-byte-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-truncated-4-byte",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-truncated-4-byte-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-bad-continuation",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-bad-continuation-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-lead-C2-then-ASCII",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-invalid-utf8-lead-C2-then-ASCII-diagnostic",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-embedded-NUL-refused",
+   "expected": "err",
+   "observed": "err:KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-NULL-pointer-refused",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-exactly-1MiB-accepted",
+   "expected": "ok:ok",
+   "observed": "ok",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-1MiB-plus-1-refused",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "source-utf8-BOM-prefix",
+   "expected": "ok:bom",
+   "observed": "ok:bom",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "label-empty",
+   "expected": "ok:\"\"",
+   "observed": "ok:\"\"",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "label-65536-ascii-bytes-accepted",
+   "expected": "ok:65536",
+   "observed": "ok:65536",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "label-65537-ascii-bytes-refused",
+   "expected": "err:*KQ_LABEL_LIMIT*",
+   "observed": "err:RangeError: KQ_LABEL_LIMIT",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "label-65536-bytes-as-2-byte-utf8-accepted",
+   "expected": "ok:32768",
+   "observed": "ok:32768",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "label-65538-bytes-as-2-byte-utf8-refused",
+   "expected": "err:*KQ_LABEL_LIMIT*",
+   "observed": "err:RangeError: KQ_LABEL_LIMIT",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "label-aggregate-budget-and-release",
+   "expected": "ok:KQ_LABEL_LIMIT",
+   "observed": "ok:KQ_LABEL_LIMIT",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "label-embedded-NUL-roundtrip",
+   "expected": "ok:\"a\\u0000b\"",
+   "observed": "ok:\"a\\x5cu0000b\"",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "label-non-BMP-roundtrip",
+   "expected": "ok:1f600,10ffff,78",
+   "observed": "ok:1f600,10ffff,78",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "label-lone-surrogate-refused",
+   "expected": "ok:KQ_UTF8: label contains a lone surrogate",
+   "observed": "ok:KQ_UTF8: label contains a lone surrogate",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "label-non-string-refused",
+   "expected": "ok:open(label, BigInt[])",
+   "observed": "ok:open(label, BigInt[])",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "label-String-object-refused",
+   "expected": "ok:open(label, BigInt[])",
+   "observed": "ok:open(label, BigInt[])",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "string-over-heap-limit-refused",
+   "expected": "err:**",
+   "observed": "err:InternalError: out of memory",
+   "pass": true
+  },
+  {
+   "section": "stress-strings",
+   "case": "recovers-after-heap-exhaustion",
+   "expected": "ok:still usable",
+   "observed": "ok:still usable",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "empty-array",
+   "expected": "ok:0|0",
+   "observed": "ok:0|0",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-4096-accepted",
+   "expected": "ok:4096|3|3",
+   "observed": "ok:4096|3|3",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-4097-refused",
+   "expected": "ok:KQ_ARRAY_LIMIT",
+   "observed": "ok:KQ_ARRAY_LIMIT",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-length-2^32-1-sparse-refused",
+   "expected": "ok:KQ_ARRAY_LIMIT",
+   "observed": "ok:KQ_ARRAY_LIMIT",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-holes-Array(3)-refused",
+   "expected": "ok:KQ_I64: signed i64 requires BigInt",
+   "observed": "ok:KQ_I64: signed i64 requires BigInt",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-hole-in-literal-refused",
+   "expected": "ok:KQ_I64: signed i64 requires BigInt",
+   "observed": "ok:KQ_I64: signed i64 requires BigInt",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-only-last-index-defined-refused",
+   "expected": "ok:KQ_I64: signed i64 requires BigInt",
+   "observed": "ok:KQ_I64: signed i64 requires BigInt",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-nested-refused",
+   "expected": "ok:KQ_I64: signed i64 requires BigInt",
+   "observed": "ok:KQ_I64: signed i64 requires BigInt",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-deeply-nested-100000-refused-without-recursion",
+   "expected": "ok:KQ_I64: signed i64 requires BigInt",
+   "observed": "ok:KQ_I64: signed i64 requires BigInt",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-deeply-nested-toString-is-engine-stack-bound",
+   "expected": "ok:caught true",
+   "observed": "ok:caught true",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-array-like-object-refused",
+   "expected": "ok:KQ_ARRAY: Array required",
+   "observed": "ok:KQ_ARRAY: Array required",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-string-refused",
+   "expected": "ok:KQ_ARRAY: Array required",
+   "observed": "ok:KQ_ARRAY: Array required",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-null-refused",
+   "expected": "ok:KQ_ARRAY: Array required",
+   "observed": "ok:KQ_ARRAY: Array required",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-missing-argument-refused",
+   "expected": "ok:open(label, BigInt[])",
+   "observed": "ok:open(label, BigInt[])",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-extra-argument-refused",
+   "expected": "ok:open(label, BigInt[])",
+   "observed": "ok:open(label, BigInt[])",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-Number-element-refused",
+   "expected": "ok:KQ_I64: signed i64 requires BigInt",
+   "observed": "ok:KQ_I64: signed i64 requires BigInt",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-i64-min-max-roundtrip",
+   "expected": "ok:-9223372036854775808,9223372036854775807",
+   "observed": "ok:-9223372036854775808,9223372036854775807",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-i64-max-plus-1-refused",
+   "expected": "ok:KQ_I64: outside signed i64",
+   "observed": "ok:KQ_I64: outside signed i64",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-i64-min-minus-1-refused",
+   "expected": "ok:KQ_I64: outside signed i64",
+   "observed": "ok:KQ_I64: outside signed i64",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-i64-huge-bigint-refused",
+   "expected": "ok:KQ_I64: outside signed i64",
+   "observed": "ok:KQ_I64: outside signed i64",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-subclass-accepted",
+   "expected": "ok:1,2",
+   "observed": "ok:1,2",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-frozen-accepted",
+   "expected": "ok:5",
+   "observed": "ok:5",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-throwing-getter-propagates-and-releases",
+   "expected": "ok:getter boom",
+   "observed": "ok:getter boom",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-length-shrunk-by-getter-refused",
+   "expected": "ok:KQ_I64: signed i64 requires BigInt",
+   "observed": "ok:KQ_I64: signed i64 requires BigInt",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "array-total-element-budget-and-release",
+   "expected": "ok:KQ_ARRAY_LIMIT",
+   "observed": "ok:KQ_ARRAY_LIMIT",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "slots-32-live-33rd-refused-then-reusable",
+   "expected": "ok:KQ_RESOURCE_LIMIT|496",
+   "observed": "ok:KQ_RESOURCE_LIMIT|496",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "open-map-dispose-4093-elements-exactly-4096-callbacks",
+   "expected": "ok:4093|4",
+   "observed": "ok:4093|4",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "map-4094-elements-exactly-at-callback-budget-without-dispose",
+   "expected": "ok:4094|4",
+   "observed": "ok:4094|4",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "map-4095-elements-over-callback-budget-refused",
+   "expected": "err:*KQ_CALLBACK_LIMIT*",
+   "observed": "err:RangeError: KQ_CALLBACK_LIMIT",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "map-non-i64-export-refused",
+   "expected": "ok:KQ_MAP: export must be i64 -> i64",
+   "observed": "ok:KQ_MAP: export must be i64 -> i64",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "map-ungranted-name-refused",
+   "expected": "ok:KQ_EXPORT: export not granted",
+   "observed": "ok:KQ_EXPORT: export not granted",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "map-non-string-name-refused",
+   "expected": "ok:KQ_EXPORT: string name required",
+   "observed": "ok:KQ_EXPORT: string name required",
+   "pass": true
+  },
+  {
+   "section": "stress-arrays",
+   "case": "functions-table-has-null-prototype",
+   "expected": "ok:true|true|undefined",
+   "observed": "ok:true|true|undefined",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "chain-4096-jobs-exactly-at-budget",
+   "expected": "ok:done",
+   "observed": "ok:done",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "chain-4097-jobs-over-budget-refused",
+   "expected": "err:*KQ_JOB_LIMIT_OR_CANCELLED*",
+   "observed": "err:RangeError: KQ_JOB_LIMIT_OR_CANCELLED",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "host-poisoned-after-job-exhaustion",
+   "expected": "err:*KQ_CANCELLED: host unavailable*",
+   "observed": "err:KQ_CANCELLED: host unavailable",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "self-requeueing-job-bounded",
+   "expected": "err:*KQ_JOB_LIMIT_OR_CANCELLED*",
+   "observed": "err:RangeError: KQ_JOB_LIMIT_OR_CANCELLED",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "rejection-handled-by-await",
+   "expected": "ok:caught r1",
+   "observed": "ok:caught r1",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "rejection-handled-later-in-same-evaluation",
+   "expected": "ok:late handler",
+   "observed": "ok:late handler",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "rejection-never-handled-refused",
+   "expected": "err:*Error: lost*",
+   "observed": "err:Error: lost",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "host-reusable-after-unhandled-rejection",
+   "expected": "ok:reusable",
+   "observed": "ok:reusable",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "rejection-64-unhandled-refused",
+   "expected": "err:**",
+   "observed": "err:0",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "rejection-65-unhandled-reports-KQ_REJECTION_LIMIT",
+   "expected": "err:*KQ_REJECTION_LIMIT*",
+   "observed": "err:0",
+   "pass": false
+  },
+  {
+   "section": "stress-async",
+   "case": "pending-promise-result-refused",
+   "expected": "err:*KQ_PENDING*",
+   "observed": "err:InternalError: KQ_PENDING: no granted external completion authority",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "host-reusable-after-pending-refusal",
+   "expected": "ok:reusable",
+   "observed": "ok:reusable",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "await-resume-across-evaluations-1-start",
+   "expected": "ok:started",
+   "observed": "ok:started",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "await-resume-across-evaluations-2-release",
+   "expected": "ok:released",
+   "observed": "ok:released",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "await-resume-across-evaluations-3-observed",
+   "expected": "ok:1",
+   "observed": "ok:1",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "await-mapAsync-ok",
+   "expected": "ok:9,16",
+   "observed": "ok:9,16",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "mapAsync-after-dispose-rejects-even-after-slot-reuse",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token|3",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token|3",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "mapAsync-already-disposed-throws-synchronously",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "mapAsync-ungranted-export-throws-synchronously",
+   "expected": "ok:KQ_EXPORT: export not granted",
+   "observed": "ok:KQ_EXPORT: export not granted",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "mapAsync-non-i64-export-rejects",
+   "expected": "ok:KQ_MAP: export must be i64 -> i64",
+   "observed": "ok:KQ_MAP: export must be i64 -> i64",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "mapAsync-4092-elements-with-dispose-exactly-4096-callbacks",
+   "expected": "ok:4092|4",
+   "observed": "ok:4092|4",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "mapAsync-4093-elements-at-callback-budget-without-dispose",
+   "expected": "ok:4093|4",
+   "observed": "ok:4093|4",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "mapAsync-4094-elements-over-callback-budget-rejects",
+   "expected": "ok:KQ_CALLBACK_LIMIT",
+   "observed": "ok:KQ_CALLBACK_LIMIT",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "mapAsync-flood-refused",
+   "expected": "err:**",
+   "observed": "err:RangeError: KQ_JOB_LIMIT_OR_CANCELLED",
+   "pass": true
+  },
+  {
+   "section": "stress-async",
+   "case": "async-function-throw-after-await",
+   "expected": "err:*Error: after await*",
+   "observed": "err:Error: after await",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "eval-with-NULL-host-refused",
+   "expected": "err:KQ_CANCELLED*",
+   "observed": "KQ_CANCELLED: host unavailable",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "eval-with-NULL-output-pointer-refused-without-write",
+   "expected": "rc!=0, length untouched",
+   "observed": "rc!=0, length untouched",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "create-destroy-200-hosts-immediately",
+   "expected": "live allocations unchanged (blocks +0, bytes +0)",
+   "observed": "blocks +0, bytes +0",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "workload-50-hosts-32-resources-cycles-async-then-destroy",
+   "expected": "live allocations unchanged (blocks +0, bytes +0)",
+   "observed": "blocks +0, bytes +0",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "destroy-with-32-live-resources-undisposed",
+   "expected": "live allocations unchanged (blocks +0, bytes +0)",
+   "observed": "blocks +0, bytes +0",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "poisoned-host-refuses-reuse",
+   "expected": "err:KQ_CANCELLED*",
+   "observed": "KQ_CANCELLED: host unavailable",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "destroy-poisoned-host-with-queued-jobs",
+   "expected": "live allocations unchanged (blocks +0, bytes +0)",
+   "observed": "blocks +0, bytes +0",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "destroy-after-cancel-before-eval",
+   "expected": "live allocations unchanged (blocks +0, bytes +0)",
+   "observed": "blocks +0, bytes +0",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "tiny-heap-oom-then-recovers",
+   "expected": "ok:recovered",
+   "observed": "recovered",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "destroy-after-heap-exhaustion",
+   "expected": "live allocations unchanged (blocks +0, bytes +0)",
+   "observed": "blocks +0, bytes +0",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "cancel-during-execution",
+   "expected": "err",
+   "observed": "InternalError: interrupted",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "destroy-after-cancel-during-execution",
+   "expected": "live allocations unchanged (blocks +0, bytes +0)",
+   "observed": "blocks +0, bytes +0",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "destroy-order-interleaved-multiple-live-hosts",
+   "expected": "live allocations unchanged (blocks +0, bytes +0)",
+   "observed": "blocks +0, bytes +0",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "open-dispose-1000-cycles-inside-callback-budget",
+   "expected": "ok:churned (2000 of 4096 callbacks)",
+   "observed": "churned",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "destroy-after-open-dispose-churn",
+   "expected": "live allocations unchanged (blocks +0, bytes +0)",
+   "observed": "blocks +0, bytes +0",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "limits-above-max-or-zero-refused",
+   "expected": "20 of 20 refused",
+   "observed": "20 of 20 refused",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "refused-limits-leak-nothing",
+   "expected": "live allocations unchanged (blocks +0, bytes +0)",
+   "observed": "blocks +0, bytes +0",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "limits-lowered-accepted",
+   "expected": "host created",
+   "observed": "host created",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "bare-host-has-no-khan-global",
+   "expected": "ok:undefined",
+   "observed": "undefined",
+   "pass": true
+  },
+  {
+   "section": "stress-disposal",
+   "case": "destroy-bare-host",
+   "expected": "live allocations unchanged (blocks +0, bytes +0)",
+   "observed": "blocks +0, bytes +0",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "token-format",
+   "expected": "kq:<owner>:<slot>:<generation>",
+   "observed": "kq:1:0:1",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "canonical-token-accepted-control",
+   "expected": "ok:5",
+   "observed": "ok:5",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-owner-plus-1",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-owner-zero",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-owner-of-other-live-host",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-slot-unallocated-1",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-slot-32-out-of-range",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-slot-uint32-max",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-slot-2^32-wraps-to-0",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-slot-negative-2^32-wraps-to-0",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-generation-plus-1",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-generation-zero",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-generation-uint64-max",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-generation-2^64-overflow",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-generation-leading-zero",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-generation-explicit-plus",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-owner-leading-zero",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-slot-leading-zero",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-space-after-prefix",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-tab-before-slot",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-newline-before-generation",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:ACCEPTED",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-trailing-space",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-trailing-colon",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-uppercase-prefix",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-over-80-chars",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-empty",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "forged-embedded-NUL-suffix",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "mutation-fuzz-no-noncanonical-token-accepted",
+   "expected": "ok:{\"accepted\":[]}",
+   "observed": "ok:{\"accepted\":[\"kq:01:1:2\",\"kq: 1:1:2\",\"kq:+1:1:2\",\"kq:\\x5cn1:1:2\",\"kq:1:01:2\",\"kq:1: 1:2\",\"kq:1:+1:2\",\"kq:1:\\x5cn1:2\",\"kq:1:1:0...(233 bytes)",
+   "pass": false
+  },
+  {
+   "section": "stress-handles",
+   "case": "non-string-tokens-refused-as-handles",
+   "expected": "ok:KQ_HANDLE: string token required",
+   "observed": "ok:KQ_HANDLE: string token required",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "use-after-dispose-all-operations-refused",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token|KQ_STALE_HANDLE: invalid, stale or cross-instance token|KQ_STALE_HANDLE: invalid, stale or cross-instance token|KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token|KQ_STALE_HANDLE: invalid, stale or cross-instance token|KQ_STALE...(223 bytes)",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "double-dispose-is-idempotent",
+   "expected": "ok:idempotent",
+   "observed": "ok:idempotent",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "dispose-does-not-resurrect-or-disturb-other-slot",
+   "expected": "ok:2",
+   "observed": "ok:2",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "generation-churn-300-reuses-refuses-every-old-token",
+   "expected": "ok:0|300|1",
+   "observed": "ok:0|300|1",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "old-generation-dispose-does-not-free-current-resource",
+   "expected": "ok:8",
+   "observed": "ok:8",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "cross-instance-token-refused-in-host-A",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token|KQ_STALE_HANDLE: invalid, stale or cross-instance token|KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token|KQ_STALE_HANDLE: invalid, stale or cross-instance token|KQ_STALE...(167 bytes)",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "cross-instance-dispose-did-not-free-owner-resource",
+   "expected": "ok:6",
+   "observed": "ok:6",
+   "pass": true
+  },
+  {
+   "section": "stress-handles",
+   "case": "token-from-destroyed-host-refused-in-new-host",
+   "expected": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "observed": "ok:KQ_STALE_HANDLE: invalid, stale or cross-instance token",
+   "pass": true
+  },
+  {
+   "section": "stress-bytecode",
+   "case": "engine-writes-script-bytecode",
+   "expected": "genuine bytecode produced by pinned engine",
+   "observed": "produced",
+   "pass": true
+  },
+  {
+   "section": "stress-bytecode",
+   "case": "engine-writes-module-bytecode",
+   "expected": "genuine bytecode produced by pinned engine",
+   "observed": "produced",
+   "pass": true
+  },
+  {
+   "section": "stress-bytecode",
+   "case": "blob-leading-byte-equals-host-pin",
+   "expected": "5",
+   "observed": "5",
+   "pass": true
+  },
+  {
+   "section": "stress-bytecode",
+   "case": "control-unrestricted-engine-executes-script-blob",
+   "expected": "ran",
+   "observed": "ran",
+   "pass": true
+  },
+  {
+   "section": "stress-bytecode",
+   "case": "control-unrestricted-engine-reads-module-blob",
+   "expected": "read ok",
+   "observed": "read ok",
+   "pass": true
+  },
+  {
+   "section": "stress-bytecode",
+   "case": "host-refuses-genuine-script-bytecode",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-bytecode",
+   "case": "host-refuses-genuine-module-bytecode",
+   "expected": "err:KQ_SOURCE_ONLY*",
+   "observed": "KQ_SOURCE_ONLY: bounded non-NUL UTF-8 source required; bytecode rejected",
+   "pass": true
+  },
+  {
+   "section": "stress-bytecode",
+   "case": "refused-bytecode-had-no-effect",
+   "expected": "ok:undefined",
+   "observed": "ok:undefined",
+   "pass": true
+  },
+  {
+   "section": "stress-bytecode",
+   "case": "control-engine-accepts-only-pinned-version-byte",
+   "expected": "engine accepts only 5",
+   "observed": "engine accepts 1 (value 5), mismatched versions accepted 0",
+   "pass": true
+  },
+  {
+   "section": "stress-bytecode",
+   "case": "host-refuses-all-256-leading-version-bytes",
+   "expected": "256 of 256 refused",
+   "observed": "256 of 256 refused",
+   "pass": true
+  },
+  {
+   "section": "stress-bytecode",
+   "case": "control-engine-diagnostic-for-version-6",
+   "expected": "invalid version (6 expected=5)",
+   "observed": "SyntaxError: invalid version (6 expected=5)",
+   "pass": true
+  },
+  {
+   "section": "stress-bytecode",
+   "case": "host-refuses-every-truncation-of-a-genuine-blob",
+   "expected": "all refused",
+   "observed": "82 of 82 refused",
+   "pass": true
+  },
+  {
+   "section": "stress-bytecode",
+   "case": "version-byte-prefixed-utf8-treated-as-source-text",
+   "expected": "err: parse error from JS_Eval (not bytecode)",
+   "observed": "SyntaxError: unexpected token in expression: '\u0005'",
+   "pass": true
+  },
+  {
+   "section": "stress-bytecode",
+   "case": "host-still-usable-after-bytecode-refusals",
+   "expected": "ok:usable",
+   "observed": "ok:usable",
+   "pass": true
+  },
+  {
+   "section": "sanitizers",
+   "case": "control-LeakSanitizer-reports-a-deliberate-77-byte-leak",
+   "expected": "exit 23 with LeakSanitizer report",
+   "observed": "exit 23: ==2318244==ERROR: LeakSanitizer: detected memory leaks",
+   "pass": true
+  },
+  {
+   "section": "sanitizers",
+   "case": "asan-ubsan-lsan-strings",
+   "expected": "exit 0, no sanitizer report, all cases pass",
+   "observed": "exit 0, 96 cases (96 behavioural), 0 differed, sanitizer report absent",
+   "pass": true
+  },
+  {
+   "section": "sanitizers",
+   "case": "asan-ubsan-lsan-arrays",
+   "expected": "exit 0, no sanitizer report, all cases pass",
+   "observed": "exit 0, 33 cases (33 behavioural), 0 differed, sanitizer report absent",
+   "pass": true
+  },
+  {
+   "section": "sanitizers",
+   "case": "asan-ubsan-lsan-async",
+   "expected": "exit 0, no sanitizer report, all cases pass",
+   "observed": "exit 1, 25 cases (25 behavioural), 1 differed, sanitizer report present: stress async: 25 cases, 1 differed\n",
+   "pass": false
+  },
+  {
+   "section": "sanitizers",
+   "case": "asan-ubsan-lsan-disposal",
+   "expected": "exit 0, no sanitizer report, all cases pass",
+   "observed": "exit 0, 20 cases (9 behavioural), 0 differed, sanitizer report absent",
+   "pass": true
+  },
+  {
+   "section": "sanitizers",
+   "case": "asan-ubsan-lsan-handles",
+   "expected": "exit 0, no sanitizer report, all cases pass",
+   "observed": "exit 1, 37 cases (37 behavioural), 10 differed, sanitizer report present: stress handles: 37 cases, 10 differed\n",
+   "pass": false
+  },
+  {
+   "section": "sanitizers",
+   "case": "asan-ubsan-lsan-bytecode",
+   "expected": "exit 0, no sanitizer report, all cases pass",
+   "observed": "exit 0, 14 cases (14 behavioural), 0 differed, sanitizer report absent",
+   "pass": true
+  }
+ ]
+}

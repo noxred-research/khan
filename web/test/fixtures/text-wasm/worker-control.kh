@@ -1,0 +1,4 @@
+fn main() effects [] {}
+fn spin() effects [allocation trap host-io nontermination-possible] { "İ\0😀" text.print while { true } {} }
+fn borrowed_loop() effects [allocation trap host-io nontermination-possible] { "😀" let t 1 println while { true } { t text.len drop } }
+fn repeated() effects [allocation trap host-io] { "İ" text.print }

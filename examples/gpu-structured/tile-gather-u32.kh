@@ -1,0 +1,11 @@
+# Proposed structured-workgroup-0: a data-dependent workgroup-memory index. Every load is
+# bounds checked against the workgroup size; an out-of-range index by an active invocation
+# records the minimum failing global invocation index in the fault word, yields 0 and keeps
+# executing, so the barrier is never skipped (K014/K018 convergent failure protocol).
+# A faulted dispatch invalidates every output.
+kernel tile_gather(in pick Buffer<u32>, in x Buffer<u32>, inout y Buffer<u32>) {
+    workgroup tile u32
+    tile gpu.local.index x gpu.index gpu.load gpu.workgroup.store
+    gpu.workgroup.barrier
+    y gpu.index tile pick gpu.index gpu.load gpu.workgroup.load gpu.store
+}

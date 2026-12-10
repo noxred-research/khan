@@ -1,0 +1,55 @@
+{
+ "description": "Same as csp-report-only-worker-src-none with report-uri pointing at the runner's /v/<id>/csp-report endpoint: the Worker still runs, the event has disposition report and the runner counts the report actually delivered, in the legacy report-uri format with disposition report.",
+ "expect": {
+  "doc.add": "42",
+  "doc.eval": "refused:EvalError",
+  "doc.load": "ok",
+  "doc.loader_import": "ok",
+  "doc.manifest_fetch": "ok",
+  "doc.raw_compile": "ok",
+  "doc.streaming_compile": "ok",
+  "isolation.cross_origin_isolated": "false",
+  "report.delivered": "true",
+  "report.dispositions": "report",
+  "report.format": "report-uri",
+  "violation.refused_has_event": "false",
+  "violation.report_only_event": "true",
+  "worker.add": "42",
+  "worker.load": "ok"
+ },
+ "expect_weakens": {},
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+   "content-security-policy-report-only": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'none'; connect-src 'self'; report-uri {{report_uri}}",
+   "x-content-type-options": "nosniff"
+  },
+  "worker": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "csp-report-only-worker-src-none-report-uri",
+ "lint": {
+  "document": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-document"
+  },
+  "worker": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-worker"
+  }
+ },
+ "required": "csp-strict-compute-document",
+ "role": "compute-document+compute-worker",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {}
+ }
+}

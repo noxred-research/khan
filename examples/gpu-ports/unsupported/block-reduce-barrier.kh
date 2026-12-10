@@ -1,0 +1,5 @@
+# Unsupported gate: an f32 block reduction needs a workgroup barrier. The elementwise profile has none; the Proposed structured workgroup profile (examples/gpu-structured) has barriers but admits only u32/i32 storage, so the CLI refuses this source as f32.
+kernel block_reduce(in x Buffer<f32>, inout partial Buffer<f32>) {
+    gpu.workgroup.barrier
+    partial gpu.index x gpu.index gpu.load gpu.store
+}

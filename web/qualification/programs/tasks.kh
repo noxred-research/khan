@@ -1,0 +1,19 @@
+# Structured-task fixtures (ADR-K025, P011-T03): pure scalar entries over every column type, a defined failure at x = 50
+# (division by zero), an entry that prints, and a CPU-bound loop for responsiveness and cancellation.
+fn square(x i64) -> i64 { x x * }
+fn addi(a i64, b i64) -> i64 { a b + }
+fn addf(a f64, b f64) -> f64 { a b + }
+fn scale(x f64) -> f64 { x 0.1 * }
+fn ident32(x i32) -> i32 { x }
+fn is_even(x i64) -> bool { x 2 % 0 == }
+fn guard(x i64) -> i64 { 100 x 50 - / }
+fn noisy(x i64) -> i64 { x println x }
+fn steps(n i64) -> i64 {
+    0 n
+    while { dup 1 > } {
+        dup 2 % 0 == if { 2 / } else { 3 * 1 + }
+        swap 1 + swap
+    }
+    drop
+}
+fn main() { 5 square println }

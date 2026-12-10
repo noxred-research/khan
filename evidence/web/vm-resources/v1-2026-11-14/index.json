@@ -1,0 +1,119 @@
+{
+ "schema_version": 1,
+ "kind": "khan-vm-resources-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "note": "Local observations of CPU VM Worker memory and CPU on one shared Linux host. Budgets were declared before the first run (vm-resources-budgets-v1.json); misses are retained.",
+ "budgets_sha256": "1d46f92d90897afa9728430ac2ff3bfffe19239ffc1784a240aeca0d2874186d",
+ "budgets": [
+  {
+   "id": "vm.pss_growth_after_cycles_kb",
+   "threshold": 131072,
+   "direction": "max"
+  },
+  {
+   "id": "vm.cpu_ms_per_session",
+   "threshold": 400,
+   "direction": "max"
+  },
+  {
+   "id": "vm.workers_alive_after_cycles",
+   "threshold": 0,
+   "direction": "max"
+  },
+  {
+   "id": "vm.sessions_matching_native",
+   "threshold": 60,
+   "direction": "min"
+  }
+ ],
+ "receipts": [
+  {
+   "file": "playwright-chromium-1254.json",
+   "profile_id": "playwright-chromium-1254",
+   "status": "observed-all-within-budget",
+   "counts": {
+    "budgets": 4,
+    "within": 4,
+    "over": 0,
+    "unmeasured": 0
+   }
+  },
+  {
+   "file": "playwright-firefox-1572.json",
+   "profile_id": "playwright-firefox-1572",
+   "status": "observed-all-within-budget",
+   "counts": {
+    "budgets": 4,
+    "within": 4,
+    "over": 0,
+    "unmeasured": 0
+   }
+  },
+  {
+   "file": "playwright-webkit-2370.json",
+   "profile_id": "playwright-webkit-2370",
+   "status": "unmeasured",
+   "counts": null,
+   "reason": "no process-group sampling is wired for WebKitGTK launches"
+  },
+  {
+   "file": "system-chrome.json",
+   "profile_id": "system-chrome",
+   "status": "observed-all-within-budget",
+   "counts": {
+    "budgets": 4,
+    "within": 4,
+    "over": 0,
+    "unmeasured": 0
+   }
+  },
+  {
+   "file": "system-edge.json",
+   "profile_id": "system-edge",
+   "status": "observed-all-within-budget",
+   "counts": {
+    "budgets": 4,
+    "within": 4,
+    "over": 0,
+    "unmeasured": 0
+   }
+  },
+  {
+   "file": "system-epiphany.json",
+   "profile_id": "system-epiphany",
+   "status": "unmeasured",
+   "counts": null,
+   "reason": "no process-group sampling is wired for WebKitGTK launches"
+  },
+  {
+   "file": "system-firefox.json",
+   "profile_id": "system-firefox",
+   "status": "observed-with-over-budget",
+   "counts": {
+    "budgets": 4,
+    "within": 3,
+    "over": 1,
+    "unmeasured": 0
+   }
+  }
+ ],
+ "unmeasured_gates": [
+  {
+   "id": "per-worker-process-attribution",
+   "reason": "PSS and CPU are summed over the browser process group; Chromium and Firefox do not pin a module Worker to its own process, so no per-Worker figure exists."
+  },
+  {
+   "id": "cpu-of-exited-processes",
+   "reason": "CPU time is read from processes alive at each marker; CPU consumed by a process that exited between markers is not counted (the process count at each marker is recorded)."
+  },
+  {
+   "id": "webkit-engines",
+   "reason": "No process-group sampling was wired for WebKitGTK launches here."
+  },
+  {
+   "id": "devices-and-os",
+   "reason": "One Linux x86_64 host that other agents use concurrently; no mobile device, other OS or throttled CPU."
+  }
+ ]
+}

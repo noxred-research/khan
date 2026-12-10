@@ -1,0 +1,32 @@
+{
+ "description": "Landing CSP that wrongly grants wasm-unsafe-eval: the engine allows compilation; the linter rejects the grant (landing loads no Wasm).",
+ "expect": {
+  "doc.eval": "refused:EvalError",
+  "doc.raw_compile": "ok"
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "landing-with-wasm-unsafe-eval",
+ "lint": {
+  "document": {
+   "expect_codes": [
+    "CSP_LANDING_WASM_UNSAFE_EVAL"
+   ],
+   "expect_ok": false,
+   "role": "landing"
+  }
+ },
+ "role": "landing",
+ "scenario": "landing",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {}
+ }
+}

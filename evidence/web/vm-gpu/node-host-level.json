@@ -1,0 +1,1944 @@
+{
+ "schema_version": 1,
+ "kind": "khan-gpu-vm-node-level-receipt",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "measured_at_utc": "2026-11-14T06:37:22.201Z",
+ "node": "v24.18.0",
+ "scope": "Device-free checks: static WGSL structure of the generated templates with in-memory negative controls, production-host refusal of under-dispatch and lane-collision launch shapes with runtime=null (no device exists), and the production readback predicate over CPU-oracle control words. Not GPU execution evidence.",
+ "inputs": {
+  "harness_sha256": {
+   "khan/vm/web/gpu-qualification-run.mjs": "51b009477d724d628fdf4639c4f43a04d7f8fa45e0aa356bd80512723848811d",
+   "khan/vm/web/gpu-qualification-page.mjs": "823b34c9e5e4cec9807343fac1a0d8572b0761d88e93dc22c79314614e05604a",
+   "khan/vm/web/gpu-qualification-lib.mjs": "e0f4f24988a9b1812ff8277e85820f2b096d037e2d19dcc7940246f5429a79c5",
+   "khan/vm/web/gpu-static-check.mjs": "77325d41996cc4c3c8a9b128094431aa7f60957844807d3813fb3101de699c72",
+   "khan/vm/web/gpu-host.mjs": "4ed74878cac5b44e76b13bd47edd25d8cd343912773b640e5108828533a3682c",
+   "khan/vm/web/gpu-package.mjs": "91b1d9e6452f588820cdd2552118b4d8643446c40a265a92cfccd50cb1808200",
+   "khan/vm/web/gpu-differential.mjs": "7b0c9c0c0f4ab14d757211d86aefedf17d222cf417039369ae3f3920671d635c",
+   "khan/vm/web/test-gpu-vm.mjs": "bf86e06cb1e6b245a7c51f1d05c7ad25f164e0850477023eda72410d52d8c944",
+   "khan/vm/web/contract.mjs": "be100666d49411eaa8992c1e920a0213ec4cb1de65c30023ecce63e01559b9bc",
+   "khan/vm/examples/gpu_qualification_corpus.rs": "3b8bddf0f0f09d62ac13210c5a374ed3916db629da3eb9f01afc84b36f7d9736",
+   "khan/vm/examples/gpu_corpus.rs": "34e0b31458967080e490d68702f0558cebb7e785751da28e2cf4ae32fd8dc5d2",
+   "khan/vm/src/wgsl.rs": "f0fd377a994a561a2320e5a198c3550d76b13c81600523a88a904c822cd6e61d",
+   "khan/vm/generated/vm-switch.wgsl": "e16aea7f6d2d1163b86043b645e444c491025759b2a7213174e34acef0081fd4",
+   "khan/vm/generated/vm-select.wgsl": "d7545bee1c28b6edf13cfc1a4c64e9ed022074cfb95266bcfb881d020ae6322e",
+   "khan/vm/generated/gpu-contract.mjs": "3369a2933e6f962b6d90460179985364ca3b2f71234b1e4016faaa2515a2fcce",
+   "khan/vm/generated/reference.py": "dbca1e0d4a82695d0593e8ab821c5172c2686ddc6ed5101517b6d1e3883feaa3",
+   "khan/web/runtime.mjs": "3f645a0e629ebfe7d6e7ddb6006a63c49f6dad0c33e3f1bdc604d6bcf075c7dd",
+   "khan/web/qualification/engines.mjs": "410dbc74e1790e84d649544e920d3f2b7aabffbe59fb35b8a869c9d4d7bdd174",
+   "khan/web/qualification/run-webgpu.mjs": "c38628eec386ebb07ef75fbd40abcadb1e6f7d23431df4aaa4a6606f06662659"
+  },
+  "qualification_corpus": {
+   "manifest": "gpu-qualification-corpus.json",
+   "manifest_sha256": "61c7a0431ba49aac6534d1d5e46f16b0fc733f2d381ba6d5bf08b07dee570365",
+   "cases": 21,
+   "packages": 42,
+   "package_sha256_of_sorted": "d22147d134dec3adb31b5fdbb0b92cf7457b0ec745461848d06276b908e9aac5",
+   "claim_class": "production-cpu-independent-reference-oracle-not-device-evidence"
+  },
+  "baseline_corpus": {
+   "manifest": "gpu-corpus.json",
+   "manifest_sha256": "4c37309c856ed877e6fbcfdd05bdb8bc06c72ac3d3c53540af54e14c15198d08",
+   "cases": 59,
+   "packages": 118,
+   "package_sha256_of_sorted": "7c613bbf870a76879fa4d0afdf91781ef54867223678b5c046ab75fed82a5f14",
+   "claim_class": "production-cpu-independent-reference-oracle-not-device-evidence"
+  }
+ },
+ "counts": {
+  "under-dispatch/switch": {
+   "passed": 22,
+   "failed": 0,
+   "observed": 0
+  },
+  "under-dispatch/select-chain": {
+   "passed": 22,
+   "failed": 0,
+   "observed": 0
+  },
+  "lane-collision/switch": {
+   "passed": 25,
+   "failed": 0,
+   "observed": 0
+  },
+  "lane-collision/select-chain": {
+   "passed": 25,
+   "failed": 0,
+   "observed": 0
+  },
+  "static-wgsl/switch": {
+   "passed": 13,
+   "failed": 0,
+   "observed": 0
+  },
+  "static-wgsl/select-chain": {
+   "passed": 13,
+   "failed": 0,
+   "observed": 0
+  }
+ },
+ "status": "observed-all-passed",
+ "failures": [],
+ "rows": [
+  {
+   "family": "static-wgsl",
+   "id": "generated-switch-template",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "findings": [],
+    "facts": {
+     "entryLine": 28,
+     "loopLines": [
+      42,
+      406
+     ],
+     "loopBodyBytes": 16732,
+     "nestedLoops": 0
+    }
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/switch/barrier-in-loop",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "collective-in-interpreter-loop",
+    "observedRules": [
+     "collective-or-workgroup-sharing-in-module",
+     "collective-in-interpreter-loop"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/switch/storage-barrier-in-loop",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "collective-in-interpreter-loop",
+    "observedRules": [
+     "collective-or-workgroup-sharing-in-module",
+     "collective-in-interpreter-loop"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/switch/subgroup-op-in-loop",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "collective-in-interpreter-loop",
+    "observedRules": [
+     "collective-or-workgroup-sharing-in-module",
+     "collective-in-interpreter-loop"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/switch/texture-sample-in-loop",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "collective-in-interpreter-loop",
+    "observedRules": [
+     "collective-or-workgroup-sharing-in-module",
+     "collective-in-interpreter-loop"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/switch/return-in-loop",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "return-or-exit-in-interpreter-loop",
+    "observedRules": [
+     "return-or-exit-in-entry-point",
+     "return-or-exit-in-interpreter-loop"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/switch/break-in-loop",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "return-or-exit-in-interpreter-loop",
+    "observedRules": [
+     "return-or-exit-in-entry-point",
+     "return-or-exit-in-interpreter-loop"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/switch/continue-in-loop",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "return-or-exit-in-interpreter-loop",
+    "observedRules": [
+     "return-or-exit-in-entry-point",
+     "return-or-exit-in-interpreter-loop"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/switch/discard-in-loop",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "return-or-exit-in-interpreter-loop",
+    "observedRules": [
+     "return-or-exit-in-entry-point",
+     "return-or-exit-in-interpreter-loop"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/switch/data-dependent-trip-count",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "uniform-trip-count-header",
+    "observedRules": [
+     "uniform-trip-count-header"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/switch/early-return-before-loop",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "return-or-exit-in-entry-point",
+    "observedRules": [
+     "return-or-exit-in-entry-point"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/switch/workgroup-shared-memory",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "collective-or-workgroup-sharing-in-module",
+    "observedRules": [
+     "collective-or-workgroup-sharing-in-module"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/switch/subgroups-extension",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "collective-or-workgroup-sharing-in-module",
+    "observedRules": [
+     "collective-or-workgroup-sharing-in-module"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "generated-select-chain-template",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "findings": [],
+    "facts": {
+     "entryLine": 28,
+     "loopLines": [
+      42,
+      405
+     ],
+     "loopBodyBytes": 20850,
+     "nestedLoops": 0
+    }
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/select-chain/barrier-in-loop",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "collective-in-interpreter-loop",
+    "observedRules": [
+     "collective-or-workgroup-sharing-in-module",
+     "collective-in-interpreter-loop"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/select-chain/storage-barrier-in-loop",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "collective-in-interpreter-loop",
+    "observedRules": [
+     "collective-or-workgroup-sharing-in-module",
+     "collective-in-interpreter-loop"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/select-chain/subgroup-op-in-loop",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "collective-in-interpreter-loop",
+    "observedRules": [
+     "collective-or-workgroup-sharing-in-module",
+     "collective-in-interpreter-loop"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/select-chain/texture-sample-in-loop",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "collective-in-interpreter-loop",
+    "observedRules": [
+     "collective-or-workgroup-sharing-in-module",
+     "collective-in-interpreter-loop"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/select-chain/return-in-loop",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "return-or-exit-in-interpreter-loop",
+    "observedRules": [
+     "return-or-exit-in-entry-point",
+     "return-or-exit-in-interpreter-loop"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/select-chain/break-in-loop",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "return-or-exit-in-interpreter-loop",
+    "observedRules": [
+     "return-or-exit-in-entry-point",
+     "return-or-exit-in-interpreter-loop"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/select-chain/continue-in-loop",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "return-or-exit-in-interpreter-loop",
+    "observedRules": [
+     "return-or-exit-in-entry-point",
+     "return-or-exit-in-interpreter-loop"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/select-chain/discard-in-loop",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "return-or-exit-in-interpreter-loop",
+    "observedRules": [
+     "return-or-exit-in-entry-point",
+     "return-or-exit-in-interpreter-loop"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/select-chain/data-dependent-trip-count",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "uniform-trip-count-header",
+    "observedRules": [
+     "uniform-trip-count-header"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/select-chain/early-return-before-loop",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "return-or-exit-in-entry-point",
+    "observedRules": [
+     "return-or-exit-in-entry-point"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/select-chain/workgroup-shared-memory",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "collective-or-workgroup-sharing-in-module",
+    "observedRules": [
+     "collective-or-workgroup-sharing-in-module"
+    ]
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "negative-control/select-chain/subgroups-extension",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "expectedRule": "collective-or-workgroup-sharing-in-module",
+    "observedRules": [
+     "collective-or-workgroup-sharing-in-module"
+    ]
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-x-one-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-one-short",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-x-single-group",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-single-group",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-x-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-x-half",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-half",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-all-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-all-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/declared-lanes-one-short-dispatch-full",
+   "status": "passed",
+   "detail": {
+    "mutation": "declared-lanes-one-short-dispatch-full",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/dispatch-two-dimensional-product-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "dispatch-two-dimensional-product-short",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-x-over-by-one",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-over-by-one",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-x-double",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-double",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroup-size-two-same-count",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroup-size-two-same-count",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroup-size-lanes-single-group",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroup-size-lanes-single-group",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-y-two-duplicates-x-ids",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-y-two-duplicates-x-ids",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-z-two-duplicates-x-ids",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-z-two-duplicates-x-ids",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-2d-split-half-x",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-2d-split-half-x",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/lanes-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "lanes-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/lanes-over-canonical-limit",
+   "status": "passed",
+   "detail": {
+    "mutation": "lanes-over-canonical-limit",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/partitions-fewer-than-invocations",
+   "status": "passed",
+   "detail": {
+    "mutation": "partitions-fewer-than-invocations",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Partition count and invocation count differ",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/partitions-more-than-invocations",
+   "status": "passed",
+   "detail": {
+    "mutation": "partitions-more-than-invocations",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Partition count and invocation count differ",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/lane-partitioned-backing-one-word-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "lane-partitioned-backing-one-word-short",
+    "expectedCodes": [
+     "VM_BOUNDS"
+    ],
+    "observedCode": "VM_BOUNDS",
+    "observedClass": "GpuVmError",
+    "message": "Physical guest backing is too short",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/predicate/exact-oracle-words-accepted",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": true
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/predicate/last-lane-unreached-revision-zero",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/predicate/first-lane-unreached-revision-zero",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/predicate/tail-half-unreached",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/predicate/lane-fuel-not-consumed",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/predicate/lane-slot-accounting-short",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/predicate/lane-advanced-twice",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/predicate/lane-slots-counted-twice",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/predicate/stale-resource-generation",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/predicate/program-digest-mismatch",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-x-one-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-one-short",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-x-single-group",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-single-group",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-x-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-x-half",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-half",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-all-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-all-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/declared-lanes-one-short-dispatch-full",
+   "status": "passed",
+   "detail": {
+    "mutation": "declared-lanes-one-short-dispatch-full",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/dispatch-two-dimensional-product-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "dispatch-two-dimensional-product-short",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-x-over-by-one",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-over-by-one",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-x-double",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-double",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroup-size-two-same-count",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroup-size-two-same-count",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroup-size-lanes-single-group",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroup-size-lanes-single-group",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-y-two-duplicates-x-ids",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-y-two-duplicates-x-ids",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-z-two-duplicates-x-ids",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-z-two-duplicates-x-ids",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-2d-split-half-x",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-2d-split-half-x",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/lanes-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "lanes-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/lanes-over-canonical-limit",
+   "status": "passed",
+   "detail": {
+    "mutation": "lanes-over-canonical-limit",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/partitions-fewer-than-invocations",
+   "status": "passed",
+   "detail": {
+    "mutation": "partitions-fewer-than-invocations",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Partition count and invocation count differ",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/partitions-more-than-invocations",
+   "status": "passed",
+   "detail": {
+    "mutation": "partitions-more-than-invocations",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Partition count and invocation count differ",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/lane-partitioned-backing-one-word-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "lane-partitioned-backing-one-word-short",
+    "expectedCodes": [
+     "VM_BOUNDS"
+    ],
+    "observedCode": "VM_BOUNDS",
+    "observedClass": "GpuVmError",
+    "message": "Physical guest backing is too short",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/predicate/exact-oracle-words-accepted",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": true
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/predicate/last-lane-unreached-revision-zero",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/predicate/first-lane-unreached-revision-zero",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/predicate/tail-half-unreached",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/predicate/lane-fuel-not-consumed",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/predicate/lane-slot-accounting-short",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/predicate/lane-advanced-twice",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/predicate/lane-slots-counted-twice",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/predicate/stale-resource-generation",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/predicate/program-digest-mismatch",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "host-readback-predicate-over-cpu-oracle-words-not-device-evidence",
+    "verdict": {
+     "accepted": false,
+     "code": "VM_PROTOCOL"
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-x-one-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-one-short",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-x-single-group",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-single-group",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-x-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-x-half",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-half",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-all-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-all-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/declared-lanes-one-short-dispatch-full",
+   "status": "passed",
+   "detail": {
+    "mutation": "declared-lanes-one-short-dispatch-full",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/dispatch-two-dimensional-product-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "dispatch-two-dimensional-product-short",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-x-over-by-one",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-over-by-one",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-x-double",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-double",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroup-size-two-same-count",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroup-size-two-same-count",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroup-size-lanes-single-group",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroup-size-lanes-single-group",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-y-two-duplicates-x-ids",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-y-two-duplicates-x-ids",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-z-two-duplicates-x-ids",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-z-two-duplicates-x-ids",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-2d-split-half-x",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-2d-split-half-x",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/lanes-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "lanes-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/lanes-over-canonical-limit",
+   "status": "passed",
+   "detail": {
+    "mutation": "lanes-over-canonical-limit",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/initial-rows-duplicate-extra-lane",
+   "status": "passed",
+   "detail": {
+    "mutation": "initial-rows-duplicate-extra-lane",
+    "expectedCodes": [
+     "VM_INPUT",
+     "VM_QUOTA"
+    ],
+    "observedCode": "VM_QUOTA",
+    "observedClass": "GpuVmError",
+    "message": "initial: count exceeds budget",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/initial-rows-one-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "initial-rows-one-short",
+    "expectedCodes": [
+     "VM_INPUT",
+     "VM_QUOTA"
+    ],
+    "observedCode": "VM_INPUT",
+    "observedClass": "GpuVmError",
+    "message": "One exact register input row per lane",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-x-one-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-one-short",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-x-single-group",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-single-group",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-x-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-x-half",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-half",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-all-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-all-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/declared-lanes-one-short-dispatch-full",
+   "status": "passed",
+   "detail": {
+    "mutation": "declared-lanes-one-short-dispatch-full",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/dispatch-two-dimensional-product-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "dispatch-two-dimensional-product-short",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-x-over-by-one",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-over-by-one",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-x-double",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-double",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroup-size-two-same-count",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroup-size-two-same-count",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroup-size-lanes-single-group",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroup-size-lanes-single-group",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-y-two-duplicates-x-ids",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-y-two-duplicates-x-ids",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-z-two-duplicates-x-ids",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-z-two-duplicates-x-ids",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-2d-split-half-x",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-2d-split-half-x",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/lanes-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "lanes-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/lanes-over-canonical-limit",
+   "status": "passed",
+   "detail": {
+    "mutation": "lanes-over-canonical-limit",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/initial-rows-duplicate-extra-lane",
+   "status": "passed",
+   "detail": {
+    "mutation": "initial-rows-duplicate-extra-lane",
+    "expectedCodes": [
+     "VM_INPUT",
+     "VM_QUOTA"
+    ],
+    "observedCode": "VM_QUOTA",
+    "observedClass": "GpuVmError",
+    "message": "initial: count exceeds budget",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/initial-rows-one-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "initial-rows-one-short",
+    "expectedCodes": [
+     "VM_INPUT",
+     "VM_QUOTA"
+    ],
+    "observedCode": "VM_INPUT",
+    "observedClass": "GpuVmError",
+    "message": "One exact register input row per lane",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  }
+ ]
+}

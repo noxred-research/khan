@@ -1,0 +1,8 @@
+# The non-uniformity flows through gpu.add.wrap, `<` and select before it reaches the `if`.
+# Expected: E0521 naming gpu.local.index with every hop in the chain.
+kernel bar(in x Buffer<u32>, inout y Buffer<u32>, flag bool) {
+    gpu.local.index 1u32 gpu.add.wrap let a
+    flag a 8u32 < flag select let c
+    c if { gpu.workgroup.barrier }
+    y gpu.index x gpu.index gpu.load gpu.store
+}

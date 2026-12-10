@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "kind": "khan-finite-ownership-model-gate",
+  "claim_class": "tested",
+  "qualification": "not-qualified",
+  "model": {
+    "accepted_transitions": 6141,
+    "actions_per_state": 39,
+    "bounds": {
+      "loan_ids": 2,
+      "places": 3,
+      "state_ceiling": 10000
+    },
+    "claim_class": "tested",
+    "cleanup_progress_checked_states": 637,
+    "closed_reachable_state_graph": true,
+    "compiled_source_sha256": {
+      "model": "68b77c167e1ccbf19048e6271eb12e6cd1f9aed79a4d3f729520ff4475920269",
+      "verifier": "49db6701cd5b336bc6c02d81462e8ab0f6082f14dfd66d5bc3bc57c22fe8dda8"
+    },
+    "control_flow": {
+      "bounds": {
+        "arm_length": 2,
+        "diamond_blocks": 4,
+        "loop_blocks": 4,
+        "pair_arm_length": 1
+      },
+      "claim_class": "tested",
+      "diamond_arm_rejections": 10950,
+      "diamond_joins_accepted": 7636,
+      "diamond_joins_rejected": 56133,
+      "loop_backedges_accepted": 637,
+      "loop_backedges_rejected": 15534,
+      "loop_body_rejections": 5475,
+      "prefix_states": 637,
+      "reconciled_fresh_owner_joins": 2175
+    },
+    "excluded": [
+      "input modes",
+      "regions other than heap",
+      "jobs and leases",
+      "record paths",
+      "reborrows",
+      "returned-loan call contracts",
+      "shared payload borrows and upgrade/unwrap outcomes",
+      "nested and irreducible control flow",
+      "runtime allocation",
+      "concurrency",
+      "Atomic-family tokens beyond the symmetry sequences",
+      "unbounded proof"
+    ],
+    "kind": "khan-finite-ownership-correspondence",
+    "maximum_witness_length": 7,
+    "model_revision": "heap-owner-loans-2",
+    "production_entrypoint": "khan::ownership::verify",
+    "publication_authorized": false,
+    "qualification": "not-qualified",
+    "rejected_transitions": 18702,
+    "returned_loan_joins": {
+      "accepted": 28,
+      "accepted_with_distinct_creators": 8,
+      "cases": 576,
+      "claim_class": "tested",
+      "comparison": "khan::compile_with_profile(ReturnedLoansExperiment0)",
+      "rejected": 548
+    },
+    "schema_version": 1,
+    "states": 637,
+    "typed_model": {
+      "accepted_transitions": 163824,
+      "actions_per_state": 147,
+      "bounds": {
+        "loan_ids": 2,
+        "places": 3,
+        "state_ceiling": 200000
+      },
+      "claim_class": "tested",
+      "cleanup_progress_checked_states": 14635,
+      "family_symmetry": {
+        "atomic_sequences_accepted": 2,
+        "foreign_family_rejections": 6
+      },
+      "maximum_witness_length": 8,
+      "model_revision": "typed-handles-views-1",
+      "rejected_transitions": 1908033,
+      "skipped_reborrow_actions": 79488,
+      "states": 14635
+    }
+  },
+  "independent_model": {
+    "claim_class": "tested",
+    "statement": "Second, separately written transition system built from the ownership-model.md rule table; state, transition and per-rule denominators equal the compiled model's. It does not re-run production verification.",
+    "states": 637,
+    "actions_per_state": 39,
+    "accepted_transitions": 6141,
+    "rejected_transitions": 18702,
+    "maximum_witness_length": 7,
+    "cleanup_progress_checked_states": 637,
+    "rules": {
+      "M01": {
+        "accepted": 453,
+        "rejected": 1458
+      },
+      "M02": {
+        "accepted": 234,
+        "rejected": 5499
+      },
+      "M03": {
+        "accepted": 1044,
+        "rejected": 867
+      },
+      "M04": {
+        "accepted": 567,
+        "rejected": 1344
+      },
+      "M05": {
+        "accepted": 567,
+        "rejected": 1344
+      },
+      "M06": {
+        "accepted": 540,
+        "rejected": 3282
+      },
+      "M07": {
+        "accepted": 414,
+        "rejected": 3408
+      },
+      "M08": {
+        "accepted": 954,
+        "rejected": 320
+      },
+      "M09": {
+        "accepted": 414,
+        "rejected": 860
+      },
+      "M10": {
+        "accepted": 954,
+        "rejected": 320
+      }
+    },
+    "canary_violates_invariant": true,
+    "typed": {
+      "states": 14635,
+      "actions_per_state": 147,
+      "accepted_transitions": 163824,
+      "rejected_transitions": 1908033,
+      "skipped_reborrow_actions": 79488,
+      "maximum_witness_length": 8,
+      "cleanup_progress_checked_states": 14635,
+      "rules": {
+        "M01": {
+          "accepted": 3729,
+          "rejected": 40176
+        },
+        "M02": {
+          "accepted": 1998,
+          "rejected": 129717
+        },
+        "M03": {
+          "accepted": 25002,
+          "rejected": 13935
+        },
+        "M04": {
+          "accepted": 13149,
+          "rejected": 25788
+        },
+        "M05": {
+          "accepted": 13149,
+          "rejected": 30756
+        },
+        "M06": {
+          "accepted": 10584,
+          "rejected": 67290
+        },
+        "M07": {
+          "accepted": 8154,
+          "rejected": 69720
+        },
+        "M08": {
+          "accepted": 23706,
+          "rejected": 5564
+        },
+        "M09": {
+          "accepted": 10206,
+          "rejected": 19064
+        },
+        "M10": {
+          "accepted": 18738,
+          "rejected": 10532
+        },
+        "T01": {
+          "accepted": 666,
+          "rejected": 131049
+        },
+        "T02": {
+          "accepted": 3729,
+          "rejected": 40176
+        },
+        "T03": {
+          "accepted": 1620,
+          "rejected": 174000
+        },
+        "T04": {
+          "accepted": 1620,
+          "rejected": 174000
+        },
+        "T05": {
+          "accepted": 1620,
+          "rejected": 174000
+        },
+        "T06": {
+          "accepted": 8766,
+          "rejected": 35139
+        },
+        "V01": {
+          "accepted": 4968,
+          "rejected": 462276
+        },
+        "V02": {
+          "accepted": 432,
+          "rejected": 262998
+        },
+        "V03": {
+          "accepted": 4968,
+          "rejected": 38937
+        },
+        "V04": {
+          "accepted": 7020,
+          "rejected": 2916
+        }
+      }
+    },
+    "control_flow": {
+      "prefix_states": 637,
+      "diamond_joins_accepted": 7636,
+      "diamond_joins_rejected": 56133,
+      "reconciled_fresh_owner_joins": 2175,
+      "diamond_arm_rejections": 10950,
+      "loop_backedges_accepted": 637,
+      "loop_backedges_rejected": 15534,
+      "loop_body_rejections": 5475
+    },
+    "returned_loan_joins": {
+      "cases": 576,
+      "accepted": 28,
+      "rejected": 548,
+      "accepted_with_distinct_creators": 8
+    },
+    "control_rules": {
+      "J01": {
+        "accepted": 7636,
+        "rejected": 56133
+      },
+      "J02": {
+        "accepted": 28,
+        "rejected": 548
+      },
+      "L01": {
+        "accepted": 637,
+        "rejected": 15534
+      }
+    }
+  },
+  "canaries": [
+    {
+      "flag": "--canary-allow-renamed-join-loans",
+      "exit_code": 1,
+      "killed": true,
+      "stderr_sha256": "6111e8d195d2074360fe18339755bd9811ad0c038d428b42c2f93c505d9828d4",
+      "diagnostic": "MODEL_CONTROL_MISMATCH: diamond-join-accepted: expected_accept=true, actual=Err((\"O200\", 2, None)): prefix=[Allocate { place: Place(1), region: Region(0), capabilities: Capabilities { transfer: true, share: true } }, Allocate { place: Place(2), region: Region(0), capabilities: Capabilities { transfer: true, share: true } }, Borrow { loan: LoanId(0), place: Place(2), kind: Shared, region: Region(0) }, Borrow { loan: LoanId(1), place: Place(2), kind: Shared, region: Region(0) }] yes=[EndLoan { loan: LoanId(0) }, Borrow { loan: LoanId(0), place: Place(1), kind: Shared, region: Region(0) }] no=[En"
+    },
+    {
+      "flag": "--canary-allow-loop-carried-replacement",
+      "exit_code": 1,
+      "killed": true,
+      "stderr_sha256": "e5b48496ae6d6a33523e8bc17804fb46d0bcf928fdd7a94b8de97f82a2088e14",
+      "diagnostic": "MODEL_CONTROL_MISMATCH: loop-backedge-accepted: expected_accept=true, actual=Err((\"O200\", 2, None)): prefix=[Allocate { place: Place(2), region: Region(0), capabilities: Capabilities { transfer: true, share: true } }] body=[Drop { place: Place(2) }, Allocate { place: Place(2), region: Region(0), capabilities: Capabilities { transfer: true, share: true } }]\n"
+    },
+    {
+      "flag": "--canary-allow-retain-through-exclusive-loan",
+      "exit_code": 1,
+      "killed": true,
+      "stderr_sha256": "dc48e817cd7882b8a4ac172169ad5d3800ad1b32d9b7c6f4b2900de7fd8fef75",
+      "diagnostic": "TYPED_MISMATCH: Count(WeakRetain, 0, 1) expected_accept=true actual=Err((\"O101\", 0, Some(5))) witness=[WeakEmpty(2), Allocate(1), WeakEmpty(0), Borrow(0, 0, true), Drop(1)]\n"
+    },
+    {
+      "flag": "--canary-allow-write-through-shared-view",
+      "exit_code": 1,
+      "killed": true,
+      "stderr_sha256": "8991c7f841dffa91ae7999271cd862d1109ffa452bd2cf330c007f2057bd1858",
+      "diagnostic": "TYPED_MISMATCH: Access(1, true) expected_accept=true actual=Err((\"O101\", 0, Some(6))) witness=[Allocate(1), WeakEmpty(0), Allocate(2), Drop(1), ViewBorrow(0, 0, 1, false), Borrow(1, 2, true)]\n"
+    },
+    {
+      "flag": "--canary-allow-cross-root-join",
+      "exit_code": 1,
+      "killed": true,
+      "stderr_sha256": "d07ef5db2c40856fc6650cc498741447ee1d7993478a7245e8f48080a3bc26e7",
+      "diagnostic": "MODEL_SOURCE_MISMATCH: expected_accept=true modes=[In, In] declared=(0,false) arms=[(0, View), (1, View)]: E0300\nfn view(in b Buffer<i64>) -> in b Buffer<i64> effects [] { b } fn edit(inout b Buffer<i64>) -> inout b Buffer<i64> effects [] { b } fn read_only(inout b Buffer<i64>) -> in b Buffer<i64> effects [] { b } fn choose(in a Buffer<i64>, in b Buffer<i64>, c bool) -> in a Buffer<i64> effects [] { c if { a view } else { b view } } fn main() effects [] {}\n"
+    }
+  ],
+  "canary": {
+    "exit_code": 1,
+    "killed": true,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "4c829a6f998e6ab366aff0c27d74fbc7a279026796e2fe0f1dc4a37bab3176bd",
+    "diagnostic": "MODEL_MISMATCH: action Borrow { loan: LoanId(1), place: Place(0), kind: Exclusive, region: Region(0) }, expected accepted=true, actual=Err(OwnershipError { code: \"O101\", message: \"access conflicts with a live loan or persistent asynchronous lease\", block: BlockId(0), operation: Some(2) }), prefix=[Allocate { place: Place(0), region: Region(0), capabilities: Capabilities { transfer: true, share: true } }, Borrow { loan: LoanId(0), place: Place(0), kind: Shared, region: Region(0) }]\n"
+  },
+  "inputs": {
+    "executable_sha256": "d0bd058875b83600b386f86f9b2b241ac39e758a87f965de1bb49ecb77904f96",
+    "model_sha256": "68b77c167e1ccbf19048e6271eb12e6cd1f9aed79a4d3f729520ff4475920269",
+    "verifier_sha256": "49db6701cd5b336bc6c02d81462e8ab0f6082f14dfd66d5bc3bc57c22fe8dda8",
+    "gate_sha256": "03d4e9c834c1d1c5bf20283e2c45c397d2938eebe66670340adb8b537803c572"
+  },
+  "publication_authorized": false
+}

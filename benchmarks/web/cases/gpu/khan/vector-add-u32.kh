@@ -1,0 +1,7 @@
+# P004-T05 port: modulo-2^32 c[i] = a[i] + b[i].
+kernel vector_add_u32(in a Buffer<u32>, in b Buffer<u32>, inout c Buffer<u32>) {
+    c gpu.index
+    a gpu.index gpu.load
+    b gpu.index gpu.load gpu.add.wrap
+    gpu.store
+}

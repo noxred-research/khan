@@ -1,0 +1,64 @@
+{
+ "kind": "khan-semantics-audit-extract",
+ "schema_version": 1,
+ "task": "P008-T01",
+ "source": {
+  "repository": "noxred-research/khan-internal",
+  "path": ".planning/implementation/semantics-audit.json",
+  "sha256": "c0b571a7fcf421d71a19e8ebc77a0312f05cf02a513e9074489d35ab025d9a33",
+  "audited_commit": "7fc8d9e935c0ee588c717ce7c5a295a7397d424b"
+ },
+ "total_rules": 1771,
+ "counts": {
+  "implemented_tested": 1509,
+  "implemented_untested": 46,
+  "divergent": 6,
+  "unimplemented_claimed": 0,
+  "proposal_only": 210
+ },
+ "open_divergences": [
+  {
+   "id": "ADR-K004-015",
+   "rule": "K004-AC03: every type has derived/declared Transfer and Share capabilities; sending non-atomic shared owner through spawn/channel fails naming type and capability; atomic shared with shareable payl...",
+   "refresh_note": "still divergent: O300 cursor budget on the atomic spawn repro",
+   "repro_command": "khan check atomicsp.kh --language-profile cpu-concurrency-experiment-0 (binary /tmp/khan-tgt-wave/debug/khan built from the shared tree at 1435422)"
+  },
+  {
+   "id": "ADR-K004-002~TaskMem",
+   "rule": "K004-AC03(ii): an atomic shared owner of a payload with Transfer/Share passes spawn/channel; an atomic count does not make a non-shareable payload shareable.",
+   "refresh_note": "still divergent: same repro",
+   "repro_command": "khan check atomicsp.kh --language-profile cpu-concurrency-experiment-0 (binary /tmp/khan-tgt-wave/debug/khan built from the shared tree at 1435422)"
+  },
+  {
+   "id": "TASKRT-082",
+   "rule": "Typed stack interfaces: task.scope consumes positive i64 limit, preserves prefix, publishes result only after structured teardown; task.spawn produces affine TaskSpawn and never waits for a slot; spaw",
+   "refresh_note": "still divergent: same repro",
+   "repro_command": "khan check atomicsp.kh --language-profile cpu-concurrency-experiment-0 (binary /tmp/khan-tgt-wave/debug/khan built from the shared tree at 1435422)"
+  },
+  {
+   "id": "TASKRT-094",
+   "rule": "Generic workers are checked universally before specialization (incl. unused templates) with rigid binder identity and conjunctive where-bounds; by-value cross-thread needs exported Transfer, immutable",
+   "refresh_note": "partly fixed: single empty generic declaration checks; Box/Transfer/Share declaration still O300",
+   "repro_command": "khan check idg2.kh --language-profile cpu-concurrency-experiment-0 (binary /tmp/khan-tgt-wave/debug/khan built from the shared tree at 1435422)"
+  },
+  {
+   "id": "TASKRT-095",
+   "rule": "Borrowed capture only via explicit worker in/inout input as a structured lease; every actual root and ancestor loan must belong to the environment strictly enclosing the fresh task.scope region and ou",
+   "refresh_note": "still divergent: outer.kh O300",
+   "repro_command": "khan check outer.kh --language-profile cpu-concurrency-experiment-0 (binary /tmp/khan-tgt-wave/debug/khan built from the shared tree at 1435422)"
+  },
+  {
+   "id": "TASKRT-101",
+   "rule": "A worker may return exactly the declared relationship (e.g. -> in input.payload Text); normalize each result to input ordinal/path/type/permission and substitute actual launch root/ancestry; Copy payl",
+   "refresh_note": "still divergent: completed.kh O300",
+   "repro_command": "khan check completed.kh --language-profile cpu-concurrency-experiment-0 (binary /tmp/khan-tgt-wave/debug/khan built from the shared tree at 1435422)"
+  }
+ ],
+ "head_test_failures": {
+  "cpu_source_semantics": "13 passed, 20 FAILED (O107/O300 checker rejections)",
+  "lib_kir_cpu": "10 failing kir::cpu_* lib tests (log lib_cpu_frontend)",
+  "tool_path": "ptxas/nvdisasm absent from plain PATH: 1 nvptx, 4 cuda_native_images, 4 gpu_native_debug tests fail; pass with /usr/local/cuda/bin on PATH"
+ },
+ "summary": "6 rules are divergent, 46 are implemented but untested and 210 are proposal-only at the audited commit.",
+ "extract_sha256": "ebeb26a280ded79d540514b1a25269bdb0dd2d4b14f2e642fc7b200e507cd6ae"
+}

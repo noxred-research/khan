@@ -1,0 +1,2434 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-webgpu-cts-receipt",
+ "profile_id": "system-edge",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "Pinned WebGPU CTS (gpuweb/cts e18f9fbfea25ff9419b5fa8355c68a61592c915c) subset only: the queries listed in `queries`, run in the main thread of the engine's page on the adapter recorded in `adapter`; skip and warn are never counted as pass; a run that needs a command-line flag is experimental; CTS success is not Khan language soundness proof",
+ "requested_adapter_mode": "hardware",
+ "measured_at_utc": "2026-11-14T04:11:42.130Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "chromium",
+  "source": "system package (Microsoft Edge for Linux)",
+  "executable": "/usr/bin/microsoft-edge",
+  "version_output": "Microsoft Edge 157.0.4341.46",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+ },
+ "pinned_cts": {
+  "repository": "github.com/gpuweb/cts",
+  "commit": "e18f9fbfea25ff9419b5fa8355c68a61592c915c",
+  "source_tarball_sha256": "cfa93772304ac9a3e821d64152c604b5a30c8d5dea0698f16d1d18657193cf6a",
+  "build": "npm ci --no-audit --no-fund --ignore-scripts && npx grunt standalone (node v24.18.0, npm 11.16.0)",
+  "directory": "/buildspace/workspace/khan-offline-toolchains-2026-10-14/conformance-suites/gpuweb-cts",
+  "verified_source_tarball": "/buildspace/workspace/khan-offline-toolchains-2026-10-14/conformance-suites/gpuweb-cts.tar.gz",
+  "verified_source_tarball_sha256": "cfa93772304ac9a3e821d64152c604b5a30c8d5dea0698f16d1d18657193cf6a",
+  "verified_file_sha256": {
+   "package-lock.json": "31ff03f3a7019cb51ade511eb14520869f30efa662e62fb49b3b73b2da2875ee",
+   "out/resources/cache/hashes.json": "d9623d35279d7abd2579ecf33a09b3da6343188e36e4318e6a5357295661c73b"
+  },
+  "resources_cache_hashes_json_sha256": "d9623d35279d7abd2579ecf33a09b3da6343188e36e4318e6a5357295661c73b"
+ },
+ "queries": [
+  "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+  "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+  "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+  "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+  "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+  "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+  "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+  "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+  "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+  "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+  "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+  "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+  "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+  "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+  "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+  "webgpu:shader,execution,expression,call,builtin,atan2:f16:*"
+ ],
+ "query_list_sha256": "cc1cfd4ef31dc53529fc73071420eab80a344b75aa6986273a890f7364cca061",
+ "queries_file": null,
+ "max_cases_per_query": null,
+ "cts_options": {
+  "worker": "none (main thread)",
+  "compatibility": false,
+  "unrollConstEvalLoops": false,
+  "forceFallbackAdapter": false,
+  "expectations": "none"
+ },
+ "flags": [
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--disable-extensions",
+  "--disable-sync",
+  "--disable-background-networking",
+  "--proxy-server=http://127.0.0.1:9",
+  "--proxy-bypass-list=<-loopback>;127.0.0.1",
+  "--user-data-dir=<fresh private profile>",
+  "--enable-unsafe-webgpu",
+  "--ignore-gpu-blocklist",
+  "--enable-features=Vulkan",
+  "--use-angle=vulkan",
+  "--disable-vulkan-surface",
+  "--no-sandbox"
+ ],
+ "experimental": true,
+ "display": "xvfb (headed)",
+ "wall_time_ms": 16866,
+ "adapter": {
+  "available": true,
+  "isFallbackAdapter": false,
+  "vendor": "nvidia",
+  "architecture": "blackwell",
+  "device": "",
+  "description": "",
+  "features": [
+   "atomic-vec2u-min-max",
+   "bgra8unorm-storage",
+   "chromium-experimental-multi-draw-indirect",
+   "chromium-experimental-sampling-resource-table",
+   "chromium-experimental-subgroup-matrix",
+   "chromium-experimental-timestamp-query-inside-passes",
+   "clip-distances",
+   "core-features-and-limits",
+   "depth-clip-control",
+   "depth32float-stencil8",
+   "dual-source-blending",
+   "float32-blendable",
+   "float32-filterable",
+   "indirect-first-instance",
+   "primitive-index",
+   "rg11b10ufloat-renderable",
+   "shader-f16",
+   "subgroup-size-control",
+   "subgroups",
+   "texture-component-swizzle",
+   "texture-compression-bc",
+   "texture-compression-bc-sliced-3d",
+   "texture-compression-unaligned",
+   "texture-formats-tier1",
+   "texture-formats-tier2",
+   "timestamp-query"
+  ],
+  "limits": {
+   "maxTextureDimension1D": 16384,
+   "maxTextureDimension2D": 16384,
+   "maxTextureDimension3D": 2048,
+   "maxTextureArrayLayers": 2048,
+   "maxBindGroups": 4,
+   "maxBindGroupsPlusVertexBuffers": 24,
+   "maxBindingsPerBindGroup": 1000,
+   "maxDynamicUniformBuffersPerPipelineLayout": 10,
+   "maxDynamicStorageBuffersPerPipelineLayout": 8,
+   "maxSampledTexturesPerShaderStage": 48,
+   "maxSamplersPerShaderStage": 16,
+   "maxStorageBuffersPerShaderStage": 16,
+   "maxStorageTexturesPerShaderStage": 8,
+   "maxUniformBuffersPerShaderStage": 12,
+   "maxUniformBufferBindingSize": 65536,
+   "maxStorageBufferBindingSize": 2147483644,
+   "minUniformBufferOffsetAlignment": 256,
+   "minStorageBufferOffsetAlignment": 256,
+   "maxVertexBuffers": 8,
+   "maxBufferSize": 4294967292,
+   "maxVertexAttributes": 30,
+   "maxVertexBufferArrayStride": 2048,
+   "maxInterStageShaderVariables": 28,
+   "maxColorAttachments": 8,
+   "maxColorAttachmentBytesPerSample": 128,
+   "maxComputeWorkgroupStorageSize": 49152,
+   "maxComputeInvocationsPerWorkgroup": 1024,
+   "maxComputeWorkgroupSizeX": 1024,
+   "maxComputeWorkgroupSizeY": 1024,
+   "maxComputeWorkgroupSizeZ": 64,
+   "maxComputeWorkgroupsPerDimension": 65535,
+   "maxImmediateSize": 64,
+   "maxStorageBuffersInFragmentStage": 16,
+   "maxStorageTexturesInFragmentStage": 8,
+   "maxStorageBuffersInVertexStage": 16,
+   "maxStorageTexturesInVertexStage": 8
+  }
+ },
+ "adapter_label": "hardware",
+ "hardware_claim_eligible": true,
+ "counts": {
+  "discovered": 256,
+  "executed": 256,
+  "pass": 256,
+  "fail": 0,
+  "warn": 0,
+  "skip": 0,
+  "other": 0
+ },
+ "groups": [
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 785,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 570,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 530,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 1200,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 1377,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 559,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 1973,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 661,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 678,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 619,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 547,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 430,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 822,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 341,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 1517,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 434,
+   "error": null,
+   "page_tally_matches": true
+  }
+ ],
+ "rows": [
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 221.801,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 27.701,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 32.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 29.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 90.2,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 46.101,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 50.2,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 43.3,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 20.801,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 28.2,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 20,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 26,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 25,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 27.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 26.701,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 31.8,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 56.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 41.701,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 49.7,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 39.7,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 76.801,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 60.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 56.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 45.801,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 15.801,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 16.4,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 17.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 18.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 14.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 16.8,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 15.3,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 20.7,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 49.901,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 30.8,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 37.8,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 28.7,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 95.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 48.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 50.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 31.601,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 18.801,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 17.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 20.2,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 14.701,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 15.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 20.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 23.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 17.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 197,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 146,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 123.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 84.2,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 94.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 71,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 57,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 86.4,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 37.3,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 34.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 42.801,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 34.801,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 29.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 43.7,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 57.8,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 51.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 399.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 128.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 112.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 81,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 104.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 94.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 88.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 85.901,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 35.801,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 28.8,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 35.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 31.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 28.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 25.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 37.701,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 32.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 25.8,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 24.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 23.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 25.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 46.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 49.801,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 58.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 35.101,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 25.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 41.901,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 45.901,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 35.3,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 18.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 32.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 40.701,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 22.9,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 613.4,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 236.4,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 231.801,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 160.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 68.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 87,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 114,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 128.8,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 29.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 54.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 45.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 58.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 29.801,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 41,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 32.701,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 34.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 31.2,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 27.801,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 34.901,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 27.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 62,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 71.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 63.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 76.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 35.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 33.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 32.901,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 33.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 24.8,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 32.8,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 33,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 31.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 62.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 39.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 33.901,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 28.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 82.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 52.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 61.4,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 58.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 27.701,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 33.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 33.4,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 37.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 27.701,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 31.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 30.901,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 33.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 90.8,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 57,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 35.8,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 29.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 96.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 50.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 44,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 47.2,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 20.4,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 23.9,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 19.701,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 24.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 20.901,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 17.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 17.901,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 18.801,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 50.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 63.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 37,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 28.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 82.3,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 52.901,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 43.701,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 35.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 18.3,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 19.7,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 22.2,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 16,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 18.2,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 17.2,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 23.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 15.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 34,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 17.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 22.7,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 18.9,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 53.9,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 50.2,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 34.901,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 45.7,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 17.8,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 20.701,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 19.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 18.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 14.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 17.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 19.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 21.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 194.2,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 127.101,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 75.7,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 64.8,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 60.701,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 69.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 42.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 37.7,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 16.7,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 19.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 22.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 17.2,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 14.801,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 17.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 21.701,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 17.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 17.901,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 13,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 13.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 13.4,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 30.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 27.9,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 25.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 20.7,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 10.7,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 23.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 32.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 20.8,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 10.601,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 22,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 34.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 22.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 444.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 244.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 219.601,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 131.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 57.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 57,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 88.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 56.6,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 27.101,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 27.401,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 26.1,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 25.7,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 23.4,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 27.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 27,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 31.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 25.9,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 23.2,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 21.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 16.2,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 35.101,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 36.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 42.2,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 44.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 16.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 18.901,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 22,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 27.201,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 24.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 26.301,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 27.5,
+   "logs": [],
+   "adapter_label": "hardware"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 23.901,
+   "logs": [],
+   "adapter_label": "hardware"
+  }
+ ],
+ "page_tally_matches": true,
+ "cts_version": "unknown",
+ "first_failures": [],
+ "unexpected_loopback_requests": [],
+ "status": "observed-all-passed"
+}

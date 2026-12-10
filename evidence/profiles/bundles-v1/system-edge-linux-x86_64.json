@@ -1,0 +1,730 @@
+{
+ "schema_version": 1,
+ "kind": "khan-environment-profile-bundle",
+ "profile": {
+  "id": "system-edge-linux-x86_64",
+  "class": "browser",
+  "support_state": "experimental",
+  "description": "Microsoft Edge 158 (system package), Linux x86-64, NVIDIA Blackwell adapter via Vulkan flags"
+ },
+ "bundle_binary": {
+  "schema_version": 1,
+  "kind": "khan-clean-checkout-binary",
+  "commit": "ad66df1596c544f2b326810cff378d8c627309b2",
+  "source_date_epoch": 1796899624,
+  "source": "git archive <commit>, locked crates vendored offline, cargo build --release --locked --offline --bin khan --bin khan-macro-worker",
+  "khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce",
+  "khan_bytes": 35316968,
+  "khan_macro_worker_sha256": "4eea070cfa3c163fe7b5ea8b561891a03be0d84d2f5684a5bceff7857f69258f",
+  "khan_path": "/var/tmp/khan-pb/a/target/release/khan",
+  "tools": {
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+  },
+  "reproduction": {
+   "second_build_path_length_differs": true,
+   "second_build_differs_in": {
+    "TZ": [
+     "UTC",
+     "Asia/Tokyo"
+    ],
+    "LANG": [
+     "C",
+     "en_US.UTF-8"
+    ],
+    "USER": [
+     "builder-a",
+     "builder-bundle-b"
+    ],
+    "CARGO_BUILD_JOBS": [
+     "8",
+     "3"
+    ]
+   },
+   "second_build_in_user_namespace_as_uid": 0,
+   "identical_bytes": {
+    "khan": true,
+    "khan-macro-worker": true
+   },
+   "second_build_khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce"
+  }
+ },
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "rows": [
+  {
+   "id": "abi.js-binding-scalar",
+   "dimension": "abi",
+   "title": "Generated scalar JS binding and release-artifact scan",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 10,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/bindings/system-edge.json",
+     "sha256": "eb37b0a846372a02acb7f8ce1311447b44d94f442e35056eca7b4ab8f37770ce"
+    }
+   ],
+   "identity": {
+    "engine": "Microsoft Edge 157.0.4341.46",
+    "artifact": {
+     "compiler_sha256": "9f0f07ac99685a0d31f057889ee509c5ce87880bcf692bc7c43026c0eca0d582",
+     "generated_binding": [
+      {
+       "path": "web/bindings/generated/scalar/package.json",
+       "sha256": "8f7eb1ad4f798bd235d7bfed2cd65b05f87c560a2da48a4e5ae1c89bf6e698cd"
+      },
+      {
+       "path": "web/bindings/generated/scalar/scalar.d.mts",
+       "sha256": "247cd1a01ec298831f58b2923d75985730fdbb3a16c3f88ca16ce3cb5da8ff06"
+      },
+      {
+       "path": "web/bindings/generated/scalar/scalar.internal.mjs",
+       "sha256": "e0e82945e3d95e94aa826cba3183f2e45a3349847bc7ccc9a8838b1e20f6b6e1"
+      },
+      {
+       "path": "web/bindings/generated/scalar/scalar.mjs",
+       "sha256": "7e5cef84c0a90dd478f55ebfcb79cd521cfab804642d1b564c3cf222db94f0c3"
+      },
+      {
+       "path": "web/bindings/generated/scalar/scalar.unsafe.d.mts",
+       "sha256": "7d2f40fe68dc0b7fda75ed394c3945581f0c46d9008e032efc278a52922a8793"
+      },
+      {
+       "path": "web/bindings/generated/scalar/scalar.unsafe.mjs",
+       "sha256": "180751d0b286ad26300f8cf08fbf8a139cf924e41b512ba360f2a8a0dfc627ed"
+      }
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "recorded compiler/CLI digest 9f0f07ac99685a0d\u2026 differs from the bundle binary de17ee52d7e4b970\u2026; not re-run on the bundle binary",
+   "environment_class": "real-browser-sw",
+   "scope": "scalar ABI only; strings, handles, resources, memory-growth views and async lifetimes are not covered"
+  },
+  {
+   "id": "abi.web-dist-manifest",
+   "dimension": "abi",
+   "title": "Web-dist manifest, ABI version and artifact admission",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "vacuous": 0,
+    "discovered": 18
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/web-dist/system-edge.json",
+     "sha256": "4bcfd7c3a486ede32e772264ee2b48e7d21d93f2f9c8f9c57c89ecc56712cc0a"
+    }
+   ],
+   "identity": {
+    "engine": "Microsoft Edge 158.0.4370.61",
+    "host": {
+     "arch": "x64",
+     "display": "headless",
+     "kernel": "7.3.7-200.fc44.x86_64",
+     "os": "Fedora Linux 44 (i3)"
+    },
+    "artifact": {
+     "compiler_sha256": [
+      "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "collected with browser-matrix compiler build(s) 80f17fe15b8a\u2026, not the bundle binary; browser suites were not re-run",
+   "environment_class": "real-browser-sw",
+   "scope": "web-dist family, matrix state admitted-local-observation"
+  },
+  {
+   "id": "runtime.cpu-handoff",
+   "dimension": "runtime",
+   "title": "Safe CPU handoff corpus (direct and Worker)",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 110,
+    "passed": 110,
+    "failed": 0,
+    "skipped": 0,
+    "vacuous": 0,
+    "discovered": 110
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/cpu-handoff/system-edge.json",
+     "sha256": "8d9be2861e3dc305f5436696e112e26b3231a77dc42cda33607104c045495e3e"
+    }
+   ],
+   "identity": {
+    "engine": "Microsoft Edge 158.0.4370.61",
+    "host": {
+     "arch": "x64",
+     "display": "headless",
+     "kernel": "7.3.7-200.fc44.x86_64",
+     "os": "Fedora Linux 44 (i3)"
+    },
+    "artifact": {
+     "compiler_sha256": [
+      "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "collected with browser-matrix compiler build(s) 80f17fe15b8a\u2026, not the bundle binary; browser suites were not re-run",
+   "environment_class": "real-browser-sw",
+   "scope": "cpu-handoff family, matrix state admitted-local-observation"
+  },
+  {
+   "id": "runtime.offline-update",
+   "dimension": "runtime",
+   "title": "Offline cache and update protocol",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 12,
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0,
+    "vacuous": 0,
+    "discovered": 12
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/offline-update/system-edge.json",
+     "sha256": "4eb65d616052ac9a2f64a75d1167bc7d77529670368bcb387b9cb0c89c1db3e5"
+    }
+   ],
+   "identity": {
+    "engine": "Microsoft Edge 158.0.4370.61",
+    "host": {
+     "arch": "x64",
+     "display": "headless",
+     "kernel": "7.3.7-200.fc44.x86_64",
+     "os": "Fedora Linux 44 (i3)"
+    },
+    "artifact": {
+     "compiler_sha256": [
+      "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "collected with browser-matrix compiler build(s) 80f17fe15b8a\u2026, not the bundle binary; browser suites were not re-run",
+   "environment_class": "real-browser-sw",
+   "scope": "offline-update family, matrix state admitted-local-observation"
+  },
+  {
+   "id": "runtime.bundlers",
+   "dimension": "runtime",
+   "title": "Bundler relocation corpus",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 180,
+    "passed": 180,
+    "failed": 0,
+    "skipped": 0,
+    "vacuous": 0,
+    "discovered": 180
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/bundlers/system-edge.json",
+     "sha256": "5b5320bd5b2272dd7569f74271e7e30c071756a3d1a8b003b24b80f002c38c02"
+    }
+   ],
+   "identity": {
+    "engine": "Microsoft Edge 158.0.4370.61",
+    "host": {
+     "arch": "x64",
+     "display": "headless",
+     "kernel": "7.3.7-200.fc44.x86_64",
+     "os": "Fedora Linux 44 (i3)"
+    },
+    "artifact": {
+     "compiler_sha256": [
+      "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "collected with browser-matrix compiler build(s) 80f17fe15b8a\u2026, not the bundle binary; browser suites were not re-run",
+   "environment_class": "real-browser-sw",
+   "scope": "bundlers family, matrix state admitted-local-observation"
+  },
+  {
+   "id": "runtime.webgpu-wgsl",
+   "dimension": "runtime",
+   "title": "WebGPU WGSL targets",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 118,
+    "passed": 118,
+    "failed": 0,
+    "skipped": 0,
+    "vacuous": 0,
+    "discovered": 118
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/webgpu-wgsl/system-edge.json",
+     "sha256": "cb572e95f9acf0b2c5fda8191e76bd0b9af604c3c0826176970c7e2cf28f362e"
+    }
+   ],
+   "identity": {
+    "engine": "Microsoft Edge 158.0.4370.61",
+    "host": {
+     "arch": "x64",
+     "display": "headless",
+     "kernel": "7.3.7-200.fc44.x86_64",
+     "os": "Fedora Linux 44 (i3)"
+    },
+    "artifact": {
+     "compiler_sha256": [
+      "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "collected with browser-matrix compiler build(s) 80f17fe15b8a\u2026, not the bundle binary; browser suites were not re-run",
+   "environment_class": "real-browser-hw",
+   "scope": "webgpu-wgsl family, matrix state admitted-local-observation"
+  },
+  {
+   "id": "runtime.wasm-spec-numeric-differential",
+   "dimension": "runtime",
+   "title": "Wasm spec-testsuite numeric differential replayed in the browser",
+   "status": "observed-recorded",
+   "counts": {
+    "executed": 7138,
+    "passed": 6503,
+    "failed": 0,
+    "skipped": 0,
+    "diverged": 43,
+    "class_only": 592
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/numeric-conformance/wasm-spec-bundle/browser-merge.json",
+     "sha256": "f079c68dd8b2794ca19d4a309dc4b25a6ca42cfed078f868a4e33df333e25c11"
+    },
+    {
+     "path": "evidence/web/numeric-conformance/wasm-spec-bundle/wasm-spec-numeric-observations.json.gz",
+     "sha256": "86dfa828ffbb93ff54174932ca45587677fc6c89d7af98b958cef90854c04b3a"
+    }
+   ],
+   "identity": {
+    "engine": "Microsoft Edge 157.0.4341.46",
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+    "artifact": {
+     "khan_sha256": "e04b7e9833c578c51afafc090a9ab729cf48ba1df3eb93b5b1c364c82485d819"
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "recorded compiler/CLI digest e04b7e9833c578c5\u2026 differs from the bundle binary de17ee52d7e4b970\u2026; not re-run on the bundle binary",
+   "environment_class": "real-browser-sw",
+   "scope": "the identical Wasm artifacts the Node host ran; diverged = Khan traps where Wasm defines a value"
+  },
+  {
+   "id": "runtime.numeric-selftest-wgsl-builtins",
+   "dimension": "runtime",
+   "title": "numeric-selftest@v1: WGSL built-in accuracy",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 16,
+    "passed": 16,
+    "failed": 0,
+    "skipped": 0,
+    "operations_differing_from_correctly_rounded": 13,
+    "unstable": 0
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/numeric-conformance/numeric-selftest/system-edge.numeric-hardware.raw.json",
+     "sha256": "dde9a5c60f1ca0e8ca75f40077870223d366139c3bf2399df3a91dfd118db744"
+    }
+   ],
+   "identity": {
+    "engine": "Microsoft Edge 157.0.4341.46",
+    "adapter": {
+     "vendor": "nvidia",
+     "architecture": "blackwell",
+     "device": "",
+     "description": "",
+     "isFallbackAdapter": false
+    },
+    "artifact": {
+     "corpus_sha256": "052fc0c1e0f98ea3a344abab4572df08f80fa6988e6e3b3a4a649f7f6d9d13b0"
+    }
+   },
+   "binding": "not-applicable",
+   "binding_note": "no Khan artifact: the corpus WGSL is written by the harness",
+   "environment_class": "real-browser-hw",
+   "scope": "3 fresh launches x 5 passes; `spec-violation` rows block qualification; an operation without its feature is skipped/unmeasured"
+  },
+  {
+   "id": "runtime.numeric-selftest-khan-wgsl",
+   "dimension": "runtime",
+   "title": "numeric-selftest-khan-wgsl@v1: Khan-emitted WGSL arithmetic",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 4,
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "operations_differing_from_correctly_rounded": 0,
+    "unstable": 0
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/numeric-conformance/numeric-selftest-khan/system-edge.numeric-hardware.raw.json",
+     "sha256": "667cb05d6b122b06c9a8e20543947164f521700a77e1b6c04df1654f1a2985f4"
+    }
+   ],
+   "identity": {
+    "engine": "Microsoft Edge 157.0.4341.46",
+    "adapter": {
+     "vendor": "nvidia",
+     "architecture": "blackwell",
+     "device": "",
+     "description": "",
+     "isFallbackAdapter": false
+    },
+    "artifact": {
+     "corpus_sha256": "3c0568a9d9840747bca006e11f8b75636f540dbe70d57de2d7bc02df8220192c",
+     "khan_wgsl": {
+      "khan_binary_sha256": "e04b7e9833c578c51afafc090a9ab729cf48ba1df3eb93b5b1c364c82485d819",
+      "khan_binary": "/buildspace/workspace/khan-offline-toolchains-2026-10-14/bundle-build-a/target/release/khan",
+      "kernels": {
+       "khan.add.f32": {
+        "wgsl_sha256": "dbbd184c15907bbe777a82c84b255fcd0cc6247b0c456882eaa0cd75186f5181",
+        "reflection_sha256": "90e88a7fd86b77cde845eee1694c5f902dd40e1cf1aef1409e428a6fec9f6b82",
+        "kernel_source_sha256": "45d9ad9908a637a8289fae7a0e28acdc0f06fe4c3f30b12912002d3f8de26789"
+       },
+       "khan.sub.f32": {
+        "wgsl_sha256": "2e63ed31706c34737dfe49b8583bfbf5f33252872987a1645654ce6a0c8316c9",
+        "reflection_sha256": "42675c5ec16b9dce65e6d21882573c1d792d2ff4ac39fc39a7aa90907b850135",
+        "kernel_source_sha256": "6e9f2a8967337841ca6f3eeadbc4be945eb2618f8df6da7aaa01da2e2cc434f6"
+       },
+       "khan.mul.f32": {
+        "wgsl_sha256": "29d2ec175a3468c4eda5bc9868071bdb151fc2c705d5679e8220acbab5781a79",
+        "reflection_sha256": "d06514aab21f74f20d395d18ed5d3c30a73b88a49e3acd34faa103fafcdc10bc",
+        "kernel_source_sha256": "61dcb3720b66c34c3cec2b7ba8c6ea540c6de694a0c22a362e8b90081978046e"
+       },
+       "khan.muladd.f32": {
+        "wgsl_sha256": "a57dd436bfe36cff271b3401a259436801b347de4df8043b14feb2d23637b3bd",
+        "reflection_sha256": "00ecc29616c02d214ffcc99783fc82f13b2b49e11d436fcca5676e227df2e06b",
+        "kernel_source_sha256": "10b7e3ced086f11706db4ed11e20f5d557762b5089ffd70a1baa0c4ccd489c9d"
+       }
+      }
+     }
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "Khan binary differs from the bundle binary",
+   "environment_class": "real-browser-hw",
+   "scope": "3 fresh launches x 5 passes; `spec-violation` rows block qualification; an operation without its feature is skipped/unmeasured"
+  },
+  {
+   "id": "runtime.webgpu-cts-subset",
+   "dimension": "runtime",
+   "title": "WebGPU CTS subset (16 builtin queries)",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 256,
+    "passed": 256,
+    "failed": 0,
+    "skipped": 0,
+    "discovered": 256
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/numeric-conformance/webgpu-cts/system-edge.cts-hardware.json",
+     "sha256": "a914160ad1a204b0fc2bed08c158909b23ed39692a4ee7a05d0b7d7dec2eaf38"
+    }
+   ],
+   "identity": {
+    "engine": "Microsoft Edge 157.0.4341.46",
+    "adapter": {
+     "available": true,
+     "isFallbackAdapter": false,
+     "vendor": "nvidia",
+     "architecture": "blackwell",
+     "device": "",
+     "description": "",
+     "features": [
+      "atomic-vec2u-min-max",
+      "bgra8unorm-storage",
+      "chromium-experimental-multi-draw-indirect",
+      "chromium-experimental-sampling-resource-table",
+      "chromium-experimental-subgroup-matrix",
+      "chromium-experimental-timestamp-query-inside-passes",
+      "clip-distances",
+      "core-features-and-limits",
+      "depth-clip-control",
+      "depth32float-stencil8",
+      "dual-source-blending",
+      "float32-blendable",
+      "float32-filterable",
+      "indirect-first-instance",
+      "primitive-index",
+      "rg11b10ufloat-renderable",
+      "shader-f16",
+      "subgroup-size-control",
+      "subgroups",
+      "texture-component-swizzle",
+      "texture-compression-bc",
+      "texture-compression-bc-sliced-3d",
+      "texture-compression-unaligned",
+      "texture-formats-tier1",
+      "texture-formats-tier2",
+      "timestamp-query"
+     ],
+     "limits": {
+      "maxTextureDimension1D": 16384,
+      "maxTextureDimension2D": 16384,
+      "maxTextureDimension3D": 2048,
+      "maxTextureArrayLayers": 2048,
+      "maxBindGroups": 4,
+      "maxBindGroupsPlusVertexBuffers": 24,
+      "maxBindingsPerBindGroup": 1000,
+      "maxDynamicUniformBuffersPerPipelineLayout": 10,
+      "maxDynamicStorageBuffersPerPipelineLayout": 8,
+      "maxSampledTexturesPerShaderStage": 48,
+      "maxSamplersPerShaderStage": 16,
+      "maxStorageBuffersPerShaderStage": 16,
+      "maxStorageTexturesPerShaderStage": 8,
+      "maxUniformBuffersPerShaderStage": 12,
+      "maxUniformBufferBindingSize": 65536,
+      "maxStorageBufferBindingSize": 2147483644,
+      "minUniformBufferOffsetAlignment": 256,
+      "minStorageBufferOffsetAlignment": 256,
+      "maxVertexBuffers": 8,
+      "maxBufferSize": 4294967292,
+      "maxVertexAttributes": 30,
+      "maxVertexBufferArrayStride": 2048,
+      "maxInterStageShaderVariables": 28,
+      "maxColorAttachments": 8,
+      "maxColorAttachmentBytesPerSample": 128,
+      "maxComputeWorkgroupStorageSize": 49152,
+      "maxComputeInvocationsPerWorkgroup": 1024,
+      "maxComputeWorkgroupSizeX": 1024,
+      "maxComputeWorkgroupSizeY": 1024,
+      "maxComputeWorkgroupSizeZ": 64,
+      "maxComputeWorkgroupsPerDimension": 65535,
+      "maxImmediateSize": 64,
+      "maxStorageBuffersInFragmentStage": 16,
+      "maxStorageTexturesInFragmentStage": 8,
+      "maxStorageBuffersInVertexStage": 16,
+      "maxStorageTexturesInVertexStage": 8
+     }
+    },
+    "artifact": {
+     "cts_commit": "e18f9fbfea25ff9419b5fa8355c68a61592c915c",
+     "queries_sha256": "cc1cfd4ef31dc53529fc73071420eab80a344b75aa6986273a890f7364cca061"
+    }
+   },
+   "binding": "not-applicable",
+   "binding_note": "upstream suite; no Khan artifact",
+   "environment_class": "real-browser-hw",
+   "scope": "CTS success is not Khan language soundness proof"
+  },
+  {
+   "id": "safety.host-authority",
+   "dimension": "safety",
+   "title": "Host-authority and capability fixtures",
+   "status": "observed-passed",
+   "counts": {
+    "executed": 28,
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "vacuous": 0,
+    "discovered": 28
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/host-authority/system-edge.json",
+     "sha256": "fe763dbbbb5ca55205cda05fb2bb5ab0d6112ae3ea3b7b8859e96cf5cded1446"
+    }
+   ],
+   "identity": {
+    "engine": "Microsoft Edge 158.0.4370.61",
+    "host": {
+     "arch": "x64",
+     "display": "headless",
+     "kernel": "7.3.7-200.fc44.x86_64",
+     "os": "Fedora Linux 44 (i3)"
+    },
+    "artifact": {
+     "compiler_sha256": [
+      "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "collected with browser-matrix compiler build(s) 80f17fe15b8a\u2026, not the bundle binary; browser suites were not re-run",
+   "environment_class": "real-browser-sw",
+   "scope": "host-authority family, matrix state admitted-local-observation"
+  },
+  {
+   "id": "safety.policy",
+   "dimension": "safety",
+   "title": "Browser policy fixtures (CSP, isolation, headers)",
+   "status": "observed-failures",
+   "counts": {
+    "executed": 52,
+    "passed": 51,
+    "failed": 1,
+    "skipped": 0,
+    "vacuous": 0,
+    "discovered": 52
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/policy/system-edge.json",
+     "sha256": "fb8bb6141d46bebd7d152bb432b5dd97ebd883fbe5c4555986cc34aa01392630"
+    }
+   ],
+   "identity": {
+    "engine": "Microsoft Edge 158.0.4370.61",
+    "host": {
+     "arch": "x64",
+     "display": "headless",
+     "kernel": "7.3.7-200.fc44.x86_64",
+     "os": "Fedora Linux 44 (i3)"
+    },
+    "artifact": {
+     "compiler_sha256": [
+      "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "collected with browser-matrix compiler build(s) 80f17fe15b8a\u2026, not the bundle binary; browser suites were not re-run",
+   "environment_class": "real-browser-sw",
+   "scope": "policy family, matrix state observed-failures"
+  },
+  {
+   "id": "performance.budgets",
+   "dimension": "performance",
+   "title": "Declared startup/memory/response budgets",
+   "status": "observed-failures",
+   "counts": {
+    "executed": 51,
+    "passed": 50,
+    "failed": 1,
+    "skipped": 3,
+    "vacuous": 0,
+    "discovered": 54
+   },
+   "reason": null,
+   "sources": [
+    {
+     "path": "evidence/web/registry/matrix-v1.json",
+     "sha256": "041b7e5e5d92a03cbe30eb3b98295b2e6705183007a5c3275f70441f6ba43ec6"
+    },
+    {
+     "path": "evidence/web/budgets/system-edge.json",
+     "sha256": "ffd7d48ce8c2d489879caf2023fc61161d243d998d22806d640ba369779fb8ab"
+    }
+   ],
+   "identity": {
+    "engine": "Microsoft Edge 158.0.4370.61",
+    "host": {
+     "arch": "x64",
+     "display": "headless",
+     "kernel": "7.3.7-200.fc44.x86_64",
+     "os": "Fedora Linux 44 (i3)"
+    },
+    "artifact": {
+     "compiler_sha256": [
+      "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+     ]
+    }
+   },
+   "binding": "other-artifact",
+   "binding_note": "collected with browser-matrix compiler build(s) 80f17fe15b8a\u2026, not the bundle binary; browser suites were not re-run",
+   "environment_class": "real-browser-sw",
+   "scope": "budgets family, matrix state observed-failures"
+  }
+ ],
+ "summary": {
+  "abi": {
+   "rows": 2,
+   "statuses": {
+    "observed-passed": 2
+   },
+   "bound_to_bundle_binary": 0
+  },
+  "runtime": {
+   "rows": 8,
+   "statuses": {
+    "observed-passed": 7,
+    "observed-recorded": 1
+   },
+   "bound_to_bundle_binary": 0
+  },
+  "safety": {
+   "rows": 2,
+   "statuses": {
+    "observed-passed": 1,
+    "observed-failures": 1
+   },
+   "bound_to_bundle_binary": 0
+  },
+  "performance": {
+   "rows": 1,
+   "statuses": {
+    "observed-failures": 1
+   },
+   "bound_to_bundle_binary": 0
+  }
+ }
+}

@@ -1,0 +1,498 @@
+{
+ "schema_version": 1,
+ "kind": "khan-gpu-image-reproduction",
+ "source_commit": "ad66df1596c544f2b326810cff378d8c627309b2",
+ "khan_binary_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce",
+ "command": "khan build <kernel.kh> --target nvptx64 --gpu-arch sm_120 --emit cubin [--workgroup-size N] -o <out>",
+ "note": "A reproduced digest shows the bundle binary emits the exact image the hardware receipt ran; it is not a new hardware run.",
+ "receipts": [
+  {
+   "receipt": {
+    "path": "evidence/gpu-ports/rtx5080-atomic-receipt-2026-12-10.json",
+    "sha256": "38bf43282e07e52e2430f0236a0671df9544c660c2eb5ed511284dea682e99be"
+   },
+   "expected_cubins": [
+    "8aba1d4751fce4481dabb31bb1c80bfd77a16007319427da1727a84ae4be0600",
+    "be7d5680e17a49d5f9bc2e27c527b1f27d31a84065e574a893e1fb38ad80a347",
+    "dd240c9c63b21bf6c12a50313077a6ee78a0630df8259a49ae5591d2e0fc16d2"
+   ],
+   "reproduced": {
+    "8aba1d4751fce4481dabb31bb1c80bfd77a16007319427da1727a84ae4be0600": {
+     "source": "examples/gpu-ports/atomic-histogram-u32.kh",
+     "source_sha256": "627a6ed114e8b2148ba199aa7ae76fc82e8d2642fa830aada344abe21aedef2f",
+     "workgroup_size": 64
+    },
+    "be7d5680e17a49d5f9bc2e27c527b1f27d31a84065e574a893e1fb38ad80a347": {
+     "source": "examples/gpu-ports/atomic-scatter-add-i32.kh",
+     "source_sha256": "507ee267f07471334a2563d3e3fa05aa90b279350021c7bf117e01ab8da9b5cc",
+     "workgroup_size": 64
+    },
+    "dd240c9c63b21bf6c12a50313077a6ee78a0630df8259a49ae5591d2e0fc16d2": {
+     "source": "examples/gpu-ports/atomic-scatter-add-u32.kh",
+     "source_sha256": "55aa26bb2d4869053a3dca4228f53271c0646715b2fbe547efce37728ab779d7",
+     "workgroup_size": 64
+    }
+   },
+   "not_reproduced": [],
+   "images_built": 12,
+   "nondeterministic_images": [],
+   "unbuilt_sources": [],
+   "build_failures": []
+  },
+  {
+   "receipt": {
+    "path": "evidence/gpu-ports/rtx5080-native-aot-receipt-2026-12-10.json",
+    "sha256": "e1d9d1ff55447c705959b954046b27152e4f2bf36f444fb1910cd1c63353c237"
+   },
+   "expected_cubins": [
+    "032af652b3359b20f159b9c51199447c128f217ef291e93ebf2c3e6303e03262",
+    "1ff2802733a39afa684dd90993aea45c6239c35648cddb3902e90e1a63ba8fb6",
+    "1ffda18eee77bf58d44136daab19f1813449a4bf6273339ed5725255f939fd19",
+    "4751da5d774254d4199f530899b190769a2a35861a2390e2593a2e81e7276f4d",
+    "4f9d776ccd27365567f3125ec2375d6640b769a2307a174ef6d2e5f32c9d06e3",
+    "76ff829d28943447de35f392be64522591c1fa9e31d172ce7badfc7614615627",
+    "7b24139dae7806bf941f5fe6d97fc1185f634cfeae2be3e26a6c2631146664fd",
+    "7bb6521ed2f82a0304d7f5364e0ddffb5c5e744d51e9412595b6735d51bb2d94",
+    "b7dd05f5dbdbaac0baa28d2858e9bc12c476765409fcaede7eb608da6e4170b5",
+    "c3d32a3c645ac1d397fc7abb5dca7a48be529a3625f773c51fd729cff0fde929",
+    "cefcc834977135c6d1e57d7b010f55d6b3c21cdf4a35c528dc81551be27b6a19",
+    "d1cb889dc1f501316cd2e948acd4f83ef9b455fbb791d09e133757061f95ec04",
+    "dfdca6aef19b80da7f9929951048fe4437ad1eb77473ae7bd9154fcf556ccc1a",
+    "e3d5b8f56860600903956e71c770aa90f5b8e2bf52bace9cd62a493d68433644",
+    "f59c39e6a20d0cb5529052c11c7bec54208190fddbdf70098e45890332b39705"
+   ],
+   "reproduced": {
+    "4f9d776ccd27365567f3125ec2375d6640b769a2307a174ef6d2e5f32c9d06e3": {
+     "source": "examples/gpu-ports/vector-add-f32.kh",
+     "source_sha256": "db862bd335f70b4c5a4b3de35969bfeb0e3b3e642ec1b2e5d54932a40a1f5b0d",
+     "workgroup_size": 1
+    },
+    "cefcc834977135c6d1e57d7b010f55d6b3c21cdf4a35c528dc81551be27b6a19": {
+     "source": "examples/gpu-ports/vector-add-f32.kh",
+     "source_sha256": "db862bd335f70b4c5a4b3de35969bfeb0e3b3e642ec1b2e5d54932a40a1f5b0d",
+     "workgroup_size": 64
+    },
+    "032af652b3359b20f159b9c51199447c128f217ef291e93ebf2c3e6303e03262": {
+     "source": "examples/gpu-ports/vector-add-f32.kh",
+     "source_sha256": "db862bd335f70b4c5a4b3de35969bfeb0e3b3e642ec1b2e5d54932a40a1f5b0d",
+     "workgroup_size": 256
+    },
+    "e3d5b8f56860600903956e71c770aa90f5b8e2bf52bace9cd62a493d68433644": {
+     "source": "examples/gpu-ports/vector-add-u32.kh",
+     "source_sha256": "63cac6bae6d844b35bd38a7a48558125f861eb5c2e24a8458631eccc758797d5",
+     "workgroup_size": 1
+    },
+    "d1cb889dc1f501316cd2e948acd4f83ef9b455fbb791d09e133757061f95ec04": {
+     "source": "examples/gpu-ports/vector-add-u32.kh",
+     "source_sha256": "63cac6bae6d844b35bd38a7a48558125f861eb5c2e24a8458631eccc758797d5",
+     "workgroup_size": 64
+    },
+    "7bb6521ed2f82a0304d7f5364e0ddffb5c5e744d51e9412595b6735d51bb2d94": {
+     "source": "examples/gpu-ports/vector-add-u32.kh",
+     "source_sha256": "63cac6bae6d844b35bd38a7a48558125f861eb5c2e24a8458631eccc758797d5",
+     "workgroup_size": 256
+    },
+    "b7dd05f5dbdbaac0baa28d2858e9bc12c476765409fcaede7eb608da6e4170b5": {
+     "source": "examples/gpu-ports/vector-add-i32.kh",
+     "source_sha256": "22d8912b827ea55365567506b291fbe915fcc73b8ba1d82b535607796806a5b9",
+     "workgroup_size": 1
+    },
+    "c3d32a3c645ac1d397fc7abb5dca7a48be529a3625f773c51fd729cff0fde929": {
+     "source": "examples/gpu-ports/vector-add-i32.kh",
+     "source_sha256": "22d8912b827ea55365567506b291fbe915fcc73b8ba1d82b535607796806a5b9",
+     "workgroup_size": 64
+    },
+    "f59c39e6a20d0cb5529052c11c7bec54208190fddbdf70098e45890332b39705": {
+     "source": "examples/gpu-ports/vector-add-i32.kh",
+     "source_sha256": "22d8912b827ea55365567506b291fbe915fcc73b8ba1d82b535607796806a5b9",
+     "workgroup_size": 256
+    },
+    "7b24139dae7806bf941f5fe6d97fc1185f634cfeae2be3e26a6c2631146664fd": {
+     "source": "examples/saxpy.kh",
+     "source_sha256": "512ea62e9d6041eaf0b399b6b330c4758fec5ee475c5700a28fc80dda1457e7e",
+     "workgroup_size": 1
+    },
+    "dfdca6aef19b80da7f9929951048fe4437ad1eb77473ae7bd9154fcf556ccc1a": {
+     "source": "examples/saxpy.kh",
+     "source_sha256": "512ea62e9d6041eaf0b399b6b330c4758fec5ee475c5700a28fc80dda1457e7e",
+     "workgroup_size": 64
+    },
+    "4751da5d774254d4199f530899b190769a2a35861a2390e2593a2e81e7276f4d": {
+     "source": "examples/saxpy.kh",
+     "source_sha256": "512ea62e9d6041eaf0b399b6b330c4758fec5ee475c5700a28fc80dda1457e7e",
+     "workgroup_size": 256
+    },
+    "1ff2802733a39afa684dd90993aea45c6239c35648cddb3902e90e1a63ba8fb6": {
+     "source": "examples/gpu-ports/saxpy-relu.kh",
+     "source_sha256": "154b6aac8b5cc0b87c51fb2c42cdd6e85a3fdc7d1e2666135fe9e78660b73c30",
+     "workgroup_size": 1
+    },
+    "76ff829d28943447de35f392be64522591c1fa9e31d172ce7badfc7614615627": {
+     "source": "examples/gpu-ports/saxpy-relu.kh",
+     "source_sha256": "154b6aac8b5cc0b87c51fb2c42cdd6e85a3fdc7d1e2666135fe9e78660b73c30",
+     "workgroup_size": 64
+    },
+    "1ffda18eee77bf58d44136daab19f1813449a4bf6273339ed5725255f939fd19": {
+     "source": "examples/gpu-ports/saxpy-relu.kh",
+     "source_sha256": "154b6aac8b5cc0b87c51fb2c42cdd6e85a3fdc7d1e2666135fe9e78660b73c30",
+     "workgroup_size": 256
+    }
+   },
+   "not_reproduced": [],
+   "images_built": 15,
+   "nondeterministic_images": [],
+   "unbuilt_sources": [],
+   "build_failures": []
+  },
+  {
+   "receipt": {
+    "path": "evidence/gpu-ports/rtx5080-tile-matmul-receipt-2026-12-10.json",
+    "sha256": "bb0d7db9c8b599af8070a698445a363dff2dcd7b53c86a66b90999e932aa5e76"
+   },
+   "expected_cubins": [
+    "571706e8bd45d6f5c84044bf10c9197847a3f95bb3fcc80d62ad92126956b2c6",
+    "97aef09c3f2916008c7ee9bfc5c0af01aa1ec531b9c140c1509e7ccaa4346a5f",
+    "99deb8107f813c22fb43de230c0e264267d316f86d8f4a12bd9386c60eba3d9b",
+    "f7f31deac1e12a1bc1951c628c0dbfef580d15104fc3a5c8c827df585e88a6c6"
+   ],
+   "reproduced": {
+    "99deb8107f813c22fb43de230c0e264267d316f86d8f4a12bd9386c60eba3d9b": {
+     "source": "examples/gpu-ports/tile-matmul.kh",
+     "source_sha256": "1958bcaac18e892a1eb954c2336b036969b5c6eabda5ee7743330c66af1f234c",
+     "workgroup_size": 64
+    },
+    "f7f31deac1e12a1bc1951c628c0dbfef580d15104fc3a5c8c827df585e88a6c6": {
+     "source": "examples/gpu-ports/tile-matmul-relu.kh",
+     "source_sha256": "85152c2447dda1af5b82fd495c9135309865ff1cf8c3e575c02d685b15a90f0e",
+     "workgroup_size": 64
+    }
+   },
+   "not_reproduced": [
+    "571706e8bd45d6f5c84044bf10c9197847a3f95bb3fcc80d62ad92126956b2c6",
+    "97aef09c3f2916008c7ee9bfc5c0af01aa1ec531b9c140c1509e7ccaa4346a5f"
+   ],
+   "images_built": 4,
+   "nondeterministic_images": [],
+   "unbuilt_sources": [],
+   "build_failures": [
+    {
+     "source": "examples/gpu-ports/tile-matmul.kh",
+     "workgroup_size": 1,
+     "stderr_tail": "examples/gpu-ports/tile-matmul.kh: tile matmul images use the fixed 64-lane schedule; --workgroup-size 1 is not supported (omit it or pass 64)"
+    },
+    {
+     "source": "examples/gpu-ports/tile-matmul.kh",
+     "workgroup_size": 256,
+     "stderr_tail": "examples/gpu-ports/tile-matmul.kh: tile matmul images use the fixed 64-lane schedule; --workgroup-size 256 is not supported (omit it or pass 64)"
+    },
+    {
+     "source": "examples/gpu-ports/tile-matmul-relu.kh",
+     "workgroup_size": 1,
+     "stderr_tail": "examples/gpu-ports/tile-matmul-relu.kh: tile matmul images use the fixed 64-lane schedule; --workgroup-size 1 is not supported (omit it or pass 64)"
+    },
+    {
+     "source": "examples/gpu-ports/tile-matmul-relu.kh",
+     "workgroup_size": 256,
+     "stderr_tail": "examples/gpu-ports/tile-matmul-relu.kh: tile matmul images use the fixed 64-lane schedule; --workgroup-size 256 is not supported (omit it or pass 64)"
+    }
+   ]
+  },
+  {
+   "receipt": {
+    "path": "evidence/gpu-structured/rtx5080-structured-receipt-2026-12-10.json",
+    "sha256": "0d55afb6331f505f050bfabf9065ee0279da53eba8b6840acc6d1dc84609864b"
+   },
+   "expected_cubins": [
+    "02a9d420df367c40498de6b7964be1cc824cf665d361257b360e406f085017a9",
+    "0745f29a6ede265153b741961a38e283973396f8902d3adc54bd54641deafc65",
+    "089c6afa0b0b184ff02585d5ecb590dece82b1c1f47f251e9a36a0102e463b0b",
+    "0a49c4b1f75a3f59aa76f551df87b66a203d8f79804278ea29aa916c8ec2d903",
+    "1515920629a1b3dcf1b422e28823086d4400a53a87cc68c6485bf4ffa4532057",
+    "16360da124a5a138fe7cfe3e82c0fffefd9fb7feb66fd79fe1670567ca94e690",
+    "16a7ecb611e8596c956ce359fa1913dbcb6c5f70e5869d5d15c7f12b5b482d45",
+    "1905e35090217abaefdd6ce0bb88c2efaa20fa2c5a5e76cc06a1ec8341333499",
+    "1f11e487239a103a00a4a60d673f44d293d85841d6bf59c78f4080051114f61c",
+    "2293e8a14f2155ea1217855c2dbc18877fadc3cfe75dc067687ad772ddd9bf37",
+    "230f35a9e2fb58d03a263fdd300d1112245a7828519cfbb69f10ad5cd8f0a98e",
+    "26c13c1a2843413f07d559441ba63095975a23776dbbdafeb251acc6148590ac",
+    "26ec0a97483e96d670707099ad50803fdd0646185c5c515f90a0300388b01cae",
+    "2c9287a1bffc122127f4c6b5add0123632e0ca9c4ab64d5de976e142b5317b89",
+    "318a63d620d08341b3b87f90d77e352c3b0be38740772aefd9b4a4d7d744f43d",
+    "32733184ebff9758a9f370d8367cf0f8643e5b6233438718fab3c92f138fbccb",
+    "33209ba15952494d6c60e7ba5297947fffc92719b7213a20cb297c7b42d9c956",
+    "3e02c73047dc250c8f6823b2c5e3c08cd9645114895ea6459a3a541ab7c0c346",
+    "416efea42e88de5947c44723fe00e7f6e30043b906735d4e51f58c9d70a0c612",
+    "4337d001e1402264c65ebb8433d405ef34e98f6b9be13d616b482406c5eb8a55",
+    "4f07cb5716527154a7b78e20655848e932fed0ea66746cdbe58b2499969e1140",
+    "58130cb136be4f7aa37e1febd97edbe45913ca6cf2987f91ebada63d0b469fdd",
+    "5fc19c6e96f4963e45f15858aa7051c54f2c51f2507ab1da0eaf1f70029ee800",
+    "65ba12f2a63de14337354c5ad3a6d4d617ff4a850744e7cae1dcd872168d3624",
+    "6b0d80c7acc55fcc22dd1dbae3fea017841bcbb13a582206b3a227bf52f47e3d",
+    "737c878b0aaecdfcfe5f91232756ee6db780c554714fe00ba7beb3b1ad990963",
+    "7566ceeb33c379fd10e1dc19a19b2a0683136763f6eb01455a4164f7b5c61576",
+    "7911372aecb4e6233a1181d4f20e04c58b9cf682a99671870d20da7371bd13cf",
+    "7a690205c72334657904c77792d12bc7f5964d0721af33910189cc9f95d74832",
+    "8e10b2417afd5019c44be5c918ca8961621a726fdea9df3346fc982a070c5df5",
+    "91dbcca7a27c5be4ea442baedf360a1b50ea659a41711d8156e69b712f9df227",
+    "942d90d7544d03e1e37727281e0e1322f1e8606851e3e853d6d0325059008d5a",
+    "983144507432843303607474cb65074f86f51bddd81dc082578262cad27b8ddc",
+    "ac24be84142a19a51833726c84831462a64f9b383b08e1ec3c98e5b0d9114fd2",
+    "b0eb4070f6d4da9951bb40739a4e456aac24d4790e79d1efe157136e35e39b7e",
+    "b15f4a7cd075d4e2527c2992951c1d1d159a8e0e5c4e7fbee4bce000d240a0f7",
+    "b655981b422fe84854e96f7e43d15cedcf2fedd2164a940ff7f93ced1a151d6f",
+    "b6e5fb15a7127ccd259f9a8b5b85ce03f2a14ee35329bf3b5ae5fbd9350a59f7",
+    "cc550cd03e6c4144534324a5add1d352358f3342232a2aff173448360c1b2f3d",
+    "ceb6111b0061d29715c1ff5ead195b5ad53cfb86ee2d15cda49e6fe0c10e44b1",
+    "dbbd935c6842d7f475a4ff920d6965cbb5523e9511eb63083bc1a968601f32e8",
+    "e03642e9faac5d3a42d0bebe7a105b43c247bbc020c098367fa4981edde806a6",
+    "e8a7542d6a7c7d54808c9a1ac77d596c9f85a3b3e11f4f8f9528b0925ddee17d",
+    "eb29b206f6ed0f350bdcbd9c2ffeec8c63a727589f7e4ff3dc48effb921e3bf6",
+    "f2d1a061ac7045719c322b47fd72fd687ad75ea9fa72eca617744f7559c8c773",
+    "fa2c68b92aa53f7ef610f434b370fd4c3785fc238b2360f5183cb770e697d9b3",
+    "fe2e8f68ebb7331670916d1cf9195a0359f58907dbd7cd0ddce57ab78cc2a561"
+   ],
+   "reproduced": {
+    "b15f4a7cd075d4e2527c2992951c1d1d159a8e0e5c4e7fbee4bce000d240a0f7": {
+     "source": "examples/gpu-structured/tile-reverse-u32.kh",
+     "source_sha256": "92e8c10139fe560ed8263b6468346e93181ffa03944e2644bd4217ceae5827fa",
+     "workgroup_size": 1
+    },
+    "e03642e9faac5d3a42d0bebe7a105b43c247bbc020c098367fa4981edde806a6": {
+     "source": "examples/gpu-structured/tile-reverse-u32.kh",
+     "source_sha256": "92e8c10139fe560ed8263b6468346e93181ffa03944e2644bd4217ceae5827fa",
+     "workgroup_size": 2
+    },
+    "b655981b422fe84854e96f7e43d15cedcf2fedd2164a940ff7f93ced1a151d6f": {
+     "source": "examples/gpu-structured/tile-reverse-u32.kh",
+     "source_sha256": "92e8c10139fe560ed8263b6468346e93181ffa03944e2644bd4217ceae5827fa",
+     "workgroup_size": 3
+    },
+    "2c9287a1bffc122127f4c6b5add0123632e0ca9c4ab64d5de976e142b5317b89": {
+     "source": "examples/gpu-structured/tile-reverse-u32.kh",
+     "source_sha256": "92e8c10139fe560ed8263b6468346e93181ffa03944e2644bd4217ceae5827fa",
+     "workgroup_size": 33
+    },
+    "8e10b2417afd5019c44be5c918ca8961621a726fdea9df3346fc982a070c5df5": {
+     "source": "examples/gpu-structured/tile-reverse-u32.kh",
+     "source_sha256": "92e8c10139fe560ed8263b6468346e93181ffa03944e2644bd4217ceae5827fa",
+     "workgroup_size": 64
+    },
+    "e8a7542d6a7c7d54808c9a1ac77d596c9f85a3b3e11f4f8f9528b0925ddee17d": {
+     "source": "examples/gpu-structured/tile-reverse-u32.kh",
+     "source_sha256": "92e8c10139fe560ed8263b6468346e93181ffa03944e2644bd4217ceae5827fa",
+     "workgroup_size": 100
+    },
+    "4f07cb5716527154a7b78e20655848e932fed0ea66746cdbe58b2499969e1140": {
+     "source": "examples/gpu-structured/tile-reverse-u32.kh",
+     "source_sha256": "92e8c10139fe560ed8263b6468346e93181ffa03944e2644bd4217ceae5827fa",
+     "workgroup_size": 255
+    },
+    "0745f29a6ede265153b741961a38e283973396f8902d3adc54bd54641deafc65": {
+     "source": "examples/gpu-structured/tile-reverse-u32.kh",
+     "source_sha256": "92e8c10139fe560ed8263b6468346e93181ffa03944e2644bd4217ceae5827fa",
+     "workgroup_size": 256
+    },
+    "0a49c4b1f75a3f59aa76f551df87b66a203d8f79804278ea29aa916c8ec2d903": {
+     "source": "examples/gpu-structured/tile-sum-u32.kh",
+     "source_sha256": "c0ee79aafa08e8081fb1d569d972c29a7541b93f0bf998053fbf5c53ee2f9212",
+     "workgroup_size": 1
+    },
+    "f2d1a061ac7045719c322b47fd72fd687ad75ea9fa72eca617744f7559c8c773": {
+     "source": "examples/gpu-structured/tile-sum-u32.kh",
+     "source_sha256": "c0ee79aafa08e8081fb1d569d972c29a7541b93f0bf998053fbf5c53ee2f9212",
+     "workgroup_size": 2
+    },
+    "1f11e487239a103a00a4a60d673f44d293d85841d6bf59c78f4080051114f61c": {
+     "source": "examples/gpu-structured/tile-sum-u32.kh",
+     "source_sha256": "c0ee79aafa08e8081fb1d569d972c29a7541b93f0bf998053fbf5c53ee2f9212",
+     "workgroup_size": 3
+    },
+    "416efea42e88de5947c44723fe00e7f6e30043b906735d4e51f58c9d70a0c612": {
+     "source": "examples/gpu-structured/tile-sum-u32.kh",
+     "source_sha256": "c0ee79aafa08e8081fb1d569d972c29a7541b93f0bf998053fbf5c53ee2f9212",
+     "workgroup_size": 33
+    },
+    "02a9d420df367c40498de6b7964be1cc824cf665d361257b360e406f085017a9": {
+     "source": "examples/gpu-structured/tile-sum-u32.kh",
+     "source_sha256": "c0ee79aafa08e8081fb1d569d972c29a7541b93f0bf998053fbf5c53ee2f9212",
+     "workgroup_size": 64
+    },
+    "1515920629a1b3dcf1b422e28823086d4400a53a87cc68c6485bf4ffa4532057": {
+     "source": "examples/gpu-structured/tile-sum-u32.kh",
+     "source_sha256": "c0ee79aafa08e8081fb1d569d972c29a7541b93f0bf998053fbf5c53ee2f9212",
+     "workgroup_size": 100
+    },
+    "32733184ebff9758a9f370d8367cf0f8643e5b6233438718fab3c92f138fbccb": {
+     "source": "examples/gpu-structured/tile-sum-u32.kh",
+     "source_sha256": "c0ee79aafa08e8081fb1d569d972c29a7541b93f0bf998053fbf5c53ee2f9212",
+     "workgroup_size": 255
+    },
+    "26ec0a97483e96d670707099ad50803fdd0646185c5c515f90a0300388b01cae": {
+     "source": "examples/gpu-structured/tile-sum-u32.kh",
+     "source_sha256": "c0ee79aafa08e8081fb1d569d972c29a7541b93f0bf998053fbf5c53ee2f9212",
+     "workgroup_size": 256
+    },
+    "91dbcca7a27c5be4ea442baedf360a1b50ea659a41711d8156e69b712f9df227": {
+     "source": "examples/gpu-structured/tile-scan-u32.kh",
+     "source_sha256": "c83d62f93686d3b780d1f8f4b71667fa4e99ab63033e169c7a077a7ff872beca",
+     "workgroup_size": 1
+    },
+    "cc550cd03e6c4144534324a5add1d352358f3342232a2aff173448360c1b2f3d": {
+     "source": "examples/gpu-structured/tile-scan-u32.kh",
+     "source_sha256": "c83d62f93686d3b780d1f8f4b71667fa4e99ab63033e169c7a077a7ff872beca",
+     "workgroup_size": 2
+    },
+    "eb29b206f6ed0f350bdcbd9c2ffeec8c63a727589f7e4ff3dc48effb921e3bf6": {
+     "source": "examples/gpu-structured/tile-scan-u32.kh",
+     "source_sha256": "c83d62f93686d3b780d1f8f4b71667fa4e99ab63033e169c7a077a7ff872beca",
+     "workgroup_size": 3
+    },
+    "983144507432843303607474cb65074f86f51bddd81dc082578262cad27b8ddc": {
+     "source": "examples/gpu-structured/tile-scan-u32.kh",
+     "source_sha256": "c83d62f93686d3b780d1f8f4b71667fa4e99ab63033e169c7a077a7ff872beca",
+     "workgroup_size": 33
+    },
+    "5fc19c6e96f4963e45f15858aa7051c54f2c51f2507ab1da0eaf1f70029ee800": {
+     "source": "examples/gpu-structured/tile-scan-u32.kh",
+     "source_sha256": "c83d62f93686d3b780d1f8f4b71667fa4e99ab63033e169c7a077a7ff872beca",
+     "workgroup_size": 64
+    },
+    "ac24be84142a19a51833726c84831462a64f9b383b08e1ec3c98e5b0d9114fd2": {
+     "source": "examples/gpu-structured/tile-scan-u32.kh",
+     "source_sha256": "c83d62f93686d3b780d1f8f4b71667fa4e99ab63033e169c7a077a7ff872beca",
+     "workgroup_size": 100
+    },
+    "2293e8a14f2155ea1217855c2dbc18877fadc3cfe75dc067687ad772ddd9bf37": {
+     "source": "examples/gpu-structured/tile-scan-u32.kh",
+     "source_sha256": "c83d62f93686d3b780d1f8f4b71667fa4e99ab63033e169c7a077a7ff872beca",
+     "workgroup_size": 255
+    },
+    "318a63d620d08341b3b87f90d77e352c3b0be38740772aefd9b4a4d7d744f43d": {
+     "source": "examples/gpu-structured/tile-scan-u32.kh",
+     "source_sha256": "c83d62f93686d3b780d1f8f4b71667fa4e99ab63033e169c7a077a7ff872beca",
+     "workgroup_size": 256
+    },
+    "26c13c1a2843413f07d559441ba63095975a23776dbbdafeb251acc6148590ac": {
+     "source": "examples/gpu-structured/tile-phases-u32.kh",
+     "source_sha256": "93210253dc6089ee30e656b5eec690ef70c0e77e55ca5e50de88482d0afec0e7",
+     "workgroup_size": 1
+    },
+    "b0eb4070f6d4da9951bb40739a4e456aac24d4790e79d1efe157136e35e39b7e": {
+     "source": "examples/gpu-structured/tile-phases-u32.kh",
+     "source_sha256": "93210253dc6089ee30e656b5eec690ef70c0e77e55ca5e50de88482d0afec0e7",
+     "workgroup_size": 2
+    },
+    "b6e5fb15a7127ccd259f9a8b5b85ce03f2a14ee35329bf3b5ae5fbd9350a59f7": {
+     "source": "examples/gpu-structured/tile-phases-u32.kh",
+     "source_sha256": "93210253dc6089ee30e656b5eec690ef70c0e77e55ca5e50de88482d0afec0e7",
+     "workgroup_size": 3
+    },
+    "ceb6111b0061d29715c1ff5ead195b5ad53cfb86ee2d15cda49e6fe0c10e44b1": {
+     "source": "examples/gpu-structured/tile-phases-u32.kh",
+     "source_sha256": "93210253dc6089ee30e656b5eec690ef70c0e77e55ca5e50de88482d0afec0e7",
+     "workgroup_size": 33
+    },
+    "7911372aecb4e6233a1181d4f20e04c58b9cf682a99671870d20da7371bd13cf": {
+     "source": "examples/gpu-structured/tile-phases-u32.kh",
+     "source_sha256": "93210253dc6089ee30e656b5eec690ef70c0e77e55ca5e50de88482d0afec0e7",
+     "workgroup_size": 64
+    },
+    "6b0d80c7acc55fcc22dd1dbae3fea017841bcbb13a582206b3a227bf52f47e3d": {
+     "source": "examples/gpu-structured/tile-phases-u32.kh",
+     "source_sha256": "93210253dc6089ee30e656b5eec690ef70c0e77e55ca5e50de88482d0afec0e7",
+     "workgroup_size": 100
+    },
+    "1905e35090217abaefdd6ce0bb88c2efaa20fa2c5a5e76cc06a1ec8341333499": {
+     "source": "examples/gpu-structured/tile-phases-u32.kh",
+     "source_sha256": "93210253dc6089ee30e656b5eec690ef70c0e77e55ca5e50de88482d0afec0e7",
+     "workgroup_size": 255
+    },
+    "230f35a9e2fb58d03a263fdd300d1112245a7828519cfbb69f10ad5cd8f0a98e": {
+     "source": "examples/gpu-structured/tile-phases-u32.kh",
+     "source_sha256": "93210253dc6089ee30e656b5eec690ef70c0e77e55ca5e50de88482d0afec0e7",
+     "workgroup_size": 256
+    },
+    "3e02c73047dc250c8f6823b2c5e3c08cd9645114895ea6459a3a541ab7c0c346": {
+     "source": "examples/gpu-structured/tile-phase-workgroup-u32.kh",
+     "source_sha256": "e7f649d9ac2c3ba3c76d6a803fc1629cd364288168ac3a20097661b22747590e",
+     "workgroup_size": 1
+    },
+    "fe2e8f68ebb7331670916d1cf9195a0359f58907dbd7cd0ddce57ab78cc2a561": {
+     "source": "examples/gpu-structured/tile-phase-workgroup-u32.kh",
+     "source_sha256": "e7f649d9ac2c3ba3c76d6a803fc1629cd364288168ac3a20097661b22747590e",
+     "workgroup_size": 2
+    },
+    "7a690205c72334657904c77792d12bc7f5964d0721af33910189cc9f95d74832": {
+     "source": "examples/gpu-structured/tile-phase-workgroup-u32.kh",
+     "source_sha256": "e7f649d9ac2c3ba3c76d6a803fc1629cd364288168ac3a20097661b22747590e",
+     "workgroup_size": 3
+    },
+    "58130cb136be4f7aa37e1febd97edbe45913ca6cf2987f91ebada63d0b469fdd": {
+     "source": "examples/gpu-structured/tile-phase-workgroup-u32.kh",
+     "source_sha256": "e7f649d9ac2c3ba3c76d6a803fc1629cd364288168ac3a20097661b22747590e",
+     "workgroup_size": 33
+    },
+    "16a7ecb611e8596c956ce359fa1913dbcb6c5f70e5869d5d15c7f12b5b482d45": {
+     "source": "examples/gpu-structured/tile-phase-workgroup-u32.kh",
+     "source_sha256": "e7f649d9ac2c3ba3c76d6a803fc1629cd364288168ac3a20097661b22747590e",
+     "workgroup_size": 64
+    },
+    "089c6afa0b0b184ff02585d5ecb590dece82b1c1f47f251e9a36a0102e463b0b": {
+     "source": "examples/gpu-structured/tile-phase-workgroup-u32.kh",
+     "source_sha256": "e7f649d9ac2c3ba3c76d6a803fc1629cd364288168ac3a20097661b22747590e",
+     "workgroup_size": 100
+    },
+    "4337d001e1402264c65ebb8433d405ef34e98f6b9be13d616b482406c5eb8a55": {
+     "source": "examples/gpu-structured/tile-phase-workgroup-u32.kh",
+     "source_sha256": "e7f649d9ac2c3ba3c76d6a803fc1629cd364288168ac3a20097661b22747590e",
+     "workgroup_size": 255
+    },
+    "65ba12f2a63de14337354c5ad3a6d4d617ff4a850744e7cae1dcd872168d3624": {
+     "source": "examples/gpu-structured/tile-phase-workgroup-u32.kh",
+     "source_sha256": "e7f649d9ac2c3ba3c76d6a803fc1629cd364288168ac3a20097661b22747590e",
+     "workgroup_size": 256
+    },
+    "16360da124a5a138fe7cfe3e82c0fffefd9fb7feb66fd79fe1670567ca94e690": {
+     "source": "examples/gpu-structured/tile-signed-max-i32.kh",
+     "source_sha256": "b1471851ac0bc15cc4b47dc8b9c16ca1fa0dfa1ab78f6b15a05962f95f33c481",
+     "workgroup_size": 1
+    },
+    "dbbd935c6842d7f475a4ff920d6965cbb5523e9511eb63083bc1a968601f32e8": {
+     "source": "examples/gpu-structured/tile-signed-max-i32.kh",
+     "source_sha256": "b1471851ac0bc15cc4b47dc8b9c16ca1fa0dfa1ab78f6b15a05962f95f33c481",
+     "workgroup_size": 3
+    },
+    "942d90d7544d03e1e37727281e0e1322f1e8606851e3e853d6d0325059008d5a": {
+     "source": "examples/gpu-structured/tile-signed-max-i32.kh",
+     "source_sha256": "b1471851ac0bc15cc4b47dc8b9c16ca1fa0dfa1ab78f6b15a05962f95f33c481",
+     "workgroup_size": 33
+    },
+    "fa2c68b92aa53f7ef610f434b370fd4c3785fc238b2360f5183cb770e697d9b3": {
+     "source": "examples/gpu-structured/tile-signed-max-i32.kh",
+     "source_sha256": "b1471851ac0bc15cc4b47dc8b9c16ca1fa0dfa1ab78f6b15a05962f95f33c481",
+     "workgroup_size": 64
+    },
+    "33209ba15952494d6c60e7ba5297947fffc92719b7213a20cb297c7b42d9c956": {
+     "source": "examples/gpu-structured/tile-signed-max-i32.kh",
+     "source_sha256": "b1471851ac0bc15cc4b47dc8b9c16ca1fa0dfa1ab78f6b15a05962f95f33c481",
+     "workgroup_size": 100
+    },
+    "737c878b0aaecdfcfe5f91232756ee6db780c554714fe00ba7beb3b1ad990963": {
+     "source": "examples/gpu-structured/tile-signed-max-i32.kh",
+     "source_sha256": "b1471851ac0bc15cc4b47dc8b9c16ca1fa0dfa1ab78f6b15a05962f95f33c481",
+     "workgroup_size": 255
+    },
+    "7566ceeb33c379fd10e1dc19a19b2a0683136763f6eb01455a4164f7b5c61576": {
+     "source": "examples/gpu-structured/tile-signed-max-i32.kh",
+     "source_sha256": "b1471851ac0bc15cc4b47dc8b9c16ca1fa0dfa1ab78f6b15a05962f95f33c481",
+     "workgroup_size": 256
+    }
+   },
+   "not_reproduced": [],
+   "images_built": 47,
+   "nondeterministic_images": [],
+   "unbuilt_sources": [],
+   "build_failures": []
+  }
+ ]
+}

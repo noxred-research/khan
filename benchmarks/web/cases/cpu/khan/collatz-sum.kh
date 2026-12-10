@@ -1,0 +1,15 @@
+# Sum of Collatz stopping-time step counts for start values 1..=n. The trip counts are data dependent, so no
+# optimizer can replace the loops with a closed form. The bound is a runtime argument.
+fn collatz(start i32) -> i32 {
+    0i32 start
+    while { dup 1i32 != } {
+        dup 2i32 % 0i32 == if { 2i32 / } else { 3i32 * 1i32 + }
+        swap 1i32 + swap
+    }
+    drop
+}
+fn main(n i32) -> i32 {
+    0i32 1i32
+    while { dup n <= } { dup collatz rot + swap 1i32 + }
+    drop
+}

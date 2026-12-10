@@ -1,0 +1,62 @@
+> {"arguments":{"program":"/tmp/khan-dap-3296072-6-refusals/calls.kh"},"command":"launch","seq":1,"type":"request"}
+< {"body":{"error":{"format":"wrong_state: launch is not valid in the current session phase","id":1009,"showUser":false}},"command":"launch","message":"wrong_state","request_seq":1,"seq":1,"success":false,"type":"response"}
+> {"arguments":{"linesStartAt1":true},"command":"initialize","seq":2,"type":"request"}
+< {"body":{"exceptionBreakpointFilters":[],"supportsConfigurationDoneRequest":true,"supportsTerminateRequest":true},"command":"initialize","request_seq":2,"seq":2,"success":true,"type":"response"}
+> {"arguments":{},"command":"initialize","seq":3,"type":"request"}
+< {"body":{"error":{"format":"wrong_state: initialize is not valid in the current session phase","id":1009,"showUser":false}},"command":"initialize","message":"wrong_state","request_seq":3,"seq":3,"success":false,"type":"response"}
+> {"arguments":{"breakpoints":[],"source":{"path":"/tmp/khan-dap-3296072-6-refusals/calls.kh"}},"command":"setBreakpoints","seq":4,"type":"request"}
+< {"body":{"error":{"format":"wrong_state: setBreakpoints needs a launched program","id":1009,"showUser":false}},"command":"setBreakpoints","message":"wrong_state","request_seq":4,"seq":4,"success":false,"type":"response"}
+> {"arguments":{},"command":"configurationDone","seq":5,"type":"request"}
+< {"body":{"error":{"format":"wrong_state: configurationDone is not valid in the current session phase","id":1009,"showUser":false}},"command":"configurationDone","message":"wrong_state","request_seq":5,"seq":5,"success":false,"type":"response"}
+> {"arguments":{"program":"/tmp/khan-dap-3296072-6-refusals/calls.kh"},"command":"launch","seq":6,"type":"request"}
+< {"command":"launch","request_seq":6,"seq":6,"success":true,"type":"response"}
+< {"body":{},"event":"initialized","seq":7,"type":"event"}
+> {"arguments":{"context":"repl","expression":"1+1"},"command":"evaluate","seq":7,"type":"request"}
+< {"body":{"error":{"format":"unsupported_request: evaluate is refused: this adapter grants no attach, evaluate, mutation, memory, restart or reverse-execution authority","id":1001,"showUser":false}},"command":"evaluate","message":"unsupported_request","request_seq":7,"seq":8,"success":false,"type":"response"}
+> {"arguments":{"name":"x","value":"1","variablesReference":1},"command":"setVariable","seq":8,"type":"request"}
+< {"body":{"error":{"format":"unsupported_request: setVariable is refused: this adapter grants no attach, evaluate, mutation, memory, restart or reverse-execution authority","id":1001,"showUser":false}},"command":"setVariable","message":"unsupported_request","request_seq":8,"seq":9,"success":false,"type":"response"}
+> {"arguments":{"processId":1},"command":"attach","seq":9,"type":"request"}
+< {"body":{"error":{"format":"unsupported_request: attach is refused: this adapter grants no attach, evaluate, mutation, memory, restart or reverse-execution authority","id":1001,"showUser":false}},"command":"attach","message":"unsupported_request","request_seq":9,"seq":10,"success":false,"type":"response"}
+> {"arguments":{},"command":"restart","seq":10,"type":"request"}
+< {"body":{"error":{"format":"unsupported_request: restart is refused: this adapter grants no attach, evaluate, mutation, memory, restart or reverse-execution authority","id":1001,"showUser":false}},"command":"restart","message":"unsupported_request","request_seq":10,"seq":11,"success":false,"type":"response"}
+> {"arguments":{"threadId":1},"command":"stepBack","seq":11,"type":"request"}
+< {"body":{"error":{"format":"unsupported_request: stepBack is refused: this adapter grants no attach, evaluate, mutation, memory, restart or reverse-execution authority","id":1001,"showUser":false}},"command":"stepBack","message":"unsupported_request","request_seq":11,"seq":12,"success":false,"type":"response"}
+> {"arguments":{"breakpoints":[{"name":"twice"}]},"command":"setFunctionBreakpoints","seq":12,"type":"request"}
+< {"body":{"error":{"format":"unsupported_request: setFunctionBreakpoints is refused: this adapter grants no attach, evaluate, mutation, memory, restart or reverse-execution authority","id":1001,"showUser":false}},"command":"setFunctionBreakpoints","message":"unsupported_request","request_seq":12,"seq":13,"success":false,"type":"response"}
+> {"arguments":{"breakpoints":[]},"command":"setDataBreakpoints","seq":13,"type":"request"}
+< {"body":{"error":{"format":"unsupported_request: setDataBreakpoints is refused: this adapter grants no attach, evaluate, mutation, memory, restart or reverse-execution authority","id":1001,"showUser":false}},"command":"setDataBreakpoints","message":"unsupported_request","request_seq":13,"seq":14,"success":false,"type":"response"}
+> {"arguments":{"count":1,"memoryReference":"0"},"command":"readMemory","seq":14,"type":"request"}
+< {"body":{"error":{"format":"unsupported_request: readMemory is refused: this adapter grants no attach, evaluate, mutation, memory, restart or reverse-execution authority","id":1001,"showUser":false}},"command":"readMemory","message":"unsupported_request","request_seq":14,"seq":15,"success":false,"type":"response"}
+> {"arguments":{"instructionCount":1,"memoryReference":"0"},"command":"disassemble","seq":15,"type":"request"}
+< {"body":{"error":{"format":"unsupported_request: disassemble is refused: this adapter grants no attach, evaluate, mutation, memory, restart or reverse-execution authority","id":1001,"showUser":false}},"command":"disassemble","message":"unsupported_request","request_seq":15,"seq":16,"success":false,"type":"response"}
+> {"arguments":{"sourceReference":1},"command":"source","seq":16,"type":"request"}
+< {"body":{"error":{"format":"unsupported_request: source is refused: this adapter grants no attach, evaluate, mutation, memory, restart or reverse-execution authority","id":1001,"showUser":false}},"command":"source","message":"unsupported_request","request_seq":16,"seq":17,"success":false,"type":"response"}
+> {"arguments":{},"command":"noSuchRequest","seq":17,"type":"request"}
+< {"body":{"error":{"format":"unsupported_request: noSuchRequest is refused: this adapter grants no attach, evaluate, mutation, memory, restart or reverse-execution authority","id":1001,"showUser":false}},"command":"noSuchRequest","message":"unsupported_request","request_seq":17,"seq":18,"success":false,"type":"response"}
+> {"arguments":{"threadId":1},"command":"stackTrace","seq":18,"type":"request"}
+< {"body":{"error":{"format":"not_stopped: the program is not stopped","id":1008,"showUser":false}},"command":"stackTrace","message":"not_stopped","request_seq":18,"seq":19,"success":false,"type":"response"}
+> {"arguments":{"threadId":1},"command":"continue","seq":19,"type":"request"}
+< {"body":{"error":{"format":"not_stopped: the program is not stopped","id":1008,"showUser":false}},"command":"continue","message":"not_stopped","request_seq":19,"seq":20,"success":false,"type":"response"}
+> {"arguments":{"threadId":1},"command":"pause","seq":20,"type":"request"}
+< {"body":{"error":{"format":"wrong_state: pause needs a running program","id":1009,"showUser":false}},"command":"pause","message":"wrong_state","request_seq":20,"seq":21,"success":false,"type":"response"}
+> {"arguments":{"filters":["all"]},"command":"setExceptionBreakpoints","seq":21,"type":"request"}
+< {"body":{"error":{"format":"unsupported_argument: no exception breakpoint filters are supported","id":1004,"showUser":false}},"command":"setExceptionBreakpoints","message":"unsupported_argument","request_seq":21,"seq":22,"success":false,"type":"response"}
+> {"arguments":{"filters":[]},"command":"setExceptionBreakpoints","seq":22,"type":"request"}
+< {"body":{},"command":"setExceptionBreakpoints","request_seq":22,"seq":23,"success":true,"type":"response"}
+> {"arguments":{"breakpoints":[{"condition":"x > 0","line":2},{"hitCondition":"1","line":2},{"line":2,"logMessage":"x={x}"},{"column":1,"line":2}],"source":{"path":"/tmp/khan-dap-3296072-6-refusals/calls.kh"}},"command":"setBreakpoints","seq":23,"type":"request"}
+< {"body":{"breakpoints":[{"line":2,"message":"condition is refused: expression, counter and column breakpoints need execution consent this adapter does not grant","verified":false},{"line":2,"message":"hitCondition is refused: expression, counter and column breakpoints need execution consent this adapter does not grant","verified":false},{"line":2,"message":"logMessage is refused: expression, counter and column breakpoints need execution consent this adapter does not grant","verified":false},{"line":2,"message":"column is refused: expression, counter and column breakpoints need execution consent this adapter does not grant","verified":false}]},"command":"setBreakpoints","request_seq":23,"seq":24,"success":true,"type":"response"}
+> {"arguments":{"breakpoints":[{"line":2}],"source":{"path":"/somewhere/else.kh"}},"command":"setBreakpoints","seq":24,"type":"request"}
+< {"body":{"breakpoints":[{"line":2,"message":"not the launched program source","verified":false}]},"command":"setBreakpoints","request_seq":24,"seq":25,"success":true,"type":"response"}
+> {"arguments":{},"command":"threads","seq":25,"type":"request"}
+< {"body":{"threads":[{"id":1,"name":"main"}]},"command":"threads","request_seq":25,"seq":26,"success":true,"type":"response"}
+> {"arguments":{"threadId":2},"command":"continue","seq":26,"type":"request"}
+< {"body":{"error":{"format":"invalid_arguments: the only thread has id 1","id":1003,"showUser":false}},"command":"continue","message":"invalid_arguments","request_seq":26,"seq":27,"success":false,"type":"response"}
+> {"arguments":{},"command":"configurationDone","seq":27,"type":"request"}
+< {"command":"configurationDone","request_seq":27,"seq":28,"success":true,"type":"response"}
+< {"body":{"category":"stdout","output":"42\n"},"event":"output","seq":29,"type":"event"}
+< {"body":{"exitCode":0},"event":"exited","seq":30,"type":"event"}
+< {"body":{},"event":"terminated","seq":31,"type":"event"}
+> {"arguments":{},"command":"configurationDone","seq":28,"type":"request"}
+< {"body":{"error":{"format":"wrong_state: configurationDone is not valid in the current session phase","id":1009,"showUser":false}},"command":"configurationDone","message":"wrong_state","request_seq":28,"seq":32,"success":false,"type":"response"}
+> {"arguments":{},"command":"disconnect","seq":29,"type":"request"}
+< {"command":"disconnect","request_seq":29,"seq":33,"success":true,"type":"response"}

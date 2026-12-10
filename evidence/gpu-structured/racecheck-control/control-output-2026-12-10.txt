@@ -1,0 +1,169 @@
+Build cuda_12.9.r12.9/compiler.36037853_0
+NVIDIA (R) Compute Sanitizer
+  LLVM version 23.1.7
+== reverse-64: 1 bar.sync in Khan PTX, 0 in mutant
+-- reverse-64 plain run
+khan_kernel_74696c655f72657665727365 wg=64 length=1000 fault=0xffffffff outhash=6fb555eb57d6d607 out0=4020695696
+-- reverse-64 racecheck
+      1 ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- reverse-64 synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+-- reverse-64.mutant plain run
+khan_kernel_74696c655f72657665727365 wg=64 length=1000 fault=0xffffffff outhash=df061aab18ca3942 out0=4020695696
+-- reverse-64.mutant racecheck
+      1 ========= RACECHECK SUMMARY: 1 hazard displayed (1 error, 0 warnings)
+      1 ========= Error: Race reported between Write access at khan_kernel_74696c655f72657665727365+0x2a0
+      1 =========     and Read access at khan_kernel_74696c655f72657665727365+0x380 [4096 hazards]
+-- reverse-64.mutant synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+== reverse-256: 1 bar.sync in Khan PTX, 0 in mutant
+-- reverse-256 plain run
+khan_kernel_74696c655f72657665727365 wg=256 length=1000 fault=0xffffffff outhash=33c08e11fcbe69ec out0=2571253584
+-- reverse-256 racecheck
+      1 ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- reverse-256 synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+-- reverse-256.mutant plain run
+khan_kernel_74696c655f72657665727365 wg=256 length=1000 fault=0xffffffff outhash=38a36e9fcfbac605 out0=2571253584
+-- reverse-256.mutant racecheck
+      1 ========= RACECHECK SUMMARY: 1 hazard displayed (1 error, 0 warnings)
+      1 ========= Error: Race reported between Write access at khan_kernel_74696c655f72657665727365+0x2a0
+      1 =========     and Read access at khan_kernel_74696c655f72657665727365+0x380 [4096 hazards]
+-- reverse-256.mutant synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+== sum-64: 17 bar.sync in Khan PTX, 0 in mutant
+-- sum-64 plain run
+khan_kernel_74696c655f73756d wg=64 length=1000 fault=0xffffffff outhash=b972949b7751dae3 out0=4108210720
+-- sum-64 racecheck
+      1 ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- sum-64 synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+-- sum-64.mutant plain run
+khan_kernel_74696c655f73756d wg=64 length=1000 fault=0xffffffff outhash=1e25d339cd18b7a3 out0=4108210720
+-- sum-64.mutant racecheck
+      1 ========= Warning: Race reported between Write access at khan_kernel_74696c655f73756d+0xa00
+      1 ========= Warning: Race reported between Write access at khan_kernel_74696c655f73756d+0x880
+      1 ========= Warning: Race reported between Write access at khan_kernel_74696c655f73756d+0x700
+      1 ========= Warning: Race reported between Write access at khan_kernel_74696c655f73756d+0x580
+      1 ========= Warning: Race reported between Write access at khan_kernel_74696c655f73756d+0x410
+      1 ========= RACECHECK SUMMARY: 7 hazards displayed (2 errors, 5 warnings)
+-- sum-64.mutant synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+== sum-256: 17 bar.sync in Khan PTX, 0 in mutant
+-- sum-256 plain run
+khan_kernel_74696c655f73756d wg=256 length=1000 fault=0xffffffff outhash=a96887f71eab7d23 out0=2702944384
+-- sum-256 racecheck
+      1 ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- sum-256 synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+-- sum-256.mutant plain run
+khan_kernel_74696c655f73756d wg=256 length=1000 fault=0xffffffff outhash=530f352b2d9b4b43 out0=2702944384
+-- sum-256.mutant racecheck
+      1 ========= Warning: Race reported between Write access at khan_kernel_74696c655f73756d+0xd00
+      1 ========= Warning: Race reported between Write access at khan_kernel_74696c655f73756d+0xb80
+      1 ========= Warning: Race reported between Write access at khan_kernel_74696c655f73756d+0xa00
+      1 ========= Warning: Race reported between Write access at khan_kernel_74696c655f73756d+0x880
+      1 ========= Warning: Race reported between Write access at khan_kernel_74696c655f73756d+0x700
+      1 ========= RACECHECK SUMMARY: 9 hazards displayed (4 errors, 5 warnings)
+-- sum-256.mutant synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+== scan-64: 17 bar.sync in Khan PTX, 0 in mutant
+-- scan-64 plain run
+khan_kernel_74696c655f7363616e wg=64 length=1000 fault=0xffffffff outhash=50d8f19b5ffab761 out0=1
+-- scan-64 racecheck
+      1 ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- scan-64 synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+-- scan-64.mutant plain run
+khan_kernel_74696c655f7363616e wg=64 length=1000 fault=0xffffffff outhash=50d8f19b5ffab761 out0=1
+-- scan-64.mutant racecheck
+      1 ========= RACECHECK SUMMARY: 6 hazards displayed (6 errors, 0 warnings)
+      1 ========= Error: Race reported between Read access at khan_kernel_74696c655f7363616e+0xb10
+      1 ========= Error: Race reported between Read access at khan_kernel_74696c655f7363616e+0x990
+      1 ========= Error: Race reported between Read access at khan_kernel_74696c655f7363616e+0x810
+      1 ========= Error: Race reported between Read access at khan_kernel_74696c655f7363616e+0x690
+      1 ========= Error: Race reported between Read access at khan_kernel_74696c655f7363616e+0x510
+-- scan-64.mutant synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+== scan-256: 17 bar.sync in Khan PTX, 0 in mutant
+-- scan-256 plain run
+khan_kernel_74696c655f7363616e wg=256 length=1000 fault=0xffffffff outhash=57a494dc0ce6f9e2 out0=1
+-- scan-256 racecheck
+      1 ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- scan-256 synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+-- scan-256.mutant plain run
+khan_kernel_74696c655f7363616e wg=256 length=1000 fault=0xffffffff outhash=8887f1a012b00023 out0=1
+-- scan-256.mutant racecheck
+      1 ========= RACECHECK SUMMARY: 8 hazards displayed (8 errors, 0 warnings)
+      1 ========= Error: Race reported between Read access at khan_kernel_74696c655f7363616e+0xe10
+      1 ========= Error: Race reported between Read access at khan_kernel_74696c655f7363616e+0xc90
+      1 ========= Error: Race reported between Read access at khan_kernel_74696c655f7363616e+0xb10
+      1 ========= Error: Race reported between Read access at khan_kernel_74696c655f7363616e+0x990
+      1 ========= Error: Race reported between Read access at khan_kernel_74696c655f7363616e+0x810
+-- scan-256.mutant synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+== phases-64: 2 bar.sync in Khan PTX, 0 in mutant
+-- phases-64 plain run
+khan_kernel_74696c655f706861736573 wg=64 length=1000 fault=0xffffffff outhash=cec6606f3cc86d53 out0=4020695697
+-- phases-64 racecheck
+      1 ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- phases-64 synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+-- phases-64.mutant plain run
+khan_kernel_74696c655f706861736573 wg=64 length=1000 fault=0xffffffff outhash=cec6606f3cc86d53 out0=4020695697
+-- phases-64.mutant racecheck
+      1 ========= RACECHECK SUMMARY: 1 hazard displayed (1 error, 0 warnings)
+      1 ========= Error: Race reported between Read access at khan_kernel_74696c655f706861736573+0x3b0
+      1 =========     and Write access at khan_kernel_74696c655f706861736573+0x3f0 [4096 hazards]
+      1 =========     and Write access at khan_kernel_74696c655f706861736573+0x290 [4096 hazards]
+-- phases-64.mutant synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+== phases-256: 2 bar.sync in Khan PTX, 0 in mutant
+-- phases-256 plain run
+khan_kernel_74696c655f706861736573 wg=256 length=1000 fault=0xffffffff outhash=b978b4e2c4883650 out0=2571253585
+-- phases-256 racecheck
+      1 ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- phases-256 synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+-- phases-256.mutant plain run
+khan_kernel_74696c655f706861736573 wg=256 length=1000 fault=0xffffffff outhash=6fc5d308ed432500 out0=2
+-- phases-256.mutant racecheck
+      1 ========= RACECHECK SUMMARY: 1 hazard displayed (1 error, 0 warnings)
+      1 ========= Error: Race reported between Read access at khan_kernel_74696c655f706861736573+0x3b0
+      1 =========     and Write access at khan_kernel_74696c655f706861736573+0x3f0 [4096 hazards]
+      1 =========     and Write access at khan_kernel_74696c655f706861736573+0x290 [4096 hazards]
+-- phases-256.mutant synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+== first-64: 2 bar.sync in Khan PTX, 0 in mutant
+-- first-64 plain run
+khan_kernel_74696c655f70686173655f6669727374 wg=64 length=1000 fault=0xffffffff outhash=ddb4ea4f6b57244c out0=3472152496
+-- first-64 racecheck
+      1 ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- first-64 synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+-- first-64.mutant plain run
+khan_kernel_74696c655f70686173655f6669727374 wg=64 length=1000 fault=0xffffffff outhash=ddb4ea4f6b57244c out0=3472152496
+-- first-64.mutant racecheck
+      1 ========= RACECHECK SUMMARY: 1 hazard displayed (1 error, 0 warnings)
+      1 ========= Error: Race reported between Read access at khan_kernel_74696c655f70686173655f6669727374+0x3a0
+      1 =========     and Write access at khan_kernel_74696c655f70686173655f6669727374+0x3e0 [256 hazards]
+      1 =========     and Write access at khan_kernel_74696c655f70686173655f6669727374+0x280 [256 hazards]
+-- first-64.mutant synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+== first-256: 2 bar.sync in Khan PTX, 0 in mutant
+-- first-256 plain run
+khan_kernel_74696c655f70686173655f6669727374 wg=256 length=1000 fault=0xffffffff outhash=90409f6fb249c59c out0=3418793456
+-- first-256 racecheck
+      1 ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- first-256 synccheck
+      1 ========= ERROR SUMMARY: 0 errors
+-- first-256.mutant plain run
+khan_kernel_74696c655f70686173655f6669727374 wg=256 length=1000 fault=0xffffffff outhash=90409f6fb249c59c out0=3418793456
+-- first-256.mutant racecheck
+      1 ========= RACECHECK SUMMARY: 1 hazard displayed (1 error, 0 warnings)
+      1 ========= Error: Race reported between Read access at khan_kernel_74696c655f70686173655f6669727374+0x3a0
+      1 =========     and Write access at khan_kernel_74696c655f70686173655f6669727374+0x3e0 [1024 hazards]
+      1 =========     and Write access at khan_kernel_74696c655f70686173655f6669727374+0x280 [1024 hazards]
+-- first-256.mutant synccheck
+      1 ========= ERROR SUMMARY: 0 errors

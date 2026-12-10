@@ -1,0 +1,1353 @@
+{
+ "schema_version": 1,
+ "kind": "khan-threat-model-dossier",
+ "dossier_id": "project-wide-1",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "Project-wide threat and soundness dossier for P008-T03 over the six areas of the vulnerability scope (compiler inputs, macros, packages, browser compilation, infrastructure, unsafe operations) plus the inherited ownership dossier. Acceptance links K004-AC04, K006-AC04 and K017-AC01 are only partly addressed; nothing here is a security qualification.",
+ "vulnerability_scope_source": {
+  "path": "docs/Khan_Plans_and_ADRs/LICENSING_AND_GOVERNANCE.md",
+  "quote": "Scope compiler inputs, macros, packages, browser compilation, infrastructure and unsafe operations explicitly."
+ },
+ "areas": [
+  {
+   "id": "compiler-inputs",
+   "title": "Compiler inputs",
+   "assets": [
+    "the lexer, parser, checker and reference evaluator as a process fed untrusted source text",
+    "diagnostic and recovery output consumed by tools and editors"
+   ],
+   "trust_boundaries": [
+    "source bytes from a file, REPL, package or browser editor into khan::compile*",
+    "declared limits (Limits, RunLimits) chosen by the embedding tool"
+   ],
+   "attacker_capabilities": [
+    "supplies arbitrary UTF-8 or non-UTF-8 text, oversized, deeply nested or pathological programs",
+    "supplies mutated copies of valid programs to trigger recovery paths"
+   ],
+   "out_of_scope": [
+    "a malicious compiler binary or toolchain",
+    "semantic correctness of accepted programs beyond the stated checks"
+   ]
+  },
+  {
+   "id": "macros",
+   "title": "Macros and compile-time execution",
+   "assets": [
+    "the macro expansion pre-pass and the isolated build worker",
+    "declared pinned inputs and the expansion cache"
+   ],
+   "trust_boundaries": [
+    "macro source into an in-process expander or a Linux bubblewrap sandbox with a seccomp filter",
+    "declared input files captured as pinned bytes"
+   ],
+   "attacker_capabilities": [
+    "writes macro definitions, randomness requests and declared-input paths",
+    "tries to read undeclared files, environment, network or spawn processes from the worker"
+   ],
+   "out_of_scope": [
+    "a hostile native-code worker binary (the sandbox is not qualified against one)",
+    "kernel or bubblewrap vulnerabilities"
+   ]
+  },
+  {
+   "id": "packages",
+   "title": "Packages, locks and release artifacts",
+   "assets": [
+    "package manifests, content locks and macro-provenance receipts",
+    "release manifests, trust stores, signatures and the install state"
+   ],
+   "trust_boundaries": [
+    "package directories on disk into the module checker",
+    "release store and detached signatures into the verifier and installer"
+   ],
+   "attacker_capabilities": [
+    "supplies manifests with traversal, aliases, symlinks, cycles or undeclared authorities",
+    "tampers with artifacts, replays older releases or substitutes trust roles"
+   ],
+   "out_of_scope": [
+    "who holds the real signing key and how it is recovered (external gate)",
+    "registry-style remote distribution, which does not exist"
+   ]
+  },
+  {
+   "id": "browser-compilation",
+   "title": "Browser compilation and host authority",
+   "assets": [
+    "emitted Wasm and WGSL artifacts, web-dist manifests and the loader",
+    "host-authority wrappers, the GPU runtime handles and validators"
+   ],
+   "trust_boundaries": [
+    "untrusted Wasm instance into the host-authority import object",
+    "page script into the GpuRuntime and its adapter/device handles"
+   ],
+   "attacker_capabilities": [
+    "supplies hostile manifests, import sections and feature sets",
+    "forges adapters, devices or buffer handles and requests forbidden imports"
+   ],
+   "out_of_scope": [
+    "a malicious host or same-origin script that patches WebAssembly, fetch or Worker before the wrapper runs",
+    "browser engine and GPU driver vulnerabilities"
+   ]
+  },
+  {
+   "id": "infrastructure",
+   "title": "Infrastructure and delivery contracts",
+   "assets": [
+    "review-deployment declarations, schemas, artifact store and trust-store tooling in infrastructure/",
+    "delivery contracts shared with khan/tools/release*.py"
+   ],
+   "trust_boundaries": [
+    "local contract and store tooling into any future Cloudflare or GitHub deployment",
+    "signed contract bytes into the verifier"
+   ],
+   "attacker_capabilities": [
+    "supplies declarations enabling public activation, bypass, shared buckets or previews",
+    "supplies traversal paths, symlinks or corrupt artifacts to the store"
+   ],
+   "out_of_scope": [
+    "any deployed account state: nothing is provisioned, deployed or observed by this repository",
+    "GitHub and Cloudflare platform security"
+   ]
+  },
+  {
+   "id": "unsafe-operations",
+   "title": "Unsafe operations (foreign calls and C boundary)",
+   "assets": [
+    "extern c imports and explicit unsafe.call",
+    "C exports and the generated headers"
+   ],
+   "trust_boundaries": [
+    "Khan frames into foreign C implementations",
+    "C callers into exported scalar wrappers"
+   ],
+   "attacker_capabilities": [
+    "writes extern declarations, aggregate signatures or implicit foreign calls in source or constructed AST/IR",
+    "supplies a foreign implementation that violates the declared prototype"
+   ],
+   "out_of_scope": [
+    "the behavior of the foreign implementation itself, which is trusted to honor its contract",
+    "raw GPU and device pointer wrappers (no such unsafe surface is implemented)"
+   ]
+  },
+  {
+   "id": "ownership-soundness",
+   "title": "Ownership verifier soundness (inherited)",
+   "assets": [
+    "khan::ownership::verify and the Lean calculi of owner bindings and loans"
+   ],
+   "trust_boundaries": [
+    "source-derived operation streams into the verifier"
+   ],
+   "attacker_capabilities": [
+    "constructs operation histories, forged certificates and external completion events"
+   ],
+   "out_of_scope": [
+    "source semantics, runtime allocation, FFI, browser and device execution"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "id": "PC01",
+   "area": "compiler-inputs",
+   "claim_class": "tested",
+   "statement": "Source, token, nesting, function and work limits are enforced and reported with codes distinct from ordinary type errors, and exhausting a diagnostic budget never validates partial input; the reference evaluator bounds steps, heap, output and recursion.",
+   "scope": "khan::lexer, parser, check, diagnostics and eval under the default and tightened limits",
+   "assumptions": [
+    "The limits supplied by the embedder are the intended budgets",
+    "Tests construct oversized inputs the maintainers anticipated"
+   ],
+   "exclusions": [
+    "Adversarial inputs not covered by these tests",
+    "Memory use of the host process outside the counted budgets"
+   ],
+   "evidence": [
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/diagnostics.rs",
+     "test": "budget_exhaustion_is_distinct_and_never_validates_partial_input"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/evaluator.rs",
+     "test": "bounds_on_execution_and_output_are_enforced"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/evaluator.rs",
+     "test": "recursion_has_a_distinct_budget_and_argument_contract"
+    }
+   ]
+  },
+  {
+   "id": "PC02",
+   "area": "compiler-inputs",
+   "claim_class": "tested",
+   "statement": "Every production of the scalar grammar has an executed positive and negative parse fixture with exact diagnostic codes, non-ASCII and control characters are rejected in tokens, and a contaminated atom never joins its ASCII pieces or hides a Unicode error.",
+   "scope": "docs/spec/grammar.md productions through the real lexer and parser (legacy profile)",
+   "assumptions": [
+    "The grammar document states the intended language",
+    "Fixtures list the shapes the maintainers thought of"
+   ],
+   "exclusions": [
+    "Proof that grammar and parser agree on arbitrary input",
+    "Constructs listed as excluded or profile-gated in grammar.md"
+   ],
+   "evidence": [
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/grammar_coverage.rs",
+     "test": "every_advertised_production_has_executed_positive_and_negative_fixtures"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/diagnostics.rs",
+     "test": "contaminated_atoms_never_join_ascii_spellings_or_hide_unicode_errors"
+    }
+   ]
+  },
+  {
+   "id": "PC03",
+   "area": "compiler-inputs",
+   "claim_class": "tested",
+   "statement": "Recovery and reporting APIs never confer executable authority: mutated sources recover deterministically and agree across front doors, and clean sources agree with strict compilation in every supported profile.",
+   "scope": "bounded reporting API, REPL and direct interpreter over a frozen corpus subset and its seeded mutations",
+   "assumptions": [
+    "The frozen subset is representative"
+   ],
+   "exclusions": [
+    "Completeness of recovery",
+    "Sources outside the frozen subset"
+   ],
+   "evidence": [
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/recovery_mutation.rs",
+     "test": "mutated_sources_recover_deterministically_and_agree_across_front_doors"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/diagnostics.rs",
+     "test": "all_clean_supported_profiles_agree_with_strict_compilation"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/diagnostics.rs",
+     "test": "ambiguous_closers_or_semantic_errors_do_not_invent_edits"
+    }
+   ]
+  },
+  {
+   "id": "PM01",
+   "area": "macros",
+   "claim_class": "tested",
+   "statement": "Macro expansion is a deterministic function of the canonical request bytes, names the violated budget, rejects deep input and output, never lets unexpanded or smuggled macro syntax reach the compiler, and the in-process expander claims no OS isolation.",
+   "scope": "khan::macros::expand and its wire forms",
+   "assumptions": [
+    "Expansion budgets are the intended limits"
+   ],
+   "exclusions": [
+    "Hostile native code in a worker",
+    "Macros outside the macro-expansion profile"
+   ],
+   "evidence": [
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macros.rs",
+     "test": "identical_declared_inputs_give_byte_identical_results_and_distinct_keys"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macros.rs",
+     "test": "expansion_and_recursion_budgets_name_the_violated_budget"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macros.rs",
+     "test": "nesting_budgets_reject_deep_input_and_deep_macro_output"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macros.rs",
+     "test": "unexpanded_or_smuggled_macro_syntax_never_reaches_the_compiler"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macros.rs",
+     "test": "in_process_manifest_claims_no_os_isolation"
+    }
+   ]
+  },
+  {
+   "id": "PM02",
+   "area": "macros",
+   "claim_class": "tested",
+   "statement": "Declared macro inputs cross the boundary only as pinned, relative, non-following, regular, bounded bytes, are used once and are never undeclared; budgets beyond the granted defaults are undeclared authority.",
+   "scope": "macro input capture and package-bound generator authority",
+   "assumptions": [
+    "Linux file semantics behave as documented"
+   ],
+   "exclusions": [
+    "Inputs obtained outside the capture path"
+   ],
+   "evidence": [
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "declared_inputs_cross_the_boundary_only_as_pinned_bytes"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "captured_files_are_pinned_relative_nofollow_regular_and_bounded"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macros.rs",
+     "test": "declared_inputs_are_pinned_used_once_and_never_undeclared"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/package_macro_provenance.rs",
+     "test": "budgets_beyond_the_granted_defaults_are_undeclared_authority"
+    }
+   ]
+  },
+  {
+   "id": "PM03",
+   "area": "macros",
+   "claim_class": "tested",
+   "statement": "A real sandboxed worker cannot reach files, environment, network, processes or inherited descriptors; the seccomp filter kills process creation, sockets and escape syscalls while allowing compute; runaway workers are killed by CPU and wall budgets and cleaned up; an unsupported sandbox never runs the worker unconfined and failed workers publish no cache entry. The same denials hold for a hostile native worker that never installs a filter, because the supervisor loads the filter through bubblewrap, refuses to run without it, and reports a forbidden system call as MX614.",
+   "scope": "the observed bubblewrap and seccomp worker on this Linux host",
+   "assumptions": [
+    "Kernel namespaces and seccomp work as documented; the reviewed worker binary is the one executed"
+   ],
+   "exclusions": [
+    "Kernel, bubblewrap or seccomp-filter vulnerabilities and timing channels (finding PF01)",
+    "Other kernels, bubblewrap versions or architectures (other architectures refuse to run)"
+   ],
+   "evidence": [
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "probe_cannot_reach_files_environment_network_processes_or_inherited_descriptors"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "the_worker_filter_kills_process_creation_sockets_and_escape_syscalls_but_allows_compute"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "real_worker_infinite_loops_are_killed_by_cpu_and_wall_budgets_and_cleaned_up"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "reviewed_identities_are_enforced_and_unsupported_sandboxes_never_run_unconfined"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "failed_workers_publish_no_cache_entry_and_committed_entries_survive"
+    },
+    {
+     "kind": "doc",
+     "path": "khan/docs/spec/macros.md",
+     "quote": "is the explicit error `MX601`, never an unconfined run."
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "a_hostile_worker_that_never_installs_a_filter_still_runs_under_the_supervisors"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "every_escape_syscall_is_killed_by_the_supervisor_filter_and_reported_as_mx614"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "the_filter_not_the_namespaces_is_what_stops_sockets_and_processes"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "a_hostile_worker_cannot_read_or_write_any_file_and_every_attempt_has_a_typed_errno"
+    }
+   ]
+  },
+  {
+   "id": "PP01",
+   "area": "packages",
+   "claim_class": "tested",
+   "statement": "Package manifests cannot reach outside their closure: traversal and unknown authorities are rejected, physical aliases, symlinks and fifos are refused before reading, cycles and nested ownership fail, and cumulative depth, byte and directory-walk budgets apply.",
+   "scope": "khan package resolution and snapshot capture",
+   "assumptions": [
+    "The filesystem is not modified concurrently outside the captured snapshot"
+   ],
+   "exclusions": [
+    "Remote registries (none exist)",
+    "Time-of-check races on hostile filesystems beyond the tested aliasing cases"
+   ],
+   "evidence": [
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/package.rs",
+     "test": "manifest_closure_rejects_unknown_authorities_and_traversal"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/package.rs",
+     "test": "physical_aliases_symlinks_and_fifos_are_rejected_before_reading"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/package.rs",
+     "test": "dependency_cycles_and_nested_package_ownership_fail"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/package.rs",
+     "test": "package_depth_counts_bytes_and_directory_walk_have_cumulative_budgets"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/package.rs",
+     "test": "output_guards_cover_every_input_alias_and_reject_stale_snapshot_install"
+    }
+   ]
+  },
+  {
+   "id": "PP02",
+   "area": "packages",
+   "claim_class": "tested",
+   "statement": "Locks and macro-provenance receipts bind exact artifacts, compiler profile and source identity: any receipt change invalidates the lock and cache key, a rewritten bound artifact is detected, an undeclared or changed generator authority and a receipt that authorizes publication or escapes its directory are rejected.",
+   "scope": "package locks with derived-module and macro-bundle provenance",
+   "assumptions": [
+    "SHA-256 collision resistance"
+   ],
+   "exclusions": [
+    "The honesty of the recorded compiler identity"
+   ],
+   "evidence": [
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/package_macro_provenance.rs",
+     "test": "any_receipt_change_invalidates_the_lock_and_cache_key"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/package_macro_provenance.rs",
+     "test": "rewriting_a_bound_artifact_after_resolution_is_detected"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/package_macro_provenance.rs",
+     "test": "undeclared_or_changed_generator_authority_is_rejected"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/package_macro_provenance.rs",
+     "test": "receipt_that_authorizes_publication_or_escapes_its_directory_is_rejected"
+    }
+   ]
+  },
+  {
+   "id": "PP03",
+   "area": "packages",
+   "claim_class": "tested",
+   "statement": "The release verifier fails closed on a tampered artifact (reporting both digests), a wrong trust role, revoked or expired keys, noncanonical bytes, symlinked artifacts, duplicate keys, unsupported manifest versions and missing notices; install, upgrade and rollback refuse tampered artifacts, downgrades, replays and modified previous releases and run with no network.",
+   "scope": "khan/tools/release_verify.py and release.py install against locally generated test keys",
+   "assumptions": [
+    "Ed25519 via the pinned OpenSSL CLI is sound"
+   ],
+   "exclusions": [
+    "Real signer identity, key custody and recovery (finding PF03)",
+    "Build isolation of the signed artifacts"
+   ],
+   "evidence": [
+    {
+     "kind": "python-test",
+     "file": "khan/tools/test_release.py",
+     "test": "test_tampered_artifact_is_reported_with_both_digests"
+    },
+    {
+     "kind": "python-test",
+     "file": "khan/tools/test_release.py",
+     "test": "test_wrong_trust_role_revocation_and_expiry_fail_closed"
+    },
+    {
+     "kind": "python-test",
+     "file": "khan/tools/test_release.py",
+     "test": "test_noncanonical_bytes_symlinked_artifacts_and_duplicate_keys_are_refused"
+    },
+    {
+     "kind": "python-test",
+     "file": "khan/tools/test_release.py",
+     "test": "test_upgrade_chain_downgrade_and_replay_are_refused"
+    },
+    {
+     "kind": "python-test",
+     "file": "khan/tools/test_release.py",
+     "test": "test_installation_runs_with_no_network_namespace"
+    }
+   ]
+  },
+  {
+   "id": "PP04",
+   "area": "packages",
+   "claim_class": "argued",
+   "statement": "A checksum or signature establishes only that bytes match what the holder of a trusted key signed; it does not establish who that holder is, that the build was isolated or that the artifact is safe, so no release claim rests on a signature alone.",
+   "scope": "release-qualification.md policy statement",
+   "assumptions": [
+    "The statement is accepted by the reviewer"
+   ],
+   "exclusions": [
+    "Any claim about the real signing key"
+   ],
+   "evidence": [
+    {
+     "kind": "doc",
+     "path": "khan/docs/spec/release-qualification.md",
+     "quote": "A checksum or signature shows that bytes match what the holder of a trusted key signed."
+    }
+   ]
+  },
+  {
+   "id": "PW01",
+   "area": "browser-compilation",
+   "claim_class": "tested",
+   "statement": "Emitted Wasm artifacts are scanned against the shared error table and a custom-section allowlist: every injected defect is rejected with its code, every clean artifact passes, and the browser compiler emits no image for programs the real frontend or adapter rejects.",
+   "scope": "release scan over every implemented profile and feature set; khan-browser-compiler",
+   "assumptions": [
+    "The injected defects are representative"
+   ],
+   "exclusions": [
+    "Defects the mutators do not model",
+    "Engine-specific Wasm validation differences"
+   ],
+   "evidence": [
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/wasm_release_scan.rs",
+     "test": "every_injected_defect_is_rejected_with_its_code_and_every_clean_artifact_passes"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/wasm_release_scan.rs",
+     "test": "every_implemented_profile_and_feature_set_has_clean_and_mutated_coverage"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/browser-compiler/tests/compiler.rs",
+     "test": "real_frontend_and_adapter_diagnostics_do_not_emit_an_image"
+    }
+   ]
+  },
+  {
+   "id": "PW02",
+   "area": "browser-compilation",
+   "claim_class": "tested",
+   "statement": "The host-authority wrapper grants only declared authorities: fetch is an exact-origin allowlist with bounded size, status, time and concurrency; forbidden imports are refused even when approved; ambient, WASI and component imports yield mismatch diagnostics; and every weakened deployed policy variant is flagged by its lint rule.",
+   "scope": "khan/web host-authorities.mjs and the shipped policy file",
+   "assumptions": [
+    "The wrapper, bridge and host hooks are not replaced by hostile code"
+   ],
+   "exclusions": [
+    "A malicious host or same-origin script (finding PF02)",
+    "Browser-enforced CSP, CORS and sandbox behavior beyond the retained loopback observations"
+   ],
+   "evidence": [
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/host-authorities.test.mjs",
+     "test": "fetch authority is an exact-origin allowlist: other origins, schemes and redirects never reach the network"
+    },
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/host-authorities.test.mjs",
+     "test": "forbidden imports (device, description, raw self-test, raw timers, timestamp queries) are refused even when approved"
+    },
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/host-policy.test.mjs",
+     "test": "every weakened variant is flagged by the lint rule that guards it, so a fixture cannot pass under a different policy unnoticed"
+    },
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/host-policy.test.mjs",
+     "test": "the plugin channel accepts only declared effects from its own frame and counts everything else"
+    }
+   ]
+  },
+  {
+   "id": "PW03",
+   "area": "browser-compilation",
+   "claim_class": "tested",
+   "statement": "The GPU runtime does not let forged handles widen authority: foreign, disposed and non-storage buffers stay unreadable, a createBuffer hook cannot make a uniform buffer readable, and forged adapters, devices or host environments cannot grant features, limits or feature sets whose requirements they do not satisfy.",
+   "scope": "production GpuRuntime against the instrumented fake adapter",
+   "assumptions": [
+    "The fake adapter models the WebGPU API surface used"
+   ],
+   "exclusions": [
+    "Physical device or driver behavior",
+    "A kernel granted a buffer can copy it out (documented non-claim)"
+   ],
+   "evidence": [
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/adversarial-gpu.test.mjs",
+     "test": "a granted kernel copies a STORAGE buffer out, while foreign, disposed and non-storage handles stay unreadable"
+    },
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/adversarial-gpu.test.mjs",
+     "test": "a createBuffer hook that adds COPY_SRC never turns a uniform buffer into a readable one"
+    },
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/adversarial-gpu.test.mjs",
+     "test": "a forged adapter or device cannot grant features or limits the runtime would otherwise require"
+    },
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/adversarial-gpu.test.mjs",
+     "test": "a forged host environment cannot select a feature set whose requirements it does not satisfy"
+    }
+   ]
+  },
+  {
+   "id": "PW04",
+   "area": "browser-compilation",
+   "claim_class": "tested",
+   "statement": "Seeded, deterministic, wall-clock-bounded fuzzing of the web manifest, authority manifest, host package, import reader and feature inspector reaches no defect: every outcome is a typed refusal or acceptance, no defect is registered, and the five previously registered reproducers are retained with regression tests.",
+   "scope": "web/test/fuzz-validators.mjs and corpus-v1.json",
+   "assumptions": [
+    "Mutators reach distinct validator outcomes"
+   ],
+   "exclusions": [
+    "Unregistered defects the seeded campaign does not reach",
+    "Inputs outside the five fuzzed entry points (finding PF05 is closed, not a proof of absence)"
+   ],
+   "evidence": [
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/fuzz-validators.test.mjs",
+     "test": "the full seeded campaign finds only registered defects and every other outcome is a typed refusal or acceptance"
+    },
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/fuzz-validators.test.mjs",
+     "test": "the retained corpus replays against the current entry points"
+    },
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/fuzz-validators.test.mjs",
+     "test": "mutators reach many distinct validator outcomes (the campaign is not vacuous)"
+    },
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/fuzz-validators.test.mjs",
+     "test": "no defect is registered in the corpus and none is reproduced by the full campaign or by any retained input"
+    },
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/validator-typed-refusals.test.mjs",
+     "test": "web-manifest: a non-array scheduler list is refused with M019, not a TypeError (was a.every is not a function)"
+    }
+   ]
+  },
+  {
+   "id": "PI01",
+   "area": "infrastructure",
+   "claim_class": "tested",
+   "statement": "The review-deployment policy rejects public activation in every form, bypass and Include-Everyone Access rules, shared review/public buckets, artifact previews, conflicting owners, plain-var secrets and structural claims of provisioned or deployed state.",
+   "scope": "infrastructure/src/deployment-policy.mjs over the checked-in declarations",
+   "assumptions": [
+    "The declarations describe the intended review topology"
+   ],
+   "exclusions": [
+    "Any actual Cloudflare or GitHub state"
+   ],
+   "evidence": [
+    {
+     "kind": "node-test",
+     "file": "infrastructure/test/deployment-policy.test.mjs",
+     "test": "rejects public activation in every form"
+    },
+    {
+     "kind": "node-test",
+     "file": "infrastructure/test/deployment-policy.test.mjs",
+     "test": "rejects bypass, Include-Everyone and missing Access applications"
+    },
+    {
+     "kind": "node-test",
+     "file": "infrastructure/test/deployment-policy.test.mjs",
+     "test": "rejects shared review/public buckets and public-looking stores"
+    },
+    {
+     "kind": "node-test",
+     "file": "infrastructure/test/deployment-policy.test.mjs",
+     "test": "structural validation refuses unknown fields and claims of provisioned or deployed state"
+    }
+   ]
+  },
+  {
+   "id": "PI02",
+   "area": "infrastructure",
+   "claim_class": "tested",
+   "statement": "Detached signatures bind exact frozen bytes and an independently pinned role and key; revoked, expired, future and duplicate trust identities fail closed; one public key cannot impersonate several roles; the artifact store writes atomically, verifies before streaming and rejects traversal, symlink and corrupt objects.",
+   "scope": "infrastructure crypto and store modules with ephemeral test keys",
+   "assumptions": [
+    "Node 24 crypto and the filesystem behave as documented"
+   ],
+   "exclusions": [
+    "Real signer custody (finding PF03)",
+    "Remote object stores"
+   ],
+   "evidence": [
+    {
+     "kind": "node-test",
+     "file": "infrastructure/test/crypto.test.mjs",
+     "test": "detached signatures bind exact frozen bytes and independently pinned role/key"
+    },
+    {
+     "kind": "node-test",
+     "file": "infrastructure/test/crypto.test.mjs",
+     "test": "revoked, expired, future and duplicate trust identities fail closed"
+    },
+    {
+     "kind": "node-test",
+     "file": "infrastructure/test/crypto.test.mjs",
+     "test": "one public key cannot impersonate multiple trust roles"
+    },
+    {
+     "kind": "node-test",
+     "file": "infrastructure/test/store.test.mjs",
+     "test": "corrupt artifacts produce no stream and no partial publication"
+    },
+    {
+     "kind": "node-test",
+     "file": "infrastructure/test/store.test.mjs",
+     "test": "symlink object and parent traversal are rejected"
+    }
+   ]
+  },
+  {
+   "id": "PI03",
+   "area": "infrastructure",
+   "claim_class": "argued",
+   "statement": "The infrastructure tooling is a local rehearsal: it creates no repositories, contacts neither GitHub nor Cloudflare, deploys nothing and refuses deploy, publish, push, github, wrangler and launch commands, so it makes no statement about any deployed account state.",
+   "scope": "infrastructure/README.md",
+   "assumptions": [
+    "The README describes the shipped CLI"
+   ],
+   "exclusions": [
+    "Account state, Access applications, routes, R2 bindings (B-CLOUDFLARE)"
+   ],
+   "evidence": [
+    {
+     "kind": "doc",
+     "path": "infrastructure/README.md",
+     "quote": "It does not create repositories, contact GitHub/Cloudflare, deploy a Worker, publish an artifact"
+    }
+   ]
+  },
+  {
+   "id": "PU01",
+   "area": "unsafe-operations",
+   "claim_class": "tested",
+   "statement": "Foreign functions are callable only through the explicit `unsafe.call` marker: a plain call is rejected, import declarations are scalar-only and exactly typed, constructed ASTs cannot make a foreign call implicit, constructed IR rechecks foreign prototypes, symbols and resources, and an export alias cannot interpose its own import. A foreign callee that unwinds, leaves Khan frames by longjmp, re-enters without bound or changes the buffer accounting aborts the process with R130-R133.",
+   "scope": "khan unsafe C import extension (unsafe-c-imports-0)",
+   "assumptions": [
+    "The foreign implementation honors the documented contract"
+   ],
+   "exclusions": [
+    "Foreign memory corruption, prototype violations and other contract breaches not visible to the boundary guard (finding PF08)",
+    "Aggregate imports beyond Copy records"
+   ],
+   "evidence": [
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_imports.rs",
+     "test": "import_declarations_are_scalar_only_and_unsafe_calls_are_exactly_typed"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_imports.rs",
+     "test": "constructed_ast_cannot_make_foreign_calls_implicit"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_imports.rs",
+     "test": "constructed_ir_rechecks_foreign_prototypes_symbols_and_resources"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_imports.rs",
+     "test": "export_alias_cannot_interpose_its_own_import"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_abi_foreign_unwind.rs",
+     "test": "a_cpp_exception_thrown_by_a_scalar_import_aborts_with_r130_instead_of_reaching_the_catching_caller"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_abi_foreign_unwind.rs",
+     "test": "a_longjmp_over_khan_frames_aborts_with_r131_when_the_process_exits_or_re_enters"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_abi_foreign_unwind.rs",
+     "test": "well_behaved_foreign_code_including_one_level_of_re_entry_still_runs"
+    }
+   ]
+  },
+  {
+   "id": "PU02",
+   "area": "unsafe-operations",
+   "claim_class": "tested",
+   "statement": "Foreign effects are rejected before any execution in the reference evaluator, constant evaluation and the MLIR route, owning records cannot appear in extern signatures, record imports are refused with typed errors by reference and Wasm routes, and the real C compiler rejects an implementation prototype that conflicts with the generated header.",
+   "scope": "reference, constant-evaluation, MLIR, Wasm and native-LLVM routes",
+   "assumptions": [
+    "The generated header is included by the foreign implementation"
+   ],
+   "exclusions": [
+    "Foreign code that does not include the header"
+   ],
+   "evidence": [
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_imports.rs",
+     "test": "reference_constants_and_mlir_reject_foreign_effects_before_any_execution"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_abi_import_gates.rs",
+     "test": "owning_records_cannot_be_extern_signatures"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_abi_import_gates.rs",
+     "test": "wasm_builds_refuse_copy_record_imports_and_install_nothing"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_imports.rs",
+     "test": "actual_c_compiler_rejects_implementation_prototype_mismatch"
+    }
+   ]
+  },
+  {
+   "id": "PO01",
+   "area": "ownership-soundness",
+   "claim_class": "tested",
+   "statement": "The closed reachable graph of the heap-owner/flat-loan model and of the typed handle-token and returned-loan-view model agree with khan::ownership::verify on every checked action, and a guard-removal canary per construct is killed.",
+   "scope": "finite models inherited from khan/verification/dossier.json claim C01",
+   "assumptions": [
+    "As stated in the inherited dossier"
+   ],
+   "exclusions": [
+    "Source semantics, runtime allocation, FFI, browser and device execution"
+   ],
+   "evidence": [
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/spec_ownership.rs",
+     "test": "finite_model_closes_with_the_documented_measurements_against_production_verify"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/spec_ownership.rs",
+     "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan"
+    }
+   ]
+  },
+  {
+   "id": "PO02",
+   "area": "ownership-soundness",
+   "claim_class": "proved",
+   "statement": "In the Lean calculi over owner bindings, flat loans, handle tokens and views of unbounded finite support, every admitted transition preserves its invariant and finite support, and every finite-support state reaches empty by cleanup.",
+   "scope": "khan/proofs/OwnerLoans.lean checked by the pinned Lean 4.36.0 at trust level 0",
+   "assumptions": [
+    "Lean kernel and standard foundations are trusted; the calculus models the intended rules"
+   ],
+   "exclusions": [
+    "Nothing proves the production verifier refines the calculus (inherited finding F001)",
+    "Source semantics, runtime allocation, FFI, browser and device execution"
+   ],
+   "evidence": [
+    {
+     "kind": "proof",
+     "theorems": [
+      "preservation",
+      "finite_preservation",
+      "cleanup_reaches_empty",
+      "reachable_invariant"
+     ],
+     "checker_pin": "khan/proofs/toolchain.json",
+     "sources": [
+      "khan/proofs/OwnerLoans.lean"
+     ],
+     "command": "python3 khan/tools/check_ownership_proof.py --lean <pinned lean> --sdk-manifest <manifest> --output <new dir>"
+    }
+   ]
+  }
+ ],
+ "threats": [
+  {
+   "id": "PT01",
+   "area": "compiler-inputs",
+   "threat": "An oversized, deeply nested or malformed program exhausts memory, time or the diagnostic machinery, or is silently accepted partially.",
+   "mitigation": "Explicit source, token, nesting, work and heap budgets with distinct codes; reporting never validates partial input; a grammar-wide fixture gate.",
+   "claims": [
+    "PC01",
+    "PC02"
+   ],
+   "findings": []
+  },
+  {
+   "id": "PT02",
+   "area": "compiler-inputs",
+   "threat": "Recovery or reporting paths yield an executable certificate for source the strict compiler rejects.",
+   "mitigation": "Recovery never grants authority; clean-source and mutation agreement tests across front doors.",
+   "claims": [
+    "PC03"
+   ],
+   "findings": [
+    "PF06"
+   ]
+  },
+  {
+   "id": "PT03",
+   "area": "macros",
+   "threat": "A macro or its declared input escapes its declared authority, smuggles unexpanded syntax or reads undeclared files.",
+   "mitigation": "Pinned, used-once declared inputs, deterministic expansion and a typed budget error for every limit.",
+   "claims": [
+    "PM01",
+    "PM02"
+   ],
+   "findings": []
+  },
+  {
+   "id": "PT04",
+   "area": "macros",
+   "threat": "A compile-time worker reads files, environment or network, spawns processes, runs forever or leaves state behind.",
+   "mitigation": "Bubblewrap namespaces, a seccomp filter, CPU/wall budgets, reviewed worker identity and no unconfined fallback.",
+   "claims": [
+    "PM03"
+   ],
+   "findings": [
+    "PF01"
+   ]
+  },
+  {
+   "id": "PT05",
+   "area": "packages",
+   "threat": "A manifest, alias, symlink or cycle makes the resolver read or write outside the declared package closure.",
+   "mitigation": "Closed manifest authorities, physical-alias rejection before reading, cumulative budgets and install guards.",
+   "claims": [
+    "PP01"
+   ],
+   "findings": []
+  },
+  {
+   "id": "PT06",
+   "area": "packages",
+   "threat": "A lock, receipt or release artifact is replaced or replayed while its identity still verifies.",
+   "mitigation": "Content-bound locks, receipt digests, fail-closed release verifier, downgrade and replay refusal.",
+   "claims": [
+    "PP02",
+    "PP03",
+    "PP04"
+   ],
+   "findings": [
+    "PF03",
+    "PF07"
+   ]
+  },
+  {
+   "id": "PT07",
+   "area": "browser-compilation",
+   "threat": "A hostile Wasm module, manifest or import section gains ambient authority or crashes the validators.",
+   "mitigation": "Declared-authority import object, forbidden-import refusal, release scan and seeded validator fuzzing.",
+   "claims": [
+    "PW01",
+    "PW02",
+    "PW04"
+   ],
+   "findings": [
+    "PF02",
+    "PF05"
+   ]
+  },
+  {
+   "id": "PT08",
+   "area": "browser-compilation",
+   "threat": "A forged adapter, device or handle grants GPU resources or features the runtime did not authorize.",
+   "mitigation": "Role/handle checks in GpuRuntime and feature-set validation against declared requirements.",
+   "claims": [
+    "PW03"
+   ],
+   "findings": []
+  },
+  {
+   "id": "PT09",
+   "area": "infrastructure",
+   "threat": "A declaration, store path or signature enables public exposure, traversal or trust-role confusion in the delivery tooling.",
+   "mitigation": "Deployment policy lint, pinned trust roles, atomic verified store and local-only tooling.",
+   "claims": [
+    "PI01",
+    "PI02",
+    "PI03"
+   ],
+   "findings": [
+    "PF03",
+    "PF04"
+   ]
+  },
+  {
+   "id": "PT10",
+   "area": "unsafe-operations",
+   "threat": "Foreign code is invoked implicitly or through a mismatched prototype, or a foreign effect reaches an unsupported route.",
+   "mitigation": "Explicit unsafe.call, exact typed prototypes rechecked in IR, route refusals and header-based compiler checks.",
+   "claims": [
+    "PU01",
+    "PU02"
+   ],
+   "findings": [
+    "PF08"
+   ]
+  },
+  {
+   "id": "PT11",
+   "area": "ownership-soundness",
+   "threat": "The ownership verifier accepts a use-after-move, loan conflict or forged completion that the calculus rejects.",
+   "mitigation": "Model correspondence, canaries and Lean calculus; open gaps recorded as inherited findings.",
+   "claims": [
+    "PO01",
+    "PO02"
+   ],
+   "findings": [
+    "F001",
+    "F005",
+    "F006"
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "id": "PF01",
+   "area": "macros",
+   "title": "The macro sandbox seccomp filter was applied only by the cooperative worker; it is now loaded by the supervisor and tested against a real hostile native worker, but the sandbox is still not qualified",
+   "severity": "major",
+   "claim_class": "argued",
+   "status": "mitigated",
+   "release_blocker": true,
+   "sources": [
+    {
+     "path": "khan/docs/spec/macros.md",
+     "quote": "or qualify the sandbox against a hostile native-code worker."
+    }
+   ],
+   "regression": [
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "a_hostile_worker_that_never_installs_a_filter_still_runs_under_the_supervisors"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "every_escape_syscall_is_killed_by_the_supervisor_filter_and_reported_as_mx614"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "the_filter_not_the_namespaces_is_what_stops_sockets_and_processes"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "a_hostile_worker_cannot_read_or_write_any_file_and_every_attempt_has_a_typed_errno"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "a_hostile_worker_cannot_raise_its_limits_and_huge_mappings_fail_with_enomem"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "a_hostile_worker_that_ignores_sigxcpu_is_still_stopped_by_the_hard_cpu_limit"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/macro_sandbox.rs",
+     "test": "memory_blowup_and_time_abuse_by_the_hostile_worker_keep_their_typed_budget_errors"
+    }
+   ],
+   "impact": "A hostile native worker is denied files, network, processes, namespace and mount calls, io_uring/bpf and filter changes by bubblewrap, the supervisor-loaded filter and rlimits, each with a typed error (MX610-MX614) or errno, and one found gap (a SIGXCPU-ignoring worker returned as a normal exit) is fixed. Still not qualified: kernel, bubblewrap or seccomp vulnerabilities, timing and speculative-execution channels, hosts other than x86-64 Linux/glibc (which refuse to run) and unreviewed worker identities."
+  },
+  {
+   "id": "PF02",
+   "area": "browser-compilation",
+   "title": "A malicious host or same-origin script is outside the host-authority threat model",
+   "severity": "major",
+   "claim_class": "argued",
+   "status": "open",
+   "release_blocker": true,
+   "sources": [
+    {
+     "path": "khan/docs/spec/host-authority-security.md",
+     "quote": "The host is not an adversary model here, and the instance cannot defend against it."
+    }
+   ],
+   "regression": {
+    "kind": "node-test",
+    "file": "khan/web/test/host-policy.test.mjs",
+    "test": "every weakened variant is flagged by the lint rule that guards it, so a fixture cannot pass under a different policy unnoticed"
+   },
+   "impact": "Deployments must rely on the browser, headers and the trusted wrapper; the instance alone gives no defense against its host."
+  },
+  {
+   "id": "PF03",
+   "area": "packages",
+   "title": "Release signer identity, key custody, recovery and rotation are unqualified external gates",
+   "severity": "release-blocking",
+   "claim_class": "argued",
+   "status": "open",
+   "release_blocker": true,
+   "sources": [
+    {
+     "path": "khan/docs/spec/release-qualification.md",
+     "quote": "A checksum or signature shows that bytes match what the holder of a trusted key signed."
+    }
+   ],
+   "regression": null,
+   "impact": "Signatures verified by the tooling prove nothing about who signed; no public release is possible until the signer and independent trust root exist (B-SIGNER)."
+  },
+  {
+   "id": "PF04",
+   "area": "infrastructure",
+   "title": "No deployed Cloudflare, GitHub or Access state is observed by this repository",
+   "severity": "major",
+   "claim_class": "argued",
+   "status": "open",
+   "release_blocker": true,
+   "sources": [
+    {
+     "path": "infrastructure/README.md",
+     "quote": "It does not create repositories, contact GitHub/Cloudflare, deploy a Worker, publish an artifact"
+    }
+   ],
+   "regression": null,
+   "impact": "Every infrastructure claim is about local declarations and tooling only (B-CLOUDFLARE, B-HOSTED-AUDIT)."
+  },
+  {
+   "id": "PF05",
+   "area": "browser-compilation",
+   "title": "Five fuzz-registered web-validator defects threw untyped TypeErrors instead of typed refusals",
+   "severity": "major",
+   "claim_class": "tested",
+   "status": "closed",
+   "release_blocker": false,
+   "sources": [
+    {
+     "path": "khan/web/test/fixtures/fuzz/fixed-defects-v1.json",
+     "quote": "defect:TypeError:a.every is not a function"
+    },
+    {
+     "path": "khan/web/test/fixtures/fuzz/fixed-defects-v1.json",
+     "quote": "defect:TypeError:The encoded data was not valid for encoding utf-#"
+    }
+   ],
+   "regression": [
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/validator-typed-refusals.test.mjs",
+     "test": "web-manifest: a non-array scheduler list is refused with M019, not a TypeError (was a.every is not a function)"
+    },
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/validator-typed-refusals.test.mjs",
+     "test": "authority-manifest: a non-array scheduler list is refused with M019, not a TypeError (was a.every is not a function)"
+    },
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/validator-typed-refusals.test.mjs",
+     "test": "host-package-imports: an invalid UTF-8 import name is refused with H005, not a TypeError"
+    },
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/validator-typed-refusals.test.mjs",
+     "test": "wasm-import-reader: an invalid UTF-8 import name is refused with H005, not a TypeError"
+    },
+    {
+     "kind": "node-test",
+     "file": "khan/web/test/validator-typed-refusals.test.mjs",
+     "test": "wasm-feature-inspector: an invalid UTF-8 name is refused with F013, not a TypeError"
+    }
+   ],
+   "impact": "Malformed manifests or Wasm import/name sections crashed the validators with an untyped exception instead of a coded refusal.",
+   "resolution": "Commit 8831e6a makes sameList refuse non-arrays (M019) and wraps the fatal UTF-8 decoders so host-authority and feature-set name readers refuse with H005 and F013. Each reproducer is retained in fixed-defects-v1.json with a regression test that fails on the pre-fix sources; corpus-v1.json was regenerated with no defect entries and the fuzz suite now asserts that none is registered or reproduced."
+  },
+  {
+   "id": "PF06",
+   "area": "compiler-inputs",
+   "title": "Legal CPU-concurrency programs are rejected by an over-conservative checker cursor budget (O300)",
+   "severity": "minor",
+   "claim_class": "tested",
+   "status": "open",
+   "release_blocker": true,
+   "sources": [
+    {
+     "path": ".planning/implementation/semantics-audit.json",
+     "quote": "still divergent: O300 cursor budget on the atomic spawn repro"
+    }
+   ],
+   "regression": null,
+   "impact": "A liveness defect of the checker, not an acceptance of illegal input; the CPU concurrency profile stays unavailable for the affected shapes."
+  },
+  {
+   "id": "PF07",
+   "area": "packages",
+   "title": "Builds made through a symlinked directory were not byte-reproducible",
+   "severity": "major",
+   "claim_class": "tested",
+   "status": "closed",
+   "release_blocker": false,
+   "sources": [
+    {
+     "path": "docs/Khan_Plans_and_ADRs/EXECUTION_STATUS.md",
+     "quote": "remapped only the lexical source prefix"
+    }
+   ],
+   "regression": {
+    "kind": "python-test",
+    "file": "khan/tools/test_release_repro.py",
+    "test": "test_symlinked_base_maps_both_spellings_of_every_prefix"
+   },
+   "impact": "A release signed from such a build could not be reproduced independently.",
+   "resolution": "remap_flags now maps the build root, HOME, target directory, source and toolchain in lexical and canonical spelling; the recorded symlink pair is byte-identical with zero build-root occurrences. Future releases must re-measure before signing."
+  },
+  {
+   "id": "PF08",
+   "area": "unsafe-operations",
+   "title": "A foreign implementation is trusted not to unwind, longjmp or touch Khan runtime state; unwinds, longjmps and accounting changes are now detected, other violations are not",
+   "severity": "major",
+   "claim_class": "argued",
+   "status": "mitigated",
+   "release_blocker": true,
+   "sources": [
+    {
+     "path": "khan/docs/spec/c-imports.md",
+     "quote": "The foreign implementation must not unwind, throw or `longjmp` across Khan frames"
+    }
+   ],
+   "regression": [
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_abi_foreign_unwind.rs",
+     "test": "a_cpp_exception_thrown_by_a_scalar_import_aborts_with_r130_instead_of_reaching_the_catching_caller"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_abi_foreign_unwind.rs",
+     "test": "a_cpp_exception_thrown_by_a_record_import_aborts_with_r130"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_abi_foreign_unwind.rs",
+     "test": "a_longjmp_over_khan_frames_aborts_with_r131_when_the_process_exits_or_re_enters"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_abi_foreign_unwind.rs",
+     "test": "foreign_code_that_changes_buffer_accounting_aborts_with_r133"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_abi_foreign_unwind.rs",
+     "test": "unbounded_re_entry_from_foreign_code_hits_the_nesting_limit_with_r132"
+    },
+    {
+     "kind": "rust-test",
+     "file": "khan/tests/c_abi_foreign_unwind.rs",
+     "test": "every_foreign_call_is_an_invoke_under_a_landing_pad_and_exports_check_the_guard"
+    }
+   ],
+   "impact": "Foreign C++ exceptions, longjmp over Khan frames, unbounded re-entry and buffer-accounting changes now abort deterministically with R130-R133 and SIGABRT instead of resuming with skipped Khan cleanups. Still trusted and unchecked: memory corruption outside the accounting, prototype conformance, longjmp that is never followed by exit or re-entry, and platforms other than x86-64 Linux/glibc."
+  }
+ ],
+ "inherited": [
+  {
+   "dossier": "khan/verification/dossier.json",
+   "sha256": "ddd822165693588254da3b9c29c66f5d3b0a41c79b269bb11357a0d4c35b22c9",
+   "findings": [
+    {
+     "id": "F001",
+     "claim_class": "argued",
+     "status": "open",
+     "release_blocker": true
+    },
+    {
+     "id": "F002",
+     "claim_class": "argued",
+     "status": "open",
+     "release_blocker": true
+    },
+    {
+     "id": "F003",
+     "claim_class": "argued",
+     "status": "open",
+     "release_blocker": true
+    },
+    {
+     "id": "F004",
+     "claim_class": "tested",
+     "status": "open",
+     "release_blocker": true
+    },
+    {
+     "id": "F005",
+     "claim_class": "argued",
+     "status": "open",
+     "release_blocker": true
+    },
+    {
+     "id": "F006",
+     "claim_class": "tested",
+     "status": "open",
+     "release_blocker": true
+    },
+    {
+     "id": "F007",
+     "claim_class": "tested",
+     "status": "closed",
+     "release_blocker": false
+    },
+    {
+     "id": "F008",
+     "claim_class": "tested",
+     "status": "mitigated",
+     "release_blocker": true
+    }
+   ]
+  }
+ ],
+ "review": {
+  "status": "unsigned",
+  "authors": [
+   "implementation-coordinator"
+  ],
+  "reviewer": null,
+  "signature": null,
+  "required": "A named independent reviewer who is not an author must examine this dossier and sign its digest; unresolved findings stay release blockers until closed with regression tests."
+ }
+}

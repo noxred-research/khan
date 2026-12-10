@@ -1,0 +1,146 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-bindings-receipt",
+ "profile_id": "system-edge",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "The committed generated scalar JS binding (init single-flight, BigInt/boolean codecs, error table, reentrancy, disposal, unsafe subpath) and the release-artifact scan over the injected-defect corpus, executed in the engine. Scalar ABI only: strings, handles, resources, memory-growth views and async lifetimes are not covered.",
+ "measured_at_utc": "2026-11-14T04:43:12.578Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "chromium",
+  "source": "system package (Microsoft Edge for Linux)",
+  "executable": "/usr/bin/microsoft-edge",
+  "version_output": "Microsoft Edge 157.0.4341.46",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+ },
+ "inputs": {
+  "compiler_sha256": "9f0f07ac99685a0d31f057889ee509c5ce87880bcf692bc7c43026c0eca0d582",
+  "generated_binding": [
+   {
+    "path": "web/bindings/generated/scalar/package.json",
+    "sha256": "8f7eb1ad4f798bd235d7bfed2cd65b05f87c560a2da48a4e5ae1c89bf6e698cd"
+   },
+   {
+    "path": "web/bindings/generated/scalar/scalar.d.mts",
+    "sha256": "247cd1a01ec298831f58b2923d75985730fdbb3a16c3f88ca16ce3cb5da8ff06"
+   },
+   {
+    "path": "web/bindings/generated/scalar/scalar.internal.mjs",
+    "sha256": "e0e82945e3d95e94aa826cba3183f2e45a3349847bc7ccc9a8838b1e20f6b6e1"
+   },
+   {
+    "path": "web/bindings/generated/scalar/scalar.mjs",
+    "sha256": "7e5cef84c0a90dd478f55ebfcb79cd521cfab804642d1b564c3cf222db94f0c3"
+   },
+   {
+    "path": "web/bindings/generated/scalar/scalar.unsafe.d.mts",
+    "sha256": "7d2f40fe68dc0b7fda75ed394c3945581f0c46d9008e032efc278a52922a8793"
+   },
+   {
+    "path": "web/bindings/generated/scalar/scalar.unsafe.mjs",
+    "sha256": "180751d0b286ad26300f8cf08fbf8a139cf924e41b512ba360f2a8a0dfc627ed"
+   }
+  ],
+  "fixture_module_sha256": "ec34571a112ff59e7c8205469079ff6e6caf99abacbd9985f402071fad7e5e73",
+  "loader": {
+   "path": "web/wasm-runtime.mjs",
+   "sha256": "95e52c4a6a7f0191303bb18d40948fef4d86106df4e4dc0f2482d166b12e7952"
+  },
+  "scan": {
+   "path": "web/wasm-binary.mjs",
+   "sha256": "3f920dc394b274a394b793206d520e53ff7b01ebcedaca676c1386a19aab8c70"
+  },
+  "pins_sha256": "338f357ea8755e75d4a88471a3ca1dd013dd9bf04354e3d731fa0ce5561638bf",
+  "corpus": {
+   "cases": 521,
+   "js_cases": 518,
+   "defect_classes": 34,
+   "index_sha256": "2045f13382b5e25b155056ed9d70d4c4e148b54074a7576f755d66f7a2680a40"
+  }
+ },
+ "flags": [
+  "--headless=new",
+  "--disable-gpu",
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--disable-extensions",
+  "--disable-sync",
+  "--disable-background-networking",
+  "--proxy-server=http://127.0.0.1:9",
+  "--proxy-bypass-list=<-loopback>;127.0.0.1",
+  "--user-data-dir=<fresh private profile>"
+ ],
+ "page": {
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+  "crossOriginIsolated": false,
+  "secureContext": true,
+  "symbolDispose": "symbol"
+ },
+ "counts": {
+  "passed": 10,
+  "failed": 0
+ },
+ "rows": [
+  {
+   "id": "public-surface-exact",
+   "status": "passed"
+  },
+  {
+   "id": "single-flight-init-one-instance",
+   "status": "passed",
+   "detail": {
+    "instantiations": 1,
+    "liveAfterDispose": 0
+   }
+  },
+  {
+   "id": "configuration-mismatch-rejects",
+   "status": "passed"
+  },
+  {
+   "id": "bigint-and-codec-checks",
+   "status": "passed"
+  },
+  {
+   "id": "output-authority-and-main",
+   "status": "passed"
+  },
+  {
+   "id": "trap-translated-and-poisons",
+   "status": "passed"
+  },
+  {
+   "id": "reentrancy-rejected",
+   "status": "passed"
+  },
+  {
+   "id": "disposal-idempotent-and-symbol-dispose",
+   "status": "passed",
+   "detail": {
+    "symbolDispose": "supported"
+   }
+  },
+  {
+   "id": "unsafe-subpath-raw-access",
+   "status": "passed"
+  },
+  {
+   "id": "release-scan-injected-defect-corpus",
+   "status": "passed",
+   "detail": {
+    "accepted": 55,
+    "rejected": 463,
+    "defect_classes": 33
+   }
+  }
+ ],
+ "failures": [],
+ "unexpected_loopback_requests": [],
+ "status": "observed-all-passed"
+}

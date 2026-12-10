@@ -1,0 +1,111 @@
+{
+  "acceptance": [
+    "K006-AC03",
+    "K008-AC01"
+  ],
+  "cells": 147,
+  "contract": "exp-neg-approx-0; bit-identical to gpu_softmax::evaluate (fixed 256-lane order); tolerance vs f64 real exp |p-r| <= r*(2^-20 + |d|*2^-23 + (ceil(cols/256)+8)*2^-23) + 2^-100",
+  "dataFamilies": [
+    "uniform",
+    "wide",
+    "equal",
+    "tiny",
+    "zeros",
+    "large",
+    "cutoff"
+  ],
+  "execution": "native-aot-sm120-ptx-jit-disabled",
+  "faultCells": 6,
+  "kind": "khan-gpu-softmax-hardware-receipt",
+  "quick": false,
+  "schemaVersion": 1,
+  "shapes": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      5,
+      63
+    ],
+    [
+      5,
+      255
+    ],
+    [
+      5,
+      256
+    ],
+    [
+      5,
+      257
+    ],
+    [
+      3,
+      511
+    ],
+    [
+      2,
+      512
+    ],
+    [
+      2,
+      513
+    ],
+    [
+      9,
+      1025
+    ],
+    [
+      1,
+      4099
+    ],
+    [
+      1000,
+      3
+    ],
+    [
+      64,
+      4097
+    ],
+    [
+      1,
+      20000
+    ],
+    [
+      257,
+      65
+    ],
+    [
+      1031,
+      1017
+    ],
+    [
+      1,
+      1048573
+    ],
+    [
+      1048573,
+      1
+    ],
+    [
+      4,
+      262139
+    ],
+    [
+      2048,
+      511
+    ]
+  ],
+  "task": "P004-T05",
+  "worstErrorOverTolerance": 0.341346188373785,
+  "worstRelativeErrorOverRealExp": 4.035710225529914e-6
+}

@@ -1,0 +1,53 @@
+{
+ "description": "CSP that grants only 'unsafe-eval' (no wasm-unsafe-eval): engines may still allow Wasm through unsafe-eval; the linter rejects both the unsafe-eval and the missing wasm-unsafe-eval.",
+ "expect": {
+  "doc.add": "42",
+  "doc.eval": "allowed",
+  "doc.load": "ok",
+  "doc.loader_import": "ok",
+  "doc.manifest_fetch": "ok",
+  "doc.raw_compile": "ok",
+  "doc.streaming_compile": "ok",
+  "worker.add": "42",
+  "worker.load": "ok"
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+   "x-content-type-options": "nosniff"
+  },
+  "worker": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "csp-unsafe-eval-only",
+ "lint": {
+  "document": {
+   "expect_codes": [
+    "CSP_UNSAFE_EVAL",
+    "CSP_WASM_UNSAFE_EVAL_MISSING"
+   ],
+   "expect_ok": false,
+   "role": "compute-document"
+  },
+  "worker": {
+   "expect_codes": [
+    "CSP_UNSAFE_EVAL",
+    "CSP_WASM_UNSAFE_EVAL_MISSING"
+   ],
+   "expect_ok": false,
+   "role": "compute-worker"
+  }
+ },
+ "notes": "Control: whether an engine lets unsafe-eval stand in for wasm-unsafe-eval.",
+ "role": "compute-document+compute-worker",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {}
+ }
+}

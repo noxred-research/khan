@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "khan-component-adapter-pins",
+  "note": "Version pins of the separate WASI/component adapter experiment (ADR-K021, K021-AC02). The tools are installed OUTSIDE the repository; toolchain.mjs refuses to run unless every digest and version below matches. Not an approved dependency and not a qualified route: a candidate pin for one experiment, re-qualified before any change.",
+  "install_root": "/buildspace/workspace/khan-offline-toolchains-2026-12-10/wasm-component",
+  "installed_on": "2026-12-10",
+  "node": "v26.15.0",
+  "tools": {
+    "wasmtime": {
+      "version": "51.0.1",
+      "output": "wasmtime 51.0.1 (af889753a 2026-12-04)",
+      "source_url": "https://github.com/bytecodealliance/wasmtime/releases/download/v51.0.1/wasmtime-v51.0.1-x86_64-linux.tar.xz",
+      "archive": "downloads/wasmtime-v51.0.1-x86_64-linux.tar.xz",
+      "archive_sha256": "8c811009ab8a6eb455848db88de26b4f907fda6369327eb8f836e2c1c05f48f8",
+      "archive_sha256_matches_release_asset_digest": true,
+      "binary": "wasmtime/wasmtime",
+      "binary_sha256": "a29b54a6ab83f5d70d85af3f1315135ca573955a63e8b3296cd6ca8b374b6890"
+    },
+    "wasm-tools": {
+      "version": "1.264.0",
+      "output": "wasm-tools 1.264.0 (9929c14cf 2026-12-02)",
+      "source_url": "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.264.0/wasm-tools-1.264.0-x86_64-linux.tar.gz",
+      "archive": "downloads/wasm-tools-1.264.0-x86_64-linux.tar.gz",
+      "archive_sha256": "cd8f0476b2cf39b5ea938b1617cfd26b288323049ba623db111b49da718fd4a1",
+      "archive_sha256_matches_release_asset_digest": true,
+      "binary": "wasm-tools/wasm-tools",
+      "binary_sha256": "b3da8951da00ec4a0347a699c141deb3ee7b07415dbf5f4a7d1dcf4c35fbc415"
+    },
+    "jco": {
+      "version": "1.43.0",
+      "package": "@bytecodealliance/jco",
+      "registry": "https://registry.npmjs.org/",
+      "tarball": "jco/tarballs/bytecodealliance-jco-1.43.0.tgz",
+      "tarball_sha256": "9317d8cf759685f14f29c056d16cdba2c28f0b3cc04acbf80d867ad5db833509",
+      "integrity": "sha512-tx296CilxHBbdnMhfJ947FA4b28mG/G6drM6HsiAAGiI+cbmmDJ41EFV8dj0bwDZ/mLtE3vVS81pQNB21nhdVg==",
+      "transpile_engine": {
+        "package": "@bytecodealliance/jco-transpile",
+        "version": "0.25.0",
+        "integrity": "sha512-S+zno0qCmM/7nuMEbLmu7dMimSlv/sZLs/xrmkKgm3ZMISy4ASzoPX7vfxGUSTi3r7DnaNqo4HPhnOFySqst2A=="
+      },
+      "preview2_shim": {
+        "package": "@bytecodealliance/preview2-shim",
+        "version": "0.32.0",
+        "tarball": "jco/tarballs/bytecodealliance-preview2-shim-0.32.0.tgz",
+        "tarball_sha256": "dadbae00ec8632107f1d89fdbca0ade36218da935021fe3ad0c18ca2358d7854",
+        "integrity": "sha512-yQJSilILbENZP0iRlqzyizzJAPRsGryyfQELNx0YD3vGaEPjJLLbFMqZyX3Vvo2XPDw4T2X6BeU4wuWyceSY9g==",
+        "used_by_generated_output": false
+      },
+      "binary": "jco/node_modules/.bin/jco",
+      "package_json_sha256": "99d1f7eb166753768493022fbac335af2e1e21690a9e44f46c50ba0ad33979ad",
+      "package_lock_sha256": "9d2a5fd6cf11a86a635f399197299c1d5ae2016780671e4159357e1ab85c7186",
+      "install": "npm install --ignore-scripts (package.json pins exact jco and preview2-shim versions)"
+    }
+  },
+  "wasi": {
+    "version": "0.2.12",
+    "note": "Only the mismatch fixture imports a WASI interface (wasi:random/random@0.2.12). No sample world imports WASI; the adapter provides no WASI shim (jco --no-wasi-shim) and refuses WASI imports a pinned world does not declare."
+  },
+  "wit": {
+    "path": "wit/khan-scalar.wit",
+    "sha256": "a7318b9000901113450c98ba21c416f80ca51d127d14837c3053f3edf2c7bdc5",
+    "package": "khan:scalar@0.1.0"
+  },
+  "transpile_options": [
+    "--instantiation",
+    "async",
+    "--no-wasi-shim",
+    "--no-nodejs-compat",
+    "--no-typescript",
+    "--quiet"
+  ],
+  "worlds": {
+    "khan:scalar/adder@0.1.0": {
+      "wit_world": "adder",
+      "imports": [],
+      "exports": [
+        "khan:scalar/ops@0.1.0"
+      ],
+      "host_functions": {},
+      "exported_functions": {
+        "khan:scalar/ops@0.1.0": [
+          "add"
+        ]
+      }
+    },
+    "khan:scalar/metered-adder@0.1.0": {
+      "wit_world": "metered-adder",
+      "imports": [
+        "khan:scalar/meter@0.1.0"
+      ],
+      "exports": [
+        "khan:scalar/ops@0.1.0"
+      ],
+      "host_functions": {
+        "khan:scalar/meter@0.1.0": [
+          "tick"
+        ]
+      },
+      "exported_functions": {
+        "khan:scalar/ops@0.1.0": [
+          "add"
+        ]
+      }
+    }
+  }
+}

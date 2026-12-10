@@ -1,0 +1,5 @@
+# Exclusive prefix sum over every input element, without a validity mask.
+kernel prefix_words(in words Buffer<u32>, inout prefixes Buffer<u32>) {
+    words # Lexer comments may separate operands.
+    prefixes tensor.scan.exclusive.add.wrap
+}

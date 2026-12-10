@@ -1,0 +1,46 @@
+name: Feature request
+description: Propose a new capability or a change in behavior
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea. Check the [changelog](https://github.com/noxred-research/khan/blob/main/CHANGELOG.md)
+        and existing issues first. Language changes are specified in `docs/spec/` before they are implemented;
+        proposals that widen compiler, macro, package or runtime authority are reviewed against the
+        [security policy](https://github.com/noxred-research/khan/blob/main/SECURITY.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can you not do today, and why does it matter?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: What should Khan do? Name the syntax, command, flag or specification page if you know it.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety and authority impact
+      description: Would this change what a compiler input, macro, package or program may read, write, execute or send? How would it stay safe by default?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the documentation and existing issues.
+          required: true

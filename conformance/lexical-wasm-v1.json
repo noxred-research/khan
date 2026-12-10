@@ -1,0 +1,1980 @@
+{
+  "schema_version": 1,
+  "kind": "khan-production-conformance-corpus",
+  "corpus_version": "lexical-octets-wasm-1",
+  "scope": "Private standalone check/reference/native and separately selected lexical-octets-wasm-v1 Node observations. No old Wasm-schema widening, physical GPU, package, C, JIT, browser-matrix or release qualification.",
+  "cases": [
+    {
+      "id": "unicode-one-owner-no-copy",
+      "category": "view-no-copy",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn read(in t Text)->i64 effects[trap]{t text.scalars} fn main() effects[allocation trap host-io]{\"İ😀\\0\" let t t 2 6 text.slice.with {read} t text.len + println}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: İ occupies two UTF-8 octets, 😀 four, and NUL one. The selected emoji has one scalar; adding the unchanged seven-octet owner length gives eight. Seven payload bytes and one owner cannot admit a copy. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          },
+          "wasm": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "heap_bytes": 7,
+            "owners": 1
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "heap_bytes": 7,
+            "owners": 1
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "nested-bytes-relative-extent",
+      "category": "view-no-copy",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn read(in b Bytes)->i64 effects[trap]{b 0 bytes.get} fn main() effects[allocation trap host-io]{b\"\\xff\\xc4\\xb0\\0\" 1 4 bytes.slice.with {1 3 bytes.slice.with {read println}}}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: The outer extent is [196,176,0]. Its relative [1,3) extent begins with octet 176. Four payload bytes and one owner admit nested views but not copies. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "176\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "zero",
+            "stdout": "176\n",
+            "diagnostic_codes": []
+          },
+          "wasm": {
+            "exit": "zero",
+            "stdout": "176\n",
+            "diagnostic_codes": []
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "176\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "heap_bytes": 4,
+            "owners": 1
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "176\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "heap_bytes": 4,
+            "owners": 1
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "176\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "nul-and-empty-text-extents",
+      "category": "view-unicode",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn main() effects[allocation trap host-io]{\"İ\\0😀\" let t t 2 3 text.slice.with {text.print} t 7 7 text.slice.with {text.len println}}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: [2,3) is the embedded NUL, not a C-string terminator. The valid end-boundary [7,7) extent has zero octets and prints zero after the NUL. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "\u00000\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "zero",
+            "stdout": "\u00000\n",
+            "diagnostic_codes": []
+          },
+          "wasm": {
+            "exit": "zero",
+            "stdout": "\u00000\n",
+            "diagnostic_codes": []
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "\u00000\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "heap_bytes": 7,
+            "owners": 1
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "\u00000\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "heap_bytes": 7,
+            "owners": 1
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "\u00000\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "explicit-copy-payload-ceiling",
+      "category": "view-quota",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn main() effects[allocation trap host-io]{\"İ😀\\0\" let t t 2 6 text.slice.copy text.scalars t text.len + println}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: A four-octet emoji copy plus the live seven-octet owner needs eleven payload bytes. Native heap seven rejects with R105 before any print; the unconstrained reference result is one plus seven. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          },
+          "wasm": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "heap_bytes": 7,
+            "owners": 2
+          },
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "heap_bytes": 7,
+            "owners": 2
+          },
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "explicit-copy-owner-ceiling",
+      "category": "view-quota",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn main() effects[allocation trap host-io]{\"İ😀\\0\" let t t 2 6 text.slice.copy text.scalars t text.len + println}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: Eleven payload bytes fit, but a copy needs a second live owner. Native owners one rejects with R105; reference independently computes eight. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          },
+          "wasm": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "heap_bytes": 11,
+            "owners": 1
+          },
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "heap_bytes": 11,
+            "owners": 1
+          },
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "explicit-copy-exact-ceilings",
+      "category": "view-quota",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn main() effects[allocation trap host-io]{\"İ😀\\0\" let t t 2 6 text.slice.copy text.scalars t text.len + println}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: Eleven payload bytes and two owners admit the seven-octet original and four-octet emoji copy. One copied scalar plus the original seven-octet length is eight. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          },
+          "wasm": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "heap_bytes": 11,
+            "owners": 2
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "heap_bytes": 11,
+            "owners": 2
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "generic-copy-prefix-view",
+      "category": "view-generic",
+      "language_profile": "text-views-experiment-0",
+      "source": "word count generic[T] where[T Copy][T Text -- T i64] effects[trap]{0 4 text.slice.with {text.scalars}} fn main() effects[allocation trap host-io]{42 \"😀\" generic.call count[i64] + println}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: The Copy prefix 42 remains beneath a generic Text view. The selected emoji contributes one scalar, so addition yields 43. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "43\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "zero",
+            "stdout": "43\n",
+            "diagnostic_codes": []
+          },
+          "wasm": {
+            "exit": "zero",
+            "stdout": "43\n",
+            "diagnostic_codes": []
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "43\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "heap_bytes": 4,
+            "owners": 1
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "43\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "heap_bytes": 4,
+            "owners": 1
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "43\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "generic-record-nested-active-sums",
+      "category": "view-active-sum",
+      "language_profile": "text-views-variants-experiment-0",
+      "source": "record P generic[T] where[T Copy]{text Text,bytes Bytes,n T} enum Inner generic[T] where[T Copy]{Owned P[T],Meta T} enum Outer generic[T] where[T Copy]{Wrapped Inner[T],Meta T} word read generic[T] where[T Copy][Outer[T] -- i64] effects[trap]{enum.match Outer[T]{Wrapped{enum.match Inner[T]{Owned{let p p field.with P[T] text in {2 6 text.slice.with {text.scalars p field.take P[T] bytes bytes.len +}}} Meta{drop 0}}} Meta{drop 0}}} fn main() effects[allocation trap host-io]{\"İ😀\" b\"\\xff\\0\" true record.new P[bool] enum.new Inner[bool] Owned enum.new Outer[bool] Wrapped generic.call read[bool] println}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: The selected Text emoji has one scalar and the disjoint Bytes sibling has two octets. Consuming the sibling while the Text field is borrowed yields three without aliasing it. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          },
+          "wasm": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "heap_bytes": 8,
+            "owners": 2
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "heap_bytes": 8,
+            "owners": 2
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "branch-within-nested-view",
+      "category": "view-control-flow",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn main() effects[allocation trap host-io]{\"İ😀\" let t t 0 6 text.slice.with {true if{2 6 text.slice.with {text.scalars}}else{text.scalars}} t text.len + println}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: The true branch selects the emoji within the full six-octet parent view. Its one scalar plus the unchanged owner length six yields seven. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "7\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "zero",
+            "stdout": "7\n",
+            "diagnostic_codes": []
+          },
+          "wasm": {
+            "exit": "zero",
+            "stdout": "7\n",
+            "diagnostic_codes": []
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "7\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "heap_bytes": 6,
+            "owners": 1,
+            "controls": 2
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "7\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "heap_bytes": 6,
+            "owners": 1,
+            "controls": 2
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "7\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "returned-active-sum-owner-reuse",
+      "category": "view-active-cleanup",
+      "language_profile": "text-views-variants-experiment-0",
+      "source": "enum Inner{T Text,N i64} enum Outer{W Inner,N i64} fn make(flag bool)->Outer effects[allocation trap]{flag if{\"İ😀\" enum.new Inner T}else{7 enum.new Inner N} enum.new Outer W} fn main() effects[allocation trap host-io]{true make drop false make drop \"x\" text.len println}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: Dropping the returned unknown active Text alternative frees the only owner before a scalar alternative and a fresh one-octet Text are used. The final length is one. The six-byte/one-owner ceiling detects retained ownership but does not prove release trace order. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          },
+          "wasm": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "heap_bytes": 6,
+            "owners": 1
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "heap_bytes": 6,
+            "owners": 1
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "loop-changing-active-sum",
+      "category": "view-active-cleanup",
+      "language_profile": "text-views-variants-experiment-0",
+      "source": "record Empty {} enum Inner{T Text,N i64} enum Outer{W Inner,E Empty} fn make()->Outer effects[]{7 enum.new Inner N enum.new Outer W} fn main() effects[allocation trap nontermination-possible host-io]{make 0 while{dup 3 <}{1 + swap enum.match Outer{W{enum.match Inner{T{0 4 text.slice.with {text.scalars drop}} N{drop}}} E{drop}} dup 1 == if{\"😀\" enum.new Inner T enum.new Outer W}else{9 enum.new Inner N enum.new Outer W} swap} swap drop println}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: Three iterations consume the prior active alternative and replace it; only iteration one creates Text. The final loop count is three. Four bytes, one owner and one reusable control suffice. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          },
+          "wasm": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "heap_bytes": 4,
+            "owners": 1,
+            "controls": 1
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "heap_bytes": 4,
+            "owners": 1,
+            "controls": 1
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "utf8-interior-boundary-rejection",
+      "category": "view-boundary",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn main() effects[allocation trap]{\"İ😀\" 1 6 text.slice.with {text.len drop}}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: Offset one is a continuation octet within the two-octet İ, not a UTF-8 scalar boundary. Text slicing must fail TX103 before entering the view body. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX103"
+            ]
+          },
+          "native": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX103"
+            ]
+          },
+          "wasm": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX103"
+            ]
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX103"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX103"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX103"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "negative-byte-range-rejection",
+      "category": "view-boundary",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn main() effects[allocation trap]{b\"\\xff\" -1 1 bytes.slice.with {bytes.len drop}}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: A negative start cannot designate an octet extent, regardless of whether its contents form UTF-8. Range validation produces TX101 before the body. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX101"
+            ]
+          },
+          "native": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX101"
+            ]
+          },
+          "wasm": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX101"
+            ]
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX101"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX101"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX101"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "active-sum-view-trap-prefix",
+      "category": "view-active-cleanup",
+      "language_profile": "text-views-variants-experiment-0",
+      "source": "enum Inner{T Text,N i64} enum Outer{W Inner,N i64} fn read(take e Outer) effects[trap host-io]{e enum.match Outer{W{enum.match Inner{T{0 4 text.slice.with {text.scalars println trap}} N{drop}}} N{drop}}} fn main() effects[allocation trap host-io]{\"😀\" enum.new Inner T enum.new Outer W read}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: Matching the active nested Text case exposes one emoji scalar. println emits one before explicit trap R012. A process observation retains that prefix but cannot establish release chronology. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "nonzero",
+            "stdout": "1\n",
+            "diagnostic_codes": [
+              "R012"
+            ]
+          },
+          "native": {
+            "exit": "nonzero",
+            "stdout": "1\n",
+            "diagnostic_codes": [
+              "R012"
+            ]
+          },
+          "wasm": {
+            "exit": "nonzero",
+            "stdout": "1\n",
+            "diagnostic_codes": [
+              "R012"
+            ]
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "1\n",
+            "diagnostic_codes": [
+              "R012"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "1\n",
+            "diagnostic_codes": [
+              "R012"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "1\n",
+            "diagnostic_codes": [
+              "R012"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "active-bytes-decode-trap-prefix",
+      "category": "view-active-cleanup",
+      "language_profile": "text-views-variants-experiment-0",
+      "source": "enum U{B Bytes,N i64} fn read(take u U) effects[allocation trap host-io]{u enum.match U{B{0 2 bytes.slice.with {\"\\0\" text.print bytes.copy bytes.decode drop}} N{drop}}} fn main() effects[allocation trap host-io]{b\"\\0\\xff\" enum.new U B read}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: NUL is emitted first. Copying the two-octet Bytes extent is valid, but decoding octet 255 as UTF-8 fails TX102. Captured stdout is exactly one NUL. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "nonzero",
+            "stdout": "\u0000",
+            "diagnostic_codes": [
+              "TX102"
+            ]
+          },
+          "native": {
+            "exit": "nonzero",
+            "stdout": "\u0000",
+            "diagnostic_codes": [
+              "TX102"
+            ]
+          },
+          "wasm": {
+            "exit": "nonzero",
+            "stdout": "\u0000",
+            "diagnostic_codes": [
+              "TX102"
+            ]
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "\u0000",
+            "diagnostic_codes": [
+              "TX102"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "\u0000",
+            "diagnostic_codes": [
+              "TX102"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "\u0000",
+            "diagnostic_codes": [
+              "TX102"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "sequential-view-control-reuse",
+      "category": "view-quota",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn main() effects[allocation trap host-io]{\"x\" let t t 0 1 text.slice.with {text.len println} t 0 1 text.slice.with {text.len println}}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: Each one-octet view prints one and ends before the next begins. A single control must be reusable rather than cumulatively consumed. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "1\n1\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "zero",
+            "stdout": "1\n1\n",
+            "diagnostic_codes": []
+          },
+          "wasm": {
+            "exit": "zero",
+            "stdout": "1\n1\n",
+            "diagnostic_codes": []
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n1\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "controls": 1
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n1\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "controls": 1
+          },
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n1\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "nested-view-control-ceiling",
+      "category": "view-quota",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn main() effects[allocation trap host-io]{\"x\" 0 1 text.slice.with {0 1 text.slice.with {text.len println}}}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: Nested views require two simultaneously live controls. Native controls one fails R105 before printing; unconstrained reference reaches the inner one-octet extent. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          },
+          "wasm": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "controls": 1
+          },
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "controls": 1
+          },
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "finite-loop-native-work-fuel",
+      "category": "view-fuel",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn main() effects[allocation trap nontermination-possible host-io]{\"x\" let t 0 while{dup 10000 <}{1 + t 0 1 text.slice.with {text.len drop}} println}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: The reference loop increments zero to 10000. Native work 1000 cannot complete those iterations and must exit R100 before printing. Native work is not reference --steps. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "10000\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R100"
+            ]
+          },
+          "wasm": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R100"
+            ]
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "10000\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "work": 1000
+          },
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R100"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "work": 1000
+          },
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R100"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "instruction-free-loop-terminator-fuel",
+      "category": "view-fuel",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn main() -> bool effects [nontermination-possible] { true while { dup } {} }",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: The true carried predicate never becomes false and the loop body contains no instructions. Both separately bounded execution models must diagnose R100; native terminators must charge work even when optimized blocks contain no instructions. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R100"
+            ]
+          },
+          "native": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R100"
+            ]
+          },
+          "wasm": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R100"
+            ]
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "arguments": [
+            "--steps",
+            "32"
+          ],
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R100"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "work": 32
+          },
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R100"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "work": 32
+          },
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R100"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "zero-native-work-before-output",
+      "category": "view-fuel",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn main() effects[trap host-io]{42 println}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: Native work zero admits no charged instruction or terminator, so R100 precedes host output. Reference has its normal budget and prints 42. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R100"
+            ]
+          },
+          "wasm": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R100"
+            ]
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "work": 0
+          },
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R100"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "work": 0
+          },
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R100"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "zero-native-payload-ceiling",
+      "category": "view-quota",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn main() effects[allocation trap host-io]{\"x\" text.len println}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: A nonempty one-octet Text cannot fit heap zero. Native allocation fails R105 before printing; unconstrained reference prints its length one. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          },
+          "wasm": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "heap_bytes": 0
+          },
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "heap_bytes": 0
+          },
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "zero-native-owner-ceiling",
+      "category": "view-quota",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn main() effects[allocation trap host-io]{\"x\" text.len println}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: Even one payload octet requires a live owner. Native owners zero fails R105 before printing; reference prints one. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          },
+          "wasm": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "native_view_limits": {
+            "owners": 0
+          },
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "wasm_view_limits": {
+            "owners": 0
+          },
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "legacy-view-native-route-stays-closed",
+      "category": "view-authority",
+      "language_profile": "text-views-experiment-0",
+      "source": "fn read(in t Text)->i64 effects[trap]{t text.scalars} fn main() effects[allocation trap host-io]{\"İ😀\\0\" let t t 2 6 text.slice.with {read} t text.len + println}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: Selecting the view source profile does not grant the old native artifact route authority. Without the explicit lexical native contract, build must reject TX900 rather than publish the otherwise valid eight-output program. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX900"
+            ]
+          },
+          "wasm": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected_stage": "build",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "TX900"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "expected": {
+            "exit": "zero",
+            "stdout": "8\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "legacy-combined-native-route-stays-closed",
+      "category": "view-authority",
+      "language_profile": "text-views-variants-experiment-0",
+      "source": "enum E{T Text,N i64} fn main() effects[allocation trap host-io]{\"😀\" enum.new E T enum.match E{T{0 4 text.slice.with {text.scalars}} N{drop 0}} println}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: The active Text alternative exposes one emoji scalar in reference execution. The combined profile without explicit lexical native contract must reject old native artifact construction with B001. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "B001"
+            ]
+          },
+          "wasm": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected_stage": "build",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "B001"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "record-containing-sum-native-refusal",
+      "category": "view-authority",
+      "language_profile": "text-views-variants-experiment-0",
+      "source": "enum E{T Text,N i64} record R{e E} fn main() effects[trap host-io]{42 println}",
+      "oracle": {
+        "kind": "environment-contract-table",
+        "basis": "Retained independently authored source/numeric/ownership oracle: Source checking/reference execution allow the declaration and print 42. The narrower lexical native contract rejects records containing sums with NV003, even when main does not instantiate that record. The separate Wasm contract applies its explicitly declared payload/owner/view/fuel ceilings; unsupported record-containing-sum storage remains a build refusal. No result is derived from compiler output.",
+        "expected_results": {
+          "check": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          },
+          "reference": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          },
+          "native": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "NV003"
+            ]
+          },
+          "wasm": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "NV003"
+            ]
+          }
+        }
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "native_contract": "lexical-octets-native-v1",
+          "expected_stage": "build",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "NV003"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "wasm_contract": "lexical-octets-wasm-v1",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "NV003"
+            ]
+          },
+          "expected_stage": "build"
+        }
+      }
+    }
+  ]
+}

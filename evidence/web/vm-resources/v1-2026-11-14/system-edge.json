@@ -1,0 +1,163 @@
+{
+ "schema_version": 1,
+ "kind": "khan-vm-resources-receipt",
+ "profile_id": "system-edge",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "CPU VM (common32-wasm-v1) in module Workers: process-group PSS and CPU time at stage markers around sixty create/run/dispose sessions, one real engine, loopback http, shared noisy host",
+ "measured_at_utc": "2026-11-14T22:14:18.025Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "chromium",
+  "source": "system package (Microsoft Edge for Linux)",
+  "executable": "/usr/bin/microsoft-edge",
+  "version_output": "Microsoft Edge 157.0.4341.46",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0"
+ },
+ "inputs": {
+  "module_sha256": "50e5a2d4486527a3f5e6127f4b47109b3c5de1595abea9e4f08de852d83a6a33",
+  "corpus_sha256": "f337c8d172c45149c4c3e5af79d5584abae741a33b3fee6cce244c604b40930f",
+  "budgets_sha256": "1d46f92d90897afa9728430ac2ff3bfffe19239ffc1784a240aeca0d2874186d",
+  "harness_file_sha256": {
+   "khan/vm/web/vm-resources-run.mjs": "5b569d2859e07ce0e5872e9f12a2fa560c0d1331b40f3c1a7c8189659bea634e",
+   "khan/vm/web/vm-resources-page.mjs": "8bcc2b11f63dc639b9ed922a703850bf6734219ed1f343f3df12059063f27c28",
+   "khan/vm/web/loader.mjs": "e951e3e2b24ae20b16a7a730371ce54386d2d5ae5977be0d257924f4c24c7f1b",
+   "khan/vm/web/worker-host.mjs": "fb6199efcf4e692f1c3717c632c9760b18f70b94ed4ea9eaf799fc5627da75d1",
+   "khan/vm/web/worker.mjs": "fd2b6c034b83e428c0aa0f5ec08d1045ef8df1b684c54edf43934fd03c6f21c9",
+   "khan/vm/web/contract.mjs": "be100666d49411eaa8992c1e920a0213ec4cb1de65c30023ecce63e01559b9bc"
+  },
+  "clk_tck": 100
+ },
+ "flags": [
+  "--headless=new",
+  "--disable-gpu",
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--disable-extensions",
+  "--disable-sync",
+  "--disable-background-networking",
+  "--proxy-server=http://127.0.0.1:9",
+  "--proxy-bypass-list=<-loopback>;127.0.0.1",
+  "--user-data-dir=<fresh private profile>"
+ ],
+ "page": {
+  "sessions": 60,
+  "matching_native": 60,
+  "warm_matches_native": true,
+  "cycles_wall_ms": 702,
+  "workers_alive_after_cycles": 0,
+  "workers_alive_after_idle": 0
+ },
+ "stages": {
+  "baseline": {
+   "pss_kb": 492454,
+   "processes": 18,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "cat": 2,
+    "msedge": 16
+   },
+   "cpu_ms": 720,
+   "cpu_processes": 18
+  },
+  "warm-done": {
+   "pss_kb": 497371,
+   "processes": 18,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "cat": 2,
+    "msedge": 16
+   },
+   "cpu_ms": 760,
+   "cpu_processes": 18
+  },
+  "cycles-begin": {
+   "pss_kb": 497606,
+   "processes": 18,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "cat": 2,
+    "msedge": 16
+   },
+   "cpu_ms": 770,
+   "cpu_processes": 18
+  },
+  "cycles-end": {
+   "pss_kb": 504035,
+   "processes": 18,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "cat": 2,
+    "msedge": 16
+   },
+   "cpu_ms": 1830,
+   "cpu_processes": 18
+  },
+  "idle-end": {
+   "pss_kb": 511466,
+   "processes": 19,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "cat": 2,
+    "msedge": 17
+   },
+   "cpu_ms": 1930,
+   "cpu_processes": 19
+  }
+ },
+ "rows": [
+  {
+   "id": "vm.pss_growth_after_cycles_kb",
+   "metric": "Summed process-tree PSS (kB) after the 60 Worker cycles and a 3 s idle minus summed PSS after the warm-up",
+   "unit": "kB",
+   "direction": "max",
+   "threshold": 131072,
+   "observed": 14095,
+   "verdict": "within-budget"
+  },
+  {
+   "id": "vm.cpu_ms_per_session",
+   "metric": "Browser process-group CPU time (utime + stime, ms) during the cycle stage divided by the 60 sessions",
+   "unit": "ms",
+   "direction": "max",
+   "threshold": 400,
+   "observed": 17.666666666666668,
+   "verdict": "within-budget"
+  },
+  {
+   "id": "vm.workers_alive_after_cycles",
+   "metric": "Worker objects constructed by the page and not terminated when the cycle stage ends",
+   "unit": "workers",
+   "direction": "max",
+   "threshold": 0,
+   "observed": 0,
+   "verdict": "within-budget"
+  },
+  {
+   "id": "vm.sessions_matching_native",
+   "metric": "Sessions (of 60) whose every observation equals the native CPU session recorded in the corpus",
+   "unit": "sessions",
+   "direction": "min",
+   "threshold": 60,
+   "observed": 60,
+   "verdict": "within-budget"
+  }
+ ],
+ "counts": {
+  "budgets": 4,
+  "within": 4,
+  "over": 0,
+  "unmeasured": 0
+ },
+ "status": "observed-all-within-budget"
+}

@@ -1,0 +1,84 @@
+{
+ "artifact_digests": {
+  "khan": "4c28645c6d4fe0b1f3b445435ee4403a379f00b1175c87d0a118114370841691",
+  "khan-macro-worker": "37a3e5ddfd2d2679d042b8076ef0693a47e1a6c6e8bcd10a6a42f2aa8307d591",
+  "khan-source-8be3020b21d3.tar.gz": "9326568b00ae37d5f46747cdbaa5abbb372bf626405432fa8176631cbd89f382"
+ },
+ "build_environments": {
+  "a": {
+   "base": "/tmp/rb-after/build-a",
+   "command": [
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--target-dir",
+    "/tmp/rb-after/build-a/target",
+    "--bin",
+    "khan",
+    "--bin",
+    "khan-macro-worker"
+   ],
+   "environment": {
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_ENCODED_RUSTFLAGS": "--remap-path-prefix=/tmp/rb-after/build-a/src/khan=/build/khan\u001f--remap-path-prefix=/home/ws/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu=/rust-toolchain",
+    "CARGO_HOME": "/tmp/rb-after/build-a/home-a/.cargo",
+    "CARGO_INCREMENTAL": "0",
+    "HOME": "/tmp/rb-after/build-a/home-a",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "LOGNAME": "builder-a",
+    "RUSTUP_HOME": "/home/ws/.rustup",
+    "SOURCE_DATE_EPOCH": "1794623072",
+    "TMPDIR": "/tmp/rb-after/build-a/tmp-a",
+    "TZ": "UTC",
+    "USER": "builder-a"
+   },
+   "uid_in_build": 1000
+  },
+  "b": {
+   "base": "/tmp/rb-after/other/deeper/path/build-b",
+   "command": [
+    "unshare",
+    "--user",
+    "--map-root-user",
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--target-dir",
+    "/tmp/rb-after/other/deeper/path/build-b/target",
+    "--bin",
+    "khan",
+    "--bin",
+    "khan-macro-worker"
+   ],
+   "environment": {
+    "CARGO_BUILD_JOBS": "16",
+    "CARGO_ENCODED_RUSTFLAGS": "--remap-path-prefix=/tmp/rb-after/other/deeper/path/build-b/src/khan=/build/khan\u001f--remap-path-prefix=/home/ws/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu=/rust-toolchain",
+    "CARGO_HOME": "/tmp/rb-after/other/deeper/path/build-b/home-b/.cargo",
+    "CARGO_INCREMENTAL": "0",
+    "HOME": "/tmp/rb-after/other/deeper/path/build-b/home-b",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "LOGNAME": "builder-b",
+    "RUSTUP_HOME": "/home/ws/.rustup",
+    "SOURCE_DATE_EPOCH": "1794623072",
+    "TMPDIR": "/tmp/rb-after/other/deeper/path/build-b/tmp-b",
+    "TZ": "America/Los_Angeles",
+    "USER": "builder-b"
+   },
+   "uid_in_build": 0
+  }
+ },
+ "builder": "local private-period builder on one host; no isolated or hosted builder, no SLSA level is claimed",
+ "kind": "khan-build-provenance",
+ "reproducibility_report_sha256": "b76ebc3f5589d118b885b676a904635e66b0db3d55063986591771d1b13a934a",
+ "schema_version": 1,
+ "source": {
+  "khan_commit": "8be3020b21d314d0deb646e642cec4e0c521a79c",
+  "source_date_epoch": 1794623072
+ }
+}

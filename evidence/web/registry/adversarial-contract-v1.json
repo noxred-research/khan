@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "kind": "khan-adversarial-contract",
+  "note": "Reviewed, frozen input to the adversarial family runner. Every test must be killed by at least one registered byte-exact mutation of production source; the runner copies the tree, never edits the working tree. GPU families use the instrumented fake adapter and are E-model.",
+  "families": [
+    {
+      "id": "gpu-handles-and-exfiltration",
+      "runner": "node",
+      "pins": [
+        "web/test/fake-gpu.mjs"
+      ],
+      "tests": [
+        {
+          "id": "KSEC-gpu-exfil-001",
+          "criterion_id": "K023-AC02",
+          "source": "web/test/adversarial-gpu.test.mjs",
+          "selector": "a granted kernel copies a STORAGE buffer out, while foreign, disposed and non-storage handles stay unreadable",
+          "entry_point": "GpuRuntime.submitSaxpy and GpuRuntime.read",
+          "oracle_class": "golden-diagnostic",
+          "environment_class": "fake-adapter",
+          "evidence_class": "E-model",
+          "test_target": null
+        }
+      ],
+      "canaries": [
+        {
+          "id": "role-check-removed",
+          "source": "web/runtime.mjs",
+          "needle": "if (role) ensure(record.role === role,",
+          "replacement": "if (false) ensure(record.role === role,",
+          "test_id": "KSEC-gpu-exfil-001"
+        }
+      ]
+    },
+    {
+      "id": "gpu-hooked-create-buffer",
+      "runner": "node",
+      "pins": [
+        "web/test/fake-gpu.mjs"
+      ],
+      "tests": [
+        {
+          "id": "KSEC-gpu-hooked-001",
+          "criterion_id": "K023-AC02",
+          "source": "web/test/adversarial-gpu.test.mjs",
+          "selector": "a createBuffer hook that adds COPY_SRC never turns a uniform buffer into a readable one",
+          "entry_point": "GpuRuntime.read",
+          "oracle_class": "golden-diagnostic",
+          "environment_class": "fake-adapter",
+          "evidence_class": "E-model",
+          "test_target": null
+        }
+      ],
+      "canaries": [
+        {
+          "id": "readback-role-check-removed",
+          "source": "web/runtime.mjs",
+          "needle": "const source = this.#record(handle, { role: 'storage', requireValid: true });",
+          "replacement": "const source = this.#record(handle, { requireValid: true });",
+          "test_id": "KSEC-gpu-hooked-001"
+        }
+      ]
+    },
+    {
+      "id": "gpu-consumed-and-expired-adapter",
+      "runner": "node",
+      "pins": [
+        "web/test/fake-gpu.mjs"
+      ],
+      "tests": [
+        {
+          "id": "KSEC-gpu-adapter-001",
+          "criterion_id": "K024-AC02",
+          "source": "web/test/adversarial-gpu.test.mjs",
+          "selector": "requestDevice on a consumed or expired adapter fails typed, leaves the first runtime usable and a device lost at birth is terminal",
+          "entry_point": "GpuRuntime.create",
+          "oracle_class": "state-machine-model",
+          "environment_class": "fake-adapter",
+          "evidence_class": "E-model",
+          "test_target": null
+        }
+      ],
+      "canaries": [
+        {
+          "id": "device-request-failure-swallowed",
+          "source": "web/runtime.mjs",
+          "needle": "catch (cause) { throw failure('DEVICE_REQUEST_FAILED', 'WebGPU device request failed', cause); }",
+          "replacement": "catch (cause) { return undefined; }",
+          "test_id": "KSEC-gpu-adapter-001"
+        }
+      ]
+    },
+    {
+      "id": "forged-environment-downgrade",
+      "runner": "node",
+      "pins": [
+        "web/test/fake-gpu.mjs"
+      ],
+      "tests": [
+        {
+          "id": "KSEC-gpu-downgrade-001",
+          "criterion_id": "K026-AC01",
+          "source": "web/test/adversarial-gpu.test.mjs",
+          "selector": "a forged adapter or device cannot grant features or limits the runtime would otherwise require",
+          "entry_point": "GpuRuntime.create",
+          "oracle_class": "golden-diagnostic",
+          "environment_class": "fake-adapter",
+          "evidence_class": "E-model",
+          "test_target": null
+        },
+        {
+          "id": "KSEC-wasm-downgrade-001",
+          "criterion_id": "K026-AC01",
+          "source": "web/test/adversarial-gpu.test.mjs",
+          "selector": "a forged host environment cannot select a feature set whose requirements it does not satisfy",
+          "entry_point": "selectFeatureSet",
+          "oracle_class": "golden-diagnostic",
+          "environment_class": "host-native",
+          "evidence_class": "E-exec",
+          "test_target": null
+        }
+      ],
+      "canaries": [
+        {
+          "id": "granted-feature-check-removed",
+          "source": "web/runtime.mjs",
+          "needle": "for (const feature of features) ensure(device.features.has(feature),",
+          "replacement": "for (const feature of features) ensure(true || device.features.has(feature),",
+          "test_id": "KSEC-gpu-downgrade-001"
+        },
+        {
+          "id": "isolation-requirement-bypassed",
+          "source": "web/wasm-features.mjs",
+          "needle": "if (requirement === 'cross-origin-isolated') return probes.crossOriginIsolated !== false;",
+          "replacement": "if (requirement === 'cross-origin-isolated') return true;",
+          "test_id": "KSEC-wasm-downgrade-001"
+        }
+      ]
+    },
+    {
+      "id": "vm-continuation-replay",
+      "runner": "cargo-vm",
+      "pins": [
+        "vm/Cargo.toml",
+        "vm/Cargo.lock",
+        "vm/generated/malformed.json"
+      ],
+      "tests": [
+        {
+          "id": "KSEC-vm-replay-001",
+          "criterion_id": "K030-AC01",
+          "source": "vm/tests/adversarial_replay.rs",
+          "selector": "an_accepted_snapshot_frame_cannot_be_replayed_against_a_later_checkpoint",
+          "entry_point": "CpuSession::resume",
+          "oracle_class": "state-machine-model",
+          "environment_class": "host-native",
+          "evidence_class": "E-exec",
+          "test_target": "adversarial_replay"
+        },
+        {
+          "id": "KSEC-vm-replay-002",
+          "criterion_id": "K030-AC01",
+          "source": "vm/tests/adversarial_replay.rs",
+          "selector": "a_completed_session_refuses_a_second_dispatch_and_keeps_its_result",
+          "entry_point": "CpuSession::run",
+          "oracle_class": "state-machine-model",
+          "environment_class": "host-native",
+          "evidence_class": "E-exec",
+          "test_target": "adversarial_replay"
+        }
+      ],
+      "canaries": [
+        {
+          "id": "snapshot-comparison-removed",
+          "source": "vm/src/runtime.rs",
+          "needle": "snapshot == current_snapshot.as_slice()",
+          "replacement": "true",
+          "test_id": "KSEC-vm-replay-001"
+        },
+        {
+          "id": "terminated-session-guard-removed",
+          "source": "vm/src/runtime.rs",
+          "needle": "self.status == RunStatus::Ready,",
+          "replacement": "true,",
+          "test_id": "KSEC-vm-replay-002"
+        }
+      ]
+    },
+    {
+      "id": "vm-lane-ownership",
+      "runner": "cargo-vm",
+      "pins": [
+        "vm/Cargo.toml",
+        "vm/Cargo.lock"
+      ],
+      "tests": [
+        {
+          "id": "KSEC-vm-lane-001",
+          "criterion_id": "K030-AC01",
+          "source": "vm/tests/adversarial_lanes.rs",
+          "selector": "a_data_chosen_offset_cannot_move_a_write_into_another_lanes_partition",
+          "entry_point": "CpuSession::new and CpuSession::run",
+          "oracle_class": "golden-diagnostic",
+          "environment_class": "host-native",
+          "evidence_class": "E-exec",
+          "test_target": "adversarial_lanes"
+        },
+        {
+          "id": "KSEC-vm-lane-002",
+          "criterion_id": "K030-AC01",
+          "source": "vm/tests/adversarial_lanes.rs",
+          "selector": "every_invocation_owns_exactly_its_own_partition_cell",
+          "entry_point": "CpuSession::new and CpuSession::run",
+          "oracle_class": "golden-diagnostic",
+          "environment_class": "host-native",
+          "evidence_class": "E-exec",
+          "test_target": "adversarial_lanes"
+        },
+        {
+          "id": "KSEC-vm-lane-003",
+          "criterion_id": "K030-AC01",
+          "source": "vm/tests/adversarial_lanes.rs",
+          "selector": "launch_shapes_that_would_make_two_invocations_share_a_partition_are_refused_before_execution",
+          "entry_point": "CpuSession::new",
+          "oracle_class": "golden-diagnostic",
+          "environment_class": "host-native",
+          "evidence_class": "E-exec",
+          "test_target": "adversarial_lanes"
+        }
+      ],
+      "canaries": [
+        {
+          "id": "partition-bound-removed",
+          "source": "vm/src/runtime.rs",
+          "needle": "if self.lane < r.partitions && offset < r.stride =>",
+          "replacement": "if self.lane < r.partitions =>",
+          "test_id": "KSEC-vm-lane-001"
+        },
+        {
+          "id": "lane-term-removed",
+          "source": "vm/src/runtime.rs",
+          "needle": "self.lane.checked_mul(r.stride).unwrap()",
+          "replacement": "0",
+          "test_id": "KSEC-vm-lane-002"
+        },
+        {
+          "id": "partition-count-check-removed",
+          "source": "vm/src/runtime.rs",
+          "needle": "region.partitions == launch.lanes,",
+          "replacement": "true,",
+          "test_id": "KSEC-vm-lane-003"
+        }
+      ]
+    },
+    {
+      "id": "known-answer-harness",
+      "runner": "node",
+      "pins": [],
+      "tests": [
+        {
+          "id": "KSEC-kat-001",
+          "criterion_id": "K029-AC05",
+          "source": "web/test/known-answer.test.mjs",
+          "selector": "a wrong, truncated, throwing or non-byte executor fails and is never admitted",
+          "entry_point": "runKnownAnswers and assertKnownAnswers",
+          "oracle_class": "independent-cpu-algorithm",
+          "environment_class": "host-native",
+          "evidence_class": "E-exec",
+          "test_target": null
+        },
+        {
+          "id": "KSEC-kat-002",
+          "criterion_id": "K029-AC05",
+          "source": "web/test/known-answer.test.mjs",
+          "selector": "a constant-output executor is vacuous even when it matches one vector",
+          "entry_point": "runKnownAnswers",
+          "oracle_class": "independent-cpu-algorithm",
+          "environment_class": "host-native",
+          "evidence_class": "E-exec",
+          "test_target": null
+        },
+        {
+          "id": "KSEC-kat-003",
+          "criterion_id": "K029-AC05",
+          "source": "web/test/known-answer.test.mjs",
+          "selector": "zero vectors and malformed vectors are refused and a one-nibble change of a published answer fails",
+          "entry_point": "runKnownAnswers",
+          "oracle_class": "independent-cpu-algorithm",
+          "environment_class": "host-native",
+          "evidence_class": "E-exec",
+          "test_target": null
+        }
+      ],
+      "canaries": [
+        {
+          "id": "comparison-bypassed",
+          "source": "web/test/known-answer.mjs",
+          "needle": "const matches = observed === vector.expectedHex;",
+          "replacement": "const matches = true;",
+          "test_id": "KSEC-kat-001"
+        },
+        {
+          "id": "vacuity-detection-disabled",
+          "source": "web/test/known-answer.mjs",
+          "needle": "&& vectors.length > 1) {",
+          "replacement": "&& false) {",
+          "test_id": "KSEC-kat-002"
+        },
+        {
+          "id": "empty-suite-guard-removed",
+          "source": "web/test/known-answer.mjs",
+          "needle": "ensure(Array.isArray(vectors) && vectors.length > 0, 'KAT_EMPTY',",
+          "replacement": "ensure(Array.isArray(vectors), 'KAT_EMPTY',",
+          "test_id": "KSEC-kat-003"
+        }
+      ]
+    },
+    {
+      "id": "validator-fuzzing",
+      "runner": "node",
+      "pins": [
+        "web/test/fuzz-validators.mjs",
+        "web/test/fixtures/fuzz/corpus-v1.json",
+        "web/bindings/fixtures/scalar.wasm"
+      ],
+      "tests": [
+        {
+          "id": "KSEC-fuzz-001",
+          "criterion_id": "K028-AC01",
+          "source": "web/test/fuzz-validators.test.mjs",
+          "selector": "the full seeded campaign finds only registered defects and every other outcome is a typed refusal or acceptance",
+          "entry_point": "validateWebManifest, validateAuthorityManifest, validateHostPackage, readModuleImports, inspectModule",
+          "oracle_class": "golden-diagnostic",
+          "environment_class": "host-native",
+          "evidence_class": "E-exec",
+          "test_target": null
+        },
+        {
+          "id": "KSEC-fuzz-002",
+          "criterion_id": "K028-AC01",
+          "source": "web/test/fuzz-validators.test.mjs",
+          "selector": "the retained corpus replays against the current entry points",
+          "entry_point": "validateWebManifest, validateAuthorityManifest, validateHostPackage, readModuleImports, inspectModule",
+          "oracle_class": "golden-diagnostic",
+          "environment_class": "host-native",
+          "evidence_class": "E-exec",
+          "test_target": null
+        }
+      ],
+      "canaries": [
+        {
+          "id": "array-type-check-removed",
+          "source": "web/web-manifest.mjs",
+          "needle": "const array = (value, maximum, what) => { ensure(Array.isArray(value) && value.length <= maximum,",
+          "replacement": "const array = (value, maximum, what) => { ensure(value.length <= maximum,",
+          "test_id": "KSEC-fuzz-001"
+        },
+        {
+          "id": "wasm-header-check-removed",
+          "source": "web/wasm-features.mjs",
+          "needle": "ensure([0, 0x61, 0x73, 0x6d, 1, 0, 0, 0].every((b, i) => input[i] === b), 'F013: invalid Wasm header');",
+          "replacement": "ensure(true, 'F013: invalid Wasm header');",
+          "test_id": "KSEC-fuzz-002"
+        }
+      ]
+    }
+  ]
+}

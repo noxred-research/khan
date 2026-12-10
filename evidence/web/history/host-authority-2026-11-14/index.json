@@ -1,0 +1,89 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-host-authority-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "note": "Local observations of the host-authority scenarios. No environment here is a support-ledger qualified state; adapter data is a host-provider measurement of one headless Linux host, not GPU support.",
+ "compiler_sha256": "5e849326f911f46e9b0ac31e5d7bd6cbccf7aba6131a580bc8e3427e1ad14c34",
+ "receipts": [
+  {
+   "file": "playwright-chromium-1254.json",
+   "profile_id": "playwright-chromium-1254",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome for Testing 158.0.8127.18"
+  },
+  {
+   "file": "playwright-firefox-1572.json",
+   "profile_id": "playwright-firefox-1572",
+   "status": "observed-all-passed",
+   "engine": "Mozilla Firefox 159.0"
+  },
+  {
+   "file": "playwright-webkit-2370.json",
+   "profile_id": "playwright-webkit-2370",
+   "status": "unmeasured",
+   "engine": "Playwright cache webkit-2370 (WebKitGTK MiniBrowser)"
+  },
+  {
+   "file": "system-chrome.json",
+   "profile_id": "system-chrome",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome 157.0.8103.78"
+  },
+  {
+   "file": "system-edge.json",
+   "profile_id": "system-edge",
+   "status": "observed-all-passed",
+   "engine": "Microsoft Edge 157.0.4341.46"
+  },
+  {
+   "file": "system-epiphany.json",
+   "profile_id": "system-epiphany",
+   "status": "observed-all-passed",
+   "engine": "Web 50.6"
+  },
+  {
+   "file": "system-firefox.json",
+   "profile_id": "system-firefox",
+   "status": "observed-all-passed",
+   "engine": "Mozilla Firefox 160.0"
+  }
+ ],
+ "unmeasured_gates": [
+  {
+   "id": "playwright-webkit-2370",
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "missing_shared_libraries": [
+    "libicudata.so.74",
+    "libicui18n.so.74",
+    "libicuuc.so.74",
+    "libjpeg.so.8"
+   ],
+   "kind": "installed-but-not-runnable"
+  },
+  {
+   "id": "wasi-component-adapter-experiment",
+   "reason": "no version-pinned WASI/component tool exists locally (no wasmtime, jco, wasm-tools or wit-bindgen binary; only unvendored crate sources in a cargo cache), so no adapter ran; the loader refuses components and WASI imports with C001/C002/C003 diagnostics instead (K021-AC02 stays unverified)"
+  },
+  {
+   "id": "csp-permissions-policy-frame-ancestors-fixtures",
+   "reason": "no policy file with a recorded SHA-256 was served or exercised (K021-AC03)"
+  },
+  {
+   "id": "embedded-frame-and-adversarial-plugin-isolation",
+   "reason": "no embedded-frame, third-party-script or adversarial-plugin isolation test ran (K021-AC04)"
+  },
+  {
+   "id": "worker-creation-and-csp-failure-fallback",
+   "reason": "no Worker-creation or CSP failure was induced, so the K025-AC02 fallback or thread-required failure path is untested"
+  },
+  {
+   "id": "real-gpu-adapter-compute-through-imports",
+   "reason": "webgpu.compute grants only a host decision flag here; no WebGPU dispatch is reachable from a Khan module until P010 attaches imports to that authority"
+  },
+  {
+   "id": "safari-ios-android-windows-macos-hosts",
+   "reason": "no such host or device was run"
+  }
+ ]
+}

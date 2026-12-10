@@ -1,0 +1,139 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-bindings-receipt",
+ "profile_id": "system-epiphany",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "The committed generated scalar JS binding (init single-flight, BigInt/boolean codecs, error table, reentrancy, disposal, unsafe subpath) and the release-artifact scan over the injected-defect corpus, executed in the engine. Scalar ABI only: strings, handles, resources, memory-growth views and async lifetimes are not covered.",
+ "measured_at_utc": "2026-11-14T03:43:42.347Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "xvfb (headed)"
+ },
+ "engine": {
+  "family": "webkit",
+  "source": "system package (GNOME Web on the system WebKitGTK)",
+  "executable": "/usr/bin/epiphany",
+  "version_output": "Web 50.6",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15"
+ },
+ "inputs": {
+  "compiler_sha256": "44765e40e5c2608b6519f6825f607232fc16b29330ce9e09709582380d2ccf6d",
+  "generated_binding": [
+   {
+    "path": "web/bindings/generated/scalar/package.json",
+    "sha256": "8f7eb1ad4f798bd235d7bfed2cd65b05f87c560a2da48a4e5ae1c89bf6e698cd"
+   },
+   {
+    "path": "web/bindings/generated/scalar/scalar.d.mts",
+    "sha256": "284ac3c6dd58e6e7cbf6377028e3dff11e2ffe2a5d98d49604102c2087c381b7"
+   },
+   {
+    "path": "web/bindings/generated/scalar/scalar.internal.mjs",
+    "sha256": "e0e82945e3d95e94aa826cba3183f2e45a3349847bc7ccc9a8838b1e20f6b6e1"
+   },
+   {
+    "path": "web/bindings/generated/scalar/scalar.mjs",
+    "sha256": "07808b34bd9d17c14d4e175680a07827a91713217e1bcc25c496550497d3f6d8"
+   },
+   {
+    "path": "web/bindings/generated/scalar/scalar.unsafe.d.mts",
+    "sha256": "7d2f40fe68dc0b7fda75ed394c3945581f0c46d9008e032efc278a52922a8793"
+   },
+   {
+    "path": "web/bindings/generated/scalar/scalar.unsafe.mjs",
+    "sha256": "180751d0b286ad26300f8cf08fbf8a139cf924e41b512ba360f2a8a0dfc627ed"
+   }
+  ],
+  "fixture_module_sha256": "ec34571a112ff59e7c8205469079ff6e6caf99abacbd9985f402071fad7e5e73",
+  "loader": {
+   "path": "web/wasm-runtime.mjs",
+   "sha256": "95e52c4a6a7f0191303bb18d40948fef4d86106df4e4dc0f2482d166b12e7952"
+  },
+  "scan": {
+   "path": "web/wasm-binary.mjs",
+   "sha256": "f607324c7b38bd1c90a6ab2f88090f0c5c148c29f3b76bb651d4ec0cd33bcd82"
+  },
+  "pins_sha256": "0ee42d9a69e295dddc107e5243d2b9bf92a71f81b9a3e3e67c3e039afb2b16ff",
+  "corpus": {
+   "cases": 380,
+   "js_cases": 380,
+   "defect_classes": 32,
+   "index_sha256": "8dbada889c8711218b8b208054dd32c5eeeec6aecfbcf3e1420bdd6170ea8453"
+  }
+ },
+ "flags": [],
+ "page": {
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15",
+  "crossOriginIsolated": false,
+  "secureContext": true,
+  "symbolDispose": "undefined"
+ },
+ "counts": {
+  "passed": 9,
+  "failed": 1
+ },
+ "rows": [
+  {
+   "id": "public-surface-exact",
+   "status": "passed"
+  },
+  {
+   "id": "single-flight-init-one-instance",
+   "status": "passed",
+   "detail": {
+    "instantiations": 1,
+    "liveAfterDispose": 0
+   }
+  },
+  {
+   "id": "configuration-mismatch-rejects",
+   "status": "passed"
+  },
+  {
+   "id": "bigint-and-codec-checks",
+   "status": "passed"
+  },
+  {
+   "id": "output-authority-and-main",
+   "status": "passed"
+  },
+  {
+   "id": "trap-translated-and-poisons",
+   "status": "passed"
+  },
+  {
+   "id": "reentrancy-rejected",
+   "status": "passed"
+  },
+  {
+   "id": "disposal-idempotent-and-symbol-dispose",
+   "status": "failed",
+   "detail": "check@http://127.0.0.1:33777/web/qualification/bindings-runner.mjs:13:69\n@http://127.0.0.1:33777/web/qualification/bindings-runner.mjs:131:10\nasync row@http://127.0.0.1:33777/web/qualification/bindings-runner.mjs:7:30\nasync runBindingScenarios@http://127.0.0.1:33777/web/qualification/bindings-runner.mjs:128:12"
+  },
+  {
+   "id": "unsafe-subpath-raw-access",
+   "status": "passed"
+  },
+  {
+   "id": "release-scan-injected-defect-corpus",
+   "status": "passed",
+   "detail": {
+    "accepted": 43,
+    "rejected": 337,
+    "defect_classes": 32
+   }
+  }
+ ],
+ "failures": [
+  {
+   "id": "disposal-idempotent-and-symbol-dispose",
+   "status": "failed",
+   "detail": "check@http://127.0.0.1:33777/web/qualification/bindings-runner.mjs:13:69\n@http://127.0.0.1:33777/web/qualification/bindings-runner.mjs:131:10\nasync row@http://127.0.0.1:33777/web/qualification/bindings-runner.mjs:7:30\nasync runBindingScenarios@http://127.0.0.1:33777/web/qualification/bindings-runner.mjs:128:12"
+  }
+ ],
+ "unexpected_loopback_requests": [],
+ "status": "observed-with-failures"
+}

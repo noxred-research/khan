@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "kind": "khan-llvm-pin-review",
+  "pin": {
+    "id": "llvm-22.1.8",
+    "tag": "llvmorg-22.1.8",
+    "tag_object": "e013073558445169e8732e25fa86e9913bfdd24e",
+    "commit": "ca7933e47d3a3451d81e72ac174dcb5aa28b59d1",
+    "source_archive_sha256": "922f1817a0df7b1489272d18134ee0087a8b068828f87ac63b9861b1a9965888",
+    "source_archive_bytes": 167061596,
+    "upstream_signature": "GitHub reports a verified tag signature; independent local signature verification has not occurred (pins.json upstream)"
+  },
+  "llvm": {
+    "release": "22.1.8",
+    "tag": "llvmorg-22.1.8",
+    "baseline_toolchain": "llvm-22.1.8-source-x86_64",
+    "other_cited_releases": [
+      {
+        "release": "23.1.3",
+        "tag": "llvmorg-23.1.3",
+        "status": "observed upstream release only; never selected, built or compared (ADR-K007 revision 3)"
+      }
+    ]
+  },
+  "mlir": {
+    "release": "22.1.8 (MLIR is in the llvm-project tree at the pinned tag and has no separate release number)",
+    "pass_pipeline": "builtin.module(convert-math-to-llvm,convert-arith-to-llvm,convert-cf-to-llvm,convert-func-to-llvm,reconcile-unrealized-casts)",
+    "mlir_sys": "220.0.2",
+    "tools": [
+      "mlir-opt",
+      "mlir-translate"
+    ]
+  },
+  "cuda_toolkit": {
+    "release": "12.9",
+    "components": {
+      "ptxas": "12.9.86",
+      "nvdisasm": "12.9.88"
+    },
+    "source": "khan/src/gpu.rs version gates (ptxas 12.9.86, nvdisasm 12.9.88); khan/docs/spec/cuda.md and gpu-native-debug.md",
+    "adr_citation": "ADR-K010 cites PTX ISA 9.4 documentation and mutable 'latest' CUDA pages and requires the exact toolkit and driver to be pinned during implementation; the implementation pin above is what the code enforces.",
+    "open": "No review has reconciled the ADR-cited PTX ISA 9.4 with the toolkit 12.9 assembler's supported ISA; the driver range remains a per-environment-profile record."
+  },
+  "rocm": {
+    "release": "7.1.1",
+    "source": "khan/hip-abi-inputs.json (upstreamTag rocm-7.1.1, per-file URL and SHA-256); khan/docs/spec/gpu.md",
+    "adr_citation": "ADR-K011 footnote S039 cites ROCm Core SDK 10.1.0 / HIP 7.16.0 documentation observed 2026-10-09 and footnote S018 requires the AMDGPU user-guide release to be pinned under K007-AC04.",
+    "open": "The implementation HIP ABI pin (rocm-7.1.1) differs from the ADR-cited documentation release; this discrepancy is recorded, not resolved, and needs the pending human review."
+  },
+  "adapter_ownership": [
+    {
+      "adapter": "text-MLIR boundary (mlir-opt/mlir-translate driver and bootstrap runner)",
+      "owner_role": "implementation-coordinator",
+      "paths": [
+        "khan/src/mlir.rs",
+        "khan/bootstrap/run.py",
+        "khan/bootstrap/upgrade.py",
+        "khan/bootstrap/pins.json"
+      ]
+    },
+    {
+      "adapter": "direct LLVM IR native backend (clang/llc consumers)",
+      "owner_role": "implementation-coordinator",
+      "paths": [
+        "khan/src/native.rs"
+      ]
+    },
+    {
+      "adapter": "NVPTX/CUDA adapter (llc, ptxas, nvdisasm)",
+      "owner_role": "implementation-coordinator",
+      "paths": [
+        "khan/src/gpu.rs",
+        "khan/src/cuda.rs"
+      ]
+    },
+    {
+      "adapter": "AMDGPU/HIP adapter (LLVM AMDGPU, LLD, HIP module loading)",
+      "owner_role": "implementation-coordinator",
+      "paths": [
+        "khan/src/amdgpu.rs",
+        "khan/src/hip.rs",
+        "khan/hip-abi-inputs.json"
+      ]
+    }
+  ],
+  "adapter_ownership_note": "Roles are those recorded in .planning/implementation/tasks.json; no named human owner or deputy is recorded, and none is claimed here.",
+  "corpus": {
+    "manifest": "corpus/manifest.json",
+    "cases": 24,
+    "coverage": "scalar integer/float/bool edges, checked traps R001-R005, CFG/calls/multiple results, owned-buffer resource calls, two repository examples; x86-64 host execution only"
+  },
+  "golden": {
+    "directory": "upgrade/golden/llvm-22.1.8",
+    "policy": "Frozen input MLIR, lowered MLIR and LLVM IR from the baseline toolchain, digest-indexed. A replacement golden needs a reviewed repository change; regenerating goldens alone is not verification."
+  },
+  "compatibility": [
+    {
+      "toolchain": "llvm-22.1.8-source-x86_64",
+      "role": "baseline",
+      "receipt": "khan/bootstrap/upgrade/receipts/2026-11-14/baseline-verify.json",
+      "receipt_sha256": "689d9777b9cb26597428ea9870d4345717d7b6bfb34de25088befc4ca06fa9d7",
+      "receipt_status": "passed",
+      "semantic_status": "pass",
+      "cases": 24,
+      "semantic_pass": 24,
+      "identical_to_golden": 24,
+      "approved_differences": 0,
+      "unexplained_differences": 0,
+      "note": "source-built LLVM 22.1.8 reproduces every golden byte and every oracle on x86-64"
+    },
+    {
+      "toolchain": "llvm-22.1.8-fedora-44-4-x86_64",
+      "role": "candidate",
+      "receipt": "khan/bootstrap/upgrade/receipts/2026-11-14/candidate-fedora-compare.json",
+      "receipt_sha256": "fbd30d8753c051a9e9f060a951f5eb36e85961d33a273fcbc95cdffbb3f55260",
+      "receipt_status": "semantics-pass-ir-identical",
+      "semantic_status": "pass",
+      "cases": 24,
+      "semantic_pass": 24,
+      "identical_to_golden": 24,
+      "approved_differences": 0,
+      "unexplained_differences": 0,
+      "note": "distribution build of the same tag: a second build of one pin, not a second LLVM version"
+    }
+  ],
+  "approved_differences": [],
+  "pending_candidates": [
+    {
+      "release": "23.1.3",
+      "tag": "llvmorg-23.1.3",
+      "status": "unavailable",
+      "reason": "No LLVM 23 SDK is installed or registered; the pin is not substituted into the 22.1.8 comparison."
+    }
+  ],
+  "review": {
+    "status": "pending-human-review",
+    "reviewer": null,
+    "reviewed_at": null,
+    "trigger": "a recorded pin review is required at each new LLVM .1.0 release and before any pin change",
+    "reviewed_release": null,
+    "note": "Automated evidence only. No human has reviewed the pin, the adapter ownership, the CUDA/ROCm reconciliation or any golden-IR difference."
+  }
+}

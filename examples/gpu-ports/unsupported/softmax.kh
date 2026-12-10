@@ -1,0 +1,4 @@
+# Unsupported gate: division and exp are outside the elementwise source profile.
+kernel softmax(in x Buffer<f32>, inout y Buffer<f32>) {
+    y gpu.index x gpu.index gpu.load gpu.exp x gpu.index gpu.load gpu.exp / gpu.store
+}

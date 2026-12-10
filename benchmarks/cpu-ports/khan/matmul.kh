@@ -1,0 +1,63 @@
+# Integer matrix product on flat row-major Buffer<i64> operands; prints sum(C) and trace(C).
+# A[i][j] = (31 i + 17 j) mod p, B[i][j] = (13 i + 7 j) mod q for the primes p and q in main.
+fn init(inout m Buffer<i64>, n i64, p i64, q i64, r i64) {
+    0
+    while { dup n n * < } {
+        let k
+        k n / let i
+        k n % let j
+        m k i p * j q * + r % buffer.set
+        k 1 +
+    }
+    drop
+}
+fn product(in a Buffer<i64>, in b Buffer<i64>, inout c Buffer<i64>, n i64) {
+    0
+    while { dup n < } {
+        let i
+        0
+        while { dup n < } {
+            let j
+            0 0
+            while { dup n < } {
+                let k
+                a i n * k + buffer.get b k n * j + buffer.get * +
+                k 1 +
+            }
+            drop
+            c i n * j + rot buffer.set
+            j 1 +
+        }
+        drop
+        i 1 +
+    }
+    drop
+}
+fn total(in c Buffer<i64>, n i64) -> i64 {
+    0 0
+    while { dup n n * < } {
+        let k
+        c k buffer.get +
+        k 1 +
+    }
+    drop
+}
+fn trace(in c Buffer<i64>, n i64) -> i64 {
+    0 0
+    while { dup n < } {
+        let k
+        c k n * k + buffer.get +
+        k 1 +
+    }
+    drop
+}
+fn main() {
+    256 256 * buffer.new let a
+    256 256 * buffer.new let b
+    256 256 * buffer.new let c
+    a 256 31 17 101 init
+    b 256 13 7 103 init
+    a b c 256 product
+    c 256 total println
+    c 256 trace println
+}

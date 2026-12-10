@@ -1,0 +1,4626 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-webgpu-layout-receipt",
+ "profile_id": "system-chrome",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "khan-layout-v1 nested host-shareable layouts: Tint compiles each generated probe shader and the GPU reads every scalar leaf of the host-packed buffer at the table offset (storage and uniform), plus zero-length runtime-array and negative-control fixtures; experimental (command-line WebGPU flags); no performance or cross-adapter claim",
+ "measured_at_utc": "2026-11-14T21:13:07.492Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "chromium",
+  "source": "system package",
+  "executable": "/usr/bin/google-chrome",
+  "version_output": "Google Chrome 157.0.8103.78",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+ },
+ "inputs": {
+  "scenarios_sha256": "a894c07ff7f3dc99fe1272faf4a808dcbadb1a63fb2a0a104a2d48bbf577cb53",
+  "layout_schema_sha256": "92f964c2dc5b7dd05aac60c2b1b7481e3ebf8219290d18762d26bbe73ecaceb6"
+ },
+ "flags": [
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--disable-extensions",
+  "--disable-sync",
+  "--disable-background-networking",
+  "--proxy-server=http://127.0.0.1:9",
+  "--proxy-bypass-list=<-loopback>;127.0.0.1",
+  "--user-data-dir=<fresh private profile>",
+  "--enable-unsafe-webgpu",
+  "--ignore-gpu-blocklist",
+  "--enable-features=Vulkan",
+  "--use-angle=vulkan",
+  "--disable-vulkan-surface",
+  "--no-sandbox"
+ ],
+ "experimental": true,
+ "display": "xvfb (headed)",
+ "page": {
+  "ran": true,
+  "adapter": {
+   "isFallbackAdapter": false,
+   "vendor": "nvidia",
+   "architecture": "blackwell"
+  },
+  "wgslLanguageFeatures": [
+   "buffer_view",
+   "fragment_depth",
+   "immediate_address_space",
+   "linear_indexing",
+   "packed_4x8_integer_dot_product",
+   "pointer_composite_access",
+   "readonly_and_readwrite_storage_textures",
+   "subgroup_id",
+   "subgroup_uniformity",
+   "swizzle_assignment",
+   "texture_and_sampler_let",
+   "texture_formats_tier1",
+   "uniform_buffer_standard_layout",
+   "unrestricted_pointer_parameters"
+  ],
+  "rows": [
+   {
+    "family": "roundtrip",
+    "id": "storage/1",
+    "status": "passed",
+    "leaves": 25,
+    "size": 112
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/2",
+    "status": "passed",
+    "leaves": 29,
+    "size": 128
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/3",
+    "status": "passed",
+    "leaves": 27,
+    "size": 144
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/4",
+    "status": "passed",
+    "leaves": 16,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/5",
+    "status": "passed",
+    "leaves": 8,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/6",
+    "status": "passed",
+    "leaves": 70,
+    "size": 304
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/7",
+    "status": "passed",
+    "leaves": 36,
+    "size": 144
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/8",
+    "status": "passed",
+    "leaves": 18,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/9",
+    "status": "passed",
+    "leaves": 7,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/10",
+    "status": "passed",
+    "leaves": 45,
+    "size": 208
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/11",
+    "status": "passed",
+    "leaves": 9,
+    "size": 48
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/12",
+    "status": "passed",
+    "leaves": 25,
+    "size": 128
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/13",
+    "status": "passed",
+    "leaves": 15,
+    "size": 96
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/14",
+    "status": "passed",
+    "leaves": 5,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/15",
+    "status": "passed",
+    "leaves": 24,
+    "size": 128
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/16",
+    "status": "passed",
+    "leaves": 21,
+    "size": 112
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/17",
+    "status": "passed",
+    "leaves": 5,
+    "size": 20
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/18",
+    "status": "passed",
+    "leaves": 6,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/19",
+    "status": "passed",
+    "leaves": 9,
+    "size": 48
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/20",
+    "status": "passed",
+    "leaves": 14,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/21",
+    "status": "passed",
+    "leaves": 165,
+    "size": 784
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/22",
+    "status": "passed",
+    "leaves": 16,
+    "size": 72
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/23",
+    "status": "passed",
+    "leaves": 7,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/24",
+    "status": "passed",
+    "leaves": 25,
+    "size": 112
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/25",
+    "status": "passed",
+    "leaves": 52,
+    "size": 240
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/26",
+    "status": "passed",
+    "leaves": 63,
+    "size": 256
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/27",
+    "status": "passed",
+    "leaves": 4,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/28",
+    "status": "passed",
+    "leaves": 51,
+    "size": 256
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/29",
+    "status": "passed",
+    "leaves": 10,
+    "size": 48
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/30",
+    "status": "passed",
+    "leaves": 47,
+    "size": 208
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/31",
+    "status": "passed",
+    "leaves": 3,
+    "size": 12
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/32",
+    "status": "passed",
+    "leaves": 26,
+    "size": 112
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/33",
+    "status": "passed",
+    "leaves": 3,
+    "size": 12
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/34",
+    "status": "passed",
+    "leaves": 35,
+    "size": 176
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/35",
+    "status": "passed",
+    "leaves": 18,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/36",
+    "status": "passed",
+    "leaves": 29,
+    "size": 128
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/37",
+    "status": "passed",
+    "leaves": 3,
+    "size": 16
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/38",
+    "status": "passed",
+    "leaves": 20,
+    "size": 96
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/39",
+    "status": "passed",
+    "leaves": 16,
+    "size": 96
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/40",
+    "status": "passed",
+    "leaves": 33,
+    "size": 144
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/41",
+    "status": "passed",
+    "leaves": 6,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/42",
+    "status": "passed",
+    "leaves": 12,
+    "size": 64
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/43",
+    "status": "passed",
+    "leaves": 24,
+    "size": 128
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/44",
+    "status": "passed",
+    "leaves": 28,
+    "size": 144
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/45",
+    "status": "passed",
+    "leaves": 105,
+    "size": 544
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/46",
+    "status": "passed",
+    "leaves": 43,
+    "size": 240
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/47",
+    "status": "passed",
+    "leaves": 88,
+    "size": 512
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/48",
+    "status": "passed",
+    "leaves": 24,
+    "size": 144
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/49",
+    "status": "passed",
+    "leaves": 18,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/50",
+    "status": "passed",
+    "leaves": 13,
+    "size": 64
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/51",
+    "status": "passed",
+    "leaves": 4,
+    "size": 16
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/52",
+    "status": "passed",
+    "leaves": 29,
+    "size": 128
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/53",
+    "status": "passed",
+    "leaves": 3,
+    "size": 12
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/54",
+    "status": "passed",
+    "leaves": 5,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/55",
+    "status": "passed",
+    "leaves": 48,
+    "size": 256
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/56",
+    "status": "passed",
+    "leaves": 26,
+    "size": 192
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/57",
+    "status": "passed",
+    "leaves": 79,
+    "size": 384
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/58",
+    "status": "passed",
+    "leaves": 42,
+    "size": 192
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/59",
+    "status": "passed",
+    "leaves": 20,
+    "size": 112
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/60",
+    "status": "passed",
+    "leaves": 15,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/61",
+    "status": "passed",
+    "leaves": 46,
+    "size": 288
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/62",
+    "status": "passed",
+    "leaves": 5,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/63",
+    "status": "passed",
+    "leaves": 67,
+    "size": 320
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/64",
+    "status": "passed",
+    "leaves": 2,
+    "size": 8
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/65",
+    "status": "passed",
+    "leaves": 2,
+    "size": 8
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/66",
+    "status": "passed",
+    "leaves": 30,
+    "size": 176
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/67",
+    "status": "passed",
+    "leaves": 128,
+    "size": 672
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/68",
+    "status": "passed",
+    "leaves": 6,
+    "size": 24
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/69",
+    "status": "passed",
+    "leaves": 19,
+    "size": 96
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/70",
+    "status": "passed",
+    "leaves": 50,
+    "size": 224
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/71",
+    "status": "passed",
+    "leaves": 32,
+    "size": 176
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/72",
+    "status": "passed",
+    "leaves": 15,
+    "size": 64
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/73",
+    "status": "passed",
+    "leaves": 7,
+    "size": 48
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/74",
+    "status": "passed",
+    "leaves": 28,
+    "size": 112
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/75",
+    "status": "passed",
+    "leaves": 6,
+    "size": 48
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/76",
+    "status": "passed",
+    "leaves": 16,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/77",
+    "status": "passed",
+    "leaves": 55,
+    "size": 304
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/78",
+    "status": "passed",
+    "leaves": 30,
+    "size": 144
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/79",
+    "status": "passed",
+    "leaves": 28,
+    "size": 128
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/80",
+    "status": "passed",
+    "leaves": 5,
+    "size": 24
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/81",
+    "status": "passed",
+    "leaves": 16,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/82",
+    "status": "passed",
+    "leaves": 54,
+    "size": 272
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/83",
+    "status": "passed",
+    "leaves": 27,
+    "size": 128
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/84",
+    "status": "passed",
+    "leaves": 64,
+    "size": 320
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/85",
+    "status": "passed",
+    "leaves": 5,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/86",
+    "status": "passed",
+    "leaves": 7,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/87",
+    "status": "passed",
+    "leaves": 52,
+    "size": 288
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/88",
+    "status": "passed",
+    "leaves": 25,
+    "size": 160
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/89",
+    "status": "passed",
+    "leaves": 6,
+    "size": 48
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/90",
+    "status": "passed",
+    "leaves": 48,
+    "size": 208
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/91",
+    "status": "passed",
+    "leaves": 61,
+    "size": 304
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/92",
+    "status": "passed",
+    "leaves": 15,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/93",
+    "status": "passed",
+    "leaves": 30,
+    "size": 144
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/94",
+    "status": "passed",
+    "leaves": 17,
+    "size": 96
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/95",
+    "status": "passed",
+    "leaves": 6,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/96",
+    "status": "passed",
+    "leaves": 8,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/97",
+    "status": "passed",
+    "leaves": 47,
+    "size": 256
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/98",
+    "status": "passed",
+    "leaves": 43,
+    "size": 176
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/99",
+    "status": "passed",
+    "leaves": 24,
+    "size": 160
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/100",
+    "status": "passed",
+    "leaves": 30,
+    "size": 128
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/101",
+    "status": "passed",
+    "leaves": 39,
+    "size": 160
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/102",
+    "status": "passed",
+    "leaves": 6,
+    "size": 48
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/103",
+    "status": "passed",
+    "leaves": 4,
+    "size": 16
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/104",
+    "status": "passed",
+    "leaves": 8,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/105",
+    "status": "passed",
+    "leaves": 7,
+    "size": 64
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/106",
+    "status": "passed",
+    "leaves": 21,
+    "size": 144
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/107",
+    "status": "passed",
+    "leaves": 7,
+    "size": 28
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/108",
+    "status": "passed",
+    "leaves": 31,
+    "size": 192
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/109",
+    "status": "passed",
+    "leaves": 4,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/110",
+    "status": "passed",
+    "leaves": 28,
+    "size": 160
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/111",
+    "status": "passed",
+    "leaves": 28,
+    "size": 144
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/112",
+    "status": "passed",
+    "leaves": 3,
+    "size": 12
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/113",
+    "status": "passed",
+    "leaves": 15,
+    "size": 64
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/114",
+    "status": "passed",
+    "leaves": 54,
+    "size": 288
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/115",
+    "status": "passed",
+    "leaves": 32,
+    "size": 192
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/116",
+    "status": "passed",
+    "leaves": 45,
+    "size": 240
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/117",
+    "status": "passed",
+    "leaves": 14,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/118",
+    "status": "passed",
+    "leaves": 93,
+    "size": 480
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/119",
+    "status": "passed",
+    "leaves": 14,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "storage/120",
+    "status": "passed",
+    "leaves": 6,
+    "size": 24
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/1",
+    "status": "passed",
+    "leaves": 25,
+    "size": 112
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/2",
+    "status": "passed",
+    "leaves": 29,
+    "size": 144
+   },
+   {
+    "family": "schema-refusal",
+    "id": "uniform/3",
+    "status": "passed",
+    "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/4",
+    "status": "passed",
+    "leaves": 16,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/5",
+    "status": "passed",
+    "leaves": 8,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/6",
+    "status": "passed",
+    "leaves": 69,
+    "size": 288
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/7",
+    "status": "passed",
+    "leaves": 36,
+    "size": 144
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/8",
+    "status": "passed",
+    "leaves": 18,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/9",
+    "status": "passed",
+    "leaves": 6,
+    "size": 32
+   },
+   {
+    "family": "schema-refusal",
+    "id": "uniform/10",
+    "status": "passed",
+    "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/11",
+    "status": "passed",
+    "leaves": 9,
+    "size": 48
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/12",
+    "status": "passed",
+    "leaves": 24,
+    "size": 128
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/13",
+    "status": "passed",
+    "leaves": 15,
+    "size": 96
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/14",
+    "status": "passed",
+    "leaves": 5,
+    "size": 32
+   },
+   {
+    "family": "schema-refusal",
+    "id": "uniform/15",
+    "status": "passed",
+    "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/16",
+    "status": "passed",
+    "leaves": 21,
+    "size": 112
+   },
+   {
+    "family": "schema-refusal",
+    "id": "uniform/17",
+    "status": "passed",
+    "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/18",
+    "status": "passed",
+    "leaves": 5,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/19",
+    "status": "passed",
+    "leaves": 9,
+    "size": 48
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/20",
+    "status": "passed",
+    "leaves": 14,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/21",
+    "status": "passed",
+    "leaves": 164,
+    "size": 800
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/22",
+    "status": "passed",
+    "leaves": 16,
+    "size": 72
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/23",
+    "status": "passed",
+    "leaves": 7,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/24",
+    "status": "passed",
+    "leaves": 24,
+    "size": 96
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/25",
+    "status": "passed",
+    "leaves": 52,
+    "size": 240
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/26",
+    "status": "passed",
+    "leaves": 63,
+    "size": 272
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/27",
+    "status": "passed",
+    "leaves": 3,
+    "size": 16
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/28",
+    "status": "passed",
+    "leaves": 51,
+    "size": 256
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/29",
+    "status": "passed",
+    "leaves": 10,
+    "size": 48
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/30",
+    "status": "passed",
+    "leaves": 46,
+    "size": 192
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/31",
+    "status": "passed",
+    "leaves": 3,
+    "size": 12
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/32",
+    "status": "passed",
+    "leaves": 26,
+    "size": 112
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/33",
+    "status": "passed",
+    "leaves": 2,
+    "size": 8
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/34",
+    "status": "passed",
+    "leaves": 35,
+    "size": 176
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/35",
+    "status": "passed",
+    "leaves": 18,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/36",
+    "status": "passed",
+    "leaves": 28,
+    "size": 112
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/37",
+    "status": "passed",
+    "leaves": 3,
+    "size": 16
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/38",
+    "status": "passed",
+    "leaves": 20,
+    "size": 96
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/39",
+    "status": "passed",
+    "leaves": 15,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/40",
+    "status": "passed",
+    "leaves": 33,
+    "size": 144
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/41",
+    "status": "passed",
+    "leaves": 6,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/42",
+    "status": "passed",
+    "leaves": 11,
+    "size": 48
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/43",
+    "status": "passed",
+    "leaves": 24,
+    "size": 128
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/44",
+    "status": "passed",
+    "leaves": 28,
+    "size": 144
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/45",
+    "status": "passed",
+    "leaves": 104,
+    "size": 544
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/46",
+    "status": "passed",
+    "leaves": 43,
+    "size": 240
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/47",
+    "status": "passed",
+    "leaves": 88,
+    "size": 512
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/48",
+    "status": "passed",
+    "leaves": 23,
+    "size": 128
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/49",
+    "status": "passed",
+    "leaves": 18,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/50",
+    "status": "passed",
+    "leaves": 13,
+    "size": 64
+   },
+   {
+    "family": "schema-refusal",
+    "id": "uniform/51",
+    "status": "passed",
+    "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/52",
+    "status": "passed",
+    "leaves": 29,
+    "size": 128
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/53",
+    "status": "passed",
+    "leaves": 3,
+    "size": 12
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/54",
+    "status": "passed",
+    "leaves": 4,
+    "size": 16
+   },
+   {
+    "family": "schema-refusal",
+    "id": "uniform/55",
+    "status": "passed",
+    "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/56",
+    "status": "passed",
+    "leaves": 26,
+    "size": 192
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/57",
+    "status": "passed",
+    "leaves": 78,
+    "size": 368
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/58",
+    "status": "passed",
+    "leaves": 42,
+    "size": 192
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/59",
+    "status": "passed",
+    "leaves": 20,
+    "size": 112
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/60",
+    "status": "passed",
+    "leaves": 14,
+    "size": 64
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/61",
+    "status": "passed",
+    "leaves": 46,
+    "size": 288
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/62",
+    "status": "passed",
+    "leaves": 5,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/63",
+    "status": "passed",
+    "leaves": 66,
+    "size": 304
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/64",
+    "status": "passed",
+    "leaves": 2,
+    "size": 8
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/65",
+    "status": "passed",
+    "leaves": 2,
+    "size": 8
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/66",
+    "status": "passed",
+    "leaves": 29,
+    "size": 160
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/67",
+    "status": "passed",
+    "leaves": 128,
+    "size": 672
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/68",
+    "status": "passed",
+    "leaves": 6,
+    "size": 24
+   },
+   {
+    "family": "schema-refusal",
+    "id": "uniform/69",
+    "status": "passed",
+    "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+   },
+   {
+    "family": "schema-refusal",
+    "id": "uniform/70",
+    "status": "passed",
+    "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/71",
+    "status": "passed",
+    "leaves": 32,
+    "size": 176
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/72",
+    "status": "passed",
+    "leaves": 14,
+    "size": 64
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/73",
+    "status": "passed",
+    "leaves": 7,
+    "size": 48
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/74",
+    "status": "passed",
+    "leaves": 28,
+    "size": 112
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/75",
+    "status": "passed",
+    "leaves": 5,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/76",
+    "status": "passed",
+    "leaves": 16,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/77",
+    "status": "passed",
+    "leaves": 55,
+    "size": 304
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/78",
+    "status": "passed",
+    "leaves": 29,
+    "size": 128
+   },
+   {
+    "family": "schema-refusal",
+    "id": "uniform/79",
+    "status": "passed",
+    "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/80",
+    "status": "passed",
+    "leaves": 5,
+    "size": 24
+   },
+   {
+    "family": "schema-refusal",
+    "id": "uniform/81",
+    "status": "passed",
+    "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/82",
+    "status": "passed",
+    "leaves": 54,
+    "size": 272
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/83",
+    "status": "passed",
+    "leaves": 27,
+    "size": 128
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/84",
+    "status": "passed",
+    "leaves": 63,
+    "size": 304
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/85",
+    "status": "passed",
+    "leaves": 5,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/86",
+    "status": "passed",
+    "leaves": 7,
+    "size": 48
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/87",
+    "status": "passed",
+    "leaves": 51,
+    "size": 288
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/88",
+    "status": "passed",
+    "leaves": 25,
+    "size": 160
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/89",
+    "status": "passed",
+    "leaves": 6,
+    "size": 48
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/90",
+    "status": "passed",
+    "leaves": 47,
+    "size": 208
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/91",
+    "status": "passed",
+    "leaves": 61,
+    "size": 304
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/92",
+    "status": "passed",
+    "leaves": 15,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/93",
+    "status": "passed",
+    "leaves": 29,
+    "size": 144
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/94",
+    "status": "passed",
+    "leaves": 17,
+    "size": 96
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/95",
+    "status": "passed",
+    "leaves": 6,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/96",
+    "status": "passed",
+    "leaves": 7,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/97",
+    "status": "passed",
+    "leaves": 47,
+    "size": 256
+   },
+   {
+    "family": "schema-refusal",
+    "id": "uniform/98",
+    "status": "passed",
+    "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/99",
+    "status": "passed",
+    "leaves": 23,
+    "size": 144
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/100",
+    "status": "passed",
+    "leaves": 30,
+    "size": 128
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/101",
+    "status": "passed",
+    "leaves": 39,
+    "size": 160
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/102",
+    "status": "passed",
+    "leaves": 5,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/103",
+    "status": "passed",
+    "leaves": 4,
+    "size": 16
+   },
+   {
+    "family": "schema-refusal",
+    "id": "uniform/104",
+    "status": "passed",
+    "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/105",
+    "status": "passed",
+    "leaves": 6,
+    "size": 48
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/106",
+    "status": "passed",
+    "leaves": 21,
+    "size": 144
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/107",
+    "status": "passed",
+    "leaves": 7,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/108",
+    "status": "passed",
+    "leaves": 30,
+    "size": 176
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/109",
+    "status": "passed",
+    "leaves": 4,
+    "size": 32
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/110",
+    "status": "passed",
+    "leaves": 28,
+    "size": 160
+   },
+   {
+    "family": "schema-refusal",
+    "id": "uniform/111",
+    "status": "passed",
+    "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/112",
+    "status": "passed",
+    "leaves": 3,
+    "size": 12
+   },
+   {
+    "family": "schema-refusal",
+    "id": "uniform/113",
+    "status": "passed",
+    "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/114",
+    "status": "passed",
+    "leaves": 53,
+    "size": 272
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/115",
+    "status": "passed",
+    "leaves": 32,
+    "size": 192
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/116",
+    "status": "passed",
+    "leaves": 45,
+    "size": 240
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/117",
+    "status": "passed",
+    "leaves": 13,
+    "size": 64
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/118",
+    "status": "passed",
+    "leaves": 93,
+    "size": 480
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/119",
+    "status": "passed",
+    "leaves": 14,
+    "size": 80
+   },
+   {
+    "family": "roundtrip",
+    "id": "uniform/120",
+    "status": "passed",
+    "leaves": 5,
+    "size": 48
+   },
+   {
+    "family": "zero-length",
+    "id": "runtime-array-0",
+    "status": "passed",
+    "note": "a runtime array of zero elements is a buffer-size fact: the minimum binding holds one element, so arrayLength reports 1",
+    "bindingBytes": 32,
+    "want": 1,
+    "got": [
+     9,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "family": "zero-length",
+    "id": "runtime-array-1",
+    "status": "passed",
+    "note": "a runtime array of zero elements is a buffer-size fact: the minimum binding holds one element, so arrayLength reports 1",
+    "bindingBytes": 32,
+    "want": 1,
+    "got": [
+     9,
+     1,
+     0,
+     0
+    ]
+   },
+   {
+    "family": "zero-length",
+    "id": "runtime-array-5",
+    "status": "passed",
+    "note": "a runtime array of zero elements is a buffer-size fact: the minimum binding holds one element, so arrayLength reports 1",
+    "bindingBytes": 96,
+    "want": 5,
+    "got": [
+     9,
+     5,
+     0,
+     0
+    ]
+   },
+   {
+    "family": "zero-length",
+    "id": "binding-smaller-than-minimum-refused",
+    "status": "passed",
+    "observed": "validation-error",
+    "message": "Binding size (16) of [Buffer (unlabeled)] is smaller than the minimum binding size (32).\n - While validating entries[0] against { binding: 0, visibility: ShaderStage::Compute, buffer: {type: BufferBindingType::ReadOnlyStorage, minBindingSize: 32, hasDynamicOffset: 0} }.\n - While validating [BindGroupDescriptor] against [BindGroupLayout (unlabeled)]\n - While calling [Device].CreateBindGroup([BindGroupDescriptor]).\n",
+    "minBindingSize": 32
+   },
+   {
+    "family": "negative-control",
+    "id": "f64-scalar",
+    "status": "passed",
+    "rejected": true,
+    "firstMessage": "1:15 unresolved type 'f64'"
+   },
+   {
+    "family": "negative-control",
+    "id": "i64-scalar",
+    "status": "passed",
+    "rejected": true,
+    "firstMessage": "1:15 unresolved type 'i64'"
+   },
+   {
+    "family": "negative-control",
+    "id": "u64-scalar",
+    "status": "passed",
+    "rejected": true,
+    "firstMessage": "1:15 unresolved type 'u64'"
+   },
+   {
+    "family": "negative-control",
+    "id": "bool-in-storage",
+    "status": "passed",
+    "rejected": true,
+    "firstMessage": "1:15 type 'bool' cannot be used in address space 'storage' as it is non-host-shareable"
+   },
+   {
+    "family": "negative-control",
+    "id": "f16-without-enable",
+    "status": "passed",
+    "rejected": true,
+    "firstMessage": "1:15 'f16' type used without 'f16' extension enabled"
+   },
+   {
+    "family": "negative-control",
+    "id": "syntax-error",
+    "status": "passed",
+    "rejected": true,
+    "firstMessage": "2:49 missing initializer for 'let' declaration"
+   },
+   {
+    "family": "negative-control",
+    "id": "uniform-struct-member-not-16-aligned",
+    "status": "passed",
+    "rejected": false,
+    "relaxedLayoutFeaturePresent": true,
+    "firstMessage": null,
+    "note": "recorded observation: with the relaxed layout feature the browser may accept this; the generated layouts avoid the question by stating explicit alignment, size and stride"
+   },
+   {
+    "family": "negative-control",
+    "id": "uniform-array-stride-4",
+    "status": "passed",
+    "rejected": false,
+    "relaxedLayoutFeaturePresent": true,
+    "firstMessage": null,
+    "note": "recorded observation: with the relaxed layout feature the browser may accept this; the generated layouts avoid the question by stating explicit alignment, size and stride"
+   },
+   {
+    "family": "negative-control",
+    "id": "uniform-attributes-stripped-9",
+    "status": "passed",
+    "rejected": false,
+    "firstMessage": null,
+    "note": "observation of what the browser does without the explicit attributes"
+   },
+   {
+    "family": "negative-control",
+    "id": "uniform-attributes-stripped-21",
+    "status": "passed",
+    "rejected": false,
+    "firstMessage": null,
+    "note": "observation of what the browser does without the explicit attributes"
+   }
+  ],
+  "counts": {
+   "roundtrip": {
+    "passed": 226,
+    "failed": 0
+   },
+   "schema-refusal": {
+    "passed": 14,
+    "failed": 0
+   },
+   "zero-length": {
+    "passed": 4,
+    "failed": 0
+   },
+   "negative-control": {
+    "passed": 10,
+    "failed": 0
+   }
+  },
+  "schemaRejected": 14,
+  "nested": 134,
+  "digests": [
+   {
+    "id": "storage/1",
+    "sha256": "3d76118a4a5aa15124eebbd6aff4e50b2a43d011561b9a78e23d21d73a6b4435"
+   },
+   {
+    "id": "storage/2",
+    "sha256": "b96e3828a9301b00544214e83b83d9ccf00960ae01c73be5323d70359776661c"
+   },
+   {
+    "id": "storage/3",
+    "sha256": "ce01e101bfbcc719230c52097c9fc613195d1e7eb4e429b70ed8e15ccba61c29"
+   },
+   {
+    "id": "storage/4",
+    "sha256": "e9dca114f2b811a1803a08118e493fefadc8312d28ee1dd234f54e7658961eb6"
+   },
+   {
+    "id": "storage/5",
+    "sha256": "8ba0e0240ecd0f7571bbde80f181479b7de649223b063e5f8aedecdee45407dd"
+   },
+   {
+    "id": "storage/6",
+    "sha256": "6d95fe38a2e670f4409b775d92e8097bbadf1168b65bcc38d96066a112c2ae2a"
+   },
+   {
+    "id": "storage/7",
+    "sha256": "77e8d9be26e82a78aea5f32662a6c8180c87c2d548432f883de65900aa49fbdb"
+   },
+   {
+    "id": "storage/8",
+    "sha256": "0c352ab55018358057ba2e94b4342072f2e2d8260e7a4f083912e548302527dd"
+   },
+   {
+    "id": "storage/9",
+    "sha256": "f0b68351bb89f4c481e76854dd5b897839e607d4d2db47c583c843d079c29bb2"
+   },
+   {
+    "id": "storage/10",
+    "sha256": "3327ce127ffaafe34e485fa0e138c7bc8afc2c80d2b80115e81436eda33a96b6"
+   },
+   {
+    "id": "storage/11",
+    "sha256": "6ca0a8c3412bf7a367a6cf76c7e98260c3d2a83e83984e8c6bdafab17f05925c"
+   },
+   {
+    "id": "storage/12",
+    "sha256": "1f02c4cd11e71b64f690113f2bf257b9ba2ce43e28cae5ad4b7dd7f31e00749c"
+   },
+   {
+    "id": "storage/13",
+    "sha256": "42a5155766bc4751d90dc9948e5f9c598c4176a91fc0b56d90bc1120e7514f7a"
+   },
+   {
+    "id": "storage/14",
+    "sha256": "c10d73b24e1225c0fa74b54ad999d43c207b3c28174cb199dce5594a51f4fbd4"
+   },
+   {
+    "id": "storage/15",
+    "sha256": "c4eeae6ab1a3cd0371a1055c31dba9478687528d7ba0dd99a94a9702278595c5"
+   },
+   {
+    "id": "storage/16",
+    "sha256": "97860bb636568f2faea0d90c52a0c900242d218c24f41da31b920ad9966e8320"
+   },
+   {
+    "id": "storage/17",
+    "sha256": "c1e163a5729861a265548cca366c3e3ff27a51543a746988cfe48cc44a2e0803"
+   },
+   {
+    "id": "storage/18",
+    "sha256": "b5bd24883f03386b2772db1b4f7611200e4c11a75b8b860e022001348914db17"
+   },
+   {
+    "id": "storage/19",
+    "sha256": "fe63ccb8e679544c466905c2697de66ffeafe05ea59aad7e07b868d9275daa12"
+   },
+   {
+    "id": "storage/20",
+    "sha256": "2bc471c9231a46f9b0cea2a26f164886c2b17f9bed9101fb4d582432657bc126"
+   },
+   {
+    "id": "storage/21",
+    "sha256": "58af8240803341a9e16a8d58ede242188fa16ec7421ec254befa40ec59998d8a"
+   },
+   {
+    "id": "storage/22",
+    "sha256": "c21e7cc51f4c9808792f279054bc4f215844d6f21f5d8c076402f36d8643f15b"
+   },
+   {
+    "id": "storage/23",
+    "sha256": "9b1328fc4e0b8be95fb8104c8325d6aecec8558c1f4236d1cca0dd35836fcbe4"
+   },
+   {
+    "id": "storage/24",
+    "sha256": "23092ab259aed75bc61b4d488b3b3b296a43ef92913ebfdc747f7a0a572b0a8f"
+   },
+   {
+    "id": "storage/25",
+    "sha256": "0adb625ff90bc1e55458586d2ad7a3fff15d280ed8bdc5014dde808081563aed"
+   },
+   {
+    "id": "storage/26",
+    "sha256": "b521cae52192f2f56bae1670d0c3c174ae1bb3a2b30a0abeae6b7bf1d12480dd"
+   },
+   {
+    "id": "storage/27",
+    "sha256": "485e9bc8195d1005dff2d0a77522c72f04e14e872565f7fbbbc83025d41e88bb"
+   },
+   {
+    "id": "storage/28",
+    "sha256": "479a35be97f7829a6eebb0504fe195515034c78f430429d9ed077c8bdb84d078"
+   },
+   {
+    "id": "storage/29",
+    "sha256": "749c64b91b3487214c933d6862e264fb79687afa6eaf050e4e7be0dbd41baf9f"
+   },
+   {
+    "id": "storage/30",
+    "sha256": "acfca5a4b98feff2f0b9ded0b5896fd44a0620450734b75b50478e0a8f573f59"
+   },
+   {
+    "id": "storage/31",
+    "sha256": "f45f751c1eea45d3a2205dbbce221f790c17108766e6c98b3bf179ef1a16a6e8"
+   },
+   {
+    "id": "storage/32",
+    "sha256": "d098a6d36603835fad46cfe8bbd7714a1de0f16c5c9e5c3796259af63be6151a"
+   },
+   {
+    "id": "storage/33",
+    "sha256": "5b977a8ede4a0b864e1d077253b03a11e663ef2aa794d8923b8db348718a4332"
+   },
+   {
+    "id": "storage/34",
+    "sha256": "71881e67a0b3995689e3b51f97f2e83eefb747006892bfe95b20ee311de28bf2"
+   },
+   {
+    "id": "storage/35",
+    "sha256": "fdece44590713935d08995500c2e0555dc840e7e98c8902be8e42a7248c5d77e"
+   },
+   {
+    "id": "storage/36",
+    "sha256": "f0b83cbf6e1be743cafb3509be19b988dee6c2518091809b916ee52c339dcec8"
+   },
+   {
+    "id": "storage/37",
+    "sha256": "44e2e3d08d08e99526e94c4c3f2fa0d0d47350ddf733d87301f61349e2c42a31"
+   },
+   {
+    "id": "storage/38",
+    "sha256": "da85c5461906fa59fcc0b5734d1e19c8843b4276c7539ab9512d20fef4df3705"
+   },
+   {
+    "id": "storage/39",
+    "sha256": "f12cc007a9d574c9137ab6b893098462aba33c7198afea79f55291baaf5b6c57"
+   },
+   {
+    "id": "storage/40",
+    "sha256": "df24a2577ea15935dd82e14172ef084bdb730af5a5677f175c12450d1bd7644a"
+   },
+   {
+    "id": "storage/41",
+    "sha256": "6a7652d1b26773802ada14ac537eb7621d1b4e06fe775581504ae8ef9f12b287"
+   },
+   {
+    "id": "storage/42",
+    "sha256": "87fdee8c86960b29418bc0c9b3c14a945737fe310b21bd140106d1305e2fc35a"
+   },
+   {
+    "id": "storage/43",
+    "sha256": "14fb02e1dde05f61e59449fa9b03da91c7b1f21cfe09322b4b78fc6a74b71ef0"
+   },
+   {
+    "id": "storage/44",
+    "sha256": "7b1128091ca47d89bece8bf6dcfb67146859bfc0a9bb9067b1e8641697c79c29"
+   },
+   {
+    "id": "storage/45",
+    "sha256": "94d6f7e34795ec37d7dc697051b35fe6728f9b813370a212dddd0031e66bfa9d"
+   },
+   {
+    "id": "storage/46",
+    "sha256": "f57a472e7eade8ed861bfc4a6f89893e7c5a1907c954faba3d17a892d498124e"
+   },
+   {
+    "id": "storage/47",
+    "sha256": "b399ea377487845810d8b0c4b284568b1d8a5ab510f05a0206e6b159ebbd85ca"
+   },
+   {
+    "id": "storage/48",
+    "sha256": "531ba27071223091e7d8b27a1a638c2398ad6701e81557f6df00cd335769d76f"
+   },
+   {
+    "id": "storage/49",
+    "sha256": "849632960bfedda0640f78681bb3ecca45a785582ab97ef0d3b8ad8911324902"
+   },
+   {
+    "id": "storage/50",
+    "sha256": "eeba9e4d4546159168de7fcfcfbf756ea0257c1d556f2b7a5246a03d213ce642"
+   },
+   {
+    "id": "storage/51",
+    "sha256": "f0e0c97d25831e194a3d46ddf9f211bc59b49e35df00c19039151e7cdc5ae492"
+   },
+   {
+    "id": "storage/52",
+    "sha256": "5a12005e6d9d2b15d7145643272fa83b3b2fabb69cebfee8b759cf25e5aa7f44"
+   },
+   {
+    "id": "storage/53",
+    "sha256": "5296db33c559f46974d91597f42ddf6ba4f66dade2966c51d36df17ab75bd150"
+   },
+   {
+    "id": "storage/54",
+    "sha256": "9f802f67782ab552f21e40f2182b66b14c623cbf64ad8f7efb3f00b9dcf88bb1"
+   },
+   {
+    "id": "storage/55",
+    "sha256": "9782c3652192a742318239987e67b95a1432ad3302257da3024732d51507c4f0"
+   },
+   {
+    "id": "storage/56",
+    "sha256": "94d3e55323ab4e1b70f6ba396e14a9a2a1f0e94d87d2efed2f6a4f9ed0cb8c46"
+   },
+   {
+    "id": "storage/57",
+    "sha256": "fb0ead65883009ea293c759c21a8cabb5585072ee58a1f54e857cb75de59c145"
+   },
+   {
+    "id": "storage/58",
+    "sha256": "9494e5fe5cc70a3a51891e6b3b8e4b677579af4dc5d5d7e0c1397d40b86a8b34"
+   },
+   {
+    "id": "storage/59",
+    "sha256": "f9e7429f09743c8b73da3680a0a6454b5588200f0941abb6f8169047ad09b940"
+   },
+   {
+    "id": "storage/60",
+    "sha256": "61903d84aef19a38e630c179db75e79ee7064ac55d7cee0504f45c9219cd1693"
+   },
+   {
+    "id": "storage/61",
+    "sha256": "39d08aaab158f6eb4b4b3a0bed9b4c6fec3a0dbc6d3aa3f57dae4f181fdb9a20"
+   },
+   {
+    "id": "storage/62",
+    "sha256": "7cd57d2f7a0a5f3a183a7194daef3dad95a2a9b2b585479b36bea3e8f177cdba"
+   },
+   {
+    "id": "storage/63",
+    "sha256": "4c3c9dc43c88b83fe9c9db04a4fdc20c05d710bd75faffe818803fa99ddccd9f"
+   },
+   {
+    "id": "storage/64",
+    "sha256": "9b7b8f39d6e1bea67a59e3bf9b189b00f583c020f208a692151f6743fc24d5cd"
+   },
+   {
+    "id": "storage/65",
+    "sha256": "615dc53f6bb3af60fb01eaaf77ec9af41e0d39bfbe08a635d3f9ed76668c0145"
+   },
+   {
+    "id": "storage/66",
+    "sha256": "1b72172b09e2dbab8bb3978df3dcda28d32974271598937c8547236aad144db8"
+   },
+   {
+    "id": "storage/67",
+    "sha256": "f20e9de1dba364952998e92a5eeff1c3d07bd31a31c602b18fcd1c42be10f453"
+   },
+   {
+    "id": "storage/68",
+    "sha256": "da043f18c023acc2d2645af677f98103b24e34426fd6a834e86b3de8d6a75e1e"
+   },
+   {
+    "id": "storage/69",
+    "sha256": "30df23456d97b9583bc6c16170a3aacff0d1a21a2f8c5a4a809061dce0fa28be"
+   },
+   {
+    "id": "storage/70",
+    "sha256": "7ff24a0eaf179ef31954cb92388741bad8516e10bda226779272906e6633f38b"
+   },
+   {
+    "id": "storage/71",
+    "sha256": "5e664910292d50f7768fe207a7f701d3e36d58cc40d25e1856d77bc321f97734"
+   },
+   {
+    "id": "storage/72",
+    "sha256": "cb0f5d0999712f6bf32267d16cad11538c9850880597474982930df09774ed2e"
+   },
+   {
+    "id": "storage/73",
+    "sha256": "40b0cbfc8e63e7c86412442d3d37182712bec008ead5457743ef50d44007058d"
+   },
+   {
+    "id": "storage/74",
+    "sha256": "ff8f74dec81a0a34fa107bfc004b63017cb23a79f4a6f11797cb4158a560d4a0"
+   },
+   {
+    "id": "storage/75",
+    "sha256": "2bc27e12d1d4d2aa6fb6fc5d7c15b39013e1d693dc8e1508136f3a6ff040161e"
+   },
+   {
+    "id": "storage/76",
+    "sha256": "698260fa906d814ef653dcb606a64087e3a77db683005c0e159556677ffde2c9"
+   },
+   {
+    "id": "storage/77",
+    "sha256": "b7fb305e569a0d633ede955d64b9d1a6e6f6fdefdaf8fad044e38592026fd35c"
+   },
+   {
+    "id": "storage/78",
+    "sha256": "01e20c9415819629ad03771033ecca1e5a804a4410e1cdfa693c90f76fb40f8b"
+   },
+   {
+    "id": "storage/79",
+    "sha256": "0c8a169d1b4cea8db7ffafe117a9d86173794ae5685ed48e5c6a33f303998960"
+   },
+   {
+    "id": "storage/80",
+    "sha256": "f803b6ac7fb40fba4619ae6b2ac6573e6a8d7b9bfdcf22c63d5b220bd4801371"
+   },
+   {
+    "id": "storage/81",
+    "sha256": "ff749bf862f38e7dd8bce25a6fa957f50d045e31efd6ffdaf399cfc8f807bc0c"
+   },
+   {
+    "id": "storage/82",
+    "sha256": "18439a1be1659cba03e5b513a3c296c80e3e1fa2ec0c1e447d1d80d59cd20c4e"
+   },
+   {
+    "id": "storage/83",
+    "sha256": "604306b3eebdcba97183124274825deba9308a8d2b735fee8cf88c62a05c6fc3"
+   },
+   {
+    "id": "storage/84",
+    "sha256": "4e999f7d82fcf77789075fc2804e4f7382bad5ca9ed99707f064954c0d59f008"
+   },
+   {
+    "id": "storage/85",
+    "sha256": "129852071f0c6b0c7bf57d36b0a5a7e7191ba752107293bbd586f7cf290328e8"
+   },
+   {
+    "id": "storage/86",
+    "sha256": "590c1afe8cf8effab6286ba887d7818de480c91cc5e19fe50e5f9bf8114d9277"
+   },
+   {
+    "id": "storage/87",
+    "sha256": "2fb841996a46d9645005da74441f3644397c2943cca168795ae96697eb72e423"
+   },
+   {
+    "id": "storage/88",
+    "sha256": "6228ed6b3cf1fc1122ce42b6a36e2881689088f77d49df805c596d3192d1281a"
+   },
+   {
+    "id": "storage/89",
+    "sha256": "928e1ecaf357b018d06c2274109da68f8e1d91330f8fda3d27e46b92a306edb5"
+   },
+   {
+    "id": "storage/90",
+    "sha256": "6ad1ec6a1f9d7dfaac654cae9f5f8a0dd1ddf19f269016305c9f1e16e6eb4079"
+   },
+   {
+    "id": "storage/91",
+    "sha256": "7380316f874ead410eb38014e401c4f0607577a0d9011d54e4bb9d5ffc318342"
+   },
+   {
+    "id": "storage/92",
+    "sha256": "a7c8a78b603c0676f2db181b836298cc00effee5163d61aa3bb137e6f47484b6"
+   },
+   {
+    "id": "storage/93",
+    "sha256": "690c9ad8877d4874b159d2f73cb94fa99651a8a4249cdc3a9efbebe69e90e3a7"
+   },
+   {
+    "id": "storage/94",
+    "sha256": "197e8ff817e88dfbcbb01b687b1fe9d450776a7cf45e17b4026da81bb8dbb362"
+   },
+   {
+    "id": "storage/95",
+    "sha256": "485b0b3d2f8f66f58aae62bb8aa3aa15fde9aec788f28c9f9e15ba74cfba2d5b"
+   },
+   {
+    "id": "storage/96",
+    "sha256": "757eed23698fe3691e6b2234ccb4c7cdb59a8b9a06f0c354add469d2943f3aee"
+   },
+   {
+    "id": "storage/97",
+    "sha256": "62ab061c3c659ebf1048dd0142922c15ef0b7476b339da12df008c408ec88670"
+   },
+   {
+    "id": "storage/98",
+    "sha256": "6eeef2319e1c5199c5950b75672d56d0a232dce492db7573b6b2fc251e38ad04"
+   },
+   {
+    "id": "storage/99",
+    "sha256": "13c3db68c4e79d0d434dffe6e7316264e4cb2f97f40b9103fa19e11cf8854182"
+   },
+   {
+    "id": "storage/100",
+    "sha256": "3c016bdc04a2f71fa6000a8ef17bb0f8f9d93ca921e87bd57a360e07c862b8a9"
+   },
+   {
+    "id": "storage/101",
+    "sha256": "14fb12e1623635dc7d1f1e6746b5c5dd1a0e15d258c015718cc99517731b08f7"
+   },
+   {
+    "id": "storage/102",
+    "sha256": "83f928f87d151b7ccee45484e40ddacafc17067c3cadbafa52160c80bc922392"
+   },
+   {
+    "id": "storage/103",
+    "sha256": "6e280cbaca77033fb06486b23eeab4240eda3f3c897fcf14a72da5063ac82ad6"
+   },
+   {
+    "id": "storage/104",
+    "sha256": "c3856a1e92e325bb100b053db0a3b6da657ac46eb8360b3c5c9d08d52f987263"
+   },
+   {
+    "id": "storage/105",
+    "sha256": "0cce791462f4472066d2f270cbf6db5cde74720f9425d04a83dc3736d6071000"
+   },
+   {
+    "id": "storage/106",
+    "sha256": "bf26fbeb5812837771561bbdcbb20de66a2df8c5d1def5cd9ef06be67da6aa95"
+   },
+   {
+    "id": "storage/107",
+    "sha256": "6ceded4c4d5d7ec798cdeb1ac2eece85e4571529e24040e1b38084601705fdb4"
+   },
+   {
+    "id": "storage/108",
+    "sha256": "6df1840ddf36deac99f624cd3c00471d4e65d5f8e7aa659bf595ea31dc1735cd"
+   },
+   {
+    "id": "storage/109",
+    "sha256": "1d31e6732c29cc42e2ce0bbc72b64b713d37973c0aecd4e944d7a029b248f836"
+   },
+   {
+    "id": "storage/110",
+    "sha256": "946c255900c3e42fb1458c89dc04ae5fccd0e1399392d6ef55274262f9a9fed4"
+   },
+   {
+    "id": "storage/111",
+    "sha256": "8e501e8a6f871436057a0b04df1c1fe0952b7c6f07015ef8292889ab66f80831"
+   },
+   {
+    "id": "storage/112",
+    "sha256": "718bc465ec4fdb5e16911a9d58d87ae510f533b371f6a53ba68e439fd824475e"
+   },
+   {
+    "id": "storage/113",
+    "sha256": "57d0a006add69d12bfd1926aa426363523bd33904d873461d978c3c275c7924e"
+   },
+   {
+    "id": "storage/114",
+    "sha256": "e63cb5c3de6f3ca84f37899093415bf35c2b950866da30c6f2b30829a928348f"
+   },
+   {
+    "id": "storage/115",
+    "sha256": "b85e20cbcb9a633ca28b28cf7087b5990528bb70edaec08fd161e1063532ae6f"
+   },
+   {
+    "id": "storage/116",
+    "sha256": "42d86a246675ae6bba4ca4864ca611264e4519813978c1272e7a787a37454a36"
+   },
+   {
+    "id": "storage/117",
+    "sha256": "10668746ccbe1d9da0d830cddb3a1210dd5d1ccf97de3c1888da5851c84944aa"
+   },
+   {
+    "id": "storage/118",
+    "sha256": "35e5571986fc720f828188c66958e3016bc88fa2e88de256fcfdbfbd95d74276"
+   },
+   {
+    "id": "storage/119",
+    "sha256": "523aabb4660de69c146c2054fd57f26f1197650a8090c0fe3c6cecb9d23628d3"
+   },
+   {
+    "id": "storage/120",
+    "sha256": "7878d593af3957c18b08c10308a2fc5f6ee4c3256aa7f65b1bf56861f21323b1"
+   },
+   {
+    "id": "uniform/1",
+    "sha256": "07fe4413c029d9e3875218c93ab868b708d2a496b0949a656aa48928be08f51a"
+   },
+   {
+    "id": "uniform/2",
+    "sha256": "aeb0780e8a5f197c07385a3308d15bb275a4ee4eb133ce11d969bfcf7ab34aca"
+   },
+   {
+    "id": "uniform/4",
+    "sha256": "b6349e4277067b6c138ad5f4785305502015352e4ce21223f061cb86ee183c69"
+   },
+   {
+    "id": "uniform/5",
+    "sha256": "d2ce06c4f542cf26c3293708f42398818f5da5d7437a5790eca73713e093ab70"
+   },
+   {
+    "id": "uniform/6",
+    "sha256": "10984673c00a44203e44f4be8ecb02f563feaa6e5dfd0f84e92d94585a9ce920"
+   },
+   {
+    "id": "uniform/7",
+    "sha256": "2584df7fe03e12168c87b9c252dcbeadd39c2c20d79555352cb18370003b3801"
+   },
+   {
+    "id": "uniform/8",
+    "sha256": "ee96fe4887a4ca733db5c124d2ec579ddf8857048718b154da327a2f34d881df"
+   },
+   {
+    "id": "uniform/9",
+    "sha256": "95526b33e12a66d30d01b82b8da37f2a1f2853f470acbb05248851f2ee9b08e8"
+   },
+   {
+    "id": "uniform/11",
+    "sha256": "c360345b75bc12ac3150dfbf52c70197a552a48eaf4831165b81536a0a23e5d9"
+   },
+   {
+    "id": "uniform/12",
+    "sha256": "0c8f6acd5834485c11a7402ee8df3b4d59d6436c00782f0ef26d53bfdfbce196"
+   },
+   {
+    "id": "uniform/13",
+    "sha256": "7121895245209761db53de42d15ad5ad88f02646d333ce2338000847138176ba"
+   },
+   {
+    "id": "uniform/14",
+    "sha256": "503ea0e9e6bccc56e51a976f59336db135cf88e6accbed4121567e28caaea25c"
+   },
+   {
+    "id": "uniform/16",
+    "sha256": "7f5f79eb06e12d2d99fe1983cf10565812470a5788707c05a840a1e7c4b82b2a"
+   },
+   {
+    "id": "uniform/18",
+    "sha256": "2b66cf40956fb9f3315d63094ddfca7488971d63f4e17bc2a09bbf9c67192887"
+   },
+   {
+    "id": "uniform/19",
+    "sha256": "88f2082627f985832b07990d0dbc13bcd8466220532b8f9e1928eee205cc8689"
+   },
+   {
+    "id": "uniform/20",
+    "sha256": "22c7adbcbff0ca9fe68d1b0bcbe10d31df19b7e94e5d3ea75e6b118df52676cc"
+   },
+   {
+    "id": "uniform/21",
+    "sha256": "09b47caf7fe116e28d7cb61e767f37c4bc5d496fdfd8b8fdcca8169df89978c3"
+   },
+   {
+    "id": "uniform/22",
+    "sha256": "1d686729e7416224d804d5c70bc4c51e372dc12b6ed1395f35551b40b221cd16"
+   },
+   {
+    "id": "uniform/23",
+    "sha256": "123af84eaef3b227854697d7c3229edfb59e6768d0d0db3a990650cc7d98e91b"
+   },
+   {
+    "id": "uniform/24",
+    "sha256": "3c1d7986e522e3ec7050c340265592f0a1df70f72e2d91a9a57de4a0630e69b9"
+   },
+   {
+    "id": "uniform/25",
+    "sha256": "319b9ca9df43e027620179433e414a6803b758d918ebadff0ff4c0e5b8df3932"
+   },
+   {
+    "id": "uniform/26",
+    "sha256": "63ee821d40cd783f6883b86539c60a556931ec213a40dc6aba8bf5e6a05b4c47"
+   },
+   {
+    "id": "uniform/27",
+    "sha256": "201788100d3e4f8f53dfd389f996cd05bf0e94f19d97fb5c5fc10de2d5d6e1eb"
+   },
+   {
+    "id": "uniform/28",
+    "sha256": "cd4f9e6bffc3df051d2bf9a15efde39d1c16f4acb2b16fbedcdcac5f526e5051"
+   },
+   {
+    "id": "uniform/29",
+    "sha256": "6dc5bf22adb34a4a1011c5d2c0ddd813f2a8649236b533d86d36400ee2c7108a"
+   },
+   {
+    "id": "uniform/30",
+    "sha256": "c9e1f98069446ee1cbfb02bfe136e9b50d2bd314dcbfe413f8b93482f0bf9e35"
+   },
+   {
+    "id": "uniform/31",
+    "sha256": "bf9012b7a071914358e8425d21a7d92dc1a68ca2cf5500d24e081d3e109a487f"
+   },
+   {
+    "id": "uniform/32",
+    "sha256": "e1041d095772ad9fa6d7215c229f74e6ef8a6a0bf73163c04e84c4778afd4b2b"
+   },
+   {
+    "id": "uniform/33",
+    "sha256": "a407bf42d2174d374ebc125d8104d2395ea030d5b719b8bbeca0cc079c2832ad"
+   },
+   {
+    "id": "uniform/34",
+    "sha256": "b9a180632636bffb34a8e51711843c553bf2f4c1b64e671943abdc7fa9414a72"
+   },
+   {
+    "id": "uniform/35",
+    "sha256": "4a831c77b21100a373a8d44f36a9652e9dfdc5b633c5ea8630f3253faa319cbb"
+   },
+   {
+    "id": "uniform/36",
+    "sha256": "13fed768e3db5fd6e4c526e142a75e041c7759d6b1e218ee921b4e5def6dd69d"
+   },
+   {
+    "id": "uniform/37",
+    "sha256": "1ab680de7302fac7a3820fccdd822cb001ba1ba9c8e2234dd8e9d18e4b429736"
+   },
+   {
+    "id": "uniform/38",
+    "sha256": "9797e70946e215800896ab65d8c1808d240ee385906c367a7790253d8a661be4"
+   },
+   {
+    "id": "uniform/39",
+    "sha256": "7de6cd63428b35c8623ad43afe4ad33c5e54a94e0d766ea4af09ebe0963f25ce"
+   },
+   {
+    "id": "uniform/40",
+    "sha256": "f29fc77d8b7ba87f6038841714d00fd41ea30c7842147104d8f14d2caf123ce1"
+   },
+   {
+    "id": "uniform/41",
+    "sha256": "404f797e96f11e60553d2d1c09068a6c0e379465f55ce36ac1a39e641eeec3ea"
+   },
+   {
+    "id": "uniform/42",
+    "sha256": "0df3d0e8abee951d4ef24904e8a4a77a75c80691af3b36b1aa98c5fb2d6a2f99"
+   },
+   {
+    "id": "uniform/43",
+    "sha256": "70a497b72eb97f38abf24d6f896479d7754ba7c6fdc00a8e7bd265b73f5a7083"
+   },
+   {
+    "id": "uniform/44",
+    "sha256": "4f852e71bca0086c654f0a74385f30030cccc3adaf72b845bcbf44d507ffdfb2"
+   },
+   {
+    "id": "uniform/45",
+    "sha256": "02043d5f9a8393a64cfa6f0865be9be64f5b93b217fa7c6a678ac5799ec596c1"
+   },
+   {
+    "id": "uniform/46",
+    "sha256": "68e78167ae1645d4b965b817014ae01b57326ed4033776a154e3dbc5d55a8167"
+   },
+   {
+    "id": "uniform/47",
+    "sha256": "131c8781c244a89b656d106aaf43140f36ce739bed180b0fc79918844c4eaff6"
+   },
+   {
+    "id": "uniform/48",
+    "sha256": "9e35f9d71e70b818f54798e7eead101f4a6f4cbe34b5564d24fbc2900013e4cc"
+   },
+   {
+    "id": "uniform/49",
+    "sha256": "5b275078d7416267c4584428cec352d5935c411c4fbc68baf398f8e66adbee8a"
+   },
+   {
+    "id": "uniform/50",
+    "sha256": "79bbf00dd4f7411d9df0ad4c020b7bda69dd39539320e1360c9e194995c05169"
+   },
+   {
+    "id": "uniform/52",
+    "sha256": "3223fc9e060a2126bbb6f06a2c062cb954b7eb19bc4f0318f3615ee6f675da8d"
+   },
+   {
+    "id": "uniform/53",
+    "sha256": "768b1356118fda4d466b5b205bc1de68a87ac39ec5371ad002810d38a2335403"
+   },
+   {
+    "id": "uniform/54",
+    "sha256": "58807beccbe2a1f2363e540a665c96b86a039498385eb8ff97064b434262461e"
+   },
+   {
+    "id": "uniform/56",
+    "sha256": "43a32d7ab9cbb06f5dca991c0bbf7a2d7057011d46850d26892e74a6a8f3a041"
+   },
+   {
+    "id": "uniform/57",
+    "sha256": "7ddee74e3cad586f1a40d510b92e6bd1f7793b6e3ab238108adc606f7ce512ce"
+   },
+   {
+    "id": "uniform/58",
+    "sha256": "d8694de5208d06c1bf6f2e17597188d6a33f2ca91f3b32b3f1489675fada9450"
+   },
+   {
+    "id": "uniform/59",
+    "sha256": "969573aafec98d292ca6cbfbb09b7f1d32238a233c009f24074551b6b4288a7f"
+   },
+   {
+    "id": "uniform/60",
+    "sha256": "47dbcbd88679699bf81666851177837b6b92ed70c6a748380cc81102898fe91d"
+   },
+   {
+    "id": "uniform/61",
+    "sha256": "9bde7a1a0d4419ad943fe0dd5c299e5a961c8388a6f96e35a724f249cc9aee9e"
+   },
+   {
+    "id": "uniform/62",
+    "sha256": "f6f18cb03c48e37cf27768a3dc87f28903dafd7c241fc9a91bead9c0b3695af8"
+   },
+   {
+    "id": "uniform/63",
+    "sha256": "8c1028776d9874143435a882ef2a11aa6b2acfad4089c527fbfc4bddf1c8e5b3"
+   },
+   {
+    "id": "uniform/64",
+    "sha256": "bd69657ef85c493c0e0e6db1b0e12d6b3000089196199ea700499d2d97f5fef5"
+   },
+   {
+    "id": "uniform/65",
+    "sha256": "9c608a6ff568657b4858f243d4c837fdb373309a7c91779653078ff5c56483cc"
+   },
+   {
+    "id": "uniform/66",
+    "sha256": "fabb442a68e03742623f776847e44a20d02f990bdca329ef946546a6779125f9"
+   },
+   {
+    "id": "uniform/67",
+    "sha256": "1c90680ea8f7034bad7f4e7c969d4f9d341d465af280b28d093ba3c80ce8b599"
+   },
+   {
+    "id": "uniform/68",
+    "sha256": "3fd3b29f26078faf57cecd11141c5ff2e35a6ad107ae9f4247cd41d5b92d8ba3"
+   },
+   {
+    "id": "uniform/71",
+    "sha256": "1735a0014edff39e96d4d3dc7bb87120b79852dcef2e417fc2db57145ba19bb9"
+   },
+   {
+    "id": "uniform/72",
+    "sha256": "54a3903c2f7446fd44407cdc19bceb0ecdb7f3dd4a4b94a9a15c7277eb9fd661"
+   },
+   {
+    "id": "uniform/73",
+    "sha256": "ffc84db1d266844897b4b82455c37f016b6cdfcfe27458d0633b9d8d47a5ce1b"
+   },
+   {
+    "id": "uniform/74",
+    "sha256": "784fd074fc8c738cb28092e6c6ff5e4e915cbeee0f77eaf26ba209fe04dce2f0"
+   },
+   {
+    "id": "uniform/75",
+    "sha256": "f1e00fa7531cd2abd671be1b43864b1c92631e2f8dab423f307022d97d7b4056"
+   },
+   {
+    "id": "uniform/76",
+    "sha256": "d0cf0d9746fde0da29b052a10fb853c8a49f9b13248fc4c2050d6a5954af07b7"
+   },
+   {
+    "id": "uniform/77",
+    "sha256": "4b260a62b39be8a0c625572315c6fd006b35c6ab9dc6ca3cd0c4ebc77a2f5ec0"
+   },
+   {
+    "id": "uniform/78",
+    "sha256": "79a0132172b54af1351467459f8b765ba69eac6733367ebfcd6c41f1f639af50"
+   },
+   {
+    "id": "uniform/80",
+    "sha256": "8343206437748d9a83c97e907715c9ac64a6e37ba699776910f1b797339238b8"
+   },
+   {
+    "id": "uniform/82",
+    "sha256": "fd24a1cd3aaa9705596304eb2f241d0dca3db7964938e5a5812caed4381ec17c"
+   },
+   {
+    "id": "uniform/83",
+    "sha256": "5d3b3765aeeff671c4b720e1b85cdd4b2145beda5577d6cb97828a2c3a5649c3"
+   },
+   {
+    "id": "uniform/84",
+    "sha256": "1a8e4cbfe04498f158f4dfcf83025d49e5e7e57209186671ba5bdfe14c207de8"
+   },
+   {
+    "id": "uniform/85",
+    "sha256": "fe39d040f1484fc4aea01f8ea09eccef47e880ccf5302ddd30fd30d05313ae9b"
+   },
+   {
+    "id": "uniform/86",
+    "sha256": "0d485d202f3016f2c4e589fca03181ed4a3911b0bb0c84ec3e5e5c4cbeb19528"
+   },
+   {
+    "id": "uniform/87",
+    "sha256": "5d68db9f62caa6d8d3480e45e147c5fba26d5b1d4b4e5268cda3899043255e0f"
+   },
+   {
+    "id": "uniform/88",
+    "sha256": "00d74c3b61c021fe10e15aeb4a0e03c02eb62c19be2bf007468fb4c75f88b314"
+   },
+   {
+    "id": "uniform/89",
+    "sha256": "75de0130f2c82f2c507607f836ccac37c70c0ddac6d26b08cdd8df92c70c1a97"
+   },
+   {
+    "id": "uniform/90",
+    "sha256": "133722652aab12d261cec4038e79c8a96b2fdda8aabf4c47f6efb4c81e8c77e5"
+   },
+   {
+    "id": "uniform/91",
+    "sha256": "2c66e1c4c237bfe14d413d6c4b1dc8d47b803bd9b7bd8279e678a2bcd480064d"
+   },
+   {
+    "id": "uniform/92",
+    "sha256": "bf9d97d89145a54440f51b1e5eb590861695b09bb9e2c42d91bc0775b0b132b8"
+   },
+   {
+    "id": "uniform/93",
+    "sha256": "ea7288e5cd24a67ae3313dd6d2cccc8a35a958d4a533c2bb7b0f13edf76b567a"
+   },
+   {
+    "id": "uniform/94",
+    "sha256": "ca47fe0f678a0a4f2d58225c1b755482a746d8a466e48f995ef5591ba58297c1"
+   },
+   {
+    "id": "uniform/95",
+    "sha256": "950e44ea45a43f6d4169906671f3e323b75dcaedd746251e73bc750b2184ae5b"
+   },
+   {
+    "id": "uniform/96",
+    "sha256": "3a06f96306b91c39217368c01a3d1441c5ab2b553d42ae00206001bf574b756d"
+   },
+   {
+    "id": "uniform/97",
+    "sha256": "82c889be006fa18858a9dc6323b07e75743fd47d6d71026870808f75b73ac1b3"
+   },
+   {
+    "id": "uniform/99",
+    "sha256": "03f560094f22fffa5a64427d40323e0de3caf08baee2376f0fcc090fbc93271b"
+   },
+   {
+    "id": "uniform/100",
+    "sha256": "adcd70907eb5ea87f36a18405fca8ee291669f1cd7ebd3c1fe4b91c2602f09ba"
+   },
+   {
+    "id": "uniform/101",
+    "sha256": "55a1d5a6a16a9ffa3506a88727c1134d7656e94939fbc8f672569b4b4593465c"
+   },
+   {
+    "id": "uniform/102",
+    "sha256": "0f68c564e6571c318e934e3553108811040764fc8cc88beb762338e088b7e59b"
+   },
+   {
+    "id": "uniform/103",
+    "sha256": "2fe59e66ddf7ae1467130d627d6a7f1cba34e7a26b568434f656efe21440b0fd"
+   },
+   {
+    "id": "uniform/105",
+    "sha256": "8ca390a0e0e329f23fa2948e83e411cee108be4e3a411e51a4e6d70eaac0a751"
+   },
+   {
+    "id": "uniform/106",
+    "sha256": "58373ee9422fbeaaf47c7618ebe72531e3cfc558873e79487630aae8c4f3d701"
+   },
+   {
+    "id": "uniform/107",
+    "sha256": "ded4ca1c3372aa4367a4c352994355a015ff77c4d6dabfbb3c9d7a3b0b8bd626"
+   },
+   {
+    "id": "uniform/108",
+    "sha256": "c6dec14286319df94d2fe133e040a51c84fe35cf0e5b41778e385f983178e272"
+   },
+   {
+    "id": "uniform/109",
+    "sha256": "3987c7aa4e15d2d26328dba0217a713432dbcfff88525ef0252eade6571b6274"
+   },
+   {
+    "id": "uniform/110",
+    "sha256": "4eee72df7cb4e96041eda9acf0b523be7c899476360946aa7c0a49a040633ef0"
+   },
+   {
+    "id": "uniform/112",
+    "sha256": "4def53ef226b45df7b72c5d2c172117891ebf1352e1f535f01867dc402f43d83"
+   },
+   {
+    "id": "uniform/114",
+    "sha256": "5dc41dfbfd798ed68455665d6bafaef7fad1408e1472633a7138f231ae287f5b"
+   },
+   {
+    "id": "uniform/115",
+    "sha256": "bb578f3a5e1ba03f9f35858248d2c3ec486e2cde1585467b9c464bfa554a5384"
+   },
+   {
+    "id": "uniform/116",
+    "sha256": "e529261b686e63c607bf50e30f8f4416b15d42461d82af1b462cd6b09f3c9019"
+   },
+   {
+    "id": "uniform/117",
+    "sha256": "9813a445155de4e4f3e52c8e38e495c26be3ac146db6f42932cbc8adbe68cc31"
+   },
+   {
+    "id": "uniform/118",
+    "sha256": "1f5c51e5236b91ca3f3b96a87f6e034a7f2ef4b035c710be7d589e0265593131"
+   },
+   {
+    "id": "uniform/119",
+    "sha256": "107ec6f5b8c3b4d12aec421911ee29f02ac70d745af2436227d7fef87775f9c0"
+   },
+   {
+    "id": "uniform/120",
+    "sha256": "0aa4809a25a811e780ded33ca72b5994c20af22c9c9d08d961149f7ad6836746"
+   }
+  ]
+ },
+ "unexpected_loopback_requests": [],
+ "adapter": {
+  "isFallbackAdapter": false,
+  "vendor": "nvidia",
+  "architecture": "blackwell"
+ },
+ "adapter_kind": "hardware-or-driver-reported",
+ "counts": {
+  "roundtrip": {
+   "passed": 226,
+   "failed": 0
+  },
+  "schema-refusal": {
+   "passed": 14,
+   "failed": 0
+  },
+  "zero-length": {
+   "passed": 4,
+   "failed": 0
+  },
+  "negative-control": {
+   "passed": 10,
+   "failed": 0
+  }
+ },
+ "rows": [
+  {
+   "family": "roundtrip",
+   "id": "storage/1",
+   "status": "passed",
+   "leaves": 25,
+   "size": 112
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/2",
+   "status": "passed",
+   "leaves": 29,
+   "size": 128
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/3",
+   "status": "passed",
+   "leaves": 27,
+   "size": 144
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/4",
+   "status": "passed",
+   "leaves": 16,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/5",
+   "status": "passed",
+   "leaves": 8,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/6",
+   "status": "passed",
+   "leaves": 70,
+   "size": 304
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/7",
+   "status": "passed",
+   "leaves": 36,
+   "size": 144
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/8",
+   "status": "passed",
+   "leaves": 18,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/9",
+   "status": "passed",
+   "leaves": 7,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/10",
+   "status": "passed",
+   "leaves": 45,
+   "size": 208
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/11",
+   "status": "passed",
+   "leaves": 9,
+   "size": 48
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/12",
+   "status": "passed",
+   "leaves": 25,
+   "size": 128
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/13",
+   "status": "passed",
+   "leaves": 15,
+   "size": 96
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/14",
+   "status": "passed",
+   "leaves": 5,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/15",
+   "status": "passed",
+   "leaves": 24,
+   "size": 128
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/16",
+   "status": "passed",
+   "leaves": 21,
+   "size": 112
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/17",
+   "status": "passed",
+   "leaves": 5,
+   "size": 20
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/18",
+   "status": "passed",
+   "leaves": 6,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/19",
+   "status": "passed",
+   "leaves": 9,
+   "size": 48
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/20",
+   "status": "passed",
+   "leaves": 14,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/21",
+   "status": "passed",
+   "leaves": 165,
+   "size": 784
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/22",
+   "status": "passed",
+   "leaves": 16,
+   "size": 72
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/23",
+   "status": "passed",
+   "leaves": 7,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/24",
+   "status": "passed",
+   "leaves": 25,
+   "size": 112
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/25",
+   "status": "passed",
+   "leaves": 52,
+   "size": 240
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/26",
+   "status": "passed",
+   "leaves": 63,
+   "size": 256
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/27",
+   "status": "passed",
+   "leaves": 4,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/28",
+   "status": "passed",
+   "leaves": 51,
+   "size": 256
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/29",
+   "status": "passed",
+   "leaves": 10,
+   "size": 48
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/30",
+   "status": "passed",
+   "leaves": 47,
+   "size": 208
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/31",
+   "status": "passed",
+   "leaves": 3,
+   "size": 12
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/32",
+   "status": "passed",
+   "leaves": 26,
+   "size": 112
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/33",
+   "status": "passed",
+   "leaves": 3,
+   "size": 12
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/34",
+   "status": "passed",
+   "leaves": 35,
+   "size": 176
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/35",
+   "status": "passed",
+   "leaves": 18,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/36",
+   "status": "passed",
+   "leaves": 29,
+   "size": 128
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/37",
+   "status": "passed",
+   "leaves": 3,
+   "size": 16
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/38",
+   "status": "passed",
+   "leaves": 20,
+   "size": 96
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/39",
+   "status": "passed",
+   "leaves": 16,
+   "size": 96
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/40",
+   "status": "passed",
+   "leaves": 33,
+   "size": 144
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/41",
+   "status": "passed",
+   "leaves": 6,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/42",
+   "status": "passed",
+   "leaves": 12,
+   "size": 64
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/43",
+   "status": "passed",
+   "leaves": 24,
+   "size": 128
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/44",
+   "status": "passed",
+   "leaves": 28,
+   "size": 144
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/45",
+   "status": "passed",
+   "leaves": 105,
+   "size": 544
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/46",
+   "status": "passed",
+   "leaves": 43,
+   "size": 240
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/47",
+   "status": "passed",
+   "leaves": 88,
+   "size": 512
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/48",
+   "status": "passed",
+   "leaves": 24,
+   "size": 144
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/49",
+   "status": "passed",
+   "leaves": 18,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/50",
+   "status": "passed",
+   "leaves": 13,
+   "size": 64
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/51",
+   "status": "passed",
+   "leaves": 4,
+   "size": 16
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/52",
+   "status": "passed",
+   "leaves": 29,
+   "size": 128
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/53",
+   "status": "passed",
+   "leaves": 3,
+   "size": 12
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/54",
+   "status": "passed",
+   "leaves": 5,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/55",
+   "status": "passed",
+   "leaves": 48,
+   "size": 256
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/56",
+   "status": "passed",
+   "leaves": 26,
+   "size": 192
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/57",
+   "status": "passed",
+   "leaves": 79,
+   "size": 384
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/58",
+   "status": "passed",
+   "leaves": 42,
+   "size": 192
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/59",
+   "status": "passed",
+   "leaves": 20,
+   "size": 112
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/60",
+   "status": "passed",
+   "leaves": 15,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/61",
+   "status": "passed",
+   "leaves": 46,
+   "size": 288
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/62",
+   "status": "passed",
+   "leaves": 5,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/63",
+   "status": "passed",
+   "leaves": 67,
+   "size": 320
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/64",
+   "status": "passed",
+   "leaves": 2,
+   "size": 8
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/65",
+   "status": "passed",
+   "leaves": 2,
+   "size": 8
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/66",
+   "status": "passed",
+   "leaves": 30,
+   "size": 176
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/67",
+   "status": "passed",
+   "leaves": 128,
+   "size": 672
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/68",
+   "status": "passed",
+   "leaves": 6,
+   "size": 24
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/69",
+   "status": "passed",
+   "leaves": 19,
+   "size": 96
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/70",
+   "status": "passed",
+   "leaves": 50,
+   "size": 224
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/71",
+   "status": "passed",
+   "leaves": 32,
+   "size": 176
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/72",
+   "status": "passed",
+   "leaves": 15,
+   "size": 64
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/73",
+   "status": "passed",
+   "leaves": 7,
+   "size": 48
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/74",
+   "status": "passed",
+   "leaves": 28,
+   "size": 112
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/75",
+   "status": "passed",
+   "leaves": 6,
+   "size": 48
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/76",
+   "status": "passed",
+   "leaves": 16,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/77",
+   "status": "passed",
+   "leaves": 55,
+   "size": 304
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/78",
+   "status": "passed",
+   "leaves": 30,
+   "size": 144
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/79",
+   "status": "passed",
+   "leaves": 28,
+   "size": 128
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/80",
+   "status": "passed",
+   "leaves": 5,
+   "size": 24
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/81",
+   "status": "passed",
+   "leaves": 16,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/82",
+   "status": "passed",
+   "leaves": 54,
+   "size": 272
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/83",
+   "status": "passed",
+   "leaves": 27,
+   "size": 128
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/84",
+   "status": "passed",
+   "leaves": 64,
+   "size": 320
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/85",
+   "status": "passed",
+   "leaves": 5,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/86",
+   "status": "passed",
+   "leaves": 7,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/87",
+   "status": "passed",
+   "leaves": 52,
+   "size": 288
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/88",
+   "status": "passed",
+   "leaves": 25,
+   "size": 160
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/89",
+   "status": "passed",
+   "leaves": 6,
+   "size": 48
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/90",
+   "status": "passed",
+   "leaves": 48,
+   "size": 208
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/91",
+   "status": "passed",
+   "leaves": 61,
+   "size": 304
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/92",
+   "status": "passed",
+   "leaves": 15,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/93",
+   "status": "passed",
+   "leaves": 30,
+   "size": 144
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/94",
+   "status": "passed",
+   "leaves": 17,
+   "size": 96
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/95",
+   "status": "passed",
+   "leaves": 6,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/96",
+   "status": "passed",
+   "leaves": 8,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/97",
+   "status": "passed",
+   "leaves": 47,
+   "size": 256
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/98",
+   "status": "passed",
+   "leaves": 43,
+   "size": 176
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/99",
+   "status": "passed",
+   "leaves": 24,
+   "size": 160
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/100",
+   "status": "passed",
+   "leaves": 30,
+   "size": 128
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/101",
+   "status": "passed",
+   "leaves": 39,
+   "size": 160
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/102",
+   "status": "passed",
+   "leaves": 6,
+   "size": 48
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/103",
+   "status": "passed",
+   "leaves": 4,
+   "size": 16
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/104",
+   "status": "passed",
+   "leaves": 8,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/105",
+   "status": "passed",
+   "leaves": 7,
+   "size": 64
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/106",
+   "status": "passed",
+   "leaves": 21,
+   "size": 144
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/107",
+   "status": "passed",
+   "leaves": 7,
+   "size": 28
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/108",
+   "status": "passed",
+   "leaves": 31,
+   "size": 192
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/109",
+   "status": "passed",
+   "leaves": 4,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/110",
+   "status": "passed",
+   "leaves": 28,
+   "size": 160
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/111",
+   "status": "passed",
+   "leaves": 28,
+   "size": 144
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/112",
+   "status": "passed",
+   "leaves": 3,
+   "size": 12
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/113",
+   "status": "passed",
+   "leaves": 15,
+   "size": 64
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/114",
+   "status": "passed",
+   "leaves": 54,
+   "size": 288
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/115",
+   "status": "passed",
+   "leaves": 32,
+   "size": 192
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/116",
+   "status": "passed",
+   "leaves": 45,
+   "size": 240
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/117",
+   "status": "passed",
+   "leaves": 14,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/118",
+   "status": "passed",
+   "leaves": 93,
+   "size": 480
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/119",
+   "status": "passed",
+   "leaves": 14,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "storage/120",
+   "status": "passed",
+   "leaves": 6,
+   "size": 24
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/1",
+   "status": "passed",
+   "leaves": 25,
+   "size": 112
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/2",
+   "status": "passed",
+   "leaves": 29,
+   "size": 144
+  },
+  {
+   "family": "schema-refusal",
+   "id": "uniform/3",
+   "status": "passed",
+   "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/4",
+   "status": "passed",
+   "leaves": 16,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/5",
+   "status": "passed",
+   "leaves": 8,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/6",
+   "status": "passed",
+   "leaves": 69,
+   "size": 288
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/7",
+   "status": "passed",
+   "leaves": 36,
+   "size": 144
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/8",
+   "status": "passed",
+   "leaves": 18,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/9",
+   "status": "passed",
+   "leaves": 6,
+   "size": 32
+  },
+  {
+   "family": "schema-refusal",
+   "id": "uniform/10",
+   "status": "passed",
+   "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/11",
+   "status": "passed",
+   "leaves": 9,
+   "size": 48
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/12",
+   "status": "passed",
+   "leaves": 24,
+   "size": 128
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/13",
+   "status": "passed",
+   "leaves": 15,
+   "size": 96
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/14",
+   "status": "passed",
+   "leaves": 5,
+   "size": 32
+  },
+  {
+   "family": "schema-refusal",
+   "id": "uniform/15",
+   "status": "passed",
+   "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/16",
+   "status": "passed",
+   "leaves": 21,
+   "size": 112
+  },
+  {
+   "family": "schema-refusal",
+   "id": "uniform/17",
+   "status": "passed",
+   "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/18",
+   "status": "passed",
+   "leaves": 5,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/19",
+   "status": "passed",
+   "leaves": 9,
+   "size": 48
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/20",
+   "status": "passed",
+   "leaves": 14,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/21",
+   "status": "passed",
+   "leaves": 164,
+   "size": 800
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/22",
+   "status": "passed",
+   "leaves": 16,
+   "size": 72
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/23",
+   "status": "passed",
+   "leaves": 7,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/24",
+   "status": "passed",
+   "leaves": 24,
+   "size": 96
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/25",
+   "status": "passed",
+   "leaves": 52,
+   "size": 240
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/26",
+   "status": "passed",
+   "leaves": 63,
+   "size": 272
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/27",
+   "status": "passed",
+   "leaves": 3,
+   "size": 16
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/28",
+   "status": "passed",
+   "leaves": 51,
+   "size": 256
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/29",
+   "status": "passed",
+   "leaves": 10,
+   "size": 48
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/30",
+   "status": "passed",
+   "leaves": 46,
+   "size": 192
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/31",
+   "status": "passed",
+   "leaves": 3,
+   "size": 12
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/32",
+   "status": "passed",
+   "leaves": 26,
+   "size": 112
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/33",
+   "status": "passed",
+   "leaves": 2,
+   "size": 8
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/34",
+   "status": "passed",
+   "leaves": 35,
+   "size": 176
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/35",
+   "status": "passed",
+   "leaves": 18,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/36",
+   "status": "passed",
+   "leaves": 28,
+   "size": 112
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/37",
+   "status": "passed",
+   "leaves": 3,
+   "size": 16
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/38",
+   "status": "passed",
+   "leaves": 20,
+   "size": 96
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/39",
+   "status": "passed",
+   "leaves": 15,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/40",
+   "status": "passed",
+   "leaves": 33,
+   "size": 144
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/41",
+   "status": "passed",
+   "leaves": 6,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/42",
+   "status": "passed",
+   "leaves": 11,
+   "size": 48
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/43",
+   "status": "passed",
+   "leaves": 24,
+   "size": 128
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/44",
+   "status": "passed",
+   "leaves": 28,
+   "size": 144
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/45",
+   "status": "passed",
+   "leaves": 104,
+   "size": 544
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/46",
+   "status": "passed",
+   "leaves": 43,
+   "size": 240
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/47",
+   "status": "passed",
+   "leaves": 88,
+   "size": 512
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/48",
+   "status": "passed",
+   "leaves": 23,
+   "size": 128
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/49",
+   "status": "passed",
+   "leaves": 18,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/50",
+   "status": "passed",
+   "leaves": 13,
+   "size": 64
+  },
+  {
+   "family": "schema-refusal",
+   "id": "uniform/51",
+   "status": "passed",
+   "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/52",
+   "status": "passed",
+   "leaves": 29,
+   "size": 128
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/53",
+   "status": "passed",
+   "leaves": 3,
+   "size": 12
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/54",
+   "status": "passed",
+   "leaves": 4,
+   "size": 16
+  },
+  {
+   "family": "schema-refusal",
+   "id": "uniform/55",
+   "status": "passed",
+   "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/56",
+   "status": "passed",
+   "leaves": 26,
+   "size": 192
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/57",
+   "status": "passed",
+   "leaves": 78,
+   "size": 368
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/58",
+   "status": "passed",
+   "leaves": 42,
+   "size": 192
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/59",
+   "status": "passed",
+   "leaves": 20,
+   "size": 112
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/60",
+   "status": "passed",
+   "leaves": 14,
+   "size": 64
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/61",
+   "status": "passed",
+   "leaves": 46,
+   "size": 288
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/62",
+   "status": "passed",
+   "leaves": 5,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/63",
+   "status": "passed",
+   "leaves": 66,
+   "size": 304
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/64",
+   "status": "passed",
+   "leaves": 2,
+   "size": 8
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/65",
+   "status": "passed",
+   "leaves": 2,
+   "size": 8
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/66",
+   "status": "passed",
+   "leaves": 29,
+   "size": 160
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/67",
+   "status": "passed",
+   "leaves": 128,
+   "size": 672
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/68",
+   "status": "passed",
+   "leaves": 6,
+   "size": 24
+  },
+  {
+   "family": "schema-refusal",
+   "id": "uniform/69",
+   "status": "passed",
+   "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+  },
+  {
+   "family": "schema-refusal",
+   "id": "uniform/70",
+   "status": "passed",
+   "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/71",
+   "status": "passed",
+   "leaves": 32,
+   "size": 176
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/72",
+   "status": "passed",
+   "leaves": 14,
+   "size": 64
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/73",
+   "status": "passed",
+   "leaves": 7,
+   "size": 48
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/74",
+   "status": "passed",
+   "leaves": 28,
+   "size": 112
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/75",
+   "status": "passed",
+   "leaves": 5,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/76",
+   "status": "passed",
+   "leaves": 16,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/77",
+   "status": "passed",
+   "leaves": 55,
+   "size": 304
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/78",
+   "status": "passed",
+   "leaves": 29,
+   "size": 128
+  },
+  {
+   "family": "schema-refusal",
+   "id": "uniform/79",
+   "status": "passed",
+   "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/80",
+   "status": "passed",
+   "leaves": 5,
+   "size": 24
+  },
+  {
+   "family": "schema-refusal",
+   "id": "uniform/81",
+   "status": "passed",
+   "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/82",
+   "status": "passed",
+   "leaves": 54,
+   "size": 272
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/83",
+   "status": "passed",
+   "leaves": 27,
+   "size": 128
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/84",
+   "status": "passed",
+   "leaves": 63,
+   "size": 304
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/85",
+   "status": "passed",
+   "leaves": 5,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/86",
+   "status": "passed",
+   "leaves": 7,
+   "size": 48
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/87",
+   "status": "passed",
+   "leaves": 51,
+   "size": 288
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/88",
+   "status": "passed",
+   "leaves": 25,
+   "size": 160
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/89",
+   "status": "passed",
+   "leaves": 6,
+   "size": 48
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/90",
+   "status": "passed",
+   "leaves": 47,
+   "size": 208
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/91",
+   "status": "passed",
+   "leaves": 61,
+   "size": 304
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/92",
+   "status": "passed",
+   "leaves": 15,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/93",
+   "status": "passed",
+   "leaves": 29,
+   "size": 144
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/94",
+   "status": "passed",
+   "leaves": 17,
+   "size": 96
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/95",
+   "status": "passed",
+   "leaves": 6,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/96",
+   "status": "passed",
+   "leaves": 7,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/97",
+   "status": "passed",
+   "leaves": 47,
+   "size": 256
+  },
+  {
+   "family": "schema-refusal",
+   "id": "uniform/98",
+   "status": "passed",
+   "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/99",
+   "status": "passed",
+   "leaves": 23,
+   "size": 144
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/100",
+   "status": "passed",
+   "leaves": 30,
+   "size": 128
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/101",
+   "status": "passed",
+   "leaves": 39,
+   "size": 160
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/102",
+   "status": "passed",
+   "leaves": 5,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/103",
+   "status": "passed",
+   "leaves": 4,
+   "size": 16
+  },
+  {
+   "family": "schema-refusal",
+   "id": "uniform/104",
+   "status": "passed",
+   "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/105",
+   "status": "passed",
+   "leaves": 6,
+   "size": 48
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/106",
+   "status": "passed",
+   "leaves": 21,
+   "size": 144
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/107",
+   "status": "passed",
+   "leaves": 7,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/108",
+   "status": "passed",
+   "leaves": 30,
+   "size": 176
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/109",
+   "status": "passed",
+   "leaves": 4,
+   "size": 32
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/110",
+   "status": "passed",
+   "leaves": 28,
+   "size": 160
+  },
+  {
+   "family": "schema-refusal",
+   "id": "uniform/111",
+   "status": "passed",
+   "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/112",
+   "status": "passed",
+   "leaves": 3,
+   "size": 12
+  },
+  {
+   "family": "schema-refusal",
+   "id": "uniform/113",
+   "status": "passed",
+   "code": "LAYOUT_UNIFORM_ARRAY_STRIDE"
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/114",
+   "status": "passed",
+   "leaves": 53,
+   "size": 272
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/115",
+   "status": "passed",
+   "leaves": 32,
+   "size": 192
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/116",
+   "status": "passed",
+   "leaves": 45,
+   "size": 240
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/117",
+   "status": "passed",
+   "leaves": 13,
+   "size": 64
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/118",
+   "status": "passed",
+   "leaves": 93,
+   "size": 480
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/119",
+   "status": "passed",
+   "leaves": 14,
+   "size": 80
+  },
+  {
+   "family": "roundtrip",
+   "id": "uniform/120",
+   "status": "passed",
+   "leaves": 5,
+   "size": 48
+  },
+  {
+   "family": "zero-length",
+   "id": "runtime-array-0",
+   "status": "passed",
+   "note": "a runtime array of zero elements is a buffer-size fact: the minimum binding holds one element, so arrayLength reports 1",
+   "bindingBytes": 32,
+   "want": 1,
+   "got": [
+    9,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "family": "zero-length",
+   "id": "runtime-array-1",
+   "status": "passed",
+   "note": "a runtime array of zero elements is a buffer-size fact: the minimum binding holds one element, so arrayLength reports 1",
+   "bindingBytes": 32,
+   "want": 1,
+   "got": [
+    9,
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "family": "zero-length",
+   "id": "runtime-array-5",
+   "status": "passed",
+   "note": "a runtime array of zero elements is a buffer-size fact: the minimum binding holds one element, so arrayLength reports 1",
+   "bindingBytes": 96,
+   "want": 5,
+   "got": [
+    9,
+    5,
+    0,
+    0
+   ]
+  },
+  {
+   "family": "zero-length",
+   "id": "binding-smaller-than-minimum-refused",
+   "status": "passed",
+   "observed": "validation-error",
+   "message": "Binding size (16) of [Buffer (unlabeled)] is smaller than the minimum binding size (32).\n - While validating entries[0] against { binding: 0, visibility: ShaderStage::Compute, buffer: {type: BufferBindingType::ReadOnlyStorage, minBindingSize: 32, hasDynamicOffset: 0} }.\n - While validating [BindGroupDescriptor] against [BindGroupLayout (unlabeled)]\n - While calling [Device].CreateBindGroup([BindGroupDescriptor]).\n",
+   "minBindingSize": 32
+  },
+  {
+   "family": "negative-control",
+   "id": "f64-scalar",
+   "status": "passed",
+   "rejected": true,
+   "firstMessage": "1:15 unresolved type 'f64'"
+  },
+  {
+   "family": "negative-control",
+   "id": "i64-scalar",
+   "status": "passed",
+   "rejected": true,
+   "firstMessage": "1:15 unresolved type 'i64'"
+  },
+  {
+   "family": "negative-control",
+   "id": "u64-scalar",
+   "status": "passed",
+   "rejected": true,
+   "firstMessage": "1:15 unresolved type 'u64'"
+  },
+  {
+   "family": "negative-control",
+   "id": "bool-in-storage",
+   "status": "passed",
+   "rejected": true,
+   "firstMessage": "1:15 type 'bool' cannot be used in address space 'storage' as it is non-host-shareable"
+  },
+  {
+   "family": "negative-control",
+   "id": "f16-without-enable",
+   "status": "passed",
+   "rejected": true,
+   "firstMessage": "1:15 'f16' type used without 'f16' extension enabled"
+  },
+  {
+   "family": "negative-control",
+   "id": "syntax-error",
+   "status": "passed",
+   "rejected": true,
+   "firstMessage": "2:49 missing initializer for 'let' declaration"
+  },
+  {
+   "family": "negative-control",
+   "id": "uniform-struct-member-not-16-aligned",
+   "status": "passed",
+   "rejected": false,
+   "relaxedLayoutFeaturePresent": true,
+   "firstMessage": null,
+   "note": "recorded observation: with the relaxed layout feature the browser may accept this; the generated layouts avoid the question by stating explicit alignment, size and stride"
+  },
+  {
+   "family": "negative-control",
+   "id": "uniform-array-stride-4",
+   "status": "passed",
+   "rejected": false,
+   "relaxedLayoutFeaturePresent": true,
+   "firstMessage": null,
+   "note": "recorded observation: with the relaxed layout feature the browser may accept this; the generated layouts avoid the question by stating explicit alignment, size and stride"
+  },
+  {
+   "family": "negative-control",
+   "id": "uniform-attributes-stripped-9",
+   "status": "passed",
+   "rejected": false,
+   "firstMessage": null,
+   "note": "observation of what the browser does without the explicit attributes"
+  },
+  {
+   "family": "negative-control",
+   "id": "uniform-attributes-stripped-21",
+   "status": "passed",
+   "rejected": false,
+   "firstMessage": null,
+   "note": "observation of what the browser does without the explicit attributes"
+  }
+ ],
+ "wgsl_language_features": [
+  "buffer_view",
+  "fragment_depth",
+  "immediate_address_space",
+  "linear_indexing",
+  "packed_4x8_integer_dot_product",
+  "pointer_composite_access",
+  "readonly_and_readwrite_storage_textures",
+  "subgroup_id",
+  "subgroup_uniformity",
+  "swizzle_assignment",
+  "texture_and_sampler_let",
+  "texture_formats_tier1",
+  "uniform_buffer_standard_layout",
+  "unrestricted_pointer_parameters"
+ ],
+ "failures": [],
+ "status": "observed-all-passed",
+ "layout_digests_sha256": "7b85dff0fb9ed773933805e66dc7f9b6320f1ce1d8269017906d2dcf54ed1de2"
+}

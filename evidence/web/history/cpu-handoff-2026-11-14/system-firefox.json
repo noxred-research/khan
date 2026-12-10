@@ -1,0 +1,632 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-cpu-handoff-receipt",
+ "profile_id": "system-firefox",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "safe CPU corpus (lexical-octets-wasm-v1 conformance + progressive feature sets + forced scalar fallback) on one local engine; no GPU, adapter, WebGPU or performance measurement; a Wasm pass establishes nothing about GPU support",
+ "measured_at_utc": "2026-11-14T01:07:37.123Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "gecko",
+  "source": "system package",
+  "executable": "/usr/bin/firefox",
+  "version_output": "Mozilla Firefox 160.0",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0"
+ },
+ "corpus": {
+  "document": "khan-browser-cpu-corpus",
+  "source_corpus": {
+   "path": "khan/conformance/lexical-wasm-v1.json",
+   "sha256": "22180b694f8fcbab67fbc2fd90c0918419d35f14d68e9aca3b72b09dd4dc9409",
+   "corpus_version": "lexical-octets-wasm-1"
+  },
+  "compiler": {
+   "binary": "khan",
+   "sha256": "5e849326f911f46e9b0ac31e5d7bd6cbccf7aba6131a580bc8e3427e1ad14c34"
+  },
+  "corpus_json_sha256": "1121bdebe6534b88cf3d2384d4901ff2a05aad6bb4ff686ae92f59de4b0091d1",
+  "lexical_cases": 24,
+  "compile_time_cases_not_browser_observable": [
+   "record-containing-sum-native-refusal"
+  ],
+  "feature_bundles": [
+   {
+    "name": "add",
+    "manifest_sha256": "4453bab38a848291b5729cfa9d93ccd5a277ad371bb10bc22d96f0137d0f7012"
+   },
+   {
+    "name": "buffers",
+    "manifest_sha256": "524898cef7efac057d0e420710d94e2c995d823fa254a52e24a4723874a2515c"
+   }
+  ],
+  "artifact_sha256": {
+   "unicode-one-owner-no-copy": "b4c4c244b3eff00449dd97ffe1970043e1d45fbb418e4033852e94cf8c9cb14a",
+   "nested-bytes-relative-extent": "7c504caea23453375be8b779a33aef3acadbdbc94129bb70944cf966b8d66549",
+   "nul-and-empty-text-extents": "624c7ba470719c73b06e47920016180762c4ca85923c537b382e75ad15e7e5ff",
+   "explicit-copy-payload-ceiling": "12a3373e71014214216ab6bfaa781cb7122903420834e761fbf0c7b9e5fade7e",
+   "explicit-copy-owner-ceiling": "930bbb26edf7f4c8a0b54bdc979e2bafbd721257f9a296d9d674e92de6b5efe3",
+   "explicit-copy-exact-ceilings": "2a6a44c0cc2f98df55f6c4646b5ab4ab9ed11960ee0f6d97ef96f5002382ba9f",
+   "generic-copy-prefix-view": "ca29d90e07cc92de2e04572101c61f20217cd57715851dbf8abb154733a7ea04",
+   "generic-record-nested-active-sums": "0fc4fafc8b2b4ba33b265d5310373b5d80667fed068e811c677dc73cdbfb6f97",
+   "branch-within-nested-view": "e128772a801e02f72c16d5cab2991b39ef885ce56ed9851bc93efb41c2401b09",
+   "returned-active-sum-owner-reuse": "394030306386bc63c871f68884cc24b4d5b8a985eff86cce84d44c33aec03c75",
+   "loop-changing-active-sum": "e91b7a1cba03f4a6675b666cf7bc27b9ff2f8007d752cf276b671c64d2ef8101",
+   "utf8-interior-boundary-rejection": "0d94dbd3de255042f302ff5d403472ed5622711d7d7687098719cf567e52ce62",
+   "negative-byte-range-rejection": "87e523823b51a221d2a9d1ee38d49d59a77773ef5a003337319249b83898a153",
+   "active-sum-view-trap-prefix": "a4b7dac02d1cfeb5022814db21fdc7ff473dc8e8017a52f2de6db296f990af3e",
+   "active-bytes-decode-trap-prefix": "1af06007546fea7ce7b9dcda260c173884a1a8fa38c12af8d9eaae198f6334ac",
+   "sequential-view-control-reuse": "50a03ac223e851faaa5178d57051e94467643cccd2c94a8cad77b1bc95532d42",
+   "nested-view-control-ceiling": "46b5b550917854ce139bd4944ef83139502b07b2fa30043fd9f1cd21c080320e",
+   "finite-loop-native-work-fuel": "097221dbec379eaa09ecfe0b699f24c1b7c9f3c355ea4f59bd3e1cba651feb10",
+   "instruction-free-loop-terminator-fuel": "ed24a89112cf58160a2da52d904fccc55c8de2ef01af8e75ba82a7cafe7cc690",
+   "zero-native-work-before-output": "a6a73961362f011f1695392d6a738db7defa892aa50ba8628927cdfba7f16946",
+   "zero-native-payload-ceiling": "fe49bb5562179c32c85111ad52b63dc245dc607644d5622da1957c726082627a",
+   "zero-native-owner-ceiling": "8a8c9ac1c5b9a87fedadcb1d08f300ce1a10514830e2e8fb68611551d72aa809",
+   "legacy-view-native-route-stays-closed": "312215a3664844ab9ee06cd77e72ed62591c569e660d030458a191856b4221c2",
+   "legacy-combined-native-route-stays-closed": "024dd9d672b6caf490fe4bda0ee5828ccd0f56dbcbbd16b5662d6478697c786f"
+  }
+ },
+ "passes": {
+  "plain": {
+   "flags": [
+    "--headless",
+    "--no-remote",
+    "--profile",
+    "/tmp/khan-cpu-handoff-yFx3Ht"
+   ],
+   "unexpected_loopback_requests": [],
+   "status": "observed-all-passed",
+   "cross_origin_isolated": false,
+   "secure_context": true,
+   "shared_array_buffer": "undefined",
+   "probes": {
+    "features": {
+     "simd128": true,
+     "bulk-memory": true,
+     "atomics": true,
+     "shared-memory": false,
+     "memory64": true
+    },
+    "crossOriginIsolated": false
+   },
+   "counts": {
+    "passed": 55,
+    "failed": 0,
+    "cells": 55,
+    "lexical_cases": 24,
+    "worker_cells": 24,
+    "lexical_direct_passed": 24,
+    "lexical_worker_passed": 24
+   },
+   "selection": {
+    "add": {
+     "selected_by_probes": "simd128",
+     "real_selection": "simd128",
+     "rejected": [
+      {
+       "feature_set": "threads",
+       "missing": [
+        "cross-origin-isolated",
+        "shared-memory"
+       ]
+      }
+     ],
+     "forced_scalar": "mvp",
+     "engine_admission": {
+      "mvp": {
+       "validates": true,
+       "instantiates": true
+      },
+      "simd128": {
+       "validates": true,
+       "instantiates": true
+      },
+      "threads": {
+       "validates": true,
+       "instantiates": true
+      }
+     }
+    },
+    "buffers": {
+     "selected_by_probes": "simd128",
+     "real_selection": "simd128",
+     "rejected": [],
+     "forced_scalar": "mvp",
+     "engine_admission": {
+      "mvp": {
+       "validates": true,
+       "instantiates": true
+      },
+      "simd128": {
+       "validates": true,
+       "instantiates": true
+      }
+     }
+    }
+   },
+   "mutants": [
+    {
+     "id": "simd-opcode",
+     "engine_validates_mutant": true,
+     "loader": "refused",
+     "status": "passed"
+    },
+    {
+     "id": "atomic-opcode",
+     "engine_validates_mutant": true,
+     "loader": "refused",
+     "status": "passed"
+    },
+    {
+     "id": "shared-memory-flag",
+     "engine_validates_mutant": true,
+     "loader": "refused",
+     "status": "passed"
+    }
+   ],
+   "cases": [
+    {
+     "id": "unicode-one-owner-no-copy",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "8\n",
+     "mismatches": []
+    },
+    {
+     "id": "nested-bytes-relative-extent",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "176\n",
+     "mismatches": []
+    },
+    {
+     "id": "nul-and-empty-text-extents",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "\u00000\n",
+     "mismatches": []
+    },
+    {
+     "id": "explicit-copy-payload-ceiling",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "R105",
+     "mismatches": []
+    },
+    {
+     "id": "explicit-copy-owner-ceiling",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "R105",
+     "mismatches": []
+    },
+    {
+     "id": "explicit-copy-exact-ceilings",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "8\n",
+     "mismatches": []
+    },
+    {
+     "id": "generic-copy-prefix-view",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "43\n",
+     "mismatches": []
+    },
+    {
+     "id": "generic-record-nested-active-sums",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "3\n",
+     "mismatches": []
+    },
+    {
+     "id": "branch-within-nested-view",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "7\n",
+     "mismatches": []
+    },
+    {
+     "id": "returned-active-sum-owner-reuse",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "1\n",
+     "mismatches": []
+    },
+    {
+     "id": "loop-changing-active-sum",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "3\n",
+     "mismatches": []
+    },
+    {
+     "id": "utf8-interior-boundary-rejection",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "TX103",
+     "mismatches": []
+    },
+    {
+     "id": "negative-byte-range-rejection",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "TX101",
+     "mismatches": []
+    },
+    {
+     "id": "active-sum-view-trap-prefix",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "1\n",
+     "observed_error_direct": "R012",
+     "mismatches": []
+    },
+    {
+     "id": "active-bytes-decode-trap-prefix",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "\u0000",
+     "observed_error_direct": "TX102",
+     "mismatches": []
+    },
+    {
+     "id": "sequential-view-control-reuse",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "1\n1\n",
+     "mismatches": []
+    },
+    {
+     "id": "nested-view-control-ceiling",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "R105",
+     "mismatches": []
+    },
+    {
+     "id": "finite-loop-native-work-fuel",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "R100",
+     "mismatches": []
+    },
+    {
+     "id": "instruction-free-loop-terminator-fuel",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "R100",
+     "mismatches": []
+    },
+    {
+     "id": "zero-native-work-before-output",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "R100",
+     "mismatches": []
+    },
+    {
+     "id": "zero-native-payload-ceiling",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "R105",
+     "mismatches": []
+    },
+    {
+     "id": "zero-native-owner-ceiling",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "R105",
+     "mismatches": []
+    },
+    {
+     "id": "legacy-view-native-route-stays-closed",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "8\n",
+     "mismatches": []
+    },
+    {
+     "id": "legacy-combined-native-route-stays-closed",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "1\n",
+     "mismatches": []
+    }
+   ],
+   "failures": []
+  },
+  "isolated": {
+   "flags": [
+    "--headless",
+    "--no-remote",
+    "--profile",
+    "/tmp/khan-cpu-handoff-8qjIXr"
+   ],
+   "unexpected_loopback_requests": [],
+   "status": "observed-all-passed",
+   "cross_origin_isolated": true,
+   "secure_context": true,
+   "shared_array_buffer": "function",
+   "probes": {
+    "features": {
+     "simd128": true,
+     "bulk-memory": true,
+     "atomics": true,
+     "shared-memory": true,
+     "memory64": true
+    },
+    "crossOriginIsolated": true
+   },
+   "counts": {
+    "passed": 55,
+    "failed": 0,
+    "cells": 55,
+    "lexical_cases": 24,
+    "worker_cells": 24,
+    "lexical_direct_passed": 24,
+    "lexical_worker_passed": 24
+   },
+   "selection": {
+    "add": {
+     "selected_by_probes": "threads",
+     "real_selection": "threads",
+     "rejected": [],
+     "forced_scalar": "mvp",
+     "engine_admission": {
+      "mvp": {
+       "validates": true,
+       "instantiates": true
+      },
+      "simd128": {
+       "validates": true,
+       "instantiates": true
+      },
+      "threads": {
+       "validates": true,
+       "instantiates": true
+      }
+     }
+    },
+    "buffers": {
+     "selected_by_probes": "simd128",
+     "real_selection": "simd128",
+     "rejected": [],
+     "forced_scalar": "mvp",
+     "engine_admission": {
+      "mvp": {
+       "validates": true,
+       "instantiates": true
+      },
+      "simd128": {
+       "validates": true,
+       "instantiates": true
+      }
+     }
+    }
+   },
+   "mutants": [
+    {
+     "id": "simd-opcode",
+     "engine_validates_mutant": true,
+     "loader": "refused",
+     "status": "passed"
+    },
+    {
+     "id": "atomic-opcode",
+     "engine_validates_mutant": true,
+     "loader": "refused",
+     "status": "passed"
+    },
+    {
+     "id": "shared-memory-flag",
+     "engine_validates_mutant": true,
+     "loader": "refused",
+     "status": "passed"
+    }
+   ],
+   "cases": [
+    {
+     "id": "unicode-one-owner-no-copy",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "8\n",
+     "mismatches": []
+    },
+    {
+     "id": "nested-bytes-relative-extent",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "176\n",
+     "mismatches": []
+    },
+    {
+     "id": "nul-and-empty-text-extents",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "\u00000\n",
+     "mismatches": []
+    },
+    {
+     "id": "explicit-copy-payload-ceiling",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "R105",
+     "mismatches": []
+    },
+    {
+     "id": "explicit-copy-owner-ceiling",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "R105",
+     "mismatches": []
+    },
+    {
+     "id": "explicit-copy-exact-ceilings",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "8\n",
+     "mismatches": []
+    },
+    {
+     "id": "generic-copy-prefix-view",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "43\n",
+     "mismatches": []
+    },
+    {
+     "id": "generic-record-nested-active-sums",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "3\n",
+     "mismatches": []
+    },
+    {
+     "id": "branch-within-nested-view",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "7\n",
+     "mismatches": []
+    },
+    {
+     "id": "returned-active-sum-owner-reuse",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "1\n",
+     "mismatches": []
+    },
+    {
+     "id": "loop-changing-active-sum",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "3\n",
+     "mismatches": []
+    },
+    {
+     "id": "utf8-interior-boundary-rejection",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "TX103",
+     "mismatches": []
+    },
+    {
+     "id": "negative-byte-range-rejection",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "TX101",
+     "mismatches": []
+    },
+    {
+     "id": "active-sum-view-trap-prefix",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "1\n",
+     "observed_error_direct": "R012",
+     "mismatches": []
+    },
+    {
+     "id": "active-bytes-decode-trap-prefix",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "\u0000",
+     "observed_error_direct": "TX102",
+     "mismatches": []
+    },
+    {
+     "id": "sequential-view-control-reuse",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "1\n1\n",
+     "mismatches": []
+    },
+    {
+     "id": "nested-view-control-ceiling",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "R105",
+     "mismatches": []
+    },
+    {
+     "id": "finite-loop-native-work-fuel",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "R100",
+     "mismatches": []
+    },
+    {
+     "id": "instruction-free-loop-terminator-fuel",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "R100",
+     "mismatches": []
+    },
+    {
+     "id": "zero-native-work-before-output",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "R100",
+     "mismatches": []
+    },
+    {
+     "id": "zero-native-payload-ceiling",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "R105",
+     "mismatches": []
+    },
+    {
+     "id": "zero-native-owner-ceiling",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "",
+     "observed_error_direct": "R105",
+     "mismatches": []
+    },
+    {
+     "id": "legacy-view-native-route-stays-closed",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "8\n",
+     "mismatches": []
+    },
+    {
+     "id": "legacy-combined-native-route-stays-closed",
+     "direct": "passed",
+     "worker": "passed",
+     "observed_stdout_direct": "1\n",
+     "mismatches": []
+    }
+   ],
+   "failures": []
+  }
+ },
+ "status": "observed-all-passed"
+}

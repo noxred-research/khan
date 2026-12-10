@@ -1,0 +1,1453 @@
+{
+ "schema_version": 1,
+ "kind": "khan-gpu-vm-resilience-receipt",
+ "profile_id": "system-chrome-sw-adapter",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "Device loss (GPUDevice.destroy at creation, between quanta, mid-dispatch and during creation, then GpuRuntime.recover and a from-scratch rerun compared with the native CPU oracle, 25 loss/recovery cycles) and memory pressure (runtime budget, resource-handle bound, pending-allocation bound, an injected out-of-memory scope report) for both common32 GPU VM dispatch forms through the production host in one real engine on one shared host; every GPUBuffer the runtime creates is recorded and must be destroyed.",
+ "measured_at_utc": "2026-12-10T11:42:21.664Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.7-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "chromium",
+  "source": "system package; --use-webgpu-adapter=swiftshader",
+  "executable": "/usr/bin/google-chrome",
+  "version_output": "Google Chrome 158.0.8127.107",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+ },
+ "inputs": {
+  "harness_sha256": {
+   "khan/vm/web/gpu-resilience-run.mjs": "d6ffb028312caddb88ef06bb90401084493d16f21bfee9ef8dd1822fdb81d16c",
+   "khan/vm/web/gpu-resilience-page.mjs": "583025272f1cc3c36d9bc09adc9555bdbe8d4bba50a502c85726261179423732",
+   "khan/vm/web/gpu-resilience-lib.mjs": "901a4c04042500afc46984cb6365654bbb4bdd90f7e1eb2cb85ab67b205ef56b",
+   "khan/vm/web/gpu-qualification-lib.mjs": "e0f4f24988a9b1812ff8277e85820f2b096d037e2d19dcc7940246f5429a79c5",
+   "khan/vm/web/gpu-host.mjs": "4ed74878cac5b44e76b13bd47edd25d8cd343912773b640e5108828533a3682c",
+   "khan/vm/web/gpu-package.mjs": "91b1d9e6452f588820cdd2552118b4d8643446c40a265a92cfccd50cb1808200",
+   "khan/vm/web/contract.mjs": "be100666d49411eaa8992c1e920a0213ec4cb1de65c30023ecce63e01559b9bc",
+   "khan/vm/examples/gpu_qualification_corpus.rs": "3b8bddf0f0f09d62ac13210c5a374ed3916db629da3eb9f01afc84b36f7d9736",
+   "khan/vm/src/wgsl.rs": "ba306138a6371cf750e184286f1a61bb5b4811d1ac7586a1f0ae02258855266e",
+   "khan/vm/generated/vm-switch.wgsl": "e16aea7f6d2d1163b86043b645e444c491025759b2a7213174e34acef0081fd4",
+   "khan/vm/generated/vm-select.wgsl": "d7545bee1c28b6edf13cfc1a4c64e9ed022074cfb95266bcfb881d020ae6322e",
+   "khan/vm/generated/gpu-contract.mjs": "3369a2933e6f962b6d90460179985364ca3b2f71234b1e4016faaa2515a2fcce",
+   "khan/web/runtime.mjs": "873796e840a68f2f9944f85e9c6182d73e5440f4ee55b76896114cdef9dd1869",
+   "khan/web/qualification/engines.mjs": "bb16e5fc895083d657c183731329d17e840a5f541e3a9170169f91d972a7e6d3",
+   "khan/web/qualification/measure-lib.mjs": "dd69416b4c610e5dcf20ddf209ac9155bc698bad43fa3f21389a9443ca368747",
+   "khan/web/qualification/run-webgpu.mjs": "c38628eec386ebb07ef75fbd40abcadb1e6f7d23431df4aaa4a6606f06662659"
+  },
+  "qualification_corpus": {
+   "manifest_sha256": "61c7a0431ba49aac6534d1d5e46f16b0fc733f2d381ba6d5bf08b07dee570365",
+   "cases": 21,
+   "claim_class": "production-cpu-independent-reference-oracle-not-device-evidence"
+  },
+  "pss_budget_kb": 262144
+ },
+ "launch_attempts": [
+  {
+   "attempt": 1,
+   "outcome": "report",
+   "launch_failure": null,
+   "seconds": 288
+  }
+ ],
+ "flags": [
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--disable-extensions",
+  "--disable-sync",
+  "--disable-background-networking",
+  "--proxy-server=http://127.0.0.1:9",
+  "--proxy-bypass-list=<-loopback>;127.0.0.1",
+  "--user-data-dir=<fresh private profile>",
+  "--enable-unsafe-webgpu",
+  "--ignore-gpu-blocklist",
+  "--use-webgpu-adapter=swiftshader",
+  "--use-angle=swiftshader",
+  "--enable-features=Vulkan",
+  "--no-sandbox",
+  "--enable-logging",
+  "--log-file=/tmp/chrome-sw.log"
+ ],
+ "experimental": true,
+ "display": "xvfb (headed)",
+ "adapter": {
+  "available": true,
+  "vendor": "google",
+  "architecture": "swiftshader",
+  "device": "",
+  "description": "",
+  "isFallbackAdapter": true,
+  "features": [
+   "bgra8unorm-storage",
+   "chromium-experimental-sampling-resource-table",
+   "chromium-experimental-timestamp-query-inside-passes",
+   "clip-distances",
+   "core-features-and-limits",
+   "depth-clip-control",
+   "depth32float-stencil8",
+   "float32-blendable",
+   "float32-filterable",
+   "indirect-first-instance",
+   "rg11b10ufloat-renderable",
+   "subgroup-size-control",
+   "subgroups",
+   "texture-component-swizzle",
+   "texture-compression-astc",
+   "texture-compression-astc-sliced-3d",
+   "texture-compression-bc",
+   "texture-compression-bc-sliced-3d",
+   "texture-compression-etc2",
+   "texture-compression-unaligned",
+   "timestamp-query"
+  ],
+  "limits": {
+   "maxStorageBuffersPerShaderStage": 10,
+   "maxUniformBuffersPerShaderStage": 12,
+   "maxUniformBufferBindingSize": 65536,
+   "maxBindingsPerBindGroup": 1000,
+   "maxComputeWorkgroupsPerDimension": 65535,
+   "maxComputeInvocationsPerWorkgroup": 256,
+   "maxStorageBufferBindingSize": 1073741824,
+   "maxBufferSize": 1073741824
+  }
+ },
+ "adapter_kind": "sw-adapter",
+ "cases": {
+  "small": "same-pc-affine-64",
+  "wide": "same-pc-affine-4096",
+  "resumed": "distinct-pc-countdown-256-resumed-wide",
+  "fault": "fault-after-resume-16-q7"
+ },
+ "rows": [
+  {
+   "family": "accounting-control",
+   "id": "undisposed-session-is-detected-as-leak",
+   "form": "switch",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "held": {
+     "runtimeBytes": 76652,
+     "ledger": {
+      "devices": 1,
+      "buffersCreated": 9,
+      "buffersDestroyed": 0,
+      "doubleDestroyed": 0,
+      "leakedBuffers": 9,
+      "leakedBytes": 76652,
+      "bytesCreated": 76652
+     }
+    },
+    "released": {
+     "runtimeBytes": 0,
+     "ledger": {
+      "devices": 1,
+      "buffersCreated": 9,
+      "buffersDestroyed": 9,
+      "doubleDestroyed": 0,
+      "leakedBuffers": 0,
+      "leakedBytes": 0,
+      "bytesCreated": 76652
+     }
+    },
+    "violations": [],
+    "elapsedMs": 5
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-at-creation-then-recovery",
+   "form": "switch",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "lossNoticed": true,
+    "creationCode": "DEVICE_LOST",
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "recoveredStatus": "Complete",
+    "ledgerLost": {
+     "devices": 1,
+     "buffersCreated": 0,
+     "buffersDestroyed": 0,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 0
+    },
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 76652
+    },
+    "violations": [],
+    "elapsedMs": 271
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-between-quanta-then-recovery",
+   "form": "switch",
+   "case": "distinct-pc-countdown-256-resumed-wide",
+   "status": "passed",
+   "detail": {
+    "firstQuantumStatus": "Yielded",
+    "hadContinuation": true,
+    "generationBefore": 1,
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "liveBytesBeforeLoss": 305644,
+    "disposal": "ok",
+    "refusals": {
+     "run": "VM_GENERATION",
+     "snapshot": "VM_GENERATION",
+     "observation": "VM_GENERATION",
+     "cancel": "VM_GENERATION",
+     "abandon": "VM_GENERATION",
+     "resume": "VM_GENERATION"
+    },
+    "inspected": {
+     "state": "Yielded",
+     "runtimeState": "lost",
+     "busy": false
+    },
+    "afterDispose": {
+     "allocatedBytes": 0,
+     "pendingJobs": 0,
+     "quarantinedResources": 0
+    },
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 305644
+    },
+    "foreignTicket": "VM_CONTINUATION",
+    "recoveredStatus": "Complete",
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 18,
+     "buffersDestroyed": 18,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 611288
+    },
+    "violations": [],
+    "elapsedMs": 913
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-between-quanta-then-recovery",
+   "form": "switch",
+   "case": "fault-after-resume-16-q7",
+   "status": "passed",
+   "detail": {
+    "firstQuantumStatus": "Yielded",
+    "hadContinuation": true,
+    "generationBefore": 1,
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "liveBytesBeforeLoss": 19612,
+    "disposal": "ok",
+    "refusals": {
+     "run": "VM_GENERATION",
+     "snapshot": "VM_GENERATION",
+     "observation": "VM_GENERATION",
+     "cancel": "VM_GENERATION",
+     "abandon": "VM_GENERATION",
+     "resume": "VM_GENERATION"
+    },
+    "inspected": {
+     "state": "Yielded",
+     "runtimeState": "lost",
+     "busy": false
+    },
+    "afterDispose": {
+     "allocatedBytes": 0,
+     "pendingJobs": 0,
+     "quarantinedResources": 0
+    },
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 19612
+    },
+    "foreignTicket": "VM_CONTINUATION",
+    "recoveredStatus": "Faulted",
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 18,
+     "buffersDestroyed": 18,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 39224
+    },
+    "violations": [],
+    "elapsedMs": 546
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-mid-dispatch-then-recovery",
+   "form": "switch",
+   "case": "same-pc-affine-4096",
+   "status": "passed",
+   "detail": {
+    "iterations": 8,
+    "recoveredStatus": "Complete",
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 4882796
+    },
+    "outcomes": {
+     "rejected:DEVICE_LOST": 8
+    },
+    "byDelay": [
+     "0ms:rejected:DEVICE_LOST",
+     "3ms:rejected:DEVICE_LOST",
+     "8ms:rejected:DEVICE_LOST",
+     "15ms:rejected:DEVICE_LOST",
+     "30ms:rejected:DEVICE_LOST",
+     "60ms:rejected:DEVICE_LOST",
+     "120ms:rejected:DEVICE_LOST",
+     "250ms:rejected:DEVICE_LOST"
+    ],
+    "buffersCreatedTotal": 72,
+    "buffersLeakedTotal": 0,
+    "violations": [],
+    "elapsedMs": 2546
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-mid-dispatch-then-recovery",
+   "form": "switch",
+   "case": "distinct-pc-countdown-256-resumed-wide",
+   "status": "passed",
+   "detail": {
+    "iterations": 8,
+    "recoveredStatus": "Complete",
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 305644
+    },
+    "outcomes": {
+     "rejected:DEVICE_LOST": 8
+    },
+    "byDelay": [
+     "0ms:rejected:DEVICE_LOST",
+     "3ms:rejected:DEVICE_LOST",
+     "8ms:rejected:DEVICE_LOST",
+     "15ms:rejected:DEVICE_LOST",
+     "30ms:rejected:DEVICE_LOST",
+     "60ms:rejected:DEVICE_LOST",
+     "120ms:rejected:DEVICE_LOST",
+     "250ms:rejected:DEVICE_LOST"
+    ],
+    "buffersCreatedTotal": 72,
+    "buffersLeakedTotal": 0,
+    "violations": [],
+    "elapsedMs": 2298
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-during-session-creation",
+   "form": "switch",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "iterations": 8,
+    "outcomes": {
+     "rejected:DEVICE_LOST": 8
+    },
+    "buffersCreatedTotal": 72,
+    "buffersLeakedTotal": 0,
+    "bytesHeldByLostRuntimeUntilDestroy": [
+     76652
+    ],
+    "violations": [],
+    "elapsedMs": 11
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "repeated-loss-and-recovery-cycles",
+   "form": "switch",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "cycles": 25,
+    "generations": [
+     3,
+     5,
+     7,
+     9,
+     "…",
+     47,
+     49,
+     51
+    ],
+    "finalStatus": "Complete",
+    "devices": 26,
+    "buffersCreatedTotal": 459,
+    "buffersLeakedTotal": 0,
+    "bytesCreatedTotal": 3909252,
+    "violations": [],
+    "elapsedMs": 7590
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "allocation-budget-exhaustion-typed-and-reclaimed",
+   "form": "switch",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "bytesPerSession": 76652,
+    "options": {
+     "budgetBytes": 268282
+    },
+    "admitted": 3,
+    "refusal": {
+     "code": "BUDGET_EXCEEDED",
+     "atSession": 3
+    },
+    "correctUnderPressure": 3,
+    "reclaimedAfterDispose": "created",
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 36,
+     "buffersDestroyed": 36,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 306608
+    },
+    "violations": [],
+    "elapsedMs": 297
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "resource-handle-budget-exhaustion-typed-and-reclaimed",
+   "form": "switch",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "bytesPerSession": 76652,
+    "options": {
+     "maxResourceHandles": 27
+    },
+    "admitted": 3,
+    "refusal": {
+     "code": "RESOURCE_BUDGET",
+     "atSession": 3
+    },
+    "correctUnderPressure": 3,
+    "reclaimedAfterDispose": "created",
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 36,
+     "buffersDestroyed": 36,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 306608
+    },
+    "violations": [],
+    "elapsedMs": 300
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "concurrent-creation-burst-above-the-queue-bound",
+   "form": "switch",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "requested": 8,
+    "admitted": 2,
+    "refusedCodes": {
+     "QUEUE_BUDGET": 6
+    },
+    "correct": 2,
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 18,
+     "buffersDestroyed": 18,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 153304
+    },
+    "allocatedAfterDispose": 0,
+    "violations": [],
+    "elapsedMs": 303
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "injected-out-of-memory-scope-error",
+   "form": "switch",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "injected": "popErrorScope(out-of-memory) reports an error; this is not a real device allocation failure",
+    "injectionsFired": 1,
+    "refusalCode": "GPU_VALIDATION",
+    "refusalMessage": "injected GPUOutOfMemoryError (resilience harness, not a real device allocation failure)",
+    "buffersInRefusedAttempt": 9,
+    "buffersUndestroyedInRefusedAttempt": 0,
+    "bytesBefore": 0,
+    "bytesAfterRefusal": 0,
+    "nextCreation": "created",
+    "nextStatus": "matches-oracle",
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 18,
+     "buffersDestroyed": 18,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 153304
+    },
+    "violations": [],
+    "elapsedMs": 286
+   }
+  },
+  {
+   "family": "accounting-control",
+   "id": "undisposed-session-is-detected-as-leak",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "held": {
+     "runtimeBytes": 76652,
+     "ledger": {
+      "devices": 1,
+      "buffersCreated": 9,
+      "buffersDestroyed": 0,
+      "doubleDestroyed": 0,
+      "leakedBuffers": 9,
+      "leakedBytes": 76652,
+      "bytesCreated": 76652
+     }
+    },
+    "released": {
+     "runtimeBytes": 0,
+     "ledger": {
+      "devices": 1,
+      "buffersCreated": 9,
+      "buffersDestroyed": 9,
+      "doubleDestroyed": 0,
+      "leakedBuffers": 0,
+      "leakedBytes": 0,
+      "bytesCreated": 76652
+     }
+    },
+    "violations": [],
+    "elapsedMs": 1
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-at-creation-then-recovery",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "lossNoticed": true,
+    "creationCode": "DEVICE_LOST",
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "recoveredStatus": "Complete",
+    "ledgerLost": {
+     "devices": 1,
+     "buffersCreated": 0,
+     "buffersDestroyed": 0,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 0
+    },
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 76652
+    },
+    "violations": [],
+    "elapsedMs": 19005
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-between-quanta-then-recovery",
+   "form": "select-chain",
+   "case": "distinct-pc-countdown-256-resumed-wide",
+   "status": "passed",
+   "detail": {
+    "firstQuantumStatus": "Yielded",
+    "hadContinuation": true,
+    "generationBefore": 1,
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "liveBytesBeforeLoss": 305644,
+    "disposal": "ok",
+    "refusals": {
+     "run": "VM_GENERATION",
+     "snapshot": "VM_GENERATION",
+     "observation": "VM_GENERATION",
+     "cancel": "VM_GENERATION",
+     "abandon": "VM_GENERATION",
+     "resume": "VM_GENERATION"
+    },
+    "inspected": {
+     "state": "Yielded",
+     "runtimeState": "lost",
+     "busy": false
+    },
+    "afterDispose": {
+     "allocatedBytes": 0,
+     "pendingJobs": 0,
+     "quarantinedResources": 0
+    },
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 305644
+    },
+    "foreignTicket": "VM_CONTINUATION",
+    "recoveredStatus": "Complete",
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 18,
+     "buffersDestroyed": 18,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 611288
+    },
+    "violations": [],
+    "elapsedMs": 39136
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-between-quanta-then-recovery",
+   "form": "select-chain",
+   "case": "fault-after-resume-16-q7",
+   "status": "passed",
+   "detail": {
+    "firstQuantumStatus": "Yielded",
+    "hadContinuation": true,
+    "generationBefore": 1,
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "liveBytesBeforeLoss": 19612,
+    "disposal": "ok",
+    "refusals": {
+     "run": "VM_GENERATION",
+     "snapshot": "VM_GENERATION",
+     "observation": "VM_GENERATION",
+     "cancel": "VM_GENERATION",
+     "abandon": "VM_GENERATION",
+     "resume": "VM_GENERATION"
+    },
+    "inspected": {
+     "state": "Yielded",
+     "runtimeState": "lost",
+     "busy": false
+    },
+    "afterDispose": {
+     "allocatedBytes": 0,
+     "pendingJobs": 0,
+     "quarantinedResources": 0
+    },
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 19612
+    },
+    "foreignTicket": "VM_CONTINUATION",
+    "recoveredStatus": "Faulted",
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 18,
+     "buffersDestroyed": 18,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 39224
+    },
+    "violations": [],
+    "elapsedMs": 40642
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-mid-dispatch-then-recovery",
+   "form": "select-chain",
+   "case": "same-pc-affine-4096",
+   "status": "failed",
+   "detail": {
+    "iterations": 8,
+    "error": "GpuRuntimeError: No WebGPU adapter is available\n    at failure (http://127.0.0.1:34123/web/runtime.mjs:19:52)\n    at ensure (http://127.0.0.1:34123/web/runtime.mjs:20:70)\n    at GpuRuntime.create (http://127.0.0.1:34123/web/runtime.mjs:59:5)\n    at async scenarioRuntime (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:107:19)\n    at async http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:189:35\n    at async guarded (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:96:9)\n    at async ",
+    "code": "ADAPTER_UNAVAILABLE",
+    "elapsedMs": 94380
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-mid-dispatch-then-recovery",
+   "form": "select-chain",
+   "case": "distinct-pc-countdown-256-resumed-wide",
+   "status": "failed",
+   "detail": {
+    "iterations": 8,
+    "error": "GpuRuntimeError: No WebGPU adapter is available\n    at failure (http://127.0.0.1:34123/web/runtime.mjs:19:52)\n    at ensure (http://127.0.0.1:34123/web/runtime.mjs:20:70)\n    at GpuRuntime.create (http://127.0.0.1:34123/web/runtime.mjs:59:5)\n    at async scenarioRuntime (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:107:19)\n    at async http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:189:35\n    at async guarded (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:96:9)\n    at async ",
+    "code": "ADAPTER_UNAVAILABLE",
+    "elapsedMs": 75396
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-during-session-creation",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "failed",
+   "detail": {
+    "iterations": 8,
+    "error": "GpuRuntimeError: No WebGPU adapter is available\n    at failure (http://127.0.0.1:34123/web/runtime.mjs:19:52)\n    at ensure (http://127.0.0.1:34123/web/runtime.mjs:20:70)\n    at GpuRuntime.create (http://127.0.0.1:34123/web/runtime.mjs:59:5)\n    at async scenarioRuntime (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:107:19)\n    at async http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:236:35\n    at async guarded (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:96:9)\n    at async ",
+    "code": "ADAPTER_UNAVAILABLE",
+    "elapsedMs": 402
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "repeated-loss-and-recovery-cycles",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "failed",
+   "detail": {
+    "cycles": 25,
+    "error": "GpuRuntimeError: No WebGPU adapter is available\n    at failure (http://127.0.0.1:34123/web/runtime.mjs:19:52)\n    at ensure (http://127.0.0.1:34123/web/runtime.mjs:20:70)\n    at GpuRuntime.create (http://127.0.0.1:34123/web/runtime.mjs:59:5)\n    at async scenarioRuntime (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:107:19)\n    at async http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:266:31\n    at async guarded (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:96:9)\n    at async ",
+    "code": "ADAPTER_UNAVAILABLE",
+    "elapsedMs": 1
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "allocation-budget-exhaustion-typed-and-reclaimed",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "failed",
+   "detail": {
+    "error": "GpuRuntimeError: No WebGPU adapter is available\n    at failure (http://127.0.0.1:34123/web/runtime.mjs:19:52)\n    at ensure (http://127.0.0.1:34123/web/runtime.mjs:20:70)\n    at GpuRuntime.create (http://127.0.0.1:34123/web/runtime.mjs:59:5)\n    at async scenarioRuntime (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:107:19)\n    at async http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:319:19\n    at async guarded (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:96:9)\n    at async ",
+    "code": "ADAPTER_UNAVAILABLE",
+    "elapsedMs": 0
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "resource-handle-budget-exhaustion-typed-and-reclaimed",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "failed",
+   "detail": {
+    "error": "GpuRuntimeError: No WebGPU adapter is available\n    at failure (http://127.0.0.1:34123/web/runtime.mjs:19:52)\n    at ensure (http://127.0.0.1:34123/web/runtime.mjs:20:70)\n    at GpuRuntime.create (http://127.0.0.1:34123/web/runtime.mjs:59:5)\n    at async scenarioRuntime (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:107:19)\n    at async http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:319:19\n    at async guarded (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:96:9)\n    at async ",
+    "code": "ADAPTER_UNAVAILABLE",
+    "elapsedMs": 0
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "concurrent-creation-burst-above-the-queue-bound",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "failed",
+   "detail": {
+    "error": "GpuRuntimeError: No WebGPU adapter is available\n    at failure (http://127.0.0.1:34123/web/runtime.mjs:19:52)\n    at ensure (http://127.0.0.1:34123/web/runtime.mjs:20:70)\n    at GpuRuntime.create (http://127.0.0.1:34123/web/runtime.mjs:59:5)\n    at async scenarioRuntime (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:107:19)\n    at async http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:363:33\n    at async guarded (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:96:9)\n    at async ",
+    "code": "ADAPTER_UNAVAILABLE",
+    "elapsedMs": 0
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "injected-out-of-memory-scope-error",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "failed",
+   "detail": {
+    "injected": "popErrorScope(out-of-memory) reports an error; this is not a real device allocation failure",
+    "error": "GpuRuntimeError: No WebGPU adapter is available\n    at failure (http://127.0.0.1:34123/web/runtime.mjs:19:52)\n    at ensure (http://127.0.0.1:34123/web/runtime.mjs:20:70)\n    at GpuRuntime.create (http://127.0.0.1:34123/web/runtime.mjs:59:5)\n    at async scenarioRuntime (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:107:19)\n    at async http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:382:33\n    at async guarded (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:96:9)\n    at async ",
+    "code": "ADAPTER_UNAVAILABLE",
+    "elapsedMs": 0
+   }
+  }
+ ],
+ "counts": {
+  "accounting-control/undisposed-session-is-detected-as-leak/switch": {
+   "passed": 1,
+   "failed": 0
+  },
+  "device-loss/loss-at-creation-then-recovery/switch": {
+   "passed": 1,
+   "failed": 0
+  },
+  "device-loss/loss-between-quanta-then-recovery/switch": {
+   "passed": 2,
+   "failed": 0
+  },
+  "device-loss/loss-mid-dispatch-then-recovery/switch": {
+   "passed": 2,
+   "failed": 0
+  },
+  "device-loss/loss-during-session-creation/switch": {
+   "passed": 1,
+   "failed": 0
+  },
+  "device-loss/repeated-loss-and-recovery-cycles/switch": {
+   "passed": 1,
+   "failed": 0
+  },
+  "memory-pressure/allocation-budget-exhaustion-typed-and-reclaimed/switch": {
+   "passed": 1,
+   "failed": 0
+  },
+  "memory-pressure/resource-handle-budget-exhaustion-typed-and-reclaimed/switch": {
+   "passed": 1,
+   "failed": 0
+  },
+  "memory-pressure/concurrent-creation-burst-above-the-queue-bound/switch": {
+   "passed": 1,
+   "failed": 0
+  },
+  "memory-pressure/injected-out-of-memory-scope-error/switch": {
+   "passed": 1,
+   "failed": 0
+  },
+  "accounting-control/undisposed-session-is-detected-as-leak/select-chain": {
+   "passed": 1,
+   "failed": 0
+  },
+  "device-loss/loss-at-creation-then-recovery/select-chain": {
+   "passed": 1,
+   "failed": 0
+  },
+  "device-loss/loss-between-quanta-then-recovery/select-chain": {
+   "passed": 2,
+   "failed": 0
+  },
+  "device-loss/loss-mid-dispatch-then-recovery/select-chain": {
+   "passed": 0,
+   "failed": 2
+  },
+  "device-loss/loss-during-session-creation/select-chain": {
+   "passed": 0,
+   "failed": 1
+  },
+  "device-loss/repeated-loss-and-recovery-cycles/select-chain": {
+   "passed": 0,
+   "failed": 1
+  },
+  "memory-pressure/allocation-budget-exhaustion-typed-and-reclaimed/select-chain": {
+   "passed": 0,
+   "failed": 1
+  },
+  "memory-pressure/resource-handle-budget-exhaustion-typed-and-reclaimed/select-chain": {
+   "passed": 0,
+   "failed": 1
+  },
+  "memory-pressure/concurrent-creation-burst-above-the-queue-bound/select-chain": {
+   "passed": 0,
+   "failed": 1
+  },
+  "memory-pressure/injected-out-of-memory-scope-error/select-chain": {
+   "passed": 0,
+   "failed": 1
+  }
+ },
+ "stages": {
+  "baseline": {
+   "pss_kb": 463714,
+   "processes": 14,
+   "unreadable": 0,
+   "excluded_helpers": 2,
+   "by_comm": {
+    "cat": 2,
+    "chrome": 12
+   },
+   "by_pid": [
+    {
+     "pid": 2731974,
+     "ppid": 2731618,
+     "comm": "chrome",
+     "role": "browser",
+     "pss_kb": 99015
+    },
+    {
+     "pid": 2731978,
+     "ppid": 2731974,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 137
+    },
+    {
+     "pid": 2731979,
+     "ppid": 2731974,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 133
+    },
+    {
+     "pid": 2731989,
+     "ppid": 2731974,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 18265
+    },
+    {
+     "pid": 2731990,
+     "ppid": 2731974,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 12245
+    },
+    {
+     "pid": 2732020,
+     "ppid": 2731989,
+     "comm": "chrome",
+     "role": "gpu-process",
+     "pss_kb": 117344
+    },
+    {
+     "pid": 2732023,
+     "ppid": 2731974,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 32578
+    },
+    {
+     "pid": 2732045,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 5752
+    },
+    {
+     "pid": 2732071,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 35137
+    },
+    {
+     "pid": 2732081,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 11548
+    },
+    {
+     "pid": 2732085,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 79549
+    },
+    {
+     "pid": 2732114,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 16896
+    },
+    {
+     "pid": 2732117,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 16718
+    },
+    {
+     "pid": 2732121,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 18397
+    }
+   ]
+  },
+  "loops-begin": {
+   "pss_kb": 519840,
+   "processes": 14,
+   "unreadable": 0,
+   "excluded_helpers": 2,
+   "by_comm": {
+    "cat": 2,
+    "chrome": 12
+   },
+   "by_pid": [
+    {
+     "pid": 2731974,
+     "ppid": 2731618,
+     "comm": "chrome",
+     "role": "browser",
+     "pss_kb": 104333
+    },
+    {
+     "pid": 2731978,
+     "ppid": 2731974,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 137
+    },
+    {
+     "pid": 2731979,
+     "ppid": 2731974,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 133
+    },
+    {
+     "pid": 2731989,
+     "ppid": 2731974,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 18284
+    },
+    {
+     "pid": 2731990,
+     "ppid": 2731974,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 12307
+    },
+    {
+     "pid": 2732020,
+     "ppid": 2731989,
+     "comm": "chrome",
+     "role": "gpu-process",
+     "pss_kb": 132205
+    },
+    {
+     "pid": 2732023,
+     "ppid": 2731974,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 32438
+    },
+    {
+     "pid": 2732045,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 5795
+    },
+    {
+     "pid": 2732071,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 34390
+    },
+    {
+     "pid": 2732085,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 116495
+    },
+    {
+     "pid": 2732114,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 16845
+    },
+    {
+     "pid": 2732117,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 16645
+    },
+    {
+     "pid": 2732121,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 18336
+    },
+    {
+     "pid": 2732535,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 11497
+    }
+   ]
+  },
+  "loops-end": {
+   "pss_kb": 493458,
+   "processes": 14,
+   "unreadable": 0,
+   "excluded_helpers": 2,
+   "by_comm": {
+    "cat": 2,
+    "chrome": 12
+   },
+   "by_pid": [
+    {
+     "pid": 2731974,
+     "ppid": 2731618,
+     "comm": "chrome",
+     "role": "browser",
+     "pss_kb": 104271
+    },
+    {
+     "pid": 2731978,
+     "ppid": 2731974,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 137
+    },
+    {
+     "pid": 2731979,
+     "ppid": 2731974,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 133
+    },
+    {
+     "pid": 2731989,
+     "ppid": 2731974,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 18280
+    },
+    {
+     "pid": 2731990,
+     "ppid": 2731974,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 12304
+    },
+    {
+     "pid": 2732020,
+     "ppid": 2731989,
+     "comm": "chrome",
+     "role": "gpu-process",
+     "pss_kb": 133144
+    },
+    {
+     "pid": 2732023,
+     "ppid": 2731974,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 32446
+    },
+    {
+     "pid": 2732045,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 5796
+    },
+    {
+     "pid": 2732071,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 32929
+    },
+    {
+     "pid": 2732085,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 92703
+    },
+    {
+     "pid": 2732114,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 16374
+    },
+    {
+     "pid": 2732117,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 16166
+    },
+    {
+     "pid": 2732121,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 17801
+    },
+    {
+     "pid": 2732535,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 10974
+    }
+   ]
+  },
+  "done": {
+   "pss_kb": 391165,
+   "processes": 11,
+   "unreadable": 0,
+   "excluded_helpers": 2,
+   "by_comm": {
+    "cat": 2,
+    "chrome": 9
+   },
+   "by_pid": [
+    {
+     "pid": 2731974,
+     "ppid": 2731618,
+     "comm": "chrome",
+     "role": "browser",
+     "pss_kb": 106726
+    },
+    {
+     "pid": 2731978,
+     "ppid": 2731974,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 137
+    },
+    {
+     "pid": 2731979,
+     "ppid": 2731974,
+     "comm": "cat",
+     "role": "browser",
+     "pss_kb": 137
+    },
+    {
+     "pid": 2731989,
+     "ppid": 2731974,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 18428
+    },
+    {
+     "pid": 2731990,
+     "ppid": 2731974,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 13687
+    },
+    {
+     "pid": 2732023,
+     "ppid": 2731974,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 32873
+    },
+    {
+     "pid": 2732045,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 7474
+    },
+    {
+     "pid": 2732071,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 35200
+    },
+    {
+     "pid": 2732085,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 54792
+    },
+    {
+     "pid": 2732535,
+     "ppid": 2731990,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 14024
+    },
+    {
+     "pid": 2801383,
+     "ppid": 2731989,
+     "comm": "chrome",
+     "role": "gpu-process",
+     "pss_kb": 107687
+    }
+   ]
+  }
+ },
+ "pss_row": {
+  "id": "gpu-vm.loss_cycles_pss_growth_kb",
+  "metric": "Summed process-group PSS (kB) at the end of the 25-cycle loss/recovery loop minus at its start",
+  "unit": "kB",
+  "direction": "max",
+  "threshold": 262144,
+  "observed": -26382,
+  "verdict": "within-budget",
+  "processes_begin": 14,
+  "processes_end": 14
+ },
+ "failures": [
+  {
+   "family": "device-loss",
+   "id": "loss-mid-dispatch-then-recovery",
+   "form": "select-chain",
+   "case": "same-pc-affine-4096",
+   "status": "failed",
+   "detail": {
+    "iterations": 8,
+    "error": "GpuRuntimeError: No WebGPU adapter is available\n    at failure (http://127.0.0.1:34123/web/runtime.mjs:19:52)\n    at ensure (http://127.0.0.1:34123/web/runtime.mjs:20:70)\n    at GpuRuntime.create (http://127.0.0.1:34123/web/runtime.mjs:59:5)\n    at async scenarioRuntime (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:107:19)\n    at async http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:189:35\n    at async guarded (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:96:9)\n    at async ",
+    "code": "ADAPTER_UNAVAILABLE",
+    "elapsedMs": 94380
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-mid-dispatch-then-recovery",
+   "form": "select-chain",
+   "case": "distinct-pc-countdown-256-resumed-wide",
+   "status": "failed",
+   "detail": {
+    "iterations": 8,
+    "error": "GpuRuntimeError: No WebGPU adapter is available\n    at failure (http://127.0.0.1:34123/web/runtime.mjs:19:52)\n    at ensure (http://127.0.0.1:34123/web/runtime.mjs:20:70)\n    at GpuRuntime.create (http://127.0.0.1:34123/web/runtime.mjs:59:5)\n    at async scenarioRuntime (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:107:19)\n    at async http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:189:35\n    at async guarded (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:96:9)\n    at async ",
+    "code": "ADAPTER_UNAVAILABLE",
+    "elapsedMs": 75396
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-during-session-creation",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "failed",
+   "detail": {
+    "iterations": 8,
+    "error": "GpuRuntimeError: No WebGPU adapter is available\n    at failure (http://127.0.0.1:34123/web/runtime.mjs:19:52)\n    at ensure (http://127.0.0.1:34123/web/runtime.mjs:20:70)\n    at GpuRuntime.create (http://127.0.0.1:34123/web/runtime.mjs:59:5)\n    at async scenarioRuntime (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:107:19)\n    at async http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:236:35\n    at async guarded (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:96:9)\n    at async ",
+    "code": "ADAPTER_UNAVAILABLE",
+    "elapsedMs": 402
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "repeated-loss-and-recovery-cycles",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "failed",
+   "detail": {
+    "cycles": 25,
+    "error": "GpuRuntimeError: No WebGPU adapter is available\n    at failure (http://127.0.0.1:34123/web/runtime.mjs:19:52)\n    at ensure (http://127.0.0.1:34123/web/runtime.mjs:20:70)\n    at GpuRuntime.create (http://127.0.0.1:34123/web/runtime.mjs:59:5)\n    at async scenarioRuntime (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:107:19)\n    at async http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:266:31\n    at async guarded (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:96:9)\n    at async ",
+    "code": "ADAPTER_UNAVAILABLE",
+    "elapsedMs": 1
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "allocation-budget-exhaustion-typed-and-reclaimed",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "failed",
+   "detail": {
+    "error": "GpuRuntimeError: No WebGPU adapter is available\n    at failure (http://127.0.0.1:34123/web/runtime.mjs:19:52)\n    at ensure (http://127.0.0.1:34123/web/runtime.mjs:20:70)\n    at GpuRuntime.create (http://127.0.0.1:34123/web/runtime.mjs:59:5)\n    at async scenarioRuntime (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:107:19)\n    at async http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:319:19\n    at async guarded (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:96:9)\n    at async ",
+    "code": "ADAPTER_UNAVAILABLE",
+    "elapsedMs": 0
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "resource-handle-budget-exhaustion-typed-and-reclaimed",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "failed",
+   "detail": {
+    "error": "GpuRuntimeError: No WebGPU adapter is available\n    at failure (http://127.0.0.1:34123/web/runtime.mjs:19:52)\n    at ensure (http://127.0.0.1:34123/web/runtime.mjs:20:70)\n    at GpuRuntime.create (http://127.0.0.1:34123/web/runtime.mjs:59:5)\n    at async scenarioRuntime (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:107:19)\n    at async http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:319:19\n    at async guarded (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:96:9)\n    at async ",
+    "code": "ADAPTER_UNAVAILABLE",
+    "elapsedMs": 0
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "concurrent-creation-burst-above-the-queue-bound",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "failed",
+   "detail": {
+    "error": "GpuRuntimeError: No WebGPU adapter is available\n    at failure (http://127.0.0.1:34123/web/runtime.mjs:19:52)\n    at ensure (http://127.0.0.1:34123/web/runtime.mjs:20:70)\n    at GpuRuntime.create (http://127.0.0.1:34123/web/runtime.mjs:59:5)\n    at async scenarioRuntime (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:107:19)\n    at async http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:363:33\n    at async guarded (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:96:9)\n    at async ",
+    "code": "ADAPTER_UNAVAILABLE",
+    "elapsedMs": 0
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "injected-out-of-memory-scope-error",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "failed",
+   "detail": {
+    "injected": "popErrorScope(out-of-memory) reports an error; this is not a real device allocation failure",
+    "error": "GpuRuntimeError: No WebGPU adapter is available\n    at failure (http://127.0.0.1:34123/web/runtime.mjs:19:52)\n    at ensure (http://127.0.0.1:34123/web/runtime.mjs:20:70)\n    at GpuRuntime.create (http://127.0.0.1:34123/web/runtime.mjs:59:5)\n    at async scenarioRuntime (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:107:19)\n    at async http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:382:33\n    at async guarded (http://127.0.0.1:34123/vm/web/gpu-resilience-lib.mjs:96:9)\n    at async ",
+    "code": "ADAPTER_UNAVAILABLE",
+    "elapsedMs": 0
+   }
+  }
+ ],
+ "totals": {
+  "rows": 24,
+  "passed": 16,
+  "failed": 8
+ },
+ "unexpected_loopback_requests": [],
+ "status": "observed-with-failures"
+}

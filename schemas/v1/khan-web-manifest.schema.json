@@ -1,0 +1,1217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://khanlang.com/schemas/v1/khan-web-manifest.json",
+  "title": "khan-web-manifest",
+  "description": "Web package manifest khan.web.json (ADR-K028, PLAN-P011-T01, PLAN-P014-T04). Structure only: digests, cross-field rules, module inspection and memory ceilings are checked by khan/web/web-manifest.mjs. Initial schema: no predecessor exists; no migration fixtures apply.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "const": "khan-web-manifest"
+    },
+    "experimental": {
+      "const": true
+    },
+    "profile": {
+      "enum": [
+        "release",
+        "debug"
+      ]
+    },
+    "build": {
+      "type": "object",
+      "properties": {
+        "build_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "compiler": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "const": "khan"
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^[0-9A-Za-z][0-9A-Za-z.+-]{0,63}$"
+            },
+            "target": {
+              "const": "wasm32-web"
+            }
+          },
+          "required": [
+            "name",
+            "version",
+            "target"
+          ],
+          "additionalProperties": false
+        },
+        "toolchain": {
+          "type": "object",
+          "properties": {
+            "clang": {
+              "type": "string",
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "clang"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "build_id",
+        "compiler",
+        "toolchain"
+      ],
+      "additionalProperties": false
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^wasm/[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*\\.[a-f0-9]{12}\\.wasm$",
+                "maxLength": 256
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 67108864
+              },
+              "media_type": {
+                "const": "application/wasm"
+              },
+              "role": {
+                "const": "wasm"
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "size",
+              "media_type",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^js/loader\\.[a-f0-9]{12}\\.mjs$",
+                "maxLength": 256
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 67108864
+              },
+              "media_type": {
+                "const": "text/javascript"
+              },
+              "role": {
+                "const": "loader"
+              },
+              "abi_versions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._-]{1,64}$"
+                },
+                "minItems": 1,
+                "maxItems": 16
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "size",
+              "media_type",
+              "role",
+              "abi_versions"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^js/[A-Za-z0-9_-]+\\.[a-f0-9]{12}\\.mjs$",
+                "maxLength": 256
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 67108864
+              },
+              "media_type": {
+                "const": "text/javascript"
+              },
+              "role": {
+                "const": "module"
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "size",
+              "media_type",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^js/[A-Za-z0-9_-]+\\.[a-f0-9]{12}\\.json$",
+                "maxLength": 256
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 67108864
+              },
+              "media_type": {
+                "const": "application/json"
+              },
+              "role": {
+                "const": "data"
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "size",
+              "media_type",
+              "role"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^workers/[A-Za-z0-9_-]+\\.[a-f0-9]{12}\\.mjs$",
+                "maxLength": 256
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 67108864
+              },
+              "media_type": {
+                "const": "text/javascript"
+              },
+              "role": {
+                "const": "worker"
+              },
+              "abi_versions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._-]{1,64}$"
+                },
+                "minItems": 1,
+                "maxItems": 16
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "size",
+              "media_type",
+              "role",
+              "abi_versions"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^wgsl/[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*\\.[a-f0-9]{12}\\.wgsl$",
+                "maxLength": 256
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 67108864
+              },
+              "media_type": {
+                "const": "text/wgsl"
+              },
+              "role": {
+                "const": "wgsl"
+              },
+              "entry": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "size",
+              "media_type",
+              "role",
+              "entry"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^reflection/[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*\\.[a-f0-9]{12}\\.json$",
+                "maxLength": 256
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 67108864
+              },
+              "media_type": {
+                "const": "application/json"
+              },
+              "role": {
+                "const": "reflection"
+              },
+              "entry": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "size",
+              "media_type",
+              "role",
+              "entry"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "pattern": "^types/[A-Za-z0-9_.-]+\\.d\\.ts$",
+                "maxLength": 256
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 67108864
+              },
+              "media_type": {
+                "const": "text/plain"
+              },
+              "role": {
+                "const": "types"
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "size",
+              "media_type",
+              "role"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 512
+    },
+    "package": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "world": {
+          "enum": [
+            "khan-env-abi-v1",
+            "khan-web-host-v1"
+          ]
+        },
+        "abi_version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]{1,64}$"
+        },
+        "abi_schema_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "entry_points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_.]{0,255}$"
+              },
+              "export": {
+                "type": "string",
+                "pattern": "^khan_[a-f0-9]+$"
+              },
+              "inputs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 0,
+                "maxItems": 4096
+              },
+              "outputs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 0,
+                "maxItems": 65536
+              },
+              "callable": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "export",
+              "inputs",
+              "outputs",
+              "callable"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 4096
+        },
+        "modules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "feature_set": {
+                "enum": [
+                  "mvp",
+                  "simd128",
+                  "threads"
+                ]
+              },
+              "file": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "abi": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "kind",
+                      "schema_version",
+                      "module",
+                      "abi_version",
+                      "feature_set",
+                      "functions"
+                    ],
+                    "additionalProperties": true,
+                    "properties": {
+                      "kind": {
+                        "const": "khan-web-package"
+                      }
+                    }
+                  }
+                ]
+              }
+            },
+            "required": [
+              "feature_set",
+              "file",
+              "abi"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "loader": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "workers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "file": {
+                "type": "string",
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "name",
+              "file"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "name",
+        "world",
+        "abi_version",
+        "abi_schema_version",
+        "entry_points",
+        "modules",
+        "loader",
+        "workers"
+      ],
+      "additionalProperties": false
+    },
+    "features": {
+      "type": "object",
+      "properties": {
+        "baseline": {
+          "const": "mvp"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "feature_set": {
+                "enum": [
+                  "mvp",
+                  "simd128",
+                  "threads"
+                ]
+              },
+              "requires": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "atomics",
+                    "bulk-memory",
+                    "cross-origin-isolated",
+                    "shared-memory",
+                    "simd128"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 4
+              },
+              "observed_features": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "atomics",
+                    "bulk-memory",
+                    "shared-memory",
+                    "simd128"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 4
+              },
+              "module": {
+                "type": "string",
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "feature_set",
+              "requires",
+              "observed_features",
+              "module"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "baseline",
+        "entries"
+      ],
+      "additionalProperties": false
+    },
+    "fallbacks": {
+      "type": "object",
+      "properties": {
+        "terminal": {
+          "const": "mvp"
+        },
+        "preference": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "mvp",
+              "simd128",
+              "threads"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 3
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "enum": [
+                  "mvp",
+                  "simd128",
+                  "threads"
+                ]
+              },
+              "to": {
+                "enum": [
+                  "mvp",
+                  "simd128",
+                  "threads"
+                ]
+              },
+              "reason_code": {
+                "const": "F-REQUIRES-MISSING"
+              },
+              "semantic_equivalence": {
+                "const": "identical-results"
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "reason_code",
+              "semantic_equivalence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 2
+        },
+        "implementations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "for": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "kind": {
+                "const": "wasm-entry"
+              },
+              "entry": {
+                "type": "string"
+              },
+              "semantic_equivalence": {
+                "const": "identical-results"
+              }
+            },
+            "required": [
+              "for",
+              "kind",
+              "entry",
+              "semantic_equivalence"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "terminal",
+        "preference",
+        "entries",
+        "implementations"
+      ],
+      "additionalProperties": false
+    },
+    "scheduler": {
+      "type": "object",
+      "properties": {
+        "modes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "enum": [
+                  "main-realm",
+                  "dedicated-worker",
+                  "shared-memory-workers"
+                ]
+              },
+              "requires": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "worker",
+                    "shared-memory"
+                  ]
+                },
+                "minItems": 0,
+                "maxItems": 2
+              }
+            },
+            "required": [
+              "name",
+              "requires"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 4
+        },
+        "default": {
+          "enum": [
+            "main-realm",
+            "dedicated-worker",
+            "shared-memory-workers"
+          ]
+        },
+        "fallbacks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "enum": [
+                  "dedicated-worker",
+                  "shared-memory-workers"
+                ]
+              },
+              "to": {
+                "enum": [
+                  "main-realm",
+                  "dedicated-worker"
+                ]
+              },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "not-cross-origin-isolated",
+                    "shared-memory-unavailable",
+                    "worker-create-failed",
+                    "worker-csp-denied"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 4,
+                "uniqueItems": true
+              },
+              "equivalent_for": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "parallel-map",
+                    "ordered-reduce"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 2,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "from",
+              "to",
+              "reasons",
+              "equivalent_for"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 8
+        },
+        "isolation": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "coop": {
+                  "const": "same-origin"
+                },
+                "coep": {
+                  "const": "require-corp"
+                }
+              },
+              "required": [
+                "coop",
+                "coep"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "shared_memory_scheduler": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "modes",
+        "default",
+        "fallbacks",
+        "isolation",
+        "shared_memory_scheduler"
+      ],
+      "additionalProperties": false
+    },
+    "authorities": {
+      "type": "object",
+      "required": [
+        "target",
+        "granted",
+        "approved_imports"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "target": {
+          "enum": [
+            "cpu-only",
+            "webgpu"
+          ]
+        },
+        "granted": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "output.print",
+              "resource.host-buffers",
+              "console.write",
+              "dom.text",
+              "storage.session",
+              "fetch.get",
+              "clock.coarse",
+              "random.fill",
+              "webgpu.compute",
+              "webgpu.adapter-kind",
+              "webgpu.coarse-adapter-info"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 11
+        },
+        "approved_imports": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "minItems": 0,
+          "maxItems": 64
+        },
+        "fetch": {
+          "type": "object",
+          "properties": {
+            "origins": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^https?://[^/@?#]+$"
+              },
+              "minItems": 1,
+              "maxItems": 16
+            },
+            "max_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8388608
+            },
+            "max_requests": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            },
+            "timeout_ms": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 120000
+            }
+          },
+          "required": [
+            "origins",
+            "max_bytes",
+            "max_requests",
+            "timeout_ms"
+          ],
+          "additionalProperties": false
+        },
+        "dom": {
+          "type": "object",
+          "properties": {
+            "slots": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+              },
+              "minItems": 1,
+              "maxItems": 16
+            }
+          },
+          "required": [
+            "slots"
+          ],
+          "additionalProperties": false
+        },
+        "storage": {
+          "type": "object",
+          "properties": {
+            "max_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1048576
+            },
+            "max_keys": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1024
+            }
+          },
+          "required": [
+            "max_bytes",
+            "max_keys"
+          ],
+          "additionalProperties": false
+        },
+        "clock": {
+          "type": "object",
+          "properties": {
+            "resolution_ms": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 60000
+            }
+          },
+          "required": [
+            "resolution_ms"
+          ],
+          "additionalProperties": false
+        },
+        "random": {
+          "type": "object",
+          "properties": {
+            "max_bytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 65536
+            }
+          },
+          "required": [
+            "max_bytes"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "properties": {
+        "memory": {
+          "type": "object",
+          "properties": {
+            "profiles": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                  },
+                  "max_memory_bytes": {
+                    "type": "integer",
+                    "minimum": 65536,
+                    "maximum": 4294967296
+                  }
+                },
+                "required": [
+                  "id",
+                  "max_memory_bytes"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 8
+            },
+            "default_profile": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+            }
+          },
+          "required": [
+            "profiles",
+            "default_profile"
+          ],
+          "additionalProperties": false
+        },
+        "resource_ceilings": {
+          "type": "object",
+          "properties": {
+            "max_resource_bytes": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 16777216
+                }
+              ]
+            },
+            "max_resource_handles": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4096
+                }
+              ]
+            },
+            "max_output_bytes": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1048576
+                }
+              ]
+            }
+          },
+          "required": [
+            "max_resource_bytes",
+            "max_resource_handles",
+            "max_output_bytes"
+          ],
+          "additionalProperties": false
+        },
+        "host_limits": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "max_steps": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 10000000
+                },
+                "timeout_ms": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 600000
+                },
+                "max_pending": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 64
+                }
+              },
+              "required": [
+                "max_steps",
+                "timeout_ms",
+                "max_pending"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "memory",
+        "resource_ceilings",
+        "host_limits"
+      ],
+      "additionalProperties": false
+    },
+    "custom_sections": {
+      "type": "object",
+      "properties": {
+        "allowlist": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "khan.abi",
+              "name",
+              "target_features"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 3
+        }
+      },
+      "required": [
+        "allowlist"
+      ],
+      "additionalProperties": false
+    },
+    "gpu": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "shaders": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "entry": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                  },
+                  "wgsl": {
+                    "type": "string",
+                    "maxLength": 256
+                  },
+                  "reflection": {
+                    "type": "string",
+                    "maxLength": 256
+                  },
+                  "workgroup_size": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 1024
+                    },
+                    "minItems": 3,
+                    "maxItems": 3
+                  },
+                  "bindings": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 128
+                  },
+                  "fallback_entry": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "entry",
+                  "wgsl",
+                  "reflection",
+                  "workgroup_size",
+                  "bindings",
+                  "fallback_entry"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 256
+            }
+          },
+          "required": [
+            "shaders"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "experimental",
+    "profile",
+    "build",
+    "files",
+    "package",
+    "features",
+    "fallbacks",
+    "scheduler",
+    "authorities",
+    "resources",
+    "custom_sections",
+    "gpu"
+  ],
+  "additionalProperties": false
+}

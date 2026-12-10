@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "khan-scalar-benchmark-corpus",
+  "numeric_contract": "signed i64; every chosen intermediate fits, so C has no signed-overflow UB",
+  "cases": [
+    {
+      "id": "sum-squares-30000",
+      "khan_source": "cases/sum-squares.kh",
+      "baseline_source": "cases/sum-squares.c",
+      "expected_stdout": "9000450005000\n",
+      "expected_check_stdout": "checked 1 functions\n",
+      "oracle": {
+        "kind": "sum_squares",
+        "n": 30000
+      },
+      "description": "Sum i*i for inclusive integers 1..30000; results fit signed i64."
+    },
+    {
+      "id": "gcd-sum-1000",
+      "khan_source": "cases/gcd-sum.kh",
+      "baseline_source": "cases/gcd-sum.c",
+      "expected_stdout": "3816\n",
+      "expected_check_stdout": "checked 2 functions\n",
+      "oracle": {
+        "kind": "gcd_sum",
+        "n": 1000,
+        "modulus": 12345
+      },
+      "description": "Sum Euclidean gcd(i,12345) for inclusive integers 1..1000."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Proposed structured-workgroup-0: per-workgroup wrapping u32 sum by tree reduction.
+# Eight bounded rounds cover every workgroup size up to 256. Round k folds ceil(n/2) lanes
+# with n = ceil(workgroup size / 2^k). Each round reads, meets at a barrier, writes the own
+# slot, and meets at a second barrier: the write-after-read rule needs the first barrier and
+# the next round's read-after-write rule needs the second. Every lane then reads slot 0.
+kernel tile_sum(in x Buffer<u32>, inout y Buffer<u32>) {
+    workgroup tile u32
+    tile gpu.local.index x gpu.index gpu.load gpu.workgroup.store
+    gpu.workgroup.barrier
+    repeat 8u32 {
+        1u32 gpu.repeat.index gpu.shl.mod let step
+        gpu.workgroup.size step gpu.add.wrap 1u32 gpu.sub.wrap gpu.repeat.index gpu.shr.mod let n
+        n 1u32 gpu.add.wrap 1u32 gpu.shr.mod let h
+        gpu.local.index h gpu.add.wrap let partner
+        partner n < let part
+        tile gpu.local.index gpu.workgroup.load let own
+        gpu.local.index partner part select let at
+        tile at gpu.workgroup.load let other
+        own own other gpu.add.wrap part select let sum
+        gpu.workgroup.barrier
+        tile gpu.local.index sum gpu.workgroup.store
+        gpu.workgroup.barrier
+    }
+    y gpu.index tile 0u32 gpu.workgroup.load gpu.store
+}

@@ -1,0 +1,985 @@
+{
+  "schema_version": 1,
+  "kind": "khan-production-conformance-corpus",
+  "corpus_version": "active-variants-source-v1",
+  "policy": "Separate immutable21-source84-cell source/reference corpus. All previous corpora remain unchanged. Pending sum backend cells retain actual build refusals and never count as passes. Process outputs do not prove resource chronology or qualify whole tasks/criteria.",
+  "cases": [
+    {
+      "id": "owned-returned-match",
+      "category": "active-variant-runtime",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} enum Choice {Owned Pair,Scalar i64,Empty Empty} fn retain(take e Choice)->Choice effects [] {e enum.match Choice {Owned {enum.new Choice Owned} Scalar {enum.new Choice Scalar} Empty {enum.new Choice Empty}}} fn main() effects [allocation trap host-io] {2 buffer.new 3 buffer.new 42 record.new Pair enum.new Choice Owned retain retain enum.match Choice {Owned {let p p field.get Pair marker p drop} Scalar {} Empty {drop 0}} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Two consuming match-result calls preserve the selected payload: Pair.marker42, scalar91 or empty0.",
+        "expected_stdout": "42\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned native artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned Wasm artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "scalar-returned-match",
+      "category": "active-variant-runtime",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} enum Choice {Owned Pair,Scalar i64,Empty Empty} fn retain(take e Choice)->Choice effects [] {e enum.match Choice {Owned {enum.new Choice Owned} Scalar {enum.new Choice Scalar} Empty {enum.new Choice Empty}}} fn main() effects [allocation trap host-io] {91 enum.new Choice Scalar retain retain enum.match Choice {Owned {let p p field.get Pair marker p drop} Scalar {} Empty {drop 0}} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Two consuming match-result calls preserve the selected payload: Pair.marker42, scalar91 or empty0.",
+        "expected_stdout": "91\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "91\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned native artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "91\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned Wasm artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "91\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "empty-returned-match",
+      "category": "active-variant-runtime",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} enum Choice {Owned Pair,Scalar i64,Empty Empty} fn retain(take e Choice)->Choice effects [] {e enum.match Choice {Owned {enum.new Choice Owned} Scalar {enum.new Choice Scalar} Empty {enum.new Choice Empty}}} fn main() effects [allocation trap host-io] {record.new Empty enum.new Choice Empty retain retain enum.match Choice {Owned {let p p field.get Pair marker p drop} Scalar {} Empty {drop 0}} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Two consuming match-result calls preserve the selected payload: Pair.marker42, scalar91 or empty0.",
+        "expected_stdout": "0\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned native artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned Wasm artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "owned-true-nested-join",
+      "category": "active-variant-runtime",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} enum Choice {Owned Pair,Scalar i64,Empty Empty} fn retain(take e Choice)->Choice effects [] {e enum.match Choice {Empty {enum.new Choice Empty} Scalar {enum.new Choice Scalar} Owned {true if {enum.new Choice Owned} else {enum.new Choice Owned}}}} fn main() effects [allocation trap host-io] {2 buffer.new 3 buffer.new 42 record.new Pair enum.new Choice Owned retain enum.match Choice {Owned {let p p field.get Pair marker p drop} Scalar {} Empty {drop 0}} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Reordered source arms and the selected nested conditional both repack the same active payload.",
+        "expected_stdout": "42\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned native artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned Wasm artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "owned-false-nested-join",
+      "category": "active-variant-runtime",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} enum Choice {Owned Pair,Scalar i64,Empty Empty} fn retain(take e Choice)->Choice effects [] {e enum.match Choice {Empty {enum.new Choice Empty} Scalar {enum.new Choice Scalar} Owned {false if {enum.new Choice Owned} else {enum.new Choice Owned}}}} fn main() effects [allocation trap host-io] {2 buffer.new 3 buffer.new 42 record.new Pair enum.new Choice Owned retain enum.match Choice {Owned {let p p field.get Pair marker p drop} Scalar {} Empty {drop 0}} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Reordered source arms and the selected nested conditional both repack the same active payload.",
+        "expected_stdout": "42\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned native artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned Wasm artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "scalar-false-nested-join",
+      "category": "active-variant-runtime",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} enum Choice {Owned Pair,Scalar i64,Empty Empty} fn retain(take e Choice)->Choice effects [] {e enum.match Choice {Empty {enum.new Choice Empty} Scalar {enum.new Choice Scalar} Owned {false if {enum.new Choice Owned} else {enum.new Choice Owned}}}} fn main() effects [allocation trap host-io] {91 enum.new Choice Scalar retain enum.match Choice {Owned {let p p field.get Pair marker p drop} Scalar {} Empty {drop 0}} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Reordered source arms and the selected nested conditional both repack the same active payload.",
+        "expected_stdout": "91\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "91\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned native artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "91\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned Wasm artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "91\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "empty-false-nested-join",
+      "category": "active-variant-runtime",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} enum Choice {Owned Pair,Scalar i64,Empty Empty} fn retain(take e Choice)->Choice effects [] {e enum.match Choice {Empty {enum.new Choice Empty} Scalar {enum.new Choice Scalar} Owned {false if {enum.new Choice Owned} else {enum.new Choice Owned}}}} fn main() effects [allocation trap host-io] {record.new Empty enum.new Choice Empty retain enum.match Choice {Owned {let p p field.get Pair marker p drop} Scalar {} Empty {drop 0}} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Reordered source arms and the selected nested conditional both repack the same active payload.",
+        "expected_stdout": "0\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned native artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned Wasm artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "changed-case-return",
+      "category": "active-variant-runtime",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} enum Choice {Owned Pair,Scalar i64,Empty Empty} fn replace(take e Choice)->Choice effects [] {e enum.match Choice {Owned {drop 17 enum.new Choice Scalar} Scalar {drop record.new Empty enum.new Choice Empty} Empty {drop 23 enum.new Choice Scalar}}} fn main() effects [allocation trap host-io] {2 buffer.new 3 buffer.new 42 record.new Pair enum.new Choice Owned replace enum.match Choice {Owned {let p p field.get Pair marker p drop} Scalar {} Empty {drop 0}} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Consuming Owned payload and returning Scalar17 changes the active tag through a real result join.",
+        "expected_stdout": "17\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "17\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned native artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "17\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned Wasm artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "17\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "text-returned-owner",
+      "category": "active-variant-runtime",
+      "language_profile": "text-variants-experiment-0",
+      "source": "record Empty {} enum Choice {Leaf Text,Empty Empty} fn retain(take e Choice)->Choice effects [] {e enum.match Choice {Empty {enum.new Choice Empty} Leaf {enum.new Choice Leaf}}} fn main() effects [allocation trap host-io] {\"\u00e9\" enum.new Choice Leaf retain retain enum.match Choice {Leaf {text.len} Empty {drop 0}} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Text retains exact payload bytes through two owner joins; independent byte length is2.",
+        "expected_stdout": "2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned native artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned Wasm artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "bytes-returned-owner",
+      "category": "active-variant-runtime",
+      "language_profile": "text-variants-experiment-0",
+      "source": "record Empty {} enum Choice {Leaf Bytes,Empty Empty} fn retain(take e Choice)->Choice effects [] {e enum.match Choice {Empty {enum.new Choice Empty} Leaf {enum.new Choice Leaf}}} fn main() effects [allocation trap host-io] {b\"\\xff\\0\\x80\" enum.new Choice Leaf retain retain enum.match Choice {Leaf {bytes.len} Empty {drop 0}} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Bytes retains exact payload bytes through two owner joins; independent byte length is3.",
+        "expected_stdout": "3\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned native artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned Wasm artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "mixed-payload-projections",
+      "category": "active-variant-runtime",
+      "language_profile": "text-variants-experiment-0",
+      "source": "record Empty {} record Payload {text Text,bytes Bytes,buffer Buffer<i64>,n i64} enum Choice {Owned Payload,Number i64,Empty Empty} fn consume(take e Choice)->i64 effects [trap] {e enum.match Choice {Owned {let p p field.with Payload text in {text.len} drop p field.with Payload bytes in {bytes.len} drop p field.get Payload n p drop} Number {} Empty {drop 0}}} fn main() effects [allocation trap host-io] {\"\u03bb\" b\"\\x01\\x02\\x03\" 2 buffer.new 42 record.new Payload enum.new Choice Owned consume println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The mixed payload observer reads marker42 without substituting Text, Bytes or numeric Buffer leaf families.",
+        "expected_stdout": "42\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned native artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned Wasm artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "partial-text-restore",
+      "category": "active-variant-runtime",
+      "language_profile": "text-variants-experiment-0",
+      "source": "record Empty {} record Payload {text Text,bytes Bytes,buffer Buffer<i64>,n i64} enum Choice {Owned Payload,Number i64,Empty Empty} fn main() effects [allocation trap host-io] {\"\u03bb\" b\"abc\" 2 buffer.new 42 record.new Payload enum.new Choice Owned enum.match Choice {Owned {let p p field.take Payload text let t t text.len p field.get Payload n + t p field.init Payload text p drop} Number {} Empty {drop 0}} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "UTF8 lambda length2 plus marker42 is44; the original Text owner restores its detached field.",
+        "expected_stdout": "44\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "44\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned native artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "44\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned Wasm artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "44\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "case-changing-loop",
+      "category": "active-variant-runtime",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Payload {a Buffer<i64>,b Buffer<i64>,n i64} enum Sum {Owned Payload,Number i64,Empty Empty} fn main() effects [allocation trap host-io nontermination-possible] {record.new Empty enum.new Sum Empty 0 while {dup 3 <} {1 + swap enum.match Sum {Owned {drop} Number {drop} Empty {drop}} dup 1 == if {7 enum.new Sum Number} else {1 buffer.new 3 buffer.new 55 record.new Payload enum.new Sum Owned} swap} swap enum.match Sum {Owned {drop} Number {drop} Empty {drop}} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Three complete consuming iterations increment0 to3 while replacing the active case and preserving the scalar counter.",
+        "expected_stdout": "3\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned native artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned Wasm artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "owned-returned-owner-trap",
+      "category": "active-variant-runtime",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} enum Choice {Owned Pair,Scalar i64,Empty Empty} fn retain(take e Choice)->Choice effects [] {e enum.match Choice {Owned {enum.new Choice Owned} Scalar {enum.new Choice Scalar} Empty {enum.new Choice Empty}}} fn main() effects [allocation trap host-io] {7 println 2 buffer.new 3 buffer.new 42 record.new Pair enum.new Choice Owned retain trap}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The explicit defined trap reports R012 and preserves the already-streamed prefix7; separate resource-trace tests establish exact cleanup.",
+        "expected_stdout": "7\n",
+        "diagnostic_codes": [
+          "R012"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "7\n",
+            "diagnostic_codes": [
+              "R012"
+            ]
+          }
+        },
+        "native": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned native artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "7\n",
+            "diagnostic_codes": [
+              "R012"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned Wasm artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "7\n",
+            "diagnostic_codes": [
+              "R012"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "scalar-returned-owner-trap",
+      "category": "active-variant-runtime",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} enum Choice {Owned Pair,Scalar i64,Empty Empty} fn retain(take e Choice)->Choice effects [] {e enum.match Choice {Owned {enum.new Choice Owned} Scalar {enum.new Choice Scalar} Empty {enum.new Choice Empty}}} fn main() effects [allocation trap host-io] {7 println 91 enum.new Choice Scalar retain trap}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The explicit defined trap reports R012 and preserves the already-streamed prefix7; separate resource-trace tests establish exact cleanup.",
+        "expected_stdout": "7\n",
+        "diagnostic_codes": [
+          "R012"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "7\n",
+            "diagnostic_codes": [
+              "R012"
+            ]
+          }
+        },
+        "native": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned native artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "7\n",
+            "diagnostic_codes": [
+              "R012"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned Wasm artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "7\n",
+            "diagnostic_codes": [
+              "R012"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "empty-returned-owner-trap",
+      "category": "active-variant-runtime",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} enum Choice {Owned Pair,Scalar i64,Empty Empty} fn retain(take e Choice)->Choice effects [] {e enum.match Choice {Owned {enum.new Choice Owned} Scalar {enum.new Choice Scalar} Empty {enum.new Choice Empty}}} fn main() effects [allocation trap host-io] {7 println record.new Empty enum.new Choice Empty retain trap}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The explicit defined trap reports R012 and preserves the already-streamed prefix7; separate resource-trace tests establish exact cleanup.",
+        "expected_stdout": "7\n",
+        "diagnostic_codes": [
+          "R012"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "7\n",
+            "diagnostic_codes": [
+              "R012"
+            ]
+          }
+        },
+        "native": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned native artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "7\n",
+            "diagnostic_codes": [
+              "R012"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Source/reference sums have no independently versioned Wasm artifact contract; actual build refusal is retained.",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "7\n",
+            "diagnostic_codes": [
+              "R012"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "scalar-case-remains-affine",
+      "category": "active-variant-static-negative",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} enum Choice {Owned Pair,Scalar i64,Empty Empty} fn main() effects [] {91 enum.new Choice Scalar dup drop drop}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "A union containing an owning case is affine even while the active payload is scalar; dup requires Copy.",
+        "diagnostic_codes": [
+          "E0205"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0205"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source is rejected; no accepted program exists to execute."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source is rejected; no accepted program exists to execute."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source is rejected; no accepted program exists to execute."
+        }
+      }
+    },
+    {
+      "id": "empty-case-remains-affine",
+      "category": "active-variant-static-negative",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} enum Choice {Owned Pair,Scalar i64,Empty Empty} fn main() effects [] {record.new Empty enum.new Choice Empty dup drop drop}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "A zero-leaf active case still has the affine nominal union obligation; dup requires Copy.",
+        "diagnostic_codes": [
+          "E0205"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0205"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source is rejected; no accepted program exists to execute."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source is rejected; no accepted program exists to execute."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source is rejected; no accepted program exists to execute."
+        }
+      }
+    },
+    {
+      "id": "missing-match-arm",
+      "category": "active-variant-static-negative",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} enum Choice {Owned Pair,Scalar i64,Empty Empty} fn main() effects [] {91 enum.new Choice Scalar enum.match Choice {Scalar {drop} Empty {drop}}}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Exhaustive matching requires every declared case, including inactive Owned.",
+        "diagnostic_codes": [
+          "DT001"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "DT001"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source is rejected; no accepted program exists to execute."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source is rejected; no accepted program exists to execute."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source is rejected; no accepted program exists to execute."
+        }
+      }
+    },
+    {
+      "id": "duplicate-match-arm",
+      "category": "active-variant-static-negative",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} enum Choice {Owned Pair,Scalar i64,Empty Empty} fn main() effects [] {91 enum.new Choice Scalar enum.match Choice {Owned {drop} Scalar {drop} Scalar {drop} Empty {drop}}}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "The parser rejects duplicate case arms before granting payload authority.",
+        "diagnostic_codes": [
+          "DT001"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "DT001"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source is rejected; no accepted program exists to execute."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source is rejected; no accepted program exists to execute."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source is rejected; no accepted program exists to execute."
+        }
+      }
+    },
+    {
+      "id": "unknown-constructor-case",
+      "category": "active-variant-static-negative",
+      "language_profile": "active-variants-reference-v1",
+      "source": "record Empty {} record Pair {left Buffer<i64>,right Buffer<i64>,marker i64} enum Choice {Owned Pair,Scalar i64,Empty Empty} fn main() effects [] {0 enum.new Choice Missing drop}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "A constructor must name a case declared by the exact nominal union.",
+        "diagnostic_codes": [
+          "DT001"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "DT001"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source is rejected; no accepted program exists to execute."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source is rejected; no accepted program exists to execute."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source is rejected; no accepted program exists to execute."
+        }
+      }
+    }
+  ]
+}

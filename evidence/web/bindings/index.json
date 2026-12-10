@@ -1,0 +1,153 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-bindings-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "note": "Local observations of the generated scalar binding and the release scan. No environment here is a support-ledger qualified state.",
+ "inputs": {
+  "compiler_sha256": "9f0f07ac99685a0d31f057889ee509c5ce87880bcf692bc7c43026c0eca0d582",
+  "generated_binding": [
+   {
+    "path": "web/bindings/generated/scalar/package.json",
+    "sha256": "8f7eb1ad4f798bd235d7bfed2cd65b05f87c560a2da48a4e5ae1c89bf6e698cd"
+   },
+   {
+    "path": "web/bindings/generated/scalar/scalar.d.mts",
+    "sha256": "247cd1a01ec298831f58b2923d75985730fdbb3a16c3f88ca16ce3cb5da8ff06"
+   },
+   {
+    "path": "web/bindings/generated/scalar/scalar.internal.mjs",
+    "sha256": "e0e82945e3d95e94aa826cba3183f2e45a3349847bc7ccc9a8838b1e20f6b6e1"
+   },
+   {
+    "path": "web/bindings/generated/scalar/scalar.mjs",
+    "sha256": "7e5cef84c0a90dd478f55ebfcb79cd521cfab804642d1b564c3cf222db94f0c3"
+   },
+   {
+    "path": "web/bindings/generated/scalar/scalar.unsafe.d.mts",
+    "sha256": "7d2f40fe68dc0b7fda75ed394c3945581f0c46d9008e032efc278a52922a8793"
+   },
+   {
+    "path": "web/bindings/generated/scalar/scalar.unsafe.mjs",
+    "sha256": "180751d0b286ad26300f8cf08fbf8a139cf924e41b512ba360f2a8a0dfc627ed"
+   }
+  ],
+  "fixture_module_sha256": "ec34571a112ff59e7c8205469079ff6e6caf99abacbd9985f402071fad7e5e73",
+  "loader": {
+   "path": "web/wasm-runtime.mjs",
+   "sha256": "95e52c4a6a7f0191303bb18d40948fef4d86106df4e4dc0f2482d166b12e7952"
+  },
+  "scan": {
+   "path": "web/wasm-binary.mjs",
+   "sha256": "3f920dc394b274a394b793206d520e53ff7b01ebcedaca676c1386a19aab8c70"
+  },
+  "pins_sha256": "338f357ea8755e75d4a88471a3ca1dd013dd9bf04354e3d731fa0ce5561638bf",
+  "corpus": {
+   "cases": 521,
+   "js_cases": 518,
+   "defect_classes": 34,
+   "index_sha256": "2045f13382b5e25b155056ed9d70d4c4e148b54074a7576f755d66f7a2680a40"
+  }
+ },
+ "receipts": [
+  {
+   "file": "playwright-chromium-1254.json",
+   "profile_id": "playwright-chromium-1254",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome for Testing 158.0.8127.18",
+   "counts": {
+    "passed": 10,
+    "failed": 0
+   }
+  },
+  {
+   "file": "playwright-firefox-1572.json",
+   "profile_id": "playwright-firefox-1572",
+   "status": "observed-all-passed",
+   "engine": "Mozilla Firefox 159.0",
+   "counts": {
+    "passed": 10,
+    "failed": 0
+   }
+  },
+  {
+   "file": "playwright-webkit-2370.json",
+   "profile_id": "playwright-webkit-2370",
+   "status": "unmeasured",
+   "engine": "Playwright cache webkit-2370 (WebKitGTK MiniBrowser)"
+  },
+  {
+   "file": "system-chrome.json",
+   "profile_id": "system-chrome",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome 157.0.8103.78",
+   "counts": {
+    "passed": 10,
+    "failed": 0
+   }
+  },
+  {
+   "file": "system-edge.json",
+   "profile_id": "system-edge",
+   "status": "observed-all-passed",
+   "engine": "Microsoft Edge 157.0.4341.46",
+   "counts": {
+    "passed": 10,
+    "failed": 0
+   }
+  },
+  {
+   "file": "system-epiphany.json",
+   "profile_id": "system-epiphany",
+   "status": "observed-all-passed",
+   "engine": "Web 50.6",
+   "counts": {
+    "passed": 10,
+    "failed": 0
+   }
+  },
+  {
+   "file": "system-firefox.json",
+   "profile_id": "system-firefox",
+   "status": "observed-all-passed",
+   "engine": "Mozilla Firefox 160.0",
+   "counts": {
+    "passed": 10,
+    "failed": 0
+   }
+  }
+ ],
+ "unmeasured_gates": [
+  {
+   "id": "playwright-webkit-2370",
+   "kind": "installed-but-not-runnable",
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "missing_shared_libraries": [
+    "libicudata.so.74",
+    "libicui18n.so.74",
+    "libicuuc.so.74",
+    "libjpeg.so.8"
+   ]
+  },
+  {
+   "id": "safari-ios-android-windows-macos-hosts",
+   "reason": "no such host or device was run"
+  },
+  {
+   "id": "other-engine-versions-and-channels",
+   "reason": "only the engine builds installed on this host were run"
+  },
+  {
+   "id": "string-handle-resource-codecs",
+   "reason": "the generated binding covers the scalar ABI only; UTF-8 spans, opaque handles, memory-growth views and async lifetimes have no generated binding yet"
+  },
+  {
+   "id": "production-headers-and-csp",
+   "reason": "a plain loopback origin served the page; no production header set or CSP was applied"
+  },
+  {
+   "id": "wasm-shared-profile-scan",
+   "reason": "the schema-8 shared profile has its own validator and is not part of the pinned release-scan catalog"
+  }
+ ]
+}

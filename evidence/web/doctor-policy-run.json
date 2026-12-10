@@ -1,0 +1,507 @@
+{
+  "schema": "khan-web-doctor-policy-run-v1",
+  "qualification": "experimental-local-synthetic-fixtures",
+  "browser": {
+    "build": "Chrome/157.0.8103.78",
+    "revision": "@4b3d0dabb8250b6f152d2d85d79e7706e309d087",
+    "flags": [
+      "--headless=new",
+      "--disable-background-networking",
+      "--disable-component-update",
+      "--disable-sync",
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-extensions",
+      "--metrics-recording-only",
+      "--remote-debugging-port=0",
+      "--remote-debugging-address=127.0.0.1",
+      "--proxy-bypass-list=<-loopback>;127.0.0.1;[::1]",
+      "--user-data-dir=/tmp/khan-web-doctor-cAh9AG",
+      "--incognito",
+      "--proxy-server=http://127.0.0.1:35065",
+      "about:blank"
+    ]
+  },
+  "modes": {
+    "isolated": {
+      "direct": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "embedded": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "crossOriginIsolated": true,
+      "executed": 16,
+      "skipped": 3,
+      "skippedChecks": [
+        "direct.csp:WD_CSP_NO_VIOLATION",
+        "embedded.csp:WD_CSP_NO_VIOLATION",
+        "report.policyIdentity:WD_POLICY_IDENTITY_UNMEASURED"
+      ]
+    },
+    "plain": {
+      "direct": {
+        "isolation": "missing:WD_NOT_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "missing:WD_COOP_HEADER",
+        "coep": "missing:WD_COEP_HEADER"
+      },
+      "embedded": {
+        "isolation": "missing:WD_NOT_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "missing:WD_COOP_HEADER",
+        "coep": "missing:WD_COEP_HEADER"
+      },
+      "crossOriginIsolated": false,
+      "executed": 16,
+      "skipped": 3,
+      "skippedChecks": [
+        "direct.csp:WD_CSP_NO_VIOLATION",
+        "embedded.csp:WD_CSP_NO_VIOLATION",
+        "report.policyIdentity:WD_POLICY_IDENTITY_UNMEASURED"
+      ]
+    },
+    "worker-denied": {
+      "direct": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "blocked:WD_WORKER_CSP",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "blocked:WD_CSP_BLOCKED",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "embedded": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "blocked:WD_WORKER_CSP",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "blocked:WD_CSP_BLOCKED",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "crossOriginIsolated": true,
+      "executed": 16,
+      "skipped": 3,
+      "skippedChecks": [
+        "direct.workerPolicy:WD_WORKER_POLICY_UNMEASURED",
+        "embedded.workerPolicy:WD_WORKER_POLICY_UNMEASURED",
+        "report.policyIdentity:WD_POLICY_IDENTITY_UNMEASURED"
+      ]
+    },
+    "wasm-denied": {
+      "direct": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "blocked:WD_WASM_CSP",
+        "worker": "blocked:WD_WORKER_WASM",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "blocked:WD_CSP_BLOCKED",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "embedded": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "blocked:WD_WASM_CSP",
+        "worker": "blocked:WD_WORKER_WASM",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "blocked:WD_CSP_BLOCKED",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "crossOriginIsolated": true,
+      "executed": 18,
+      "skipped": 1,
+      "skippedChecks": [
+        "report.policyIdentity:WD_POLICY_IDENTITY_UNMEASURED"
+      ]
+    },
+    "worker-wasm-denied": {
+      "direct": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "blocked:WD_WORKER_WASM",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "embedded": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "blocked:WD_WORKER_WASM",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "crossOriginIsolated": true,
+      "executed": 16,
+      "skipped": 3,
+      "skippedChecks": [
+        "direct.csp:WD_CSP_NO_VIOLATION",
+        "embedded.csp:WD_CSP_NO_VIOLATION",
+        "report.policyIdentity:WD_POLICY_IDENTITY_UNMEASURED"
+      ]
+    },
+    "bad-mime": {
+      "direct": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "blocked:WD_WASM_MIME",
+        "wasm": "blocked:WD_WASM_MIME",
+        "worker": "blocked:WD_WORKER_WASM",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "embedded": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "blocked:WD_WASM_MIME",
+        "wasm": "blocked:WD_WASM_MIME",
+        "worker": "blocked:WD_WORKER_WASM",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "crossOriginIsolated": true,
+      "executed": 16,
+      "skipped": 3,
+      "skippedChecks": [
+        "direct.csp:WD_CSP_NO_VIOLATION",
+        "embedded.csp:WD_CSP_NO_VIOLATION",
+        "report.policyIdentity:WD_POLICY_IDENTITY_UNMEASURED"
+      ]
+    },
+    "embed-denied": {
+      "direct": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "embedded": {
+        "isolation": "unmeasured:WD_EMBED_ISOLATION_UNMEASURED",
+        "worker": "unmeasured:WD_WORKER_UNMEASURED"
+      },
+      "crossOriginIsolated": true,
+      "executed": 8,
+      "skipped": 4,
+      "skippedChecks": [
+        "direct.csp:WD_CSP_NO_VIOLATION",
+        "embedded.isolation:WD_EMBED_ISOLATION_UNMEASURED",
+        "embedded.worker:WD_WORKER_UNMEASURED",
+        "report.policyIdentity:WD_POLICY_IDENTITY_UNMEASURED"
+      ]
+    },
+    "cors-denied": {
+      "direct": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "blocked:WD_CORS_BLOCKED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "embedded": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "blocked:WD_CORS_BLOCKED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "crossOriginIsolated": true,
+      "executed": 16,
+      "skipped": 3,
+      "skippedChecks": [
+        "direct.csp:WD_CSP_NO_VIOLATION",
+        "embedded.csp:WD_CSP_NO_VIOLATION",
+        "report.policyIdentity:WD_POLICY_IDENTITY_UNMEASURED"
+      ]
+    },
+    "worker-network-denied": {
+      "direct": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "embedded": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "crossOriginIsolated": true,
+      "executed": 16,
+      "skipped": 3,
+      "skippedChecks": [
+        "direct.csp:WD_CSP_NO_VIOLATION",
+        "embedded.csp:WD_CSP_NO_VIOLATION",
+        "report.policyIdentity:WD_POLICY_IDENTITY_UNMEASURED"
+      ]
+    },
+    "coep-credentialless": {
+      "direct": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "embedded": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "crossOriginIsolated": true,
+      "executed": 16,
+      "skipped": 3,
+      "skippedChecks": [
+        "direct.csp:WD_CSP_NO_VIOLATION",
+        "embedded.csp:WD_CSP_NO_VIOLATION",
+        "report.policyIdentity:WD_POLICY_IDENTITY_UNMEASURED"
+      ]
+    },
+    "coep-unsafe-none": {
+      "direct": {
+        "isolation": "missing:WD_NOT_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "missing:WD_COEP_HEADER"
+      },
+      "embedded": {
+        "isolation": "missing:WD_NOT_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "missing:WD_COEP_HEADER"
+      },
+      "crossOriginIsolated": false,
+      "executed": 16,
+      "skipped": 3,
+      "skippedChecks": [
+        "direct.csp:WD_CSP_NO_VIOLATION",
+        "embedded.csp:WD_CSP_NO_VIOLATION",
+        "report.policyIdentity:WD_POLICY_IDENTITY_UNMEASURED"
+      ]
+    },
+    "coop-popups": {
+      "direct": {
+        "isolation": "missing:WD_NOT_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "missing:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "embedded": {
+        "isolation": "missing:WD_NOT_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "missing:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "crossOriginIsolated": false,
+      "executed": 16,
+      "skipped": 3,
+      "skippedChecks": [
+        "direct.csp:WD_CSP_NO_VIOLATION",
+        "embedded.csp:WD_CSP_NO_VIOLATION",
+        "report.policyIdentity:WD_POLICY_IDENTITY_UNMEASURED"
+      ]
+    },
+    "report-only-csp": {
+      "direct": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "embedded": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "passed:WD_WORKER_EXECUTED",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "crossOriginIsolated": true,
+      "executed": 16,
+      "skipped": 3,
+      "skippedChecks": [
+        "direct.csp:WD_CSP_NO_VIOLATION",
+        "embedded.csp:WD_CSP_NO_VIOLATION",
+        "report.policyIdentity:WD_POLICY_IDENTITY_UNMEASURED"
+      ]
+    },
+    "worker-bad-mime": {
+      "direct": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "blocked:WD_WORKER_LOAD",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "embedded": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "passed:WD_WASM_MIME",
+        "wasm": "passed:WD_WASM_EXECUTED",
+        "worker": "blocked:WD_WORKER_LOAD",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "crossOriginIsolated": true,
+      "executed": 16,
+      "skipped": 3,
+      "skippedChecks": [
+        "direct.csp:WD_CSP_NO_VIOLATION",
+        "embedded.csp:WD_CSP_NO_VIOLATION",
+        "report.policyIdentity:WD_POLICY_IDENTITY_UNMEASURED"
+      ]
+    },
+    "wasm-missing": {
+      "direct": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "unmeasured:WD_WASM_FETCH",
+        "wasm": "blocked:WD_WASM_FAILED",
+        "worker": "blocked:WD_WORKER_WASM",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "embedded": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "unmeasured:WD_WASM_FETCH",
+        "wasm": "blocked:WD_WASM_FAILED",
+        "worker": "blocked:WD_WORKER_WASM",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "crossOriginIsolated": true,
+      "executed": 14,
+      "skipped": 5,
+      "skippedChecks": [
+        "direct.mime:WD_WASM_FETCH",
+        "direct.csp:WD_CSP_NO_VIOLATION",
+        "embedded.mime:WD_WASM_FETCH",
+        "embedded.csp:WD_CSP_NO_VIOLATION",
+        "report.policyIdentity:WD_POLICY_IDENTITY_UNMEASURED"
+      ]
+    },
+    "wasm-mime-params": {
+      "direct": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "missing:WD_WASM_MIME_PARAMETERS",
+        "wasm": "blocked:WD_WASM_MIME_PARAMETERS",
+        "worker": "blocked:WD_WORKER_WASM",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "embedded": {
+        "isolation": "passed:WD_ISOLATED",
+        "mime": "missing:WD_WASM_MIME_PARAMETERS",
+        "wasm": "blocked:WD_WASM_MIME_PARAMETERS",
+        "worker": "blocked:WD_WORKER_WASM",
+        "cors": "passed:WD_CORS_ALLOWED",
+        "csp": "unmeasured:WD_CSP_NO_VIOLATION",
+        "coop": "passed:WD_COOP_HEADER",
+        "coep": "passed:WD_COEP_HEADER"
+      },
+      "crossOriginIsolated": true,
+      "executed": 16,
+      "skipped": 3,
+      "skippedChecks": [
+        "direct.csp:WD_CSP_NO_VIOLATION",
+        "embedded.csp:WD_CSP_NO_VIOLATION",
+        "report.policyIdentity:WD_POLICY_IDENTITY_UNMEASURED"
+      ]
+    }
+  },
+  "totals": {
+    "modes": 16,
+    "executed": 248,
+    "skipped": 49
+  }
+}

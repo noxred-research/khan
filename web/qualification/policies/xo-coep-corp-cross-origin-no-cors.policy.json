@@ -1,0 +1,35 @@
+{
+ "description": "Isolated document, second origin with CORP cross-origin but no CORS: a no-cors load passes COEP, the loader (CORS mode) still fails.",
+ "expect": {
+  "doc.loader_import": "refused:TypeError",
+  "doc.manifest_fetch": "refused:TypeError",
+  "doc.no_cors_fetch": "opaque",
+  "isolation.cross_origin_isolated": "true",
+  "worker.add": [
+   "failed:*",
+   "n/a:document-load-refused"
+  ],
+  "worker.load": "refused:*"
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "cross-origin-embedder-policy": "require-corp",
+   "cross-origin-opener-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "other_origin_assets": {
+   "cross-origin-resource-policy": "cross-origin",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "xo-coep-corp-cross-origin-no-cors",
+ "role": "compute-document-no-csp",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "other",
+  "media_types": {}
+ }
+}

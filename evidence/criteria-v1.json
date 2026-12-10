@@ -1,0 +1,874 @@
+{
+  "schema_version": 1,
+  "kind": "khan-acceptance-criteria",
+  "revision": 1,
+  "criterion_count": 144,
+  "task_count": 96,
+  "source_authority": "design repository docs/Khan_Plans_and_ADRs, revision 4; snapshot is a contract projection, not acceptance evidence",
+  "criteria": [
+    {
+      "id": "K001-AC01",
+      "definition": "The versioned grammar (available to private reviewers) and executable parser agree on syntactic acceptance for every implemented or advertised construct. A grammar-driven corpus includes positive and negative syntax fixtures per production, including empty parameter lists and block delimiters. Syntactically valid but ill-typed programs may parse and must fail semantic checking; the reference evaluator executes only the well-typed supported subset and reports the specified value, trap or other defined outcome. Parser error recovery is not successful acceptance. Each stage has its own expected result in the corpus.",
+      "definition_sha256": "2f609103d7ea7f810fd295a863769f38794d334263f1c33c73cd0ac02f90d079",
+      "source": "adrs/ADR-K001-forth-inspired-not-forth-compatible.md"
+    },
+    {
+      "id": "K001-AC02",
+      "definition": "Arithmetic, composition, functions, conditionals, and loops have specified left-to-right behavior and reference-interpreter tests.",
+      "definition_sha256": "adc9693e41d196186ea900ee2e17fa35ffe2c8e358780bb7fb940f47ab1cf13b",
+      "source": "adrs/ADR-K001-forth-inspired-not-forth-compatible.md"
+    },
+    {
+      "id": "K001-AC03",
+      "definition": "A ported Forth example is labeled as a port and does not imply unchanged Forth compatibility.",
+      "definition_sha256": "3947d73eb799a09a9cd3a1a0259adb4a785eb95fcce392417f1187f2c2b30b24",
+      "source": "adrs/ADR-K001-forth-inspired-not-forth-compatible.md"
+    },
+    {
+      "id": "K001-AC04",
+      "definition": "A pre-registered usability study (task set from [KHAN_PLANS_V2 \u00a74 \"Developer productivity\"](../KHAN_PLANS_V2.md#benchmarks), including stack-shuffle-heavy and name-heavy task sets; a pilot minimum of 12 participants [PROPOSED], with confirmatory sample size justified separately by the target effect/precision and power analysis, counterbalanced order, each task solved in Khan and one named baseline) reports median and interquartile time-to-first-correct-result per task with correctness graded independently of the participant. The criterion passes when the protocol, raw data and per-task results are archived and no ease-of-use claim exceeds what the reported confidence intervals support. Owner: PLAN-P006-T06.",
+      "definition_sha256": "54a6175db322c05959540e08401b9cc6d67e6241c691e73a8ed08123f68a2146",
+      "source": "adrs/ADR-K001-forth-inspired-not-forth-compatible.md"
+    },
+    {
+      "id": "K002-AC01",
+      "definition": "Compile-fail fixtures reject empty-stack arithmetic, mixed incompatible operand types, and mismatched branch result shapes, each asserting a diagnostic that shows the before/after stack with source names.",
+      "definition_sha256": "c1380b40c9d1d0c50040fcd3f0700cd13509a442a6e49ab204ed07cf79e1f470",
+      "source": "adrs/ADR-K002-typed-stack-effects.md"
+    },
+    {
+      "id": "K002-AC02",
+      "definition": "dup on a Copy scalar passes; dup on an owned buffer or exclusive loan fails.",
+      "definition_sha256": "c3b93485b8e92d0bf41645328a6a0d2a3888f8141cafe52b959275f0445c541e",
+      "source": "adrs/ADR-K002-typed-stack-effects.md"
+    },
+    {
+      "id": "K002-AC03",
+      "definition": "Inference runs under a documented budget (maximum row variables, unification steps and recursion-group size; defaults recorded in the grammar fixtures). For each fixture (mutually recursive words, a loop carrying an owner, a row-polymorphic combinator) the compiler either emits a signature equal to the expected one or exits non-zero with a stable diagnostic code naming the word and the annotation to add. Fixtures that finish within both budgets have identical signatures and semantic judgments when the budget is raised tenfold. Exhaustion has a distinct resource-limit diagnostic, never a claim that the source is ill-typed; a larger budget may legitimately complete a previously exhausted case. No HIR dump contains a dynamic or `any` type node.",
+      "definition_sha256": "743e020eed6e837112758e7201bda896ec6f83dbb5c4b399109b04237f09a902",
+      "source": "adrs/ADR-K002-typed-stack-effects.md"
+    },
+    {
+      "id": "K002-AC04",
+      "definition": "Reference interpretation and SSA execution agree on generated, well-typed programs, with ownership invariants checked before and after lowering.",
+      "definition_sha256": "9970f75563558f4c021253c7fe2bd5c5780ab5cd4c713e090c706340234765f7",
+      "source": "adrs/ADR-K002-typed-stack-effects.md"
+    },
+    {
+      "id": "K003-AC01",
+      "definition": "For each fixture pair in `conformance/compile-pass/param-forms/`, both forms print identical normalized stack effects in the HIR dump, give identical reference-interpreter outputs on the same generated inputs (at least 1000 per pair [PROPOSED]), and canonicalize to structurally identical KIR-Core or to a reviewed, recorded difference.",
+      "definition_sha256": "495a89f6dd817f36166521baa037b58d16d9c7400920a6b6d0d6c3e484bf0b52",
+      "source": "adrs/ADR-K003-named-parameters-over-anonymous-deep-stack-programming.md"
+    },
+    {
+      "id": "K003-AC02",
+      "definition": "Repeated use of a Copy scalar is accepted without allocation; repeated use after an ownership-consuming call is rejected.",
+      "definition_sha256": "c287f5a39f42d7efa8c5ba6406e64db91fb6c9917f89978fd4b2b776f766f009",
+      "source": "adrs/ADR-K003-named-parameters-over-anonymous-deep-stack-programming.md"
+    },
+    {
+      "id": "K003-AC03",
+      "definition": "A diagnostic identifies both the source-level value and the consuming/loaning operation.",
+      "definition_sha256": "987c47256096a07496b64590ab6137eb3a992411ce773a8a1b6e5b9c0d819ae3",
+      "source": "adrs/ADR-K003-named-parameters-over-anonymous-deep-stack-programming.md"
+    },
+    {
+      "id": "K003-AC04",
+      "definition": "Formatter and language-server fixtures expose inferred parameter modes and never rewrite a valid program into different semantics.",
+      "definition_sha256": "51ceed6eab41e2cec2b6f6892107c1aee13c60ffa8b4b50f36371c957458cc6e",
+      "source": "adrs/ADR-K003-named-parameters-over-anonymous-deep-stack-programming.md"
+    },
+    {
+      "id": "K004-AC01",
+      "definition": "Compile-fail tests cover use-after-move, use-after-free, double destruction, escaping region references, and conflicting loans, including conflicting `gpu.in` / `gpu.inout` buffer parameters at one launch, consuming an owner on a loop backedge without reinitializing it (reject), plus consuming it on a path that exits the loop permanently (accept when all other obligations hold), and consuming a binding while it is exclusively accessed (Swift SE-0390 case).",
+      "definition_sha256": "e63b9bea641d6ade5d43114d510ded998cc00b9d3ca3453b0834ddfe1bfb3ff0",
+      "source": "adrs/ADR-K004-affine-ownership-with-inferred-loans.md"
+    },
+    {
+      "id": "K004-AC02",
+      "definition": "Ownership state is preserved through branch joins, loops, unwinding/error paths, and early returns for the implemented subset.",
+      "definition_sha256": "7233029da96cb96d91cad709c7e7b2e8351de86bdba2c228f365e5cde54123e1",
+      "source": "adrs/ADR-K004-affine-ownership-with-inferred-loans.md"
+    },
+    {
+      "id": "K004-AC03",
+      "definition": "Every type has a derived or declared Transfer type capability (may move across a thread boundary) and Share type capability (may be referenced from several threads) [names provisional, RFC \"Shared ownership\"]. Derivation across package boundaries is stated in exported signatures, never inferred from bodies. Fixtures: (i) sending a non-atomic shared owner through spawn or a channel fails naming the type and the missing capability; (ii) an atomic shared owner of a payload with the required Transfer/Share capabilities passes, while an atomic reference count does not make a non-shareable payload shareable; (iii) an exported generic word without the bound is rejected for a non-Transfer instantiation.",
+      "definition_sha256": "ac835c1a0ba851b55de75012aaa5a3c22a0dc51370dce41c3cff4f7db8c47592",
+      "source": "adrs/ADR-K004-affine-ownership-with-inferred-loans.md"
+    },
+    {
+      "id": "K004-AC04",
+      "definition": "`verification/` holds a document listing covered constructs, excluded constructs and trusted components, and a rule-to-test index linking each calculus rule to at least one compiler fixture; CI fails if a rule has no fixture. A named independent reviewer has signed the scope statement for private review before safe-subset qualification. If a mechanized proof is claimed, the proof-assistant version and proof-file hash are recorded; absence of a proof does not fail this criterion but forbids the word \"proved\" in the safe-subset claim. Public release remains subject to P016.",
+      "definition_sha256": "b813f5d4fd9ecadcdd4f9e6c1c9b04ed8cc6e4a3428036723c7b3a1dd3368bd7",
+      "source": "adrs/ADR-K004-affine-ownership-with-inferred-loans.md"
+    },
+    {
+      "id": "K005-AC01",
+      "definition": "Initialized owned values are destroyed at most once, and exactly once on modeled normal/error paths that reach their specified destruction boundary; leak/abort cases remain memory-safe.",
+      "definition_sha256": "bba4d368852fac962d3b32272a9f6afaa6c2f6a54921b0e27c711b8afe2c0dad",
+      "source": "adrs/ADR-K005-no-mandatory-tracing-gc.md"
+    },
+    {
+      "id": "K005-AC02",
+      "definition": "Tests in which a loan of arena storage escapes its arena fail, and safe promotion/copy tests pass.",
+      "definition_sha256": "ec064ac1dd25779fe1b203e02d532d54d1f2ce03a1b217b98418f39f3f59e314",
+      "source": "adrs/ADR-K005-no-mandatory-tracing-gc.md"
+    },
+    {
+      "id": "K005-AC03",
+      "definition": "Shared cycles and Weak behavior have documented tests; non-atomic sharing is rejected across threads.",
+      "definition_sha256": "d14cb42dd327244df8f183279db283158925f7f3fc48d5db35a242d7fe85bf7a",
+      "source": "adrs/ADR-K005-no-mandatory-tracing-gc.md"
+    },
+    {
+      "id": "K005-AC04",
+      "definition": "The dynamic-dependency listing of a CPU-only Khan executable (`readelf -d` / `ldd`, or the platform equivalent) contains no GPU driver or runtime and no tracing-collector library, and the executable runs in a container image that has neither installed. (Retention of in-flight GPU allocations is verified by K013-AC02.)",
+      "definition_sha256": "606db6282d88363370dd27f1d998af45f5571466fd3d17f85876693d662ef249",
+      "source": "adrs/ADR-K005-no-mandatory-tracing-gc.md"
+    },
+    {
+      "id": "K006-AC01",
+      "definition": "`semantics/arithmetic-edge-cases` has one row per (operation \u00d7 operand type \u00d7 edge class) in the implemented subset. Edge classes: zero divisor, MIN/-1, shift count <0, =N, >N, rotate count 0 and N for `rotl`/`rotr`, narrowing out of range, float-to-int out of range or NaN, NaN comparison, signed zero, literal overflow. Each row names the behavior (value, trap, recoverable result or documented implementation choice), a reference-evaluator test id and a lowering test id (native, VM and WGSL lowerings each have their own column); CI fails on an empty cell. \"Unspecified\" is not an allowed value in the safe subset.",
+      "definition_sha256": "7221b3aa6cb46e36123a45f39ef70625a563868b573df763100e0b19d6d7e05e",
+      "source": "adrs/ADR-K006-normative-defined-behavior-memory-model.md"
+    },
+    {
+      "id": "K006-AC02",
+      "definition": "A machine-readable semantic test index links each normative rule to passing and failing examples.",
+      "definition_sha256": "1d7a19d3db2475b6e4b475a61026a3e0536d865b4290af2c698b31f2a5b0dec6",
+      "source": "adrs/ADR-K006-normative-defined-behavior-memory-model.md"
+    },
+    {
+      "id": "K006-AC03",
+      "definition": "For every numeric mode defined for the implemented subset, reference and optimized results are bit-identical for integer operations and for strict floating-point operations whose specified contract defines a unique bit pattern; NaN payload, rounding, subnormal and contraction policy must be explicit before calling a profile bit-identical; for fast and reduction modes they agree within the per-operation tolerance recorded in the semantic test index (ULP or relative error, with reduction-order policy). Using tolerance where the mode promises bit-identity fails the criterion.",
+      "definition_sha256": "71f537557ac6e44ab5a0b39aa79ad3590aec7072296f4fc8fd04fc98500e0421",
+      "source": "adrs/ADR-K006-normative-defined-behavior-memory-model.md"
+    },
+    {
+      "id": "K006-AC04",
+      "definition": "Independent review and scoped progress/preservation/ownership results are recorded for private review with assumptions and excluded features; compiler soundness is not inferred solely from these results.",
+      "definition_sha256": "06b9ae40610063c07897b90154d25e2556114e19fde71858874a778019ef9bae",
+      "source": "adrs/ADR-K006-normative-defined-behavior-memory-model.md"
+    },
+    {
+      "id": "K007-AC01",
+      "definition": "All implemented IR passes run structural verifiers and semantic differential tests in CI.",
+      "definition_sha256": "10e31150d64609bd9d4c2ab860ca1b18e43b81cd95fbabb8ce3fe88f32c08e4a",
+      "source": "adrs/ADR-K007-mlir-llvm-backend-infrastructure.md"
+    },
+    {
+      "id": "K007-AC02",
+      "definition": "(a) The P001 scalar corpus compiles and runs natively on x86-64 Linux and AArch64 Linux with outputs equal to the reference evaluator (evidence owner P002-T02). (b) A vector-add kernel lowers through the NVIDIA and AMD adapters and, on each qualified environment profile, launches and verifies results (evidence owners P004-T02, P005-T01).",
+      "definition_sha256": "32a1dc10310dc5ad14be93fab8f94267c95691b1b4f5fd6d659eff511291fe34",
+      "source": "adrs/ADR-K007-mlir-llvm-backend-infrastructure.md"
+    },
+    {
+      "id": "K007-AC03",
+      "definition": "Generated IR, assembly, target features, and source maps are inspectable from a reproducible build.",
+      "definition_sha256": "4e9ce9805271d254694c7d969dbe4e90f373004b91c6b8abff1384860d582547",
+      "source": "adrs/ADR-K007-mlir-llvm-backend-infrastructure.md"
+    },
+    {
+      "id": "K007-AC04",
+      "definition": "A pinned upstream version (exact LLVM `llvmorg-N.M.P` tag, resolved commit and source-archive SHA-256), upgrade test suite (reviewed semantic and golden-IR differences per pin), adapter ownership, and compatibility record exist, with a recorded pin review at each new `.1.0` release. The record names the exact LLVM, MLIR, CUDA toolkit and ROCm releases that the target-specific ADRs cite.",
+      "definition_sha256": "0b00155a7318a5ed4c165ec779df2c457d67f29e859c983d209f8f577ce9bd87",
+      "source": "adrs/ADR-K007-mlir-llvm-backend-infrastructure.md"
+    },
+    {
+      "id": "K008-AC01",
+      "definition": "Vector add, reductions, and a histogram or scatter-with-atomics example that demonstrates collision handling work through the low-level subset.",
+      "definition_sha256": "8ca36a305e9673eaedc993fb3deb70d0169b639dddf7dfbcf2c471236968075e",
+      "source": "adrs/ADR-K008-dual-gpu-programming-level.md"
+    },
+    {
+      "id": "K008-AC02",
+      "definition": "A tiled matrix multiplication with a fused epilogue, with M, N, K not multiples of the tile size, matches an independent reference for at least five ragged shape triples including M=1, N=1, K<tile and a zero extent. Its output is initialized `gpu.inout` storage until P003-G02 enables `out`. Masked accesses perform no out-of-range load or store (sanitizer or IR assertion).",
+      "definition_sha256": "c1589ed5c0e79387cec3f4ec72a5fa0329703c5c2a3bb7696d632ad73a611050",
+      "source": "adrs/ADR-K008-dual-gpu-programming-level.md"
+    },
+    {
+      "id": "K008-AC03",
+      "definition": "Portable examples run unchanged on qualified NVIDIA and AMD environment profiles with independently checked results.",
+      "definition_sha256": "faa9f28ac82e4f873f95a90e8e1e47cb524ec4f4ba60a122f8a5f08435da43a7",
+      "source": "adrs/ADR-K008-dual-gpu-programming-level.md"
+    },
+    {
+      "id": "K008-AC04",
+      "definition": "Portable and specialized variants are distinguished in artifacts and benchmarks; unsupported instructions never appear silently in a portable target.",
+      "definition_sha256": "585a6ed9b9090bdb219bf9e125862986ab73c1df45024a208501586907cf72d7",
+      "source": "adrs/ADR-K008-dual-gpu-programming-level.md"
+    },
+    {
+      "id": "K009-AC01",
+      "definition": "Reduction and scan fixtures pass on the reference model for widths {1, 4, 8, 16, 32, 64} [PROPOSED] and on each qualified hardware width. For width w, valid positive workgroup sizes are selected from {1, w-1, w, w+1, 2w, 3w+5}, filtered by the profile limits; zero/oversized launch configurations have separate rejection tests. For each valid size n, element counts include {0, 1, n-1, n, n+1}; masked tail lanes never contribute to a result. Zero-element work may be a host no-op rather than an invalid zero-sized workgroup.",
+      "definition_sha256": "95c5085c879b4ea7a1277ff56f300bc6c968de07f918350c5cc0e60d8048bca2",
+      "source": "adrs/ADR-K009-portable-subgroup-rather-than-fixed-warp.md"
+    },
+    {
+      "id": "K009-AC02",
+      "definition": "Hard-coded width assumptions are rejected or confined to declared target-specialized blocks.",
+      "definition_sha256": "11b32ce2f7022b08183c84f50e1a5a2030b9613769b105d768d1426daed435fe",
+      "source": "adrs/ADR-K009-portable-subgroup-rather-than-fixed-warp.md"
+    },
+    {
+      "id": "K009-AC03",
+      "definition": "Subgroup and workgroup barrier execution scopes remain distinct in analysis and generated code.",
+      "definition_sha256": "8422a19b970d1297cc903df40b347f9254a6f15e577c6ba459cd86e09b6874d0",
+      "source": "adrs/ADR-K009-portable-subgroup-rather-than-fixed-warp.md"
+    },
+    {
+      "id": "K009-AC04",
+      "definition": "Performance tests report each device configuration; portable correctness is not inferred from a single NVIDIA device.",
+      "definition_sha256": "b6b20df6b9c68dcbb30a13384e8463096243f53292f74c45fe2822837f8ade7c",
+      "source": "adrs/ADR-K009-portable-subgroup-rather-than-fixed-warp.md"
+    },
+    {
+      "id": "K010-AC01",
+      "definition": "A Khan vector kernel executes through the driver module API without Python, Triton, or a generated CUDA-source build step.",
+      "definition_sha256": "7cad1468e5f56da02f941110cf02077339c2b1ef19726db074926a288412af36",
+      "source": "adrs/ADR-K010-nvidia-ptx-cubin-backend.md"
+    },
+    {
+      "id": "K010-AC02",
+      "definition": "For the matrix {native image for the device, PTX-only image on a newer architecture, `a`-tier image on a different architecture, PTX from a newer toolkit on an older driver, unsupported architecture, no driver, driver older than the profile minimum} the selection result equals the recorded expectation. Each failure returns a stable error code and the requested and available targets; include the unmodified driver return code when a driver call occurred and an explicit not-called state otherwise, and never reaches kernel launch.",
+      "definition_sha256": "7843e098225831a34f8545fe565c54afeb99cfca63c01a345b3744fe0b2898bc",
+      "source": "adrs/ADR-K010-nvidia-ptx-cubin-backend.md"
+    },
+    {
+      "id": "K010-AC03",
+      "definition": "Debug and optimized kernels pass correctness, bounds, synchronization, and async-lifetime fixtures on qualified NVIDIA environment profiles.",
+      "definition_sha256": "aaf13f3cd9c0c53903d5b73d7c5b4e30ba5527ff4a4163103e2163d185338aa6",
+      "source": "adrs/ADR-K010-nvidia-ptx-cubin-backend.md"
+    },
+    {
+      "id": "K010-AC04",
+      "definition": "A build record (cache key, compiler/driver versions, device target, and generated PTX/native image) is captured for every performance result.",
+      "definition_sha256": "082e8610b05830c69fe15f39e3908fadb20b6e25794f309880dc19c9102d7568",
+      "source": "adrs/ADR-K010-nvidia-ptx-cubin-backend.md"
+    },
+    {
+      "id": "K011-AC01",
+      "definition": "The same portable vector/reduction source builds and runs as AMD code objects without generated HIP C++ as its primary route.",
+      "definition_sha256": "b5a8749a1eb798bc39e971645b6c7e46ba2cbfb82a8e1fb52e67962dd75edc3f",
+      "source": "adrs/ADR-K011-amd-llvm-code-object-backend.md"
+    },
+    {
+      "id": "K011-AC02",
+      "definition": "Module loading, symbol lookup, allocation, transfer, launch, and event errors have checked tests and cleanup paths.",
+      "definition_sha256": "05fd9c7bf45ccc5418e2cec1ae76c40cf611eac1e73cd9ad862602a49c000e5f",
+      "source": "adrs/ADR-K011-amd-llvm-code-object-backend.md"
+    },
+    {
+      "id": "K011-AC03",
+      "definition": "Every environment profile with vendor=amd and support state `qualified` has load, launch and result-check logs from a physical device whose physical gfx target ID matches the environment profile and whose selected artifact satisfies its target compatibility rules; at least two qualified profiles differ in architecture family unless P005-G03 records a narrower scope. A generic artifact target need not equal the device's concrete target ID. An unsupported board fails at selection with its target id in the message and no launch.",
+      "definition_sha256": "1f42d513a704b3dead3b25e7e57770afcfc01305e6ef6d3dfa366c0cd2dc4416",
+      "source": "adrs/ADR-K011-amd-llvm-code-object-backend.md"
+    },
+    {
+      "id": "K011-AC04",
+      "definition": "Tail masks, subgroup collectives, matrix lowering, and async lifetime tests pass independently rather than inheriting NVIDIA results.",
+      "definition_sha256": "338cc07b5bd3602bcd17c010489f0d8219a37378ed5508d417e4f45e1e5f2453",
+      "source": "adrs/ADR-K011-amd-llvm-code-object-backend.md"
+    },
+    {
+      "id": "K012-AC01",
+      "definition": "A clean container image containing only the platform runtime libraries (no Khan compiler, LLVM or ORC files; any required Khan runtime is explicitly included and versioned with the application, verified by a file-list assertion) runs the AOT-produced fixture binary and produces output equal to the reference evaluator; `ldd` lists no LLVM or Khan-compiler library.",
+      "definition_sha256": "e834bc309404cc82f4d4a456ee29e3aeab2aa1c5220cbbcf0dcb087b9f963a36",
+      "source": "adrs/ADR-K012-aot-by-default-jit-selectively.md"
+    },
+    {
+      "id": "K012-AC02",
+      "definition": "REPL evaluation and AOT execution agree on the same supported programs.",
+      "definition_sha256": "992e0b97218ab684bfc1aa6e45504c386b4c59562cf42605fca1a7f2433e12b5",
+      "source": "adrs/ADR-K012-aot-by-default-jit-selectively.md"
+    },
+    {
+      "id": "K012-AC03",
+      "definition": "For each cache-key component (source hash, IR hash, pipeline revision, LLVM pin, pass-pipeline string, target and features, numeric mode, package-lock hash, runtime-compatibility id) a test changes only that component and asserts a miss and rebuild; a test changing none asserts a hit; an entry with wrong length, hash, owner or permissions is rejected with a diagnostic and rebuilt, never loaded.",
+      "definition_sha256": "c16c41b59df582dc6a56529f4fa2720ca56e89bfd6b4dc63dcbefa46659151e4",
+      "source": "adrs/ADR-K012-aot-by-default-jit-selectively.md"
+    },
+    {
+      "id": "K012-AC04",
+      "definition": "Cold build, warm incremental build, first launch, and steady-state kernel time are reported separately.",
+      "definition_sha256": "92a121ce39ad50b854fc0a69939c235124311e804efce6c774079359741d17af",
+      "source": "adrs/ADR-K012-aot-by-default-jit-selectively.md"
+    },
+    {
+      "id": "K013-AC01",
+      "definition": "Incompatible host read/write/move/free of storage held by an outstanding submission is rejected until completion or a valid dependency transition.",
+      "definition_sha256": "3b18dee8f356b94a32b7a007cb4991166c5e565c1e8b539bb1b1b040301f268d",
+      "source": "adrs/ADR-K013-async-gpu-operations-participate-in-ownership.md"
+    },
+    {
+      "id": "K013-AC02",
+      "definition": "At least 10^5 [PROPOSED] seeded randomized sequences of submit, forget, then {host write, host read, owner drop, lexical-scope exit, allocator reuse} run on the fake adapter in CI and on each qualified environment profile with a physical device; zero incompatible host accesses are accepted while a submission is outstanding; compatible reads under a shared input lease are tested separately, and zero use-after-free is observed under allocator poisoning or a sanitizer.",
+      "definition_sha256": "3c6b2553f755c5eeaac4725268d9ed0dcc1ff72a611a14e4e734bb5bcf1bbac8",
+      "source": "adrs/ADR-K013-async-gpu-operations-participate-in-ownership.md"
+    },
+    {
+      "id": "K013-AC03",
+      "definition": "Two streams cannot write overlapping memory ranges unless an ordering dependency or supported atomic/collective contract is established.",
+      "definition_sha256": "3806be78c5253a202a8f479084b69c056c49367d82e7be36b13cee10a574261f",
+      "source": "adrs/ADR-K013-async-gpu-operations-participate-in-ownership.md"
+    },
+    {
+      "id": "K013-AC04",
+      "definition": "Failure/device-loss paths retain, quarantine, or release resources only under a documented safe completion/reset policy.",
+      "definition_sha256": "165753ca4fb30277e413487a92e8c35f5d343b0d797afd827cb11884839cbda2",
+      "source": "adrs/ADR-K013-async-gpu-operations-participate-in-ownership.md"
+    },
+    {
+      "id": "K014-AC01",
+      "definition": "A workgroup barrier under a varying lane condition is rejected with the source of nonuniformity.",
+      "definition_sha256": "6f4f895bd6a839b36b3a01790846a3ebca9f124a0ebc551bae03437d3e245187",
+      "source": "adrs/ADR-K014-uniformity-analysis-for-gpu-synchronization.md"
+    },
+    {
+      "id": "K014-AC02",
+      "definition": "Uniform branch/loop and correctly scoped subgroup collective examples pass.",
+      "definition_sha256": "9ec6c707c711db5df2074250b9162977c572faabbc7adff5307418fcf58225e7",
+      "source": "adrs/ADR-K014-uniformity-analysis-for-gpu-synchronization.md"
+    },
+    {
+      "id": "K014-AC03",
+      "definition": "Early-return, masked-tail, nested-call, and potential-fault paths are included in negative and positive fixtures; for a data-driven interpreter loop the fixtures include a faulted or halted lane that is masked and keeps iterating, with no `return` or trap path inside the loop body.",
+      "definition_sha256": "64fb1a1ba5686e3edff910e14c0b7818ea767d515a767acde21a96ccb2d3db65",
+      "source": "adrs/ADR-K014-uniformity-analysis-for-gpu-synchronization.md"
+    },
+    {
+      "id": "K014-AC04",
+      "definition": "Each lowering preserves barrier execution scope and participating lanes, checked with device tests and IR assertions.",
+      "definition_sha256": "c5272932c0ef2188ddc7d5b84b5253239cbc1a662e7778ebc94b5a9395a49bb8",
+      "source": "adrs/ADR-K014-uniformity-analysis-for-gpu-synchronization.md"
+    },
+    {
+      "id": "K015-AC01",
+      "definition": "On each qualified CPU environment profile, C and Khan fixtures compiled by the profile's recorded C compiler exchange fixed-width scalars, a mixed-alignment struct, structs of at most 8, at most 16 and more than 16 bytes by value in both directions, pointer/length pairs, an opaque handle and a callback invoked on the calling thread. `sizeof`/`alignof`/`offsetof` from both sides are asserted equal at build time.",
+      "definition_sha256": "6232b31560a5d277d7d5bd528d6266fbcc266e24206fc1bdde220d59c97c69a0",
+      "source": "adrs/ADR-K015-stable-c-abi-not-stable-khan-abi-initially.md"
+    },
+    {
+      "id": "K015-AC02",
+      "definition": "Allocation and deallocation across the boundary follow one documented allocator/ownership contract.",
+      "definition_sha256": "128046a4550c40c2035dd463367c6c5c1d7988b3b69875638ea6a8c5501993e2",
+      "source": "adrs/ADR-K015-stable-c-abi-not-stable-khan-abi-initially.md"
+    },
+    {
+      "id": "K015-AC03",
+      "definition": "FFI misuse is confined to explicit unsafe boundaries; safe wrappers have validity and lifetime tests.",
+      "definition_sha256": "6a426ab43d6f06891c4eb8a665b976de32132e86a8b3741d218c2cb0ca4ee78c",
+      "source": "adrs/ADR-K015-stable-c-abi-not-stable-khan-abi-initially.md"
+    },
+    {
+      "id": "K015-AC04",
+      "definition": "Device handles, device-buffer slices and stream/event ownership have versioned adapter contracts and are never dereferenced as ordinary host data.",
+      "definition_sha256": "0fdf500052f15f46f0f82823a4069c2015df5344d909967e65c023f197a603ae",
+      "source": "adrs/ADR-K015-stable-c-abi-not-stable-khan-abi-initially.md"
+    },
+    {
+      "id": "K016-AC01",
+      "definition": "Untuned builds produce correct kernels without a hardware search or network service.",
+      "definition_sha256": "e3d398703ceab38385e2841623a5fb9542ff6e846a06d74f9c4e8c14d2155e63",
+      "source": "adrs/ADR-K016-compiler-heuristics-before-mandatory-autotuning.md"
+    },
+    {
+      "id": "K016-AC02",
+      "definition": "Tuning stays within declared time/resource budgets and validates each candidate before caching it.",
+      "definition_sha256": "418e268ffa06a09555a22410fa016834eeac5f912a7be2d60cec6915c543be68",
+      "source": "adrs/ADR-K016-compiler-heuristics-before-mandatory-autotuning.md"
+    },
+    {
+      "id": "K016-AC03",
+      "definition": "A cached schedule is invalidated on relevant shape, layout, numeric-mode, compiler, or target changes.",
+      "definition_sha256": "96aa3151221cb6e0030f4a36b0c237236a939572f26f0d9c5ec1ba681c4b5308",
+      "source": "adrs/ADR-K016-compiler-heuristics-before-mandatory-autotuning.md"
+    },
+    {
+      "id": "K016-AC04",
+      "definition": "Benchmarks report cold compile, tuning cost, warm execution, and end-to-end cost with equal budgets for each applicable baseline.",
+      "definition_sha256": "91a4dc82290e94a316eb78a56dcbf31ecb29c3702bc5080d70ee28d280919bcc",
+      "source": "adrs/ADR-K016-compiler-heuristics-before-mandatory-autotuning.md"
+    },
+    {
+      "id": "K017-AC01",
+      "definition": "Default macro and constant-evaluation tests cannot access undeclared files, environment variables, network, clocks/randomness, or process execution.",
+      "definition_sha256": "fe0e287bccad7a939c65d36c6e678ac799cd05cbbdcc9434417dc2bf5d0c4573",
+      "source": "adrs/ADR-K017-sandboxed-deterministic-macros.md"
+    },
+    {
+      "id": "K017-AC02",
+      "definition": "The same declared inputs yield reproducible outputs, or the build is explicitly labeled non-hermetic; a seeded generator yields byte-identical output for identical inputs, seed and generator version.",
+      "definition_sha256": "4060110db9b4e18f7ca9ffd0c82d76d851d35f07dd0d4a2c835cf09e49f6dae5",
+      "source": "adrs/ADR-K017-sandboxed-deterministic-macros.md"
+    },
+    {
+      "id": "K017-AC03",
+      "definition": "Each worker has configurable CPU-time, wall-time, memory, output-size and descriptor limits with documented defaults. Fixtures include infinite loops, allocation/output exhaustion and deep expansion. The supervisor terminates a violating worker within the declared wall-time/cleanup allowance and identifies the violated budget. Failed workers publish no cache entry and leave their own existing committed entries unchanged; unrelated concurrent cache activity does not fail the test. Temporary per-worker outputs are isolated and cleaned or quarantined.",
+      "definition_sha256": "3c5feffc7af94b5fa5b53a3a8278039bc2c3e65ccaa8fc7cf44bf39a37d27346",
+      "source": "adrs/ADR-K017-sandboxed-deterministic-macros.md"
+    },
+    {
+      "id": "K017-AC04",
+      "definition": "Build-capability grants, external generators, and generated source provenance appear in audit and package metadata.",
+      "definition_sha256": "d8fd4b6fbbbaefd8694dc58afab52cd5529ee5639d81a52d6600c4820464ac4f",
+      "source": "adrs/ADR-K017-sandboxed-deterministic-macros.md"
+    },
+    {
+      "id": "K017-AC05",
+      "definition": "Workflow files are checked by a policy test: any job whose inputs include code from outside the repository has no access to signing, deployment or cross-repository tokens; third-party actions are pinned by commit SHA; no unpinned downloaded executable processes release artifacts; no tag-triggered publish step exists before P016-T06; the parser enforces and tests maximum input size, nesting depth and token count.",
+      "definition_sha256": "22419a90a28b70b112be466ee22e000aab247bc22a791bf9ebe64269be054682",
+      "source": "adrs/ADR-K017-sandboxed-deterministic-macros.md"
+    },
+    {
+      "id": "K018-AC01",
+      "definition": "A CPU out-of-range index raises the defined trap of the K006 trap table with source location before any access; guard-page or sanitizer runs show no byte outside the allocation read or written.",
+      "definition_sha256": "a98574bcc82e035d7b1fca9b442144b3b9222913fb13400a5de66edd3f4dcf1e",
+      "source": "adrs/ADR-K018-safe-indexing-on-cpu-and-gpu.md"
+    },
+    {
+      "id": "K018-AC02",
+      "definition": "GPU boundary, zero-length, ragged-tile, and mismatched-shape tests prevent invalid accesses on both adapters; for a compute-all/select interpreter the fixtures include an out-of-range selected access (fault status set, no wrapped, clamped or zero value) and an out-of-range index reaching an unselected handler (no fault, no invalid access).",
+      "definition_sha256": "646c80002a9fb4884f5452b314e22402ff3636949f0e83b0046d578dabe4c3c6",
+      "source": "adrs/ADR-K018-safe-indexing-on-cpu-and-gpu.md"
+    },
+    {
+      "id": "K018-AC03",
+      "definition": "At least 10^4 seeded cases per kernel family [PROPOSED], with sizes from {0, 1, 2^k\u00b11, values near the index-type maximum divided by stride} and strides chosen so that index \u00d7 stride \u00d7 element-size overflows 32 and 64 bits in at least 10% of cases; overflowing sizes/strides are exercised as descriptor/address-validation cases and rejected before allocation or launch, without allocating enormous buffers. Valid bounded cases run optimized (check elimination on) and unoptimized (checks forced) paths and compare values and the specified fault class; if concurrent failures permit multiple diagnostic winners, each winner must belong to that specified set.",
+      "definition_sha256": "b5ec8c33cc432d3bb26d6bbace42b16a4120412b854113d1b8aa6fda582faf32",
+      "source": "adrs/ADR-K018-safe-indexing-on-cpu-and-gpu.md"
+    },
+    {
+      "id": "K018-AC04",
+      "definition": "A potentially failing access before a collective is rejected or uses a validated convergent failure protocol; no unchecked fallback is silently inserted.",
+      "definition_sha256": "31b9a7913daac1659333d52bcef1932e1d0509cd5b6ea73e83016660066d12a4",
+      "source": "adrs/ADR-K018-safe-indexing-on-cpu-and-gpu.md"
+    },
+    {
+      "id": "K019-AC01",
+      "definition": "The scalar baseline artifact, whose instructions, types and imports require only the declared baseline features and whose custom sections meet the separate debug/privacy policy, instantiates and passes corpus `khan-conformance/core-safe@<pinned-rev>` on every environment profile whose support state is `qualified` (P013-T01/T06). The run record carries browser build, OS, artifact SHA-256 and pass/fail counts.",
+      "definition_sha256": "beb42f27b3da1b636271e9b7a5d0edb8c6ab9000aed42badec54cecf9a3fc1e4",
+      "source": "adrs/ADR-K019-webassembly-cpu-targets-and-capability-gated-feature-profiles.md"
+    },
+    {
+      "id": "K019-AC02",
+      "definition": "Each optional feature has a minimal executable probe, a web package manifest requirement and a tested negative-selection path; a missing feature never loads an incompatible module.",
+      "definition_sha256": "cc2084991f125bd45c6688cd3a32e79e3e83d0d5eb7f4741eae494b261686c6a",
+      "source": "adrs/ADR-K019-webassembly-cpu-targets-and-capability-gated-feature-profiles.md"
+    },
+    {
+      "id": "K019-AC03",
+      "definition": "Pointer-width, overflow, memory growth, allocation-budget, trap and JS i64/BigInt boundary fixtures behave according to the selected ABI and language profile, and every instance state the ABI lists per trap class (`reusable`, `poisoned`, `discarded`) is exercised.",
+      "definition_sha256": "65cae946e4f3d0fa53dfdfabcecf7c9beb5a7c79db3423e490d90f7395882f48",
+      "source": "adrs/ADR-K019-webassembly-cpu-targets-and-capability-gated-feature-profiles.md"
+    },
+    {
+      "id": "K019-AC04",
+      "definition": "For every case in corpus `core-safe@<pinned-rev>` marked strict-comparable, Wasm and native CPU outputs are bit-identical. For other cases they are within the per-case tolerance stored in the corpus. Any strict operation outside the target's specified and implemented strict semantic subset is rejected with a stable diagnostic code. Corpus membership measures coverage; it does not define which source programs are legal.",
+      "definition_sha256": "178df4072bc91ba0f837fe0d68b31d3df797457efb37cefeefea061a1e19bb9e",
+      "source": "adrs/ADR-K019-webassembly-cpu-targets-and-capability-gated-feature-profiles.md"
+    },
+    {
+      "id": "K020-AC01",
+      "definition": "Round-trip tests cover Unicode (including lone surrogates and U+0000), spans of length 0, 1, current-memory-extent, extent+1 and 2^32-1 bytes with varied offsets; expected validity follows checked offset-plus-length and the ABI's configured maximum, and invalid spans return a controlled error without reading out of bounds, numeric extrema, BigInt, options/results and thrown or rejected host operations. Result bytes read after a `memory.grow` between call and read equal the bytes at return.",
+      "definition_sha256": "9f055137d4674c355900f20e81e06d4422714c5589f6e5a1a78d7e92a2bac5e1",
+      "source": "adrs/ADR-K020-javascript-and-typescript-abi-with-explicit-resource-ownership.md"
+    },
+    {
+      "id": "K020-AC02",
+      "definition": "Forged, stale, disposed and cross-instance handles are rejected, and mutable reentrancy tests cannot violate the loan contract.",
+      "definition_sha256": "1d2967c2bad31bc1433f7cf2841fe64f4d179a6523cecb0662c5effa907f2c0e",
+      "source": "adrs/ADR-K020-javascript-and-typescript-abi-with-explicit-resource-ownership.md"
+    },
+    {
+      "id": "K020-AC03",
+      "definition": "After each memory-growth, dispose and trap fixture, the handle table reports zero live entries for disposed resources. Every invalidated checked-view wrapper rejects access with the documented stale-view error, and public APIs return copies by default. Raw typed-array aliases are confined to the explicitly trusted scoped API and are not claimed to throw on every stale access; fixed, shared and resizable memory fixtures test their distinct growth behavior. A fixture that holds a promise across growth observes a copy or an error, never bytes from reused storage.",
+      "definition_sha256": "acbc9adf87e112400ad41899e7567fa3b988f2d32ff04cbf441c842a452aa80d",
+      "source": "adrs/ADR-K020-javascript-and-typescript-abi-with-explicit-resource-ownership.md"
+    },
+    {
+      "id": "K020-AC04",
+      "definition": "Generated JavaScript, TypeScript declarations and Wasm exports share a versioned schema; incompatible bindings fail before invoking the application. The final Wasm export list equals the schema export list, and no ABI member is typed `any`.",
+      "definition_sha256": "ede8c680b20963c216c37c28e5802af8c7d6fe85ce354b50f4dcebc74b9cf25c",
+      "source": "adrs/ADR-K020-javascript-and-typescript-abi-with-explicit-resource-ownership.md"
+    },
+    {
+      "id": "K020-AC05",
+      "definition": "N concurrent `init()` calls yield exactly one live handle (a differing configuration fails with the documented error); `dispose()` is idempotent and leaves the live-handle count at 0; a wrapper dropped without `dispose()` is reported as a leak by the harness even if a finalizer later runs; the public result type exposes no `WebAssembly.Memory`, raw export or allocator entry point outside the unsafe subpath; and errors carry the generated `{code, kind, message, recoverable, partial_effects}` shape with no code parsed from message text.",
+      "definition_sha256": "736e1b73b617f733fdfc39bceca3841e9fd2ddc6240afe20ed2bf52b41da71f8",
+      "source": "adrs/ADR-K020-javascript-and-typescript-abi-with-explicit-resource-ownership.md"
+    },
+    {
+      "id": "K021-AC01",
+      "definition": "A browser artifact with no granted fetch/storage/DOM authority cannot perform those operations through its generated imports.",
+      "definition_sha256": "7b2510839b08ce65c678878319105c4586f443c5b4efb4bb15c2a072acda5808",
+      "source": "adrs/ADR-K021-browser-host-capabilities-and-separate-wasi-component-profiles.md"
+    },
+    {
+      "id": "K021-AC02",
+      "definition": "A WASI/component sample runs only with its declared host interfaces, pinned to its exact WASI world/interface and the actual runtime or browser adapter/shim versions selected for that route; the browser loader rejects unsupported worlds/imports with actionable diagnostics.",
+      "definition_sha256": "8d2679e0b7c50167ac214d53a8652fc9b6c6cb4074581a20aad5b6fbc677679d",
+      "source": "adrs/ADR-K021-browser-host-capabilities-and-separate-wasi-component-profiles.md"
+    },
+    {
+      "id": "K021-AC03",
+      "definition": "Deployment fixtures exercise CSP, CORS, permissions and embedded-frame restrictions against a policy file (CSP, CORS, Permissions-Policy, `frame-ancestors`) whose SHA-256 is recorded in the evidence and equals the file shipped in the release package. A fixture that passes only with a different policy is a failure.",
+      "definition_sha256": "d841620ef58ced50e69982915f153cb0726f9071ab14acbc69c74ae83ce1d01a",
+      "source": "adrs/ADR-K021-browser-host-capabilities-and-separate-wasi-component-profiles.md"
+    },
+    {
+      "id": "K021-AC04",
+      "definition": "The security document names trusted wrappers, host interference and same-origin script limitations, with adversarial plugin-isolation tests.",
+      "definition_sha256": "60525a9b78cf66827b765b3b0da4594bb22dce3457a7ef1757c81a0c62c5b7cc",
+      "source": "adrs/ADR-K021-browser-host-capabilities-and-separate-wasi-component-profiles.md"
+    },
+    {
+      "id": "K021-AC05",
+      "definition": "A manifest granting only `webgpu.compute` cannot read adapter kind or coarse adapter information through generated imports; a program granted `webgpu.coarse-adapter-info` still cannot read `device` or `description`.",
+      "definition_sha256": "8a39c6e7717beab423050f7038ffa726bfc5156ed4dc0ed3029486dbb6a89b73",
+      "source": "adrs/ADR-K021-browser-host-capabilities-and-separate-wasi-component-profiles.md"
+    },
+    {
+      "id": "K022-AC01",
+      "definition": "Generated WGSL and reflection agree and validate across every environment profile whose support state is `qualified` for vector, reduction, ragged-tile and matmul fixtures. The validators run on the final emitted bytes, and for any generator with a seed or other randomness a recorded sweep of seeds is validated by Naga and Tint and executed differentially.",
+      "definition_sha256": "6924ba2f2478370233d31b187d52516a0a8c53df5a6044d2c151393716bfa882",
+      "source": "adrs/ADR-K022-webgpu-backend-with-wgsl-emission-and-a-restricted-portable-kernel-profile.md"
+    },
+    {
+      "id": "K022-AC02",
+      "definition": "Unsupported native-only instructions/types fail the target-legality pass or select an explicitly declared implementation; none are silently reinterpreted.",
+      "definition_sha256": "6b30dc29ba72456ed94e0524d21322d299942c56a3a7261e5f9ec366a6907788",
+      "source": "adrs/ADR-K022-webgpu-backend-with-wgsl-emission-and-a-restricted-portable-kernel-profile.md"
+    },
+    {
+      "id": "K022-AC03",
+      "definition": "Barrier-divergence, aliasing, index-overflow and out-of-range tests satisfy the Khan safe-kernel contract, including error paths before collectives and deterministic Khan fault reporting independent of browser robustness.",
+      "definition_sha256": "5d1ac3a6308383eb54c5b87ee47e6787b6577af3798b0b24e07e17a423b190fc",
+      "source": "adrs/ADR-K022-webgpu-backend-with-wgsl-emission-and-a-restricted-portable-kernel-profile.md"
+    },
+    {
+      "id": "K022-AC04",
+      "definition": "For each kernel and numeric mode, tests apply its predeclared comparison contract: exact integer results, explicitly defined NaN/infinity/signed-zero handling, and ulp, absolute or relative tolerances appropriate to the algorithm; record observed error per adapter, and show that each strict mode WebGPU cannot honor is rejected with a diagnostic. Emitted code is tested differentially at adversarial inputs (NaN, infinity, subnormal, overflow, negative-logarithm), not by an algebraic-equivalence argument.",
+      "definition_sha256": "8b12018eb33cd29d4beac03c6dec876f3f4aec8ff1f584b03b8bbce412042941",
+      "source": "adrs/ADR-K022-webgpu-backend-with-wgsl-emission-and-a-restricted-portable-kernel-profile.md"
+    },
+    {
+      "id": "K022-AC05",
+      "definition": "Pipeline creation succeeds on a device requested with only default limits for every default-profile kernel; a kernel above 256 invocations per workgroup is accepted only under a recorded granted limit; and a secret-annotated kernel with a secret-indexed table or secret-dependent control flow is rejected by the legality pass.",
+      "definition_sha256": "9fe99f4fbfb83062a5747b1df3ded72f7205d40db1eab80f0f989d5760b336e6",
+      "source": "adrs/ADR-K022-webgpu-backend-with-wgsl-emission-and-a-restricted-portable-kernel-profile.md"
+    },
+    {
+      "id": "K023-AC01",
+      "definition": "Schema-generated host packing and WGSL layouts pass byte-level round trips for nested structures, arrays, padding and permitted scalar types; the offset/size reflection table matches both byte for byte in CI, and a layout containing an 8-byte scalar in a WGSL-visible structure is rejected.",
+      "definition_sha256": "a7c20b600dc236474b3f057bcb137580eab015bfa184d1d268a53ed19b6994d4",
+      "source": "adrs/ADR-K023-browser-gpu-buffer-layouts-transfer-paths-and-mapping-typestate.md"
+    },
+    {
+      "id": "K023-AC02",
+      "definition": "Mapping-pending, mapped, destroyed, wrong-device and stale-generation buffers are rejected at incompatible operations.",
+      "definition_sha256": "0c30efeba2b8de4a77b7b2b4322db599b437091ef05d65521de7b9aa9b50ae16",
+      "source": "adrs/ADR-K023-browser-gpu-buffer-layouts-transfer-paths-and-mapping-typestate.md"
+    },
+    {
+      "id": "K023-AC03",
+      "definition": "Upload/dispatch/readback fixtures use valid usage combinations, preserve copy boundaries and return owned data that remains valid after unmap; every buffer role has a tested initialisation and wipe path, and a frame whose header length disagrees with its physical size or whose `total - tag` check fails is rejected.",
+      "definition_sha256": "af6b9a828df2d6db710b67ffb3675eac147556ceeeaaaa7743f94340e224f149",
+      "source": "adrs/ADR-K023-browser-gpu-buffer-layouts-transfer-paths-and-mapping-typestate.md"
+    },
+    {
+      "id": "K023-AC04",
+      "definition": "Pool-reuse and disposal stress tests do not recycle storage still owned by submitted operations (reclamation by idle time or timestamp is a seeded failure of the test); budget failures (allocation failure, validation error scope, `RangeError`) return the documented controlled error on every environment profile whose support state is `qualified`. Profiles where the browser terminates the page are recorded as known limitations and are not counted as passing.",
+      "definition_sha256": "e1293cafbcdf24fb025ba2cd9c5a1f90806e3d0717b264a9633ec8cceedbc18e",
+      "source": "adrs/ADR-K023-browser-gpu-buffer-layouts-transfer-paths-and-mapping-typestate.md"
+    },
+    {
+      "id": "K024-AC01",
+      "definition": "Dropping/ignoring/forgetting a job before completion never permits conflicting host access, releases an access lease or permits premature allocator reuse; safe-code counterexample tests cover each accessor.",
+      "definition_sha256": "2dfea6dd478b0cb533f36f40bf1de5f8c3b7df85f89daf2f9e107e82605cd484",
+      "source": "adrs/ADR-K024-nonblocking-browser-gpu-jobs-completion-leases-and-device-loss-recovery.md"
+    },
+    {
+      "id": "K024-AC02",
+      "definition": "Cancellation, failure, device loss and context teardown have tested state transitions; partially written outputs are never returned as successful. A device created without the `lost` observer registered before its first resource fails the fixture.",
+      "definition_sha256": "815d5ac496429bf44a16a990275de12533d453c4ca7d03c2fc9ada333e5e495b",
+      "source": "adrs/ADR-K024-nonblocking-browser-gpu-jobs-completion-leases-and-device-loss-recovery.md"
+    },
+    {
+      "id": "K024-AC03",
+      "definition": "During a 1000-dispatch batched run no main-thread task exceeds L ms (L fixed in the execution ticket before measurement), the finalizer path contains no synchronous wait (static check), and the public docs state that completion is queue-prefix completion.",
+      "definition_sha256": "5870336671ad7ec37b7ccc79b41647072648d67081451c0e4a9499c039eb4453",
+      "source": "adrs/ADR-K024-nonblocking-browser-gpu-jobs-completion-leases-and-device-loss-recovery.md"
+    },
+    {
+      "id": "K024-AC04",
+      "definition": "Device-loss recovery rejects stale handles and replays only restartable computations with intact authoritative input/checkpoint data. A second `requestDevice` on a consumed adapter and an expired adapter are handled as ordinary outcomes, secret-bearing state of the lost generation is not carried to the new one, and restarted cipher state uses a fresh key or nonce epoch.",
+      "definition_sha256": "c8fa856351b4f66a0af7a1879c4e2b3b2a37f1ce97e8b72570ba524f8004086a",
+      "source": "adrs/ADR-K024-nonblocking-browser-gpu-jobs-completion-leases-and-device-loss-recovery.md"
+    },
+    {
+      "id": "K025-AC01",
+      "definition": "Isolated and non-isolated deployments both select the documented scheduler and never attempt unsupported shared-memory communication. A run that required a browser flag is recorded `experimental` with its flag list, and `khan web doctor` output includes the probed `crossOriginIsolated` value.",
+      "definition_sha256": "6a52c9f35b043cee26f61be8e4d368af0f88b1f2b5f0caa4424ba95ced576446",
+      "source": "adrs/ADR-K025-worker-execution-and-cross-origin-isolated-shared-memory.md"
+    },
+    {
+      "id": "K025-AC02",
+      "definition": "Worker creation or CSP failure selects the fallback listed under `scheduler.fallbacks` in the web package manifest only if that entry is marked equivalent-for the program's runtime-task API. Otherwise it fails with the documented thread-required error.",
+      "definition_sha256": "b0aa66d5babfb06fc5738c8d01916427c8d54edcb900c2246ebc2f4f55dc423e",
+      "source": "adrs/ADR-K025-worker-execution-and-cross-origin-isolated-shared-memory.md"
+    },
+    {
+      "id": "K025-AC03",
+      "definition": "Structured parallel fixtures match the reference semantics in shared-memory, message-passing and single-thread modes; non-equivalent programs do not silently downgrade.",
+      "definition_sha256": "a074f618a9679d07c9561d9d9a6412950be9a77542160d4aeccdc85e94425d2b",
+      "source": "adrs/ADR-K025-worker-execution-and-cross-origin-isolated-shared-memory.md"
+    },
+    {
+      "id": "K025-AC04",
+      "definition": "Long-running tasks and cancellation do not block the UI event loop; worker/GPU realm ownership and shutdown are stress tested.",
+      "definition_sha256": "496bcebf97a11b659d4511a9244a0aaa5f077d43a8c89b9ad1e68f7c1c856f5c",
+      "source": "adrs/ADR-K025-worker-execution-and-cross-origin-isolated-shared-memory.md"
+    },
+    {
+      "id": "K026-AC01",
+      "definition": "Missing adapter, insufficient limits, disabled features and explicit CPU-only policy select the expected implementation with a stable reason code. Zero-valued compute limits fail `gpu-required` with a reason code before pipeline creation, a requested limit below the adapter's yields configuration derived from the granted limit, and forged-input downgrade fixtures leave selection unchanged.",
+      "definition_sha256": "6762826e44cdc53f5c7a450e9dc0dd1887039e972a07a95d5b0b54238dde9e72",
+      "source": "adrs/ADR-K026-capability-driven-selection-portable-cpu-fallback-and-honest-support-tiers.md"
+    },
+    {
+      "id": "K026-AC02",
+      "definition": "Fallback outputs meet the same declared algorithm/numerical contract; unsupported transformations fail rather than changing semantics.",
+      "definition_sha256": "02c91df13b06ca2b18a696a3b3dc14677b69d49ded244039e6f29ce2f65cf680",
+      "source": "adrs/ADR-K026-capability-driven-selection-portable-cpu-fallback-and-honest-support-tiers.md"
+    },
+    {
+      "id": "K026-AC03",
+      "definition": "Support-ledger entries with state `qualified` identify browser build, OS, actual hardware/backend where available, artifact hash and test results; untested or skipped environment profiles may have explicit unsupported/unmeasured entries but are never qualified.",
+      "definition_sha256": "1c13007bce46e76d08f06cae09a5f6b1dbf0261e07e1657a185cc5b82a0bbb1a",
+      "source": "adrs/ADR-K026-capability-driven-selection-portable-cpu-fallback-and-honest-support-tiers.md"
+    },
+    {
+      "id": "K026-AC04",
+      "definition": "Tuning/cache entries include compiler/kernel identity, shape/stride/layout and type specialization, numeric mode, required features and granted-limit compatibility; cross-device reuse is disabled unless the cached schedule is revalidated for the current device. Keys use only available, privacy-approved properties, are capped at the entry/byte limits in the web package manifest, and diagnostics contain only fields on a published allowlist. A network log of the fallback run shows zero requests not declared in the manifest.",
+      "definition_sha256": "46b09ea4fbd26dbad02be1308e3d3047bb9f59a2f74bad34029d35c5ce4daf93",
+      "source": "adrs/ADR-K026-capability-driven-selection-portable-cpu-fallback-and-honest-support-tiers.md"
+    },
+    {
+      "id": "K026-AC05",
+      "definition": "Fixtures with `isFallbackAdapter` true, false and withheld adapter information produce the expected adapter kind and the same implementation selection when granted features and limits are equal; static analysis finds no read of `GPUAdapterInfo.description` or `.device` and no network call carrying probe output in the selector; a ledger entry whose adapter kind is `fallback-software` is never the sole evidence for a \"hardware GPU\" claim.",
+      "definition_sha256": "e3f5eeb0f0612571e0b98f74025d1ebb9eef19836cb8c3bb816e47dd4c90c09b",
+      "source": "adrs/ADR-K026-capability-driven-selection-portable-cpu-fallback-and-honest-support-tiers.md"
+    },
+    {
+      "id": "K027-AC01",
+      "definition": "A bare-engine test reports missing host features instead of assuming a WebAssembly/WebGPU global exists.",
+      "definition_sha256": "d6f07166fc2bba57a18dd3b6c408c78867dc5240f4d94049c5872f5aab6c5db7",
+      "source": "adrs/ADR-K027-quickjs-as-an-explicit-embedding-profile.md"
+    },
+    {
+      "id": "K027-AC02",
+      "definition": "At least one named embedding route passes function, string, array, async-job and disposal round trips before its environment profile may enter the support ledger as `experimental` or `qualified`.",
+      "definition_sha256": "e0838ff3ebb03044a3a834f3ab0d0c48ac0e49105f74a33d7a9d26762eb54031",
+      "source": "adrs/ADR-K027-quickjs-as-an-explicit-embedding-profile.md"
+    },
+    {
+      "id": "K027-AC03",
+      "definition": "The host manifest lists the QuickJS engine (Bellard or quickjs-ng), its version and `BC_VERSION`, native/Wasm bridge, optional GPU runtime and granted authorities; no unapproved imports are installed.",
+      "definition_sha256": "2ae36c3509ab90abb7984bc5d779427d29fc51bda67a1e580a89fa2070a3768f",
+      "source": "adrs/ADR-K027-quickjs-as-an-explicit-embedding-profile.md"
+    },
+    {
+      "id": "K027-AC04",
+      "definition": "Exception, shutdown, resource-budget and stale-handle tests cover both sides of every bridge including untrusted QuickJS-bytecode rejection, without claiming browser compatibility.",
+      "definition_sha256": "6c2b43281835e625c0b38cf7891a5e281be6c2aa97ced9391a8ed507ebef448b",
+      "source": "adrs/ADR-K027-quickjs-as-an-explicit-embedding-profile.md"
+    },
+    {
+      "id": "K028-AC01",
+      "definition": "Manifest validation prevents incompatible Wasm/binding/reflection/worker combinations and reports missing or corrupted assets before execution. A relocated-output fixture for each supported bundler flow loads every asset through the manifest and `baseUrl`, and an unlisted file, or a file whose hash differs from the manifest, fails validation.",
+      "definition_sha256": "2422e880b22a5cc8dcc0c8a99b5f8087d7dd90d8dc46c9a43694c4cba7076873",
+      "source": "adrs/ADR-K028-browser-package-format-offline-assets-and-an-optional-in-browser-compiler.md"
+    },
+    {
+      "id": "K028-AC02",
+      "definition": "A selected offline application starts from a coherent cached release without fetching undeclared dependencies, and cache eviction/update/rollback is tested.",
+      "definition_sha256": "1b319e08e417be266f39b27b5bc00842624589e2606e041aced391c85c7392e1",
+      "source": "adrs/ADR-K028-browser-package-format-offline-assets-and-an-optional-in-browser-compiler.md"
+    },
+    {
+      "id": "K028-AC03",
+      "definition": "The optional local compiler compiles every program in corpus `local-compile-subset@<rev>` after its verified compiler/runtime assets have been preloaded, with the network disabled during source compilation/execution (zero requests in the network log) within the compressed-download, peak-memory and compile-latency budgets recorded in the execution ticket. Out-of-subset input is rejected with the documented diagnostic.",
+      "definition_sha256": "3066bcf094a6da615fbd2a4c1f7fabb5d3ecd947010efc833d534a52805e1f9d",
+      "source": "adrs/ADR-K028-browser-package-format-offline-assets-and-an-optional-in-browser-compiler.md"
+    },
+    {
+      "id": "K028-AC04",
+      "definition": "Package policy tests cover MIME, CSP, worker loading, isolation requirements and approved authority grants; production web-dist directories exclude unused compiler/VM payload. The realm that actually compiles/instantiates Wasm (document or Worker) receives an effective CSP whose `script-src` contains `'self'` and `'wasm-unsafe-eval'` (never `'unsafe-eval'`); `.wasm` is served as `application/wasm`; `worker-src` and `frame-ancestors` are set explicitly; the landing origin, which loads no Wasm, omits `'wasm-unsafe-eval'`. Test actual document and Worker responses against their respective policy files; the landing page need not enable Wasm compilation when only a separate compute Worker compiles it. The release scan rejects absolute build-host paths, non-allowlisted custom sections, a memory maximum other than the profile ceiling, an export list other than the schema's and any debug capability; negative fixtures inject each, and a debug artifact injected into release web-dist is refused by the loader.",
+      "definition_sha256": "6df17647e70984cacfdafca0e46b6c0f4678881bd623cdd3bda0cfa5d854b619",
+      "source": "adrs/ADR-K028-browser-package-format-offline-assets-and-an-optional-in-browser-compiler.md"
+    },
+    {
+      "id": "K029-AC01",
+      "definition": "Every environment profile in the advertised scope of the launch manifest has reproducible positive and negative conformance results and the ledger state `qualified`, with genuine Safari qualification where Safari support is claimed.",
+      "definition_sha256": "539edd47a042c57a56c377368ae4dc3b2e921c0b71894b6e1bef09805d7cc9e3",
+      "source": "adrs/ADR-K029-browser-correctness-security-and-performance-evidence-gates.md"
+    },
+    {
+      "id": "K029-AC02",
+      "definition": "Benchmark artifacts contain raw samples, workload/numerical equivalence, startup/copy/compute distinctions and applicable baselines; no unsupported comparison is scored as a win.",
+      "definition_sha256": "5c13acd41d89a8995a0ba126c8fe8113a5fec6b06eadf5ccc5c0dc1434f6ce67",
+      "source": "adrs/ADR-K029-browser-correctness-security-and-performance-evidence-gates.md"
+    },
+    {
+      "id": "K029-AC03",
+      "definition": "Adversarial suites applicable to each advertised profile run with zero failures: resource/ABI tests for CPU, async-lifetime/shader tests for GPU, and VM tests only when that optional mode is included. Record applicability before execution; excluded optional suites do not block unrelated profiles, while skipping a required suite blocks qualification. The release-blocking issue register (P013-T03) has no open entry for that profile. Otherwise the profile's ledger state is `unsupported`.",
+      "definition_sha256": "615494bd7d68d12208409fa883d63865a93fe97d2a7b0dc5fdc9bb07adaba6db",
+      "source": "adrs/ADR-K029-browser-correctness-security-and-performance-evidence-gates.md"
+    },
+    {
+      "id": "K029-AC04",
+      "definition": "The privately reviewed scorecard validates against a schema with a target registry and one measurement state (`measured`, `unmeasured`, or `failed`) per workload/run, plus an independent support/maturity field. Experimental profiles can have measured results without becoming qualified. A lint rejects any measured row without a raw-sample digest. Publication remains blocked by P016.",
+      "definition_sha256": "5f2256e3cc69fe368d9d4e289584f5c2f06958cb0b158c0ed578073350b3e36a",
+      "source": "adrs/ADR-K029-browser-correctness-security-and-performance-evidence-gates.md"
+    },
+    {
+      "id": "K029-AC05",
+      "definition": "(oracle integrity) Every registered test id (`KSEC-`/`KPERF-`) declares its oracle class and links one `Kxxx-ACxx`. Each adversarial suite includes at least one seeded canary that the suite must reject; a surviving canary blocks qualification. A lint rejects tests whose assertions are constant, vacuous or re-implement the oracle inside the test, and tests that never reach the shipped public entry point.",
+      "definition_sha256": "38a29e2559b9fc5f2a00a52950148cb469ade5b76b09f7160f61aa0e1221aefc",
+      "source": "adrs/ADR-K029-browser-correctness-security-and-performance-evidence-gates.md"
+    },
+    {
+      "id": "K029-AC06",
+      "definition": "(executed-evidence accounting) Each run record states discovered, executed, passed, failed, skipped and vacuous counts and the environment class of every environment. `executed = 0` for a required suite, or any skipped required suite, sets the profile ledger state to `unsupported`. Fake-adapter, software-adapter and native-wgpu results never satisfy a criterion that names real-browser hardware.",
+      "definition_sha256": "410af18dfed7fc2657627404ebe0d8960c65eb1925e52d096a07fd9e898ed159",
+      "source": "adrs/ADR-K029-browser-correctness-security-and-performance-evidence-gates.md"
+    },
+    {
+      "id": "K029-AC07",
+      "definition": "(claim classes and non-claims) Any artifact called a theorem or proof is machine-checked by a pinned checker whose exit status, input digest and assumption list are recorded; otherwise it is labelled `argument` and cannot close an acceptance criterion. Records contain no boolean `verified` literals, and each premise cites an evidence digest. Every security statement carries a claim class, and no record or scorecard contains a secrecy, constant-time, zeroization or hardware-identity claim beyond the allowances of obligations O1\u2013O6.",
+      "definition_sha256": "995000b9f01e107a21dd3ecd6a7d44a1ef2e980a9abca9e2b6a4b3fb40637c72",
+      "source": "adrs/ADR-K029-browser-correctness-security-and-performance-evidence-gates.md"
+    },
+    {
+      "id": "K029-AC08",
+      "definition": "(measured claims) Timing-independence, distribution or \"no measurable difference\" claims fix before collection the minimum detectable effect, sample size, test, significance level and timer-resolution handling, and include a positive control that detects an injected effect of that size; a null result without that control is reported as `unmeasured`. The divergence list of each `qualified` environment profile is reproducible from its raw samples, `numeric-selftest@<rev>` contains no input outside its operation's specified domain, software-adapter results are labelled `fallback-software` and excluded from hardware-GPU performance and \"hardware\" correctness claims, and a `spec-violation` row blocks that profile's `qualified` state until a workaround or an exclusion is recorded.",
+      "definition_sha256": "d28facb2f89797db39de3404ce169d701ce3888d41d69c9bd8523d58d6713486",
+      "source": "adrs/ADR-K029-browser-correctness-security-and-performance-evidence-gates.md"
+    },
+    {
+      "id": "K030-AC01",
+      "definition": "Bytecode validation rejects malformed headers, illegal opcodes, invalid jumps, stack errors, unbounded resource declarations, forged continuations, post-validation program mutation, unproved conflicting cross-lane accesses and forbidden GPU effects. A program whose embedded digest matches its bytes but not the trusted-source digest is rejected, and fixtures cover a data-chosen writer lane, `global_invocation_id` collisions across workgroups and under-dispatch. Every malformed-image class is also rejected under a mutation test run against the shipped verifier.",
+      "definition_sha256": "a5a535cffe52ca84891fee33cb8e73470a4fcbceb53f3e094a47b9e721929731",
+      "source": "adrs/ADR-K030-optional-khan-bytecode-cpu-vm-and-bounded-webgpu-vm.md"
+    },
+    {
+      "id": "K030-AC02",
+      "definition": "CPU-VM and GPU-VM results match the reference for the declared common subset, including bounded-fuel exhaustion and safe fault outcomes, the register-write and flag-effect columns of control-flow opcodes, and division and shift traps at boundary operands (`0`, `1`, `MAX`, `0x80000000`, shift counts 0 and at or above the width). No opcode in the instruction table behaves as a silent NOP.",
+      "definition_sha256": "4821fe5192ddb9dd3ee1f493e4369ed4b75105b767a729b219d9a3c7ae2749d2",
+      "source": "adrs/ADR-K030-optional-khan-bytecode-cpu-vm-and-bounded-webgpu-vm.md"
+    },
+    {
+      "id": "K030-AC03",
+      "definition": "The GPU VM cannot reach a workgroup collective through unproved lane-dependent bytecode control; the initial no-collective subset is explicit. The interpreter loop contains no `return`, trap path or barrier, and its trip count is verified workgroup-uniform.",
+      "definition_sha256": "11647abbc6f276b78fe0878b51d88084303ee1c75d30b041af5d1edcb1664967",
+      "source": "adrs/ADR-K030-optional-khan-bytecode-cpu-vm-and-bounded-webgpu-vm.md"
+    },
+    {
+      "id": "K030-AC04",
+      "definition": "Reports separate Wasm execution, CPU interpretation, compiled WGSL and GPU interpretation, including unsupported programs and all startup/transfer/dispatch costs; both dispatch forms are measured per environment profile under all-lanes-same-program-counter and pairwise-distinct-program-counter workloads.",
+      "definition_sha256": "cad99e6113d7f880f640ab471971f7163e7b43ca87642f10c7348355454e9b7e",
+      "source": "adrs/ADR-K030-optional-khan-bytecode-cpu-vm-and-bounded-webgpu-vm.md"
+    },
+    {
+      "id": "K031-AC01",
+      "definition": "Every source file has a reviewed destination, owner and checksum or reviewed transformation. Exactly one directory (`khan/docs/spec`) is authoritative for files marked `normative: true`. Website exports retain provenance while translating authoring metadata into a read-only rendered form; they are not independently editable normative sources. CI rejects competing authored normative files in other repositories, not the approved rendered content itself.",
+      "definition_sha256": "5896b4fbc423c0f061905e368d3e6ff51142376aa71182defd5c556c45925c0e",
+      "source": "adrs/ADR-K031-private-first-repository-boundaries-and-versioned-contracts.md"
+    },
+    {
+      "id": "K031-AC02",
+      "definition": "Private repository settings and collaborator access are verified before source transfer; no public action occurs during separation.",
+      "definition_sha256": "063968257ad89bd8a6db418e3069dbf481918cb5a7b623170c7c6ae39b3c48bd",
+      "source": "adrs/ADR-K031-private-first-repository-boundaries-and-versioned-contracts.md"
+    },
+    {
+      "id": "K031-AC03",
+      "definition": "Producer and consumer tests reject stale/incompatible or hash-mismatched docs bundles, web-dist directories and release manifests, and reproduce a pinned compatible release candidate.",
+      "definition_sha256": "b8a795bdca31702877f08aba2d62f8cbe1acb0590db250ffe67f534af7a0fdc0",
+      "source": "adrs/ADR-K031-private-first-repository-boundaries-and-versioned-contracts.md"
+    },
+    {
+      "id": "K031-AC04",
+      "definition": "A failed split restores the preserved source and previous dependency pins without deleting original history.",
+      "definition_sha256": "2db02c6c1e56c76d1904040eec62e2d057039cb01797520ab76e0412773004c2",
+      "source": "adrs/ADR-K031-private-first-repository-boundaries-and-versioned-contracts.md"
+    },
+    {
+      "id": "K032-AC01",
+      "definition": "All private hostnames and every alternate surface (`workers.dev`, version URLs, Worker Preview and deployment URLs, historical versions, asset and API paths, `r2.dev`, `*.r2.cloudflarestorage.com`) deny unauthorized requests before sensitive bytes are deployed, verified against the deployed state and not only the configuration file.",
+      "definition_sha256": "1e3eee8c78110f7a39a9e6b4f88c8f176d859c0f8a214bb24fee943e6357b5c8",
+      "source": "adrs/ADR-K032-separate-cloudflare-landing-site-and-private-artifact-delivery.md"
+    },
+    {
+      "id": "K032-AC02",
+      "definition": "The private artifact Worker verifies only the `Cf-Access-Jwt-Assertion` header with `jose` against `<TEAM_DOMAIN>/cdn-cgi/access/certs` (`iss` and `aud` checked) and fails closed when its configuration is missing; negative tests cover missing, expired, wrong-`aud` (second Access app), unsigned/`alg:none`-style and rotated-`kid` tokens. It serves only GET and HEAD (other methods return 405) and rejects invalid identity, unknown release/target IDs, path traversal and arbitrary URLs. It either supports Range with tests for invalid and unsatisfiable ranges or documents ranges as unsupported with a deterministic response. It emits Content-Type, Content-Disposition and digest metadata from the manifest. Direct bucket and `r2.dev` access stay disabled, and the deployed binding is audited for reachable put/delete.",
+      "definition_sha256": "19e5793f336ff5e509c0bd421f23df14c4e8ab5a2ce907a2021c32d776261e06",
+      "source": "adrs/ADR-K032-separate-cloudflare-landing-site-and-private-artifact-delivery.md"
+    },
+    {
+      "id": "K032-AC03",
+      "definition": "Site builds consume only digest-pinned curated content and pass link and accessibility checks. Every positive support, performance or availability claim carries an evidence-backed claim ID resolving to a `qualified` entry; experimental/unsupported labels and limitations instead resolve to their explicit state evidence (lint rejects misleading positive claims), and no third-party script origin appears in built HTML or the CSP. Every API symbol, option and return field named in a docs-bundle page or example resolves in the generated `.d.ts` of the same `release_id`, examples compile under `tsc --strict --noEmit` against it, and mock or simulated examples are labelled `simulated`, carry no support or performance claim and are excluded from the example-test gate.",
+      "definition_sha256": "c916e60622ffce5b28839e34a2e64af26e47aa7bf849b3bc1b0ad604d325ee14",
+      "source": "adrs/ADR-K032-separate-cloudflare-landing-site-and-private-artifact-delivery.md"
+    },
+    {
+      "id": "K032-AC04",
+      "definition": "A private rehearsal proves cache isolation, stale release-index failure, environment separation, and rollback of the site Worker and the release-index pointer object (`wrangler rollback`; bound resources are not reverted; no bucket bound by a rollback target is deleted) for both dependency failure and Access failure.",
+      "definition_sha256": "1ecb315219de04a2e5be8e18a716c8a1a7f7bf08241ee89f822f99acec6a1f6f",
+      "source": "adrs/ADR-K032-separate-cloudflare-landing-site-and-private-artifact-delivery.md"
+    },
+    {
+      "id": "K032-AC05",
+      "definition": "After P016-T06 promotion, anonymous requests resolve only non-revoked releases in the signed, fresh public index with a valid detached publication record. RC-store objects, unapproved release IDs and unknown IDs return the same 404, and private routes still deny anonymous requests.",
+      "definition_sha256": "3f3d03f3670b3a930b361cea490b8460ff2c14182e35c7bfdd23c74017516bac",
+      "source": "adrs/ADR-K032-separate-cloudflare-landing-site-and-private-artifact-delivery.md"
+    },
+    {
+      "id": "K032-AC06",
+      "definition": "`wrangler versions list`, `wrangler deployments list` and the Cloudflare API show only the intended Workers, Custom Domains and Access applications; the Terraform plan is clean; no resource is managed by both Wrangler and Terraform.",
+      "definition_sha256": "5a3c069eb120dce45bde2d36d1c9488988d69658cf4267300d45d31ffd153a22",
+      "source": "adrs/ADR-K032-separate-cloudflare-landing-site-and-private-artifact-delivery.md"
+    },
+    {
+      "id": "K032-AC07",
+      "definition": "No Khan-controlled hostname performs or loads code that performs GPU, adapter, canvas, WebGL/WebGPU, audio, font, timing or behavioural fingerprinting, computes a device or visitor identifier, scores visitors as bots, or interposes a challenge. The built bundle and CSP of the apex, `www` and docs routes are checked as follows: (a) none of `navigator.gpu`, `requestAdapter`, `getContext(\"webgl`, `OffscreenCanvas`, `AudioContext` or `getBattery` appears in any emitted JavaScript, module, Wasm or CSS asset, in any inline or remote script context, event handler, HTML attribute, HTML comment or the CSP; (b) none appears anywhere, including text, in apex and `www` HTML; (c) in rendered `/docs/<release-id>/` HTML a token may appear only inside HTML-escaped, non-executable text (prose, `<pre>`, `<code>`) of the documentation, never in an attribute, script, style or comment; (d) no challenge-provider, fingerprinting or analytics origin appears anywhere in the bundle or CSP; `connect-src 'self'` is unchanged. The claim lint of K032-AC03 enforces (a)-(d) at build time and records its result in the build record.",
+      "definition_sha256": "082c8d933d8a1d2f6193b31aaa7ac0c994b5912d275a3cc0dd9e568af14dc1ee",
+      "source": "adrs/ADR-K032-separate-cloudflare-landing-site-and-private-artifact-delivery.md"
+    },
+    {
+      "id": "K033-AC01",
+      "definition": "All required pre-publication implementation and separation tasks have reviewed evidence before P016-T05; approval-only and public-serving criteria (including K033-AC03 and K032-AC05) are demonstrated first by tooling/rehearsal, then P016-T05 approval and P016-T06 actual execution are recorded at their later gates, never required before they can occur; any optional deferral is explicitly approved and removed from release claims. A ledger row is `verified` only under evidence rules (1) and (2).",
+      "definition_sha256": "4619282306c5a34ce9a8ac1e9e8b292953c3033dad0402c317c4a64d51e0a85e",
+      "source": "adrs/ADR-K033-private-qualification-before-explicit-publication.md"
+    },
+    {
+      "id": "K033-AC02",
+      "definition": "A publication audit covers source/history, issues/PRs/wiki, CI logs and artifacts, caches, packages and container registries, releases, source maps, search indexes, site assets, object storage, old previews and collaborator metadata; no publication blocker is open at promotion time.",
+      "definition_sha256": "af6151224f37399d53e1bd8e1e5cad319dbc20666299d3aa40343257037e4ce4",
+      "source": "adrs/ADR-K033-private-qualification-before-explicit-publication.md"
+    },
+    {
+      "id": "K033-AC03",
+      "definition": "Promotion tooling refuses to run unless a signed owner-decision record names the exact commits, artifact digests, hostnames and visibility changes being applied, together with the qualification registry digest and the per-profile ledger states relied upon; it also refuses a repository whose release workflow lacks evidence rule (3) or contains a tag-triggered publish step before P016-T06.",
+      "definition_sha256": "945680e7a045a7af351000127619317ce8639977f2dab00803d99de0534428cf",
+      "source": "adrs/ADR-K033-private-qualification-before-explicit-publication.md"
+    },
+    {
+      "id": "K033-AC04",
+      "definition": "A rehearsal verifies ordered promotion, authenticity checks, previous-version rollback and incident shutdown without broadening private access.",
+      "definition_sha256": "3b35940e23ca5dcba7ed3677b133d696b25aa59e96c00886e4c54d2bad6e4fa2",
+      "source": "adrs/ADR-K033-private-qualification-before-explicit-publication.md"
+    }
+  ]
+}

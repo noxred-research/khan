@@ -1,0 +1,1493 @@
+{
+ "schema_version": 1,
+ "kind": "khan-gpu-vm-resilience-receipt",
+ "profile_id": "playwright-chromium-1254",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "Device loss (GPUDevice.destroy at creation, between quanta, mid-dispatch and during creation, then GpuRuntime.recover and a from-scratch rerun compared with the native CPU oracle, 25 loss/recovery cycles) and memory pressure (runtime budget, resource-handle bound, pending-allocation bound, an injected out-of-memory scope report) for both common32 GPU VM dispatch forms through the production host in one real engine on one shared host; every GPUBuffer the runtime creates is recorded and must be destroyed.",
+ "measured_at_utc": "2026-11-14T22:55:07.902Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "chromium",
+  "source": "Playwright cache chromium-1254",
+  "executable": "~/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome",
+  "version_output": "Google Chrome for Testing 158.0.8127.18",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+ },
+ "inputs": {
+  "harness_sha256": {
+   "khan/vm/web/gpu-resilience-run.mjs": "53324832698bc39bf9053bb427c7cdfbb4d622959eb5cfc5eafd5bd5b6211b60",
+   "khan/vm/web/gpu-resilience-page.mjs": "583025272f1cc3c36d9bc09adc9555bdbe8d4bba50a502c85726261179423732",
+   "khan/vm/web/gpu-resilience-lib.mjs": "901a4c04042500afc46984cb6365654bbb4bdd90f7e1eb2cb85ab67b205ef56b",
+   "khan/vm/web/gpu-qualification-lib.mjs": "e0f4f24988a9b1812ff8277e85820f2b096d037e2d19dcc7940246f5429a79c5",
+   "khan/vm/web/gpu-host.mjs": "4ed74878cac5b44e76b13bd47edd25d8cd343912773b640e5108828533a3682c",
+   "khan/vm/web/gpu-package.mjs": "91b1d9e6452f588820cdd2552118b4d8643446c40a265a92cfccd50cb1808200",
+   "khan/vm/web/contract.mjs": "be100666d49411eaa8992c1e920a0213ec4cb1de65c30023ecce63e01559b9bc",
+   "khan/vm/examples/gpu_qualification_corpus.rs": "3b8bddf0f0f09d62ac13210c5a374ed3916db629da3eb9f01afc84b36f7d9736",
+   "khan/vm/src/wgsl.rs": "f0fd377a994a561a2320e5a198c3550d76b13c81600523a88a904c822cd6e61d",
+   "khan/vm/generated/vm-switch.wgsl": "e16aea7f6d2d1163b86043b645e444c491025759b2a7213174e34acef0081fd4",
+   "khan/vm/generated/vm-select.wgsl": "d7545bee1c28b6edf13cfc1a4c64e9ed022074cfb95266bcfb881d020ae6322e",
+   "khan/vm/generated/gpu-contract.mjs": "3369a2933e6f962b6d90460179985364ca3b2f71234b1e4016faaa2515a2fcce",
+   "khan/web/runtime.mjs": "873796e840a68f2f9944f85e9c6182d73e5440f4ee55b76896114cdef9dd1869",
+   "khan/web/qualification/engines.mjs": "bb16e5fc895083d657c183731329d17e840a5f541e3a9170169f91d972a7e6d3",
+   "khan/web/qualification/measure-lib.mjs": "dd69416b4c610e5dcf20ddf209ac9155bc698bad43fa3f21389a9443ca368747",
+   "khan/web/qualification/run-webgpu.mjs": "c38628eec386ebb07ef75fbd40abcadb1e6f7d23431df4aaa4a6606f06662659"
+  },
+  "qualification_corpus": {
+   "manifest_sha256": "61c7a0431ba49aac6534d1d5e46f16b0fc733f2d381ba6d5bf08b07dee570365",
+   "cases": 21,
+   "claim_class": "production-cpu-independent-reference-oracle-not-device-evidence"
+  },
+  "pss_budget_kb": 262144
+ },
+ "launch_attempts": [
+  {
+   "attempt": 1,
+   "outcome": "report",
+   "launch_failure": null,
+   "seconds": 19
+  }
+ ],
+ "flags": [
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--disable-extensions",
+  "--disable-sync",
+  "--disable-background-networking",
+  "--proxy-server=http://127.0.0.1:9",
+  "--proxy-bypass-list=<-loopback>;127.0.0.1",
+  "--user-data-dir=<fresh private profile>",
+  "--enable-unsafe-webgpu",
+  "--ignore-gpu-blocklist",
+  "--enable-features=Vulkan",
+  "--use-angle=vulkan",
+  "--disable-vulkan-surface",
+  "--no-sandbox"
+ ],
+ "experimental": true,
+ "display": "xvfb (headed)",
+ "adapter": {
+  "available": true,
+  "vendor": "nvidia",
+  "architecture": "blackwell",
+  "device": "",
+  "description": "",
+  "isFallbackAdapter": false,
+  "features": [
+   "atomic-vec2u-min-max",
+   "bgra8unorm-storage",
+   "chromium-experimental-multi-draw-indirect",
+   "chromium-experimental-sampling-resource-table",
+   "chromium-experimental-subgroup-matrix",
+   "chromium-experimental-timestamp-query-inside-passes",
+   "clip-distances",
+   "core-features-and-limits",
+   "depth-clip-control",
+   "depth32float-stencil8",
+   "dual-source-blending",
+   "float32-blendable",
+   "float32-filterable",
+   "indirect-first-instance",
+   "primitive-index",
+   "rg11b10ufloat-renderable",
+   "shader-f16",
+   "subgroup-size-control",
+   "subgroups",
+   "texture-component-swizzle",
+   "texture-compression-bc",
+   "texture-compression-bc-sliced-3d",
+   "texture-compression-unaligned",
+   "texture-formats-tier1",
+   "texture-formats-tier2",
+   "timestamp-query"
+  ],
+  "limits": {
+   "maxStorageBuffersPerShaderStage": 16,
+   "maxUniformBuffersPerShaderStage": 12,
+   "maxUniformBufferBindingSize": 65536,
+   "maxBindingsPerBindGroup": 1000,
+   "maxComputeWorkgroupsPerDimension": 65535,
+   "maxComputeInvocationsPerWorkgroup": 1024,
+   "maxStorageBufferBindingSize": 2147483644,
+   "maxBufferSize": 4294967292
+  }
+ },
+ "adapter_kind": "hardware-or-driver-reported",
+ "cases": {
+  "small": "same-pc-affine-64",
+  "wide": "same-pc-affine-4096",
+  "resumed": "distinct-pc-countdown-256-resumed-wide",
+  "fault": "fault-after-resume-16-q7"
+ },
+ "rows": [
+  {
+   "family": "accounting-control",
+   "id": "undisposed-session-is-detected-as-leak",
+   "form": "switch",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "held": {
+     "runtimeBytes": 76652,
+     "ledger": {
+      "devices": 1,
+      "buffersCreated": 9,
+      "buffersDestroyed": 0,
+      "doubleDestroyed": 0,
+      "leakedBuffers": 9,
+      "leakedBytes": 76652,
+      "bytesCreated": 76652
+     }
+    },
+    "released": {
+     "runtimeBytes": 0,
+     "ledger": {
+      "devices": 1,
+      "buffersCreated": 9,
+      "buffersDestroyed": 9,
+      "doubleDestroyed": 0,
+      "leakedBuffers": 0,
+      "leakedBytes": 0,
+      "bytesCreated": 76652
+     }
+    },
+    "violations": [],
+    "elapsedMs": 66
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-at-creation-then-recovery",
+   "form": "switch",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "lossNoticed": true,
+    "creationCode": "DEVICE_LOST",
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "recoveredStatus": "Complete",
+    "ledgerLost": {
+     "devices": 1,
+     "buffersCreated": 0,
+     "buffersDestroyed": 0,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 0
+    },
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 76652
+    },
+    "violations": [],
+    "elapsedMs": 178
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-between-quanta-then-recovery",
+   "form": "switch",
+   "case": "distinct-pc-countdown-256-resumed-wide",
+   "status": "passed",
+   "detail": {
+    "firstQuantumStatus": "Yielded",
+    "hadContinuation": true,
+    "generationBefore": 1,
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "liveBytesBeforeLoss": 305644,
+    "disposal": "ok",
+    "refusals": {
+     "run": "VM_GENERATION",
+     "snapshot": "VM_GENERATION",
+     "observation": "VM_GENERATION",
+     "cancel": "VM_GENERATION",
+     "abandon": "VM_GENERATION",
+     "resume": "VM_GENERATION"
+    },
+    "inspected": {
+     "state": "Yielded",
+     "runtimeState": "lost",
+     "busy": false
+    },
+    "afterDispose": {
+     "allocatedBytes": 0,
+     "pendingJobs": 0,
+     "quarantinedResources": 0
+    },
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 305644
+    },
+    "foreignTicket": "VM_CONTINUATION",
+    "recoveredStatus": "Complete",
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 18,
+     "buffersDestroyed": 18,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 611288
+    },
+    "violations": [],
+    "elapsedMs": 350
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-between-quanta-then-recovery",
+   "form": "switch",
+   "case": "fault-after-resume-16-q7",
+   "status": "passed",
+   "detail": {
+    "firstQuantumStatus": "Yielded",
+    "hadContinuation": true,
+    "generationBefore": 1,
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "liveBytesBeforeLoss": 19612,
+    "disposal": "ok",
+    "refusals": {
+     "run": "VM_GENERATION",
+     "snapshot": "VM_GENERATION",
+     "observation": "VM_GENERATION",
+     "cancel": "VM_GENERATION",
+     "abandon": "VM_GENERATION",
+     "resume": "VM_GENERATION"
+    },
+    "inspected": {
+     "state": "Yielded",
+     "runtimeState": "lost",
+     "busy": false
+    },
+    "afterDispose": {
+     "allocatedBytes": 0,
+     "pendingJobs": 0,
+     "quarantinedResources": 0
+    },
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 19612
+    },
+    "foreignTicket": "VM_CONTINUATION",
+    "recoveredStatus": "Faulted",
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 18,
+     "buffersDestroyed": 18,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 39224
+    },
+    "violations": [],
+    "elapsedMs": 186
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-mid-dispatch-then-recovery",
+   "form": "switch",
+   "case": "same-pc-affine-4096",
+   "status": "passed",
+   "detail": {
+    "iterations": 8,
+    "recoveredStatus": "Complete",
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 4882796
+    },
+    "outcomes": {
+     "rejected:DEVICE_LOST": 3,
+     "completed-before-loss": 5
+    },
+    "byDelay": [
+     "0ms:rejected:DEVICE_LOST",
+     "3ms:rejected:DEVICE_LOST",
+     "8ms:rejected:DEVICE_LOST",
+     "15ms:completed-before-loss",
+     "30ms:completed-before-loss",
+     "60ms:completed-before-loss",
+     "120ms:completed-before-loss",
+     "250ms:completed-before-loss"
+    ],
+    "buffersCreatedTotal": 72,
+    "buffersLeakedTotal": 0,
+    "violations": [],
+    "elapsedMs": 1425
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-mid-dispatch-then-recovery",
+   "form": "switch",
+   "case": "distinct-pc-countdown-256-resumed-wide",
+   "status": "passed",
+   "detail": {
+    "iterations": 8,
+    "recoveredStatus": "Complete",
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 305644
+    },
+    "outcomes": {
+     "rejected:DEVICE_LOST": 3,
+     "completed-before-loss": 5
+    },
+    "byDelay": [
+     "0ms:rejected:DEVICE_LOST",
+     "3ms:rejected:DEVICE_LOST",
+     "8ms:rejected:DEVICE_LOST",
+     "15ms:completed-before-loss",
+     "30ms:completed-before-loss",
+     "60ms:completed-before-loss",
+     "120ms:completed-before-loss",
+     "250ms:completed-before-loss"
+    ],
+    "buffersCreatedTotal": 72,
+    "buffersLeakedTotal": 0,
+    "violations": [],
+    "elapsedMs": 1340
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-during-session-creation",
+   "form": "switch",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "iterations": 8,
+    "outcomes": {
+     "rejected:DEVICE_LOST": 8
+    },
+    "buffersCreatedTotal": 72,
+    "buffersLeakedTotal": 0,
+    "bytesHeldByLostRuntimeUntilDestroy": [
+     76652
+    ],
+    "violations": [],
+    "elapsedMs": 575
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "repeated-loss-and-recovery-cycles",
+   "form": "switch",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "cycles": 25,
+    "generations": [
+     3,
+     5,
+     7,
+     9,
+     "…",
+     47,
+     49,
+     51
+    ],
+    "finalStatus": "Complete",
+    "devices": 26,
+    "buffersCreatedTotal": 459,
+    "buffersLeakedTotal": 0,
+    "bytesCreatedTotal": 3909252,
+    "violations": [],
+    "elapsedMs": 2436
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "allocation-budget-exhaustion-typed-and-reclaimed",
+   "form": "switch",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "bytesPerSession": 76652,
+    "options": {
+     "budgetBytes": 268282
+    },
+    "admitted": 3,
+    "refusal": {
+     "code": "BUDGET_EXCEEDED",
+     "atSession": 3
+    },
+    "correctUnderPressure": 3,
+    "reclaimedAfterDispose": "created",
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 36,
+     "buffersDestroyed": 36,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 306608
+    },
+    "violations": [],
+    "elapsedMs": 148
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "resource-handle-budget-exhaustion-typed-and-reclaimed",
+   "form": "switch",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "bytesPerSession": 76652,
+    "options": {
+     "maxResourceHandles": 27
+    },
+    "admitted": 3,
+    "refusal": {
+     "code": "RESOURCE_BUDGET",
+     "atSession": 3
+    },
+    "correctUnderPressure": 3,
+    "reclaimedAfterDispose": "created",
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 36,
+     "buffersDestroyed": 36,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 306608
+    },
+    "violations": [],
+    "elapsedMs": 169
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "concurrent-creation-burst-above-the-queue-bound",
+   "form": "switch",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "requested": 8,
+    "admitted": 2,
+    "refusedCodes": {
+     "QUEUE_BUDGET": 6
+    },
+    "correct": 2,
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 18,
+     "buffersDestroyed": 18,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 153304
+    },
+    "allocatedAfterDispose": 0,
+    "violations": [],
+    "elapsedMs": 92
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "injected-out-of-memory-scope-error",
+   "form": "switch",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "injected": "popErrorScope(out-of-memory) reports an error; this is not a real device allocation failure",
+    "injectionsFired": 1,
+    "refusalCode": "GPU_VALIDATION",
+    "refusalMessage": "injected GPUOutOfMemoryError (resilience harness, not a real device allocation failure)",
+    "buffersInRefusedAttempt": 9,
+    "buffersUndestroyedInRefusedAttempt": 0,
+    "bytesBefore": 0,
+    "bytesAfterRefusal": 0,
+    "nextCreation": "created",
+    "nextStatus": "matches-oracle",
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 18,
+     "buffersDestroyed": 18,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 153304
+    },
+    "violations": [],
+    "elapsedMs": 84
+   }
+  },
+  {
+   "family": "accounting-control",
+   "id": "undisposed-session-is-detected-as-leak",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "held": {
+     "runtimeBytes": 76652,
+     "ledger": {
+      "devices": 1,
+      "buffersCreated": 9,
+      "buffersDestroyed": 0,
+      "doubleDestroyed": 0,
+      "leakedBuffers": 9,
+      "leakedBytes": 76652,
+      "bytesCreated": 76652
+     }
+    },
+    "released": {
+     "runtimeBytes": 0,
+     "ledger": {
+      "devices": 1,
+      "buffersCreated": 9,
+      "buffersDestroyed": 9,
+      "doubleDestroyed": 0,
+      "leakedBuffers": 0,
+      "leakedBytes": 0,
+      "bytesCreated": 76652
+     }
+    },
+    "violations": [],
+    "elapsedMs": 69
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-at-creation-then-recovery",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "lossNoticed": true,
+    "creationCode": "DEVICE_LOST",
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "recoveredStatus": "Complete",
+    "ledgerLost": {
+     "devices": 1,
+     "buffersCreated": 0,
+     "buffersDestroyed": 0,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 0
+    },
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 76652
+    },
+    "violations": [],
+    "elapsedMs": 170
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-between-quanta-then-recovery",
+   "form": "select-chain",
+   "case": "distinct-pc-countdown-256-resumed-wide",
+   "status": "passed",
+   "detail": {
+    "firstQuantumStatus": "Yielded",
+    "hadContinuation": true,
+    "generationBefore": 1,
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "liveBytesBeforeLoss": 305644,
+    "disposal": "ok",
+    "refusals": {
+     "run": "VM_GENERATION",
+     "snapshot": "VM_GENERATION",
+     "observation": "VM_GENERATION",
+     "cancel": "VM_GENERATION",
+     "abandon": "VM_GENERATION",
+     "resume": "VM_GENERATION"
+    },
+    "inspected": {
+     "state": "Yielded",
+     "runtimeState": "lost",
+     "busy": false
+    },
+    "afterDispose": {
+     "allocatedBytes": 0,
+     "pendingJobs": 0,
+     "quarantinedResources": 0
+    },
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 305644
+    },
+    "foreignTicket": "VM_CONTINUATION",
+    "recoveredStatus": "Complete",
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 18,
+     "buffersDestroyed": 18,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 611288
+    },
+    "violations": [],
+    "elapsedMs": 390
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-between-quanta-then-recovery",
+   "form": "select-chain",
+   "case": "fault-after-resume-16-q7",
+   "status": "passed",
+   "detail": {
+    "firstQuantumStatus": "Yielded",
+    "hadContinuation": true,
+    "generationBefore": 1,
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "liveBytesBeforeLoss": 19612,
+    "disposal": "ok",
+    "refusals": {
+     "run": "VM_GENERATION",
+     "snapshot": "VM_GENERATION",
+     "observation": "VM_GENERATION",
+     "cancel": "VM_GENERATION",
+     "abandon": "VM_GENERATION",
+     "resume": "VM_GENERATION"
+    },
+    "inspected": {
+     "state": "Yielded",
+     "runtimeState": "lost",
+     "busy": false
+    },
+    "afterDispose": {
+     "allocatedBytes": 0,
+     "pendingJobs": 0,
+     "quarantinedResources": 0
+    },
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 19612
+    },
+    "foreignTicket": "VM_CONTINUATION",
+    "recoveredStatus": "Faulted",
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 18,
+     "buffersDestroyed": 18,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 39224
+    },
+    "violations": [],
+    "elapsedMs": 216
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-mid-dispatch-then-recovery",
+   "form": "select-chain",
+   "case": "same-pc-affine-4096",
+   "status": "passed",
+   "detail": {
+    "iterations": 8,
+    "recoveredStatus": "Complete",
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 4882796
+    },
+    "outcomes": {
+     "rejected:DEVICE_LOST": 4,
+     "completed-before-loss": 4
+    },
+    "byDelay": [
+     "0ms:rejected:DEVICE_LOST",
+     "3ms:rejected:DEVICE_LOST",
+     "8ms:rejected:DEVICE_LOST",
+     "15ms:rejected:DEVICE_LOST",
+     "30ms:completed-before-loss",
+     "60ms:completed-before-loss",
+     "120ms:completed-before-loss",
+     "250ms:completed-before-loss"
+    ],
+    "buffersCreatedTotal": 72,
+    "buffersLeakedTotal": 0,
+    "violations": [],
+    "elapsedMs": 1410
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-mid-dispatch-then-recovery",
+   "form": "select-chain",
+   "case": "distinct-pc-countdown-256-resumed-wide",
+   "status": "passed",
+   "detail": {
+    "iterations": 8,
+    "recoveredStatus": "Complete",
+    "ledgerRecovered": {
+     "devices": 1,
+     "buffersCreated": 9,
+     "buffersDestroyed": 9,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 305644
+    },
+    "outcomes": {
+     "rejected:DEVICE_LOST": 4,
+     "completed-before-loss": 4
+    },
+    "byDelay": [
+     "0ms:rejected:DEVICE_LOST",
+     "3ms:rejected:DEVICE_LOST",
+     "8ms:rejected:DEVICE_LOST",
+     "15ms:rejected:DEVICE_LOST",
+     "30ms:completed-before-loss",
+     "60ms:completed-before-loss",
+     "120ms:completed-before-loss",
+     "250ms:completed-before-loss"
+    ],
+    "buffersCreatedTotal": 72,
+    "buffersLeakedTotal": 0,
+    "violations": [],
+    "elapsedMs": 1538
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "loss-during-session-creation",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "iterations": 8,
+    "outcomes": {
+     "rejected:DEVICE_LOST": 8
+    },
+    "buffersCreatedTotal": 72,
+    "buffersLeakedTotal": 0,
+    "bytesHeldByLostRuntimeUntilDestroy": [
+     76652
+    ],
+    "violations": [],
+    "elapsedMs": 651
+   }
+  },
+  {
+   "family": "device-loss",
+   "id": "repeated-loss-and-recovery-cycles",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "cycles": 25,
+    "generations": [
+     3,
+     5,
+     7,
+     9,
+     "…",
+     47,
+     49,
+     51
+    ],
+    "finalStatus": "Complete",
+    "devices": 26,
+    "buffersCreatedTotal": 459,
+    "buffersLeakedTotal": 0,
+    "bytesCreatedTotal": 3909252,
+    "violations": [],
+    "elapsedMs": 2974
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "allocation-budget-exhaustion-typed-and-reclaimed",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "bytesPerSession": 76652,
+    "options": {
+     "budgetBytes": 268282
+    },
+    "admitted": 3,
+    "refusal": {
+     "code": "BUDGET_EXCEEDED",
+     "atSession": 3
+    },
+    "correctUnderPressure": 3,
+    "reclaimedAfterDispose": "created",
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 36,
+     "buffersDestroyed": 36,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 306608
+    },
+    "violations": [],
+    "elapsedMs": 228
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "resource-handle-budget-exhaustion-typed-and-reclaimed",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "bytesPerSession": 76652,
+    "options": {
+     "maxResourceHandles": 27
+    },
+    "admitted": 3,
+    "refusal": {
+     "code": "RESOURCE_BUDGET",
+     "atSession": 3
+    },
+    "correctUnderPressure": 3,
+    "reclaimedAfterDispose": "created",
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 36,
+     "buffersDestroyed": 36,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 306608
+    },
+    "violations": [],
+    "elapsedMs": 197
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "concurrent-creation-burst-above-the-queue-bound",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "requested": 8,
+    "admitted": 2,
+    "refusedCodes": {
+     "QUEUE_BUDGET": 6
+    },
+    "correct": 2,
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 18,
+     "buffersDestroyed": 18,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 153304
+    },
+    "allocatedAfterDispose": 0,
+    "violations": [],
+    "elapsedMs": 108
+   }
+  },
+  {
+   "family": "memory-pressure",
+   "id": "injected-out-of-memory-scope-error",
+   "form": "select-chain",
+   "case": "same-pc-affine-64",
+   "status": "passed",
+   "detail": {
+    "injected": "popErrorScope(out-of-memory) reports an error; this is not a real device allocation failure",
+    "injectionsFired": 1,
+    "refusalCode": "GPU_VALIDATION",
+    "refusalMessage": "injected GPUOutOfMemoryError (resilience harness, not a real device allocation failure)",
+    "buffersInRefusedAttempt": 9,
+    "buffersUndestroyedInRefusedAttempt": 0,
+    "bytesBefore": 0,
+    "bytesAfterRefusal": 0,
+    "nextCreation": "created",
+    "nextStatus": "matches-oracle",
+    "ledger": {
+     "devices": 1,
+     "buffersCreated": 18,
+     "buffersDestroyed": 18,
+     "doubleDestroyed": 0,
+     "leakedBuffers": 0,
+     "leakedBytes": 0,
+     "bytesCreated": 153304
+    },
+    "violations": [],
+    "elapsedMs": 104
+   }
+  }
+ ],
+ "counts": {
+  "accounting-control/undisposed-session-is-detected-as-leak/switch": {
+   "passed": 1,
+   "failed": 0
+  },
+  "device-loss/loss-at-creation-then-recovery/switch": {
+   "passed": 1,
+   "failed": 0
+  },
+  "device-loss/loss-between-quanta-then-recovery/switch": {
+   "passed": 2,
+   "failed": 0
+  },
+  "device-loss/loss-mid-dispatch-then-recovery/switch": {
+   "passed": 2,
+   "failed": 0
+  },
+  "device-loss/loss-during-session-creation/switch": {
+   "passed": 1,
+   "failed": 0
+  },
+  "device-loss/repeated-loss-and-recovery-cycles/switch": {
+   "passed": 1,
+   "failed": 0
+  },
+  "memory-pressure/allocation-budget-exhaustion-typed-and-reclaimed/switch": {
+   "passed": 1,
+   "failed": 0
+  },
+  "memory-pressure/resource-handle-budget-exhaustion-typed-and-reclaimed/switch": {
+   "passed": 1,
+   "failed": 0
+  },
+  "memory-pressure/concurrent-creation-burst-above-the-queue-bound/switch": {
+   "passed": 1,
+   "failed": 0
+  },
+  "memory-pressure/injected-out-of-memory-scope-error/switch": {
+   "passed": 1,
+   "failed": 0
+  },
+  "accounting-control/undisposed-session-is-detected-as-leak/select-chain": {
+   "passed": 1,
+   "failed": 0
+  },
+  "device-loss/loss-at-creation-then-recovery/select-chain": {
+   "passed": 1,
+   "failed": 0
+  },
+  "device-loss/loss-between-quanta-then-recovery/select-chain": {
+   "passed": 2,
+   "failed": 0
+  },
+  "device-loss/loss-mid-dispatch-then-recovery/select-chain": {
+   "passed": 2,
+   "failed": 0
+  },
+  "device-loss/loss-during-session-creation/select-chain": {
+   "passed": 1,
+   "failed": 0
+  },
+  "device-loss/repeated-loss-and-recovery-cycles/select-chain": {
+   "passed": 1,
+   "failed": 0
+  },
+  "memory-pressure/allocation-budget-exhaustion-typed-and-reclaimed/select-chain": {
+   "passed": 1,
+   "failed": 0
+  },
+  "memory-pressure/resource-handle-budget-exhaustion-typed-and-reclaimed/select-chain": {
+   "passed": 1,
+   "failed": 0
+  },
+  "memory-pressure/concurrent-creation-burst-above-the-queue-bound/select-chain": {
+   "passed": 1,
+   "failed": 0
+  },
+  "memory-pressure/injected-out-of-memory-scope-error/select-chain": {
+   "passed": 1,
+   "failed": 0
+  }
+ },
+ "stages": {
+  "baseline": {
+   "pss_kb": 514729,
+   "processes": 11,
+   "unreadable": 0,
+   "excluded_helpers": 2,
+   "by_comm": {
+    "chrome": 11
+   },
+   "by_pid": [
+    {
+     "pid": 3828976,
+     "ppid": 3828685,
+     "comm": "chrome",
+     "role": "browser",
+     "pss_kb": 106199
+    },
+    {
+     "pid": 3828983,
+     "ppid": 3828976,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 17864
+    },
+    {
+     "pid": 3828984,
+     "ppid": 3828976,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 12323
+    },
+    {
+     "pid": 3829048,
+     "ppid": 3828983,
+     "comm": "chrome",
+     "role": "gpu-process",
+     "pss_kb": 120004
+    },
+    {
+     "pid": 3829050,
+     "ppid": 3828976,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 37549
+    },
+    {
+     "pid": 3829067,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 8691
+    },
+    {
+     "pid": 3829101,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 62721
+    },
+    {
+     "pid": 3829112,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 15351
+    },
+    {
+     "pid": 3829113,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 87628
+    },
+    {
+     "pid": 3829145,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 21774
+    },
+    {
+     "pid": 3829146,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 24625
+    }
+   ]
+  },
+  "loops-begin": {
+   "pss_kb": 694866,
+   "processes": 14,
+   "unreadable": 0,
+   "excluded_helpers": 2,
+   "by_comm": {
+    "chrome": 14
+   },
+   "by_pid": [
+    {
+     "pid": 3828976,
+     "ppid": 3828685,
+     "comm": "chrome",
+     "role": "browser",
+     "pss_kb": 105258
+    },
+    {
+     "pid": 3828983,
+     "ppid": 3828976,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 17558
+    },
+    {
+     "pid": 3828984,
+     "ppid": 3828976,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 11299
+    },
+    {
+     "pid": 3829048,
+     "ppid": 3828983,
+     "comm": "chrome",
+     "role": "gpu-process",
+     "pss_kb": 161603
+    },
+    {
+     "pid": 3829050,
+     "ppid": 3828976,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 36068
+    },
+    {
+     "pid": 3829067,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 7181
+    },
+    {
+     "pid": 3829101,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 57082
+    },
+    {
+     "pid": 3829112,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 15728
+    },
+    {
+     "pid": 3829113,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 185379
+    },
+    {
+     "pid": 3829145,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 18547
+    },
+    {
+     "pid": 3829146,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 21288
+    },
+    {
+     "pid": 3829493,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 32014
+    },
+    {
+     "pid": 3829503,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 12949
+    },
+    {
+     "pid": 3829583,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 12912
+    }
+   ]
+  },
+  "loops-end": {
+   "pss_kb": 687445,
+   "processes": 14,
+   "unreadable": 0,
+   "excluded_helpers": 2,
+   "by_comm": {
+    "chrome": 14
+   },
+   "by_pid": [
+    {
+     "pid": 3828976,
+     "ppid": 3828685,
+     "comm": "chrome",
+     "role": "browser",
+     "pss_kb": 105296
+    },
+    {
+     "pid": 3828983,
+     "ppid": 3828976,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 17557
+    },
+    {
+     "pid": 3828984,
+     "ppid": 3828976,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 11297
+    },
+    {
+     "pid": 3829048,
+     "ppid": 3828983,
+     "comm": "chrome",
+     "role": "gpu-process",
+     "pss_kb": 169883
+    },
+    {
+     "pid": 3829050,
+     "ppid": 3828976,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 36063
+    },
+    {
+     "pid": 3829067,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 7181
+    },
+    {
+     "pid": 3829101,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 57047
+    },
+    {
+     "pid": 3829112,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 15726
+    },
+    {
+     "pid": 3829113,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 169706
+    },
+    {
+     "pid": 3829145,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 18540
+    },
+    {
+     "pid": 3829146,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 21280
+    },
+    {
+     "pid": 3829493,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 32011
+    },
+    {
+     "pid": 3829503,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 12947
+    },
+    {
+     "pid": 3829583,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 12911
+    }
+   ]
+  },
+  "done": {
+   "pss_kb": 643475,
+   "processes": 14,
+   "unreadable": 0,
+   "excluded_helpers": 2,
+   "by_comm": {
+    "chrome": 14
+   },
+   "by_pid": [
+    {
+     "pid": 3828976,
+     "ppid": 3828685,
+     "comm": "chrome",
+     "role": "browser",
+     "pss_kb": 106108
+    },
+    {
+     "pid": 3828983,
+     "ppid": 3828976,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 17557
+    },
+    {
+     "pid": 3828984,
+     "ppid": 3828976,
+     "comm": "chrome",
+     "role": "zygote",
+     "pss_kb": 11298
+    },
+    {
+     "pid": 3829048,
+     "ppid": 3828983,
+     "comm": "chrome",
+     "role": "gpu-process",
+     "pss_kb": 161202
+    },
+    {
+     "pid": 3829050,
+     "ppid": 3828976,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 36072
+    },
+    {
+     "pid": 3829067,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "utility",
+     "pss_kb": 7186
+    },
+    {
+     "pid": 3829101,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 57048
+    },
+    {
+     "pid": 3829112,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 15083
+    },
+    {
+     "pid": 3829113,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 137700
+    },
+    {
+     "pid": 3829145,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 18546
+    },
+    {
+     "pid": 3829146,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 21288
+    },
+    {
+     "pid": 3829493,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 28478
+    },
+    {
+     "pid": 3829503,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 12973
+    },
+    {
+     "pid": 3829583,
+     "ppid": 3828984,
+     "comm": "chrome",
+     "role": "renderer",
+     "pss_kb": 12936
+    }
+   ]
+  }
+ },
+ "pss_row": {
+  "id": "gpu-vm.loss_cycles_pss_growth_kb",
+  "metric": "Summed process-group PSS (kB) at the end of the 25-cycle loss/recovery loop minus at its start",
+  "unit": "kB",
+  "direction": "max",
+  "threshold": 262144,
+  "observed": -7421,
+  "verdict": "within-budget",
+  "processes_begin": 14,
+  "processes_end": 14
+ },
+ "failures": [],
+ "totals": {
+  "rows": 24,
+  "passed": 24,
+  "failed": 0
+ },
+ "unexpected_loopback_requests": [],
+ "status": "observed-all-passed"
+}

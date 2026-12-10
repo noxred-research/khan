@@ -1,0 +1,67 @@
+== reduce: 7 bar.sync in Khan PTX, 0 in mutant
+-- reduce racecheck
+      1 reduce khan_native_reduce_u32_w64: fault=0xffffffff out[0]=64
+      1 ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- reduce synccheck
+      1 reduce khan_native_reduce_u32_w64: fault=0xffffffff out[0]=64
+      1 ========= ERROR SUMMARY: 0 errors
+-- reduce.mutant racecheck
+      1 reduce khan_native_reduce_u32_w64: fault=0xffffffff out[0]=64
+      1 ========= Warning: Race reported between Write access at khan_native_reduce_u32_w64+0x480
+      1 ========= Warning: Race reported between Write access at khan_native_reduce_u32_w64+0x420
+      1 ========= Warning: Race reported between Write access at khan_native_reduce_u32_w64+0x3d0
+      1 ========= Warning: Race reported between Write access at khan_native_reduce_u32_w64+0x360
+      1 ========= Warning: Race reported between Write access at khan_native_reduce_u32_w64+0x2d0
+      1 ========= RACECHECK SUMMARY: 6 hazards displayed (1 error, 5 warnings)
+      1 ========= Error: Race reported between Write access at khan_native_reduce_u32_w64+0x280
+      1 =========     and Read access at khan_native_reduce_u32_w64+0x4b0 [64 hazards]
+      1 =========     and Read access at khan_native_reduce_u32_w64+0x450 [128 hazards]
+      1 =========     and Read access at khan_native_reduce_u32_w64+0x440 [64 hazards]
+      1 =========     and Read access at khan_native_reduce_u32_w64+0x400 [256 hazards]
+      1 =========     and Read access at khan_native_reduce_u32_w64+0x3f0 [192 hazards]
+      1 =========     and Read access at khan_native_reduce_u32_w64+0x390 [512 hazards]
+-- reduce.mutant synccheck
+      1 reduce khan_native_reduce_u32_w64: fault=0xffffffff out[0]=64
+      1 ========= ERROR SUMMARY: 0 errors
+== scan0: 14 bar.sync in Khan PTX, 0 in mutant
+-- scan0 racecheck
+      1 scan khan_native_scan_u32_w64: fault=0xffffffff out[0]=0
+      1 ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- scan0 synccheck
+      1 scan khan_native_scan_u32_w64: fault=0xffffffff out[0]=0
+      1 ========= ERROR SUMMARY: 0 errors
+-- scan0.mutant racecheck
+      1 scan khan_native_scan_u32_w64: fault=0xffffffff out[0]=0
+      1 ========= Warning: Race reported between Write access at khan_native_scan_u32_w64+0x750
+      1 ========= Warning: Race reported between Write access at khan_native_scan_u32_w64+0x5b0
+      1 ========= Warning: Race reported between Write access at khan_native_scan_u32_w64+0x570
+      1 ========= Warning: Race reported between Write access at khan_native_scan_u32_w64+0x4a0
+      1 ========= Warning: Race reported between Write access at khan_native_scan_u32_w64+0x410
+      1 ========= Warning: Race reported between Read access at khan_native_scan_u32_w64+0x9c0
+      1 ========= Warning: Race reported between Read access at khan_native_scan_u32_w64+0x8b0
+      1 ========= Warning: Race reported between Read access at khan_native_scan_u32_w64+0x860
+      1 ========= Warning: Race reported between Read access at khan_native_scan_u32_w64+0x810
+      1 ========= Warning: Race reported between Read access at khan_native_scan_u32_w64+0x7c0
+      1 ========= RACECHECK SUMMARY: 12 hazards displayed (2 errors, 10 warnings)
+      1 ========= Error: Race reported between Write access at khan_native_scan_u32_w64+0x3b0
+      1 ========= Error: Race reported between Write access at khan_native_scan_u32_w64+0x300
+-- scan0.mutant synccheck
+      1 scan khan_native_scan_u32_w64: fault=0xffffffff out[0]=0
+      1 ========= ERROR SUMMARY: 0 errors
+== transpose: 1 bar.sync in Khan PTX, 0 in mutant
+-- transpose racecheck
+      1 transpose khan_native_transpose_f32_w8: fault=0xffffffff out[0]=1065353216
+      1 ========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- transpose synccheck
+      1 transpose khan_native_transpose_f32_w8: fault=0xffffffff out[0]=1065353216
+      1 ========= ERROR SUMMARY: 0 errors
+-- transpose.mutant racecheck
+      1 transpose khan_native_transpose_f32_w8: fault=0xffffffff out[0]=1065353216
+      1 ========= RACECHECK SUMMARY: 2 hazards displayed (2 errors, 0 warnings)
+      1 ========= Error: Race reported between Write access at khan_native_transpose_f32_w8+0x3d0
+      1 ========= Error: Race reported between Write access at khan_native_transpose_f32_w8+0x3c0
+      1 =========     and Read access at khan_native_transpose_f32_w8+0x540 [280 hazards]
+      1 =========     and Read access at khan_native_transpose_f32_w8+0x3e0 [896 hazards]
+-- transpose.mutant synccheck
+      1 transpose khan_native_transpose_f32_w8: fault=0xffffffff out[0]=1065353216
+      1 ========= ERROR SUMMARY: 0 errors

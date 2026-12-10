@@ -1,0 +1,3226 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-webgpu-tiles-receipt",
+ "profile_id": "playwright-chromium-1254",
+ "task": "P010-T05",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "WGSL tile matmul (+ReLU) and row softmax packages executed through GpuRuntime on the engine's WebGPU adapter and compared bit for bit with the JavaScript CPU definitions; ragged, zero, K=0, multi-dispatch and fault cases; a run that needs a command-line flag is experimental; bit-exactness is observed on this adapter only, no cross-adapter, performance or qualification claim",
+ "measured_at_utc": "2026-11-14T05:16:15.575Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "chromium",
+  "source": "Playwright cache chromium-1254",
+  "executable": "~/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome",
+  "version_output": "Google Chrome for Testing 158.0.8127.18",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+ },
+ "inputs": {
+  "scenarios_sha256": "54ff39242e4944a45fc702d885898259a4142b065f6526c52a33e813f9fa29ac",
+  "package_count": 67,
+  "package_digests_sha256": "2a30bb0d85183dc018b60bec0b549cfdbc97fcbd32614059e831eee5b65c6147"
+ },
+ "flags": [
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--disable-extensions",
+  "--disable-sync",
+  "--disable-background-networking",
+  "--proxy-server=http://127.0.0.1:9",
+  "--proxy-bypass-list=<-loopback>;127.0.0.1",
+  "--user-data-dir=<fresh private profile>",
+  "--enable-unsafe-webgpu",
+  "--ignore-gpu-blocklist",
+  "--enable-features=Vulkan",
+  "--use-angle=vulkan",
+  "--disable-vulkan-surface",
+  "--no-sandbox"
+ ],
+ "experimental": true,
+ "display": "xvfb (headed)",
+ "adapter": {
+  "available": true,
+  "vendor": "nvidia",
+  "architecture": "blackwell",
+  "device": "",
+  "description": "",
+  "limits": {
+   "maxComputeInvocationsPerWorkgroup": 1024,
+   "maxComputeWorkgroupStorageSize": 49152,
+   "maxStorageBufferBindingSize": 2147483644,
+   "maxComputeWorkgroupsPerDimension": 65535
+  }
+ },
+ "adapter_kind": "hardware-or-driver-reported",
+ "counts": {
+  "control": {
+   "passed": 4,
+   "failed": 0
+  },
+  "matmul": {
+   "passed": 84,
+   "failed": 0
+  },
+  "matmul-fault": {
+   "passed": 9,
+   "failed": 0
+  },
+  "softmax": {
+   "passed": 103,
+   "failed": 0
+  },
+  "softmax-fault": {
+   "passed": 6,
+   "failed": 0
+  }
+ },
+ "rows": [
+  {
+   "family": "control",
+   "id": "compiler-accepts-the-shipped-shaders",
+   "status": "passed",
+   "messages": []
+  },
+  {
+   "family": "control",
+   "id": "compiler-refuses-barrier-in-divergent-control-flow",
+   "status": "passed",
+   "mutantDiffers": true,
+   "messages": [
+    {
+     "type": "error",
+     "message": "'workgroupBarrier' must only be called from uniform control flow"
+    },
+    {
+     "type": "info",
+     "message": "control flow depends on possibly non-uniform value"
+    },
+    {
+     "type": "info",
+     "message": "builtin 'lid' of 'khan_softmax' may be non-uniform"
+    }
+   ]
+  },
+  {
+   "family": "control",
+   "id": "guard-removed-mutant-is-a-different-shader",
+   "status": "passed"
+  },
+  {
+   "family": "control",
+   "id": "guarded-shader-matches-the-definition-and-unguarded-variant-is-measured",
+   "status": "passed",
+   "guardedMismatches": 0,
+   "unguardedMismatches": 544,
+   "note": "the unguarded count is an observation about this compiler, not a pass criterion"
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x1x1x1-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 1,
+   "ms": 38.19999998807907,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x1x1x1-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 1,
+   "ms": 7.700000017881393,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x1x1x1-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 1,
+   "ms": 6.299999982118607,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x1x1x1-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 1,
+   "ms": 7.399999976158142,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x1x5x1-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    5,
+    1
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 1,
+   "ms": 9.199999988079071,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x1x5x1-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    5,
+    1
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 1,
+   "ms": 9.5,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x1x5x1-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    5,
+    1
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 1,
+   "ms": 8,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x1x5x1-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    5,
+    1
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 1,
+   "ms": 7.700000017881393,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x1x0x1-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 1,
+   "ms": 5.5999999940395355,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x1x0x1-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 1,
+   "ms": 6.5,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x1x0x1-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 1,
+   "ms": 9.599999994039536,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x1x0x1-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    0,
+    1
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 1,
+   "ms": 5.800000011920929,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x0x5x5-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    0,
+    5,
+    5
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 0,
+   "ms": 0.20000001788139343,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x0x5x5-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    0,
+    5,
+    5
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 0,
+   "ms": 0.10000002384185791,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x0x5x5-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    0,
+    5,
+    5
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 0,
+   "ms": 0,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x0x5x5-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    0,
+    5,
+    5
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 0,
+   "ms": 0,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x5x5x0-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    5,
+    5,
+    0
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 0,
+   "ms": 0.19999998807907104,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x5x5x0-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    5,
+    5,
+    0
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 0,
+   "ms": 0.5,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x5x5x0-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    5,
+    5,
+    0
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 0,
+   "ms": 0.09999999403953552,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x5x5x0-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    5,
+    5,
+    0
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 0,
+   "ms": 0.09999999403953552,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x7x9x5-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    7,
+    9,
+    5
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 35,
+   "ms": 5.5999999940395355,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x7x9x5-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    7,
+    9,
+    5
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 35,
+   "ms": 12,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x7x9x5-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    7,
+    9,
+    5
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 35,
+   "ms": 5.300000011920929,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x7x9x5-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    7,
+    9,
+    5
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 35,
+   "ms": 6.899999976158142,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x8x8x8-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    8,
+    8,
+    8
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 64,
+   "ms": 5.699999988079071,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x8x8x8-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    8,
+    8,
+    8
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 64,
+   "ms": 11.199999988079071,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x8x8x8-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    8,
+    8,
+    8
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 64,
+   "ms": 8,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x8x8x8-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    8,
+    8,
+    8
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 64,
+   "ms": 4.699999988079071,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x9x9x9-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    9,
+    9,
+    9
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 81,
+   "ms": 6,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x9x9x9-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    9,
+    9,
+    9
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 81,
+   "ms": 6.4000000059604645,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x9x9x9-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    9,
+    9,
+    9
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 81,
+   "ms": 4.5,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x9x9x9-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    9,
+    9,
+    9
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 81,
+   "ms": 5.5999999940395355,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x16x17x15-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    16,
+    17,
+    15
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 240,
+   "ms": 5.699999988079071,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x16x17x15-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    16,
+    17,
+    15
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 240,
+   "ms": 8.800000011920929,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x16x17x15-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    16,
+    17,
+    15
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 240,
+   "ms": 4.5999999940395355,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x16x17x15-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    16,
+    17,
+    15
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 240,
+   "ms": 9.299999982118607,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x17x7x33-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    17,
+    7,
+    33
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 561,
+   "ms": 4.4000000059604645,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x17x7x33-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    17,
+    7,
+    33
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 561,
+   "ms": 6.299999982118607,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x17x7x33-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    17,
+    7,
+    33
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 561,
+   "ms": 5.5999999940395355,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x17x7x33-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    17,
+    7,
+    33
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 561,
+   "ms": 6.300000011920929,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x33x129x31-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    33,
+    129,
+    31
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 1023,
+   "ms": 4.5999999940395355,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x33x129x31-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    33,
+    129,
+    31
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 1023,
+   "ms": 5.800000011920929,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x33x129x31-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    33,
+    129,
+    31
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 1023,
+   "ms": 14.300000011920929,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x33x129x31-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    33,
+    129,
+    31
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 1023,
+   "ms": 7.699999988079071,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x130x129x131-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    130,
+    129,
+    131
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 17030,
+   "ms": 8.800000011920929,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x130x129x131-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    130,
+    129,
+    131
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 17030,
+   "ms": 13.299999982118607,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x130x129x131-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    130,
+    129,
+    131
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 17030,
+   "ms": 8.5,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x130x129x131-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    130,
+    129,
+    131
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 17030,
+   "ms": 9.400000005960464,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-3x5x7x9-plain/uniform",
+   "status": "passed",
+   "shape": [
+    3,
+    5,
+    7,
+    9
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 135,
+   "ms": 5.800000011920929,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-3x5x7x9-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    3,
+    5,
+    7,
+    9
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 135,
+   "ms": 7.699999988079071,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-3x5x7x9-relu/uniform",
+   "status": "passed",
+   "shape": [
+    3,
+    5,
+    7,
+    9
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 135,
+   "ms": 5.799999982118607,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-3x5x7x9-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    3,
+    5,
+    7,
+    9
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 135,
+   "ms": 5.5999999940395355,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-2x17x9x10-plain/uniform",
+   "status": "passed",
+   "shape": [
+    2,
+    17,
+    9,
+    10
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 340,
+   "ms": 7.0999999940395355,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-2x17x9x10-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    2,
+    17,
+    9,
+    10
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 340,
+   "ms": 5.299999982118607,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-2x17x9x10-relu/uniform",
+   "status": "passed",
+   "shape": [
+    2,
+    17,
+    9,
+    10
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 340,
+   "ms": 6.0999999940395355,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-2x17x9x10-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    2,
+    17,
+    9,
+    10
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 340,
+   "ms": 3.7000000178813934,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-2x5x0x6-plain/uniform",
+   "status": "passed",
+   "shape": [
+    2,
+    5,
+    0,
+    6
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 60,
+   "ms": 5.799999982118607,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-2x5x0x6-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    2,
+    5,
+    0,
+    6
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 60,
+   "ms": 4.5,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-2x5x0x6-relu/uniform",
+   "status": "passed",
+   "shape": [
+    2,
+    5,
+    0,
+    6
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 60,
+   "ms": 10.099999994039536,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-2x5x0x6-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    2,
+    5,
+    0,
+    6
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 60,
+   "ms": 6.699999988079071,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x1x20000x1-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    20000,
+    1
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 1,
+   "ms": 13.300000011920929,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x1x20000x1-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    20000,
+    1
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 1,
+   "ms": 6.600000023841858,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x1x20000x1-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    20000,
+    1
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 1,
+   "ms": 10.399999976158142,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x1x20000x1-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    20000,
+    1
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 1,
+   "ms": 8.400000005960464,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x512x32x512-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    512,
+    32,
+    512
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 262144,
+   "ms": 7.799999982118607,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x512x32x512-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    512,
+    32,
+    512
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 262144,
+   "ms": 8.099999994039536,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x512x32x512-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    512,
+    32,
+    512
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 262144,
+   "ms": 9.5,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x512x32x512-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    512,
+    32,
+    512
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 262144,
+   "ms": 9.900000005960464,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x200x199x197-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    200,
+    199,
+    197
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 39400,
+   "ms": 7.600000023841858,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x200x199x197-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    200,
+    199,
+    197
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 39400,
+   "ms": 5.4000000059604645,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x200x199x197-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    200,
+    199,
+    197
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 39400,
+   "ms": 4.800000011920929,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x200x199x197-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    200,
+    199,
+    197
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 39400,
+   "ms": 8.899999976158142,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-6x65x66x67-plain/uniform",
+   "status": "passed",
+   "shape": [
+    6,
+    65,
+    66,
+    67
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 26130,
+   "ms": 8.700000017881393,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-6x65x66x67-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    6,
+    65,
+    66,
+    67
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 26130,
+   "ms": 6.299999982118607,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-6x65x66x67-relu/uniform",
+   "status": "passed",
+   "shape": [
+    6,
+    65,
+    66,
+    67
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 26130,
+   "ms": 6.4000000059604645,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-6x65x66x67-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    6,
+    65,
+    66,
+    67
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 26130,
+   "ms": 9.200000017881393,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x4099x3x5-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    4099,
+    3,
+    5
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 20495,
+   "ms": 6.0999999940395355,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x4099x3x5-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    4099,
+    3,
+    5
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 20495,
+   "ms": 8,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x4099x3x5-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    4099,
+    3,
+    5
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 20495,
+   "ms": 5.799999982118607,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x4099x3x5-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    4099,
+    3,
+    5
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 20495,
+   "ms": 6.9000000059604645,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x2x5x4099-plain/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    2,
+    5,
+    4099
+   ],
+   "relu": false,
+   "kind": "uniform",
+   "elements": 8198,
+   "ms": 17.299999982118607,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x2x5x4099-plain/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    2,
+    5,
+    4099
+   ],
+   "relu": false,
+   "kind": "signed-zeros",
+   "elements": 8198,
+   "ms": 5.4000000059604645,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x2x5x4099-relu/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    2,
+    5,
+    4099
+   ],
+   "relu": true,
+   "kind": "uniform",
+   "elements": 8198,
+   "ms": 18.200000017881393,
+   "released": true
+  },
+  {
+   "family": "matmul",
+   "id": "matmul-1x2x5x4099-relu/signed-zeros",
+   "status": "passed",
+   "shape": [
+    1,
+    2,
+    5,
+    4099
+   ],
+   "relu": true,
+   "kind": "signed-zeros",
+   "elements": 8198,
+   "ms": 20.400000005960464,
+   "released": true
+  },
+  {
+   "family": "matmul-fault",
+   "id": "a-nan",
+   "status": "passed",
+   "shape": [
+    1,
+    9,
+    9,
+    9
+   ],
+   "expectedIndex": 36,
+   "reportedIndex": 36,
+   "code": "COLLECTIVE_FAULT",
+   "validity": "invalid"
+  },
+  {
+   "family": "matmul-fault",
+   "id": "b-inf",
+   "status": "passed",
+   "shape": [
+    1,
+    9,
+    9,
+    9
+   ],
+   "expectedIndex": 4,
+   "reportedIndex": 4,
+   "code": "COLLECTIVE_FAULT",
+   "validity": "invalid"
+  },
+  {
+   "family": "matmul-fault",
+   "id": "product-overflow",
+   "status": "passed",
+   "shape": [
+    1,
+    9,
+    9,
+    9
+   ],
+   "expectedIndex": 0,
+   "reportedIndex": 0,
+   "code": "COLLECTIVE_FAULT",
+   "validity": "invalid"
+  },
+  {
+   "family": "matmul-fault",
+   "id": "two-sites-minimum",
+   "status": "passed",
+   "shape": [
+    1,
+    17,
+    5,
+    3
+   ],
+   "expectedIndex": 1,
+   "reportedIndex": 1,
+   "code": "COLLECTIVE_FAULT",
+   "validity": "invalid"
+  },
+  {
+   "family": "matmul-fault",
+   "id": "batched-a-inf",
+   "status": "passed",
+   "shape": [
+    3,
+    5,
+    7,
+    9
+   ],
+   "expectedIndex": 126,
+   "reportedIndex": 126,
+   "code": "COLLECTIVE_FAULT",
+   "validity": "invalid"
+  },
+  {
+   "family": "matmul-fault",
+   "id": "batched-b-nan",
+   "status": "passed",
+   "shape": [
+    3,
+    5,
+    7,
+    9
+   ],
+   "expectedIndex": 96,
+   "reportedIndex": 96,
+   "code": "COLLECTIVE_FAULT",
+   "validity": "invalid"
+  },
+  {
+   "family": "matmul-fault",
+   "id": "one-by-one",
+   "status": "passed",
+   "shape": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "expectedIndex": 0,
+   "reportedIndex": 0,
+   "code": "COLLECTIVE_FAULT",
+   "validity": "invalid"
+  },
+  {
+   "family": "matmul-fault",
+   "id": "last-element",
+   "status": "passed",
+   "shape": [
+    1,
+    130,
+    129,
+    131
+   ],
+   "expectedIndex": 22,
+   "reportedIndex": 22,
+   "code": "COLLECTIVE_FAULT",
+   "validity": "invalid"
+  },
+  {
+   "family": "matmul-fault",
+   "id": "sum-overflow",
+   "status": "passed",
+   "shape": [
+    1,
+    8,
+    8,
+    8
+   ],
+   "expectedIndex": 15,
+   "reportedIndex": 15,
+   "code": "COLLECTIVE_FAULT",
+   "validity": "invalid"
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x1/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    1
+   ],
+   "kind": "uniform",
+   "elements": 1,
+   "ms": 8.300000011920929,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x1/wide",
+   "status": "passed",
+   "shape": [
+    1,
+    1
+   ],
+   "kind": "wide",
+   "elements": 1,
+   "ms": 13.400000005960464,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x1/equal",
+   "status": "passed",
+   "shape": [
+    1,
+    1
+   ],
+   "kind": "equal",
+   "elements": 1,
+   "ms": 12.400000005960464,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x1/cutoff",
+   "status": "passed",
+   "shape": [
+    1,
+    1
+   ],
+   "kind": "cutoff",
+   "elements": 1,
+   "ms": 20.599999994039536,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x1/large",
+   "status": "passed",
+   "shape": [
+    1,
+    1
+   ],
+   "kind": "large",
+   "elements": 1,
+   "ms": 6.9000000059604645,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x2/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    2
+   ],
+   "kind": "uniform",
+   "elements": 2,
+   "ms": 9.599999994039536,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x2/wide",
+   "status": "passed",
+   "shape": [
+    1,
+    2
+   ],
+   "kind": "wide",
+   "elements": 2,
+   "ms": 15.599999994039536,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x2/equal",
+   "status": "passed",
+   "shape": [
+    1,
+    2
+   ],
+   "kind": "equal",
+   "elements": 2,
+   "ms": 25.80000001192093,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x2/cutoff",
+   "status": "passed",
+   "shape": [
+    1,
+    2
+   ],
+   "kind": "cutoff",
+   "elements": 2,
+   "ms": 7.199999988079071,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x2/large",
+   "status": "passed",
+   "shape": [
+    1,
+    2
+   ],
+   "kind": "large",
+   "elements": 2,
+   "ms": 17.80000001192093,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-3x1/uniform",
+   "status": "passed",
+   "shape": [
+    3,
+    1
+   ],
+   "kind": "uniform",
+   "elements": 3,
+   "ms": 7,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-3x1/wide",
+   "status": "passed",
+   "shape": [
+    3,
+    1
+   ],
+   "kind": "wide",
+   "elements": 3,
+   "ms": 8.900000005960464,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-3x1/equal",
+   "status": "passed",
+   "shape": [
+    3,
+    1
+   ],
+   "kind": "equal",
+   "elements": 3,
+   "ms": 8.700000017881393,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-3x1/cutoff",
+   "status": "passed",
+   "shape": [
+    3,
+    1
+   ],
+   "kind": "cutoff",
+   "elements": 3,
+   "ms": 8.100000023841858,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-3x1/large",
+   "status": "passed",
+   "shape": [
+    3,
+    1
+   ],
+   "kind": "large",
+   "elements": 3,
+   "ms": 12.700000017881393,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x63/uniform",
+   "status": "passed",
+   "shape": [
+    5,
+    63
+   ],
+   "kind": "uniform",
+   "elements": 315,
+   "ms": 20.600000023841858,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x63/wide",
+   "status": "passed",
+   "shape": [
+    5,
+    63
+   ],
+   "kind": "wide",
+   "elements": 315,
+   "ms": 12.400000005960464,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x63/equal",
+   "status": "passed",
+   "shape": [
+    5,
+    63
+   ],
+   "kind": "equal",
+   "elements": 315,
+   "ms": 8.099999994039536,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x63/cutoff",
+   "status": "passed",
+   "shape": [
+    5,
+    63
+   ],
+   "kind": "cutoff",
+   "elements": 315,
+   "ms": 22.200000017881393,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x63/large",
+   "status": "passed",
+   "shape": [
+    5,
+    63
+   ],
+   "kind": "large",
+   "elements": 315,
+   "ms": 40.29999998211861,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x255/uniform",
+   "status": "passed",
+   "shape": [
+    5,
+    255
+   ],
+   "kind": "uniform",
+   "elements": 1275,
+   "ms": 24.5,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x255/wide",
+   "status": "passed",
+   "shape": [
+    5,
+    255
+   ],
+   "kind": "wide",
+   "elements": 1275,
+   "ms": 21.400000005960464,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x255/equal",
+   "status": "passed",
+   "shape": [
+    5,
+    255
+   ],
+   "kind": "equal",
+   "elements": 1275,
+   "ms": 17.69999998807907,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x255/cutoff",
+   "status": "passed",
+   "shape": [
+    5,
+    255
+   ],
+   "kind": "cutoff",
+   "elements": 1275,
+   "ms": 13.899999976158142,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x255/large",
+   "status": "passed",
+   "shape": [
+    5,
+    255
+   ],
+   "kind": "large",
+   "elements": 1275,
+   "ms": 12.700000017881393,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x256/uniform",
+   "status": "passed",
+   "shape": [
+    5,
+    256
+   ],
+   "kind": "uniform",
+   "elements": 1280,
+   "ms": 33.400000005960464,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x256/wide",
+   "status": "passed",
+   "shape": [
+    5,
+    256
+   ],
+   "kind": "wide",
+   "elements": 1280,
+   "ms": 11,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x256/equal",
+   "status": "passed",
+   "shape": [
+    5,
+    256
+   ],
+   "kind": "equal",
+   "elements": 1280,
+   "ms": 14.200000017881393,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x256/cutoff",
+   "status": "passed",
+   "shape": [
+    5,
+    256
+   ],
+   "kind": "cutoff",
+   "elements": 1280,
+   "ms": 13.5,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x256/large",
+   "status": "passed",
+   "shape": [
+    5,
+    256
+   ],
+   "kind": "large",
+   "elements": 1280,
+   "ms": 14.900000005960464,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x257/uniform",
+   "status": "passed",
+   "shape": [
+    5,
+    257
+   ],
+   "kind": "uniform",
+   "elements": 1285,
+   "ms": 10.400000005960464,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x257/wide",
+   "status": "passed",
+   "shape": [
+    5,
+    257
+   ],
+   "kind": "wide",
+   "elements": 1285,
+   "ms": 6,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x257/equal",
+   "status": "passed",
+   "shape": [
+    5,
+    257
+   ],
+   "kind": "equal",
+   "elements": 1285,
+   "ms": 10.199999988079071,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x257/cutoff",
+   "status": "passed",
+   "shape": [
+    5,
+    257
+   ],
+   "kind": "cutoff",
+   "elements": 1285,
+   "ms": 8.699999988079071,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x257/large",
+   "status": "passed",
+   "shape": [
+    5,
+    257
+   ],
+   "kind": "large",
+   "elements": 1285,
+   "ms": 6.0999999940395355,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-3x511/uniform",
+   "status": "passed",
+   "shape": [
+    3,
+    511
+   ],
+   "kind": "uniform",
+   "elements": 1533,
+   "ms": 26.599999994039536,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-3x511/wide",
+   "status": "passed",
+   "shape": [
+    3,
+    511
+   ],
+   "kind": "wide",
+   "elements": 1533,
+   "ms": 28.69999998807907,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-3x511/equal",
+   "status": "passed",
+   "shape": [
+    3,
+    511
+   ],
+   "kind": "equal",
+   "elements": 1533,
+   "ms": 8.099999994039536,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-3x511/cutoff",
+   "status": "passed",
+   "shape": [
+    3,
+    511
+   ],
+   "kind": "cutoff",
+   "elements": 1533,
+   "ms": 15.600000023841858,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-3x511/large",
+   "status": "passed",
+   "shape": [
+    3,
+    511
+   ],
+   "kind": "large",
+   "elements": 1533,
+   "ms": 9.5,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-2x512/uniform",
+   "status": "passed",
+   "shape": [
+    2,
+    512
+   ],
+   "kind": "uniform",
+   "elements": 1024,
+   "ms": 5.699999988079071,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-2x512/wide",
+   "status": "passed",
+   "shape": [
+    2,
+    512
+   ],
+   "kind": "wide",
+   "elements": 1024,
+   "ms": 4.5,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-2x512/equal",
+   "status": "passed",
+   "shape": [
+    2,
+    512
+   ],
+   "kind": "equal",
+   "elements": 1024,
+   "ms": 16.599999994039536,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-2x512/cutoff",
+   "status": "passed",
+   "shape": [
+    2,
+    512
+   ],
+   "kind": "cutoff",
+   "elements": 1024,
+   "ms": 17.700000017881393,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-2x512/large",
+   "status": "passed",
+   "shape": [
+    2,
+    512
+   ],
+   "kind": "large",
+   "elements": 1024,
+   "ms": 11.599999994039536,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-2x513/uniform",
+   "status": "passed",
+   "shape": [
+    2,
+    513
+   ],
+   "kind": "uniform",
+   "elements": 1026,
+   "ms": 6.799999982118607,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-2x513/wide",
+   "status": "passed",
+   "shape": [
+    2,
+    513
+   ],
+   "kind": "wide",
+   "elements": 1026,
+   "ms": 20.299999982118607,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-2x513/equal",
+   "status": "passed",
+   "shape": [
+    2,
+    513
+   ],
+   "kind": "equal",
+   "elements": 1026,
+   "ms": 14,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-2x513/cutoff",
+   "status": "passed",
+   "shape": [
+    2,
+    513
+   ],
+   "kind": "cutoff",
+   "elements": 1026,
+   "ms": 17.30000001192093,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-2x513/large",
+   "status": "passed",
+   "shape": [
+    2,
+    513
+   ],
+   "kind": "large",
+   "elements": 1026,
+   "ms": 29,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-9x1025/uniform",
+   "status": "passed",
+   "shape": [
+    9,
+    1025
+   ],
+   "kind": "uniform",
+   "elements": 9225,
+   "ms": 8.400000005960464,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-9x1025/wide",
+   "status": "passed",
+   "shape": [
+    9,
+    1025
+   ],
+   "kind": "wide",
+   "elements": 9225,
+   "ms": 5.9000000059604645,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-9x1025/equal",
+   "status": "passed",
+   "shape": [
+    9,
+    1025
+   ],
+   "kind": "equal",
+   "elements": 9225,
+   "ms": 9.900000005960464,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-9x1025/cutoff",
+   "status": "passed",
+   "shape": [
+    9,
+    1025
+   ],
+   "kind": "cutoff",
+   "elements": 9225,
+   "ms": 9.900000005960464,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-9x1025/large",
+   "status": "passed",
+   "shape": [
+    9,
+    1025
+   ],
+   "kind": "large",
+   "elements": 9225,
+   "ms": 13.800000011920929,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x4099/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    4099
+   ],
+   "kind": "uniform",
+   "elements": 4099,
+   "ms": 11.600000023841858,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x4099/wide",
+   "status": "passed",
+   "shape": [
+    1,
+    4099
+   ],
+   "kind": "wide",
+   "elements": 4099,
+   "ms": 8.899999976158142,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x4099/equal",
+   "status": "passed",
+   "shape": [
+    1,
+    4099
+   ],
+   "kind": "equal",
+   "elements": 4099,
+   "ms": 6.199999988079071,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x4099/cutoff",
+   "status": "passed",
+   "shape": [
+    1,
+    4099
+   ],
+   "kind": "cutoff",
+   "elements": 4099,
+   "ms": 10.700000017881393,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x4099/large",
+   "status": "passed",
+   "shape": [
+    1,
+    4099
+   ],
+   "kind": "large",
+   "elements": 4099,
+   "ms": 8,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1000x3/uniform",
+   "status": "passed",
+   "shape": [
+    1000,
+    3
+   ],
+   "kind": "uniform",
+   "elements": 3000,
+   "ms": 9.699999988079071,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1000x3/wide",
+   "status": "passed",
+   "shape": [
+    1000,
+    3
+   ],
+   "kind": "wide",
+   "elements": 3000,
+   "ms": 10.200000017881393,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1000x3/equal",
+   "status": "passed",
+   "shape": [
+    1000,
+    3
+   ],
+   "kind": "equal",
+   "elements": 3000,
+   "ms": 17.899999976158142,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1000x3/cutoff",
+   "status": "passed",
+   "shape": [
+    1000,
+    3
+   ],
+   "kind": "cutoff",
+   "elements": 3000,
+   "ms": 17.19999998807907,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1000x3/large",
+   "status": "passed",
+   "shape": [
+    1000,
+    3
+   ],
+   "kind": "large",
+   "elements": 3000,
+   "ms": 13.400000005960464,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-64x4097/uniform",
+   "status": "passed",
+   "shape": [
+    64,
+    4097
+   ],
+   "kind": "uniform",
+   "elements": 262208,
+   "ms": 27.900000005960464,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-64x4097/wide",
+   "status": "passed",
+   "shape": [
+    64,
+    4097
+   ],
+   "kind": "wide",
+   "elements": 262208,
+   "ms": 11.799999982118607,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-64x4097/equal",
+   "status": "passed",
+   "shape": [
+    64,
+    4097
+   ],
+   "kind": "equal",
+   "elements": 262208,
+   "ms": 11.699999988079071,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-64x4097/cutoff",
+   "status": "passed",
+   "shape": [
+    64,
+    4097
+   ],
+   "kind": "cutoff",
+   "elements": 262208,
+   "ms": 14.299999982118607,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-64x4097/large",
+   "status": "passed",
+   "shape": [
+    64,
+    4097
+   ],
+   "kind": "large",
+   "elements": 262208,
+   "ms": 11.900000005960464,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x20000/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    20000
+   ],
+   "kind": "uniform",
+   "elements": 20000,
+   "ms": 9.700000017881393,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x20000/wide",
+   "status": "passed",
+   "shape": [
+    1,
+    20000
+   ],
+   "kind": "wide",
+   "elements": 20000,
+   "ms": 9.5,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x20000/equal",
+   "status": "passed",
+   "shape": [
+    1,
+    20000
+   ],
+   "kind": "equal",
+   "elements": 20000,
+   "ms": 12.300000011920929,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x20000/cutoff",
+   "status": "passed",
+   "shape": [
+    1,
+    20000
+   ],
+   "kind": "cutoff",
+   "elements": 20000,
+   "ms": 7,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x20000/large",
+   "status": "passed",
+   "shape": [
+    1,
+    20000
+   ],
+   "kind": "large",
+   "elements": 20000,
+   "ms": 11.599999994039536,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-257x65/uniform",
+   "status": "passed",
+   "shape": [
+    257,
+    65
+   ],
+   "kind": "uniform",
+   "elements": 16705,
+   "ms": 9.700000017881393,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-257x65/wide",
+   "status": "passed",
+   "shape": [
+    257,
+    65
+   ],
+   "kind": "wide",
+   "elements": 16705,
+   "ms": 9.299999982118607,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-257x65/equal",
+   "status": "passed",
+   "shape": [
+    257,
+    65
+   ],
+   "kind": "equal",
+   "elements": 16705,
+   "ms": 7.0999999940395355,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-257x65/cutoff",
+   "status": "passed",
+   "shape": [
+    257,
+    65
+   ],
+   "kind": "cutoff",
+   "elements": 16705,
+   "ms": 15.200000017881393,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-257x65/large",
+   "status": "passed",
+   "shape": [
+    257,
+    65
+   ],
+   "kind": "large",
+   "elements": 16705,
+   "ms": 11,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1031x1017/uniform",
+   "status": "passed",
+   "shape": [
+    1031,
+    1017
+   ],
+   "kind": "uniform",
+   "elements": 1048527,
+   "ms": 15.5,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1031x1017/wide",
+   "status": "passed",
+   "shape": [
+    1031,
+    1017
+   ],
+   "kind": "wide",
+   "elements": 1048527,
+   "ms": 19.5,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1031x1017/equal",
+   "status": "passed",
+   "shape": [
+    1031,
+    1017
+   ],
+   "kind": "equal",
+   "elements": 1048527,
+   "ms": 14.799999982118607,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1031x1017/cutoff",
+   "status": "passed",
+   "shape": [
+    1031,
+    1017
+   ],
+   "kind": "cutoff",
+   "elements": 1048527,
+   "ms": 16,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1031x1017/large",
+   "status": "passed",
+   "shape": [
+    1031,
+    1017
+   ],
+   "kind": "large",
+   "elements": 1048527,
+   "ms": 23.200000017881393,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-4x262139/uniform",
+   "status": "passed",
+   "shape": [
+    4,
+    262139
+   ],
+   "kind": "uniform",
+   "elements": 1048556,
+   "ms": 26.600000023841858,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-4x262139/wide",
+   "status": "passed",
+   "shape": [
+    4,
+    262139
+   ],
+   "kind": "wide",
+   "elements": 1048556,
+   "ms": 16.200000017881393,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-4x262139/equal",
+   "status": "passed",
+   "shape": [
+    4,
+    262139
+   ],
+   "kind": "equal",
+   "elements": 1048556,
+   "ms": 17.600000023841858,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-4x262139/cutoff",
+   "status": "passed",
+   "shape": [
+    4,
+    262139
+   ],
+   "kind": "cutoff",
+   "elements": 1048556,
+   "ms": 14.100000023841858,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-4x262139/large",
+   "status": "passed",
+   "shape": [
+    4,
+    262139
+   ],
+   "kind": "large",
+   "elements": 1048556,
+   "ms": 27.100000023841858,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x1048573/uniform",
+   "status": "passed",
+   "shape": [
+    1,
+    1048573
+   ],
+   "kind": "uniform",
+   "elements": 1048573,
+   "ms": 23.5,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x1048573/wide",
+   "status": "passed",
+   "shape": [
+    1,
+    1048573
+   ],
+   "kind": "wide",
+   "elements": 1048573,
+   "ms": 20.599999994039536,
+   "subnormalExpected": 6490,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x1048573/equal",
+   "status": "passed",
+   "shape": [
+    1,
+    1048573
+   ],
+   "kind": "equal",
+   "elements": 1048573,
+   "ms": 17.400000005960464,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x1048573/cutoff",
+   "status": "passed",
+   "shape": [
+    1,
+    1048573
+   ],
+   "kind": "cutoff",
+   "elements": 1048573,
+   "ms": 24.30000001192093,
+   "subnormalExpected": 13709,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x1048573/large",
+   "status": "passed",
+   "shape": [
+    1,
+    1048573
+   ],
+   "kind": "large",
+   "elements": 1048573,
+   "ms": 30.30000001192093,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1048573x1/uniform",
+   "status": "passed",
+   "shape": [
+    1048573,
+    1
+   ],
+   "kind": "uniform",
+   "elements": 1048573,
+   "ms": 16.399999976158142,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1048573x1/wide",
+   "status": "passed",
+   "shape": [
+    1048573,
+    1
+   ],
+   "kind": "wide",
+   "elements": 1048573,
+   "ms": 14.699999988079071,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1048573x1/equal",
+   "status": "passed",
+   "shape": [
+    1048573,
+    1
+   ],
+   "kind": "equal",
+   "elements": 1048573,
+   "ms": 18.5,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1048573x1/cutoff",
+   "status": "passed",
+   "shape": [
+    1048573,
+    1
+   ],
+   "kind": "cutoff",
+   "elements": 1048573,
+   "ms": 11.599999994039536,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1048573x1/large",
+   "status": "passed",
+   "shape": [
+    1048573,
+    1
+   ],
+   "kind": "large",
+   "elements": 1048573,
+   "ms": 11.699999988079071,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-0x5/uniform",
+   "status": "passed",
+   "shape": [
+    0,
+    5
+   ],
+   "kind": "uniform",
+   "elements": 0,
+   "ms": 0.10000002384185791,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-5x0/uniform",
+   "status": "passed",
+   "shape": [
+    5,
+    0
+   ],
+   "kind": "uniform",
+   "elements": 0,
+   "ms": 0.09999999403953552,
+   "subnormalExpected": 0,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax",
+   "id": "softmax-1x1000000/subnormal-quotients",
+   "status": "passed",
+   "shape": [
+    1,
+    1000000
+   ],
+   "kind": "subnormal-quotients",
+   "elements": 1000000,
+   "ms": 10.899999976158142,
+   "subnormalExpected": 400000,
+   "flushedToZero": 0,
+   "released": true
+  },
+  {
+   "family": "softmax-fault",
+   "id": "nan-first",
+   "status": "passed",
+   "shape": [
+    5,
+    70
+   ],
+   "expectedIndex": 0,
+   "reportedIndex": 0,
+   "code": "COLLECTIVE_FAULT"
+  },
+  {
+   "family": "softmax-fault",
+   "id": "inf-last",
+   "status": "passed",
+   "shape": [
+    5,
+    70
+   ],
+   "expectedIndex": 349,
+   "reportedIndex": 349,
+   "code": "COLLECTIVE_FAULT"
+  },
+  {
+   "family": "softmax-fault",
+   "id": "two-minimum",
+   "status": "passed",
+   "shape": [
+    5,
+    70
+   ],
+   "expectedIndex": 71,
+   "reportedIndex": 71,
+   "code": "COLLECTIVE_FAULT"
+  },
+  {
+   "family": "softmax-fault",
+   "id": "difference-overflow",
+   "status": "passed",
+   "shape": [
+    5,
+    70
+   ],
+   "expectedIndex": 210,
+   "reportedIndex": 210,
+   "code": "COLLECTIVE_FAULT"
+  },
+  {
+   "family": "softmax-fault",
+   "id": "adjacent",
+   "status": "passed",
+   "shape": [
+    5,
+    70
+   ],
+   "expectedIndex": 69,
+   "reportedIndex": 69,
+   "code": "COLLECTIVE_FAULT"
+  },
+  {
+   "family": "softmax-fault",
+   "id": "mixed-three",
+   "status": "passed",
+   "shape": [
+    5,
+    70
+   ],
+   "expectedIndex": 121,
+   "reportedIndex": 121,
+   "code": "COLLECTIVE_FAULT"
+  }
+ ],
+ "failures": [],
+ "subnormal_observations": {
+  "softmax_subnormal_expected": 420199,
+  "softmax_flushed_to_zero": 0
+ },
+ "unexpected_loopback_requests": [],
+ "status": "observed-all-passed"
+}

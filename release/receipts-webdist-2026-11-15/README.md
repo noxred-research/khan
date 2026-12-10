@@ -1,0 +1,10 @@
+# Web-dist linkage receipts (private period, 2026-11-15)
+
+First release manifest whose `web_dist` is not empty. A real web-dist (`add-a`, built by the packaged `khan` binary of the same clean build with `khan build --target wasm32-web --wasm-feature-sets`) was validated by the producer's own checks (`khan/tools/web_dist_check.mjs`: manifest structure, every listed file's size and digest, every Wasm module against its declared feature set, authorities and memory ceiling, no unlisted file), packed into a deterministic tar and attached with `release.py package --web-dist`.
+
+- `reproducibility.json`: `release.py repro` at commit `2438b164693e91925baeff610e193f3abff56c0a`; both binaries and the source archive identical across the two builds.
+- `releases/khan-0.1.0-webdist-rehearsal/`: signed manifest, detached signature and `meta/`. The manifest has two targets (`x86_64-linux-gnu-cpu`, and `wasm32-web-browser`, kind `browser`, `experimental`, naming no engine), the archive `khan-web-dist-9dedf5c11fe30bf5.tar` on the browser target, and `web_dist = [{web_package_manifest_digest: 9dedf5c1…, abi_version: scalar-wasm-0, feature_sets: [mvp, simd128, threads]}]`. `verification-report.json`: `ok` and `complete` true; the verifier re-reads the archive and checks that its `khan.web.json` is the entry's digest, that ABI and feature sets agree, and that every archived file matches its manifest digest. `node infrastructure/src/cli.mjs validate` accepts the manifest.
+- `tampered-archive-verification-report.json`: the same store with one byte of the archive flipped: refused (`digest mismatch`).
+- `private-period-test-trust.json`: public half of the private-period test key made for this run; the private key stays outside the repository.
+
+Not done: no browser or engine is qualified by this release; the real signer and trust-root custody, hosted delivery, counsel review of licenses and a named copyright holder stay external. The packager cannot prove which compiler built the supplied directory (the manifest says so in the target's limitations); here it was the packaged binary of build `a`, which this README records and the manifest does not.

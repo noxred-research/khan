@@ -1,0 +1,13 @@
+== softmax: 19 bar.sync in Khan PTX, 0 in mutant
+-- sm racecheck
+khan_native_softmax_f32_w256: fault=0xffffffff rows-not-summing-to-one: 0 of 5
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- sm synccheck
+khan_native_softmax_f32_w256: fault=0xffffffff rows-not-summing-to-one: 0 of 5
+========= ERROR SUMMARY: 0 errors
+-- sm.mutant racecheck
+khan_native_softmax_f32_w256: fault=0xffffffff rows-not-summing-to-one: 5 of 5
+========= RACECHECK SUMMARY: 17 hazards displayed (8 errors, 9 warnings)
+-- sm.mutant synccheck
+khan_native_softmax_f32_w256: fault=0xffffffff rows-not-summing-to-one: 5 of 5
+========= ERROR SUMMARY: 0 errors

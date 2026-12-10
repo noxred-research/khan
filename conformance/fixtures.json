@@ -1,0 +1,2030 @@
+{
+  "schema_version": 1,
+  "kind": "khan-production-conformance-corpus",
+  "corpus_version": "local-scalar-resources-print-3",
+  "policy": "Every fixed environment cell is reported; pending and not-applicable cells never count as passing.",
+  "cases": [
+    {
+      "id": "i64-wrap",
+      "category": "arithmetic-positive",
+      "source": "fn main(){9223372036854775807 1 + println -9223372036854775808 1 - println -9223372036854775808 neg println}",
+      "oracle": {
+        "kind": "signed-wrap",
+        "width": 64,
+        "operations": [
+          [
+            "add",
+            9223372036854775807,
+            1
+          ],
+          [
+            "subtract",
+            -9223372036854775808,
+            1
+          ],
+          [
+            "negate",
+            -9223372036854775808
+          ]
+        ],
+        "expected_lines": [
+          "-9223372036854775808",
+          "9223372036854775807",
+          "-9223372036854775808"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "-9223372036854775808\n9223372036854775807\n-9223372036854775808\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "-9223372036854775808\n9223372036854775807\n-9223372036854775808\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "-9223372036854775808\n9223372036854775807\n-9223372036854775808\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "i32-wrap",
+      "category": "arithmetic-positive",
+      "source": "fn main(){2147483647i32 1i32 + println -2147483648i32 neg println}",
+      "oracle": {
+        "kind": "signed-wrap",
+        "width": 32,
+        "operations": [
+          [
+            "add",
+            2147483647,
+            1
+          ],
+          [
+            "negate",
+            -2147483648
+          ]
+        ],
+        "expected_lines": [
+          "-2147483648",
+          "-2147483648"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "-2147483648\n-2147483648\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "-2147483648\n-2147483648\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "-2147483648\n-2147483648\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "signed-div-rem-shift",
+      "category": "arithmetic-positive",
+      "source": "fn main(){-7 3 / println -7 3 % println -8 2 >> println 1 63 << println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "-2\n-1\n-2\n-9223372036854775808\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "-2\n-1\n-2\n-9223372036854775808\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "-2\n-1\n-2\n-9223372036854775808\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "-2\n-1\n-2\n-9223372036854775808\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "zero-divisor-output-preserved",
+      "category": "runtime-negative",
+      "source": "fn main(){7 print 1 0 / drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "7",
+        "diagnostic_codes": [
+          "R001"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "7",
+            "diagnostic_codes": [
+              "R001"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "7",
+            "diagnostic_codes": [
+              "R001"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "7",
+            "diagnostic_codes": [
+              "R001"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "zero-remainder",
+      "category": "runtime-negative",
+      "source": "fn main(){5i32 0i32 % drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "R001"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R001"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R001"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R001"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "i64-division-overflow",
+      "category": "runtime-negative",
+      "source": "fn main(){-9223372036854775808 -1 / drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "R002"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R002"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R002"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R002"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "i32-remainder-overflow",
+      "category": "runtime-negative",
+      "source": "fn main(){-2147483648i32 -1i32 % drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "R002"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R002"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R002"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R002"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "negative-shift",
+      "category": "runtime-negative",
+      "source": "fn main(){1 -1 << drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "R003"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R003"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R003"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R003"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "width-shift",
+      "category": "runtime-negative",
+      "source": "fn main(){1i32 32i32 >> drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "R003"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R003"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R003"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R003"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "integer-cast-out-of-range",
+      "category": "runtime-negative",
+      "source": "fn main(){2147483648 i32.cast drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "R004"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R004"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R004"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R004"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "float-truncate-lower-bound",
+      "category": "arithmetic-positive",
+      "source": "fn main(){-2147483648.9f64 i32.cast println 7.9f64 i64.cast println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "-2147483648\n7\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "-2147483648\n7\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "-2147483648\n7\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "-2147483648\n7\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "nan-to-integer",
+      "category": "runtime-negative",
+      "source": "fn main(){0.0f64 0.0f64 / i64.cast drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "R004"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R004"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R004"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R004"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "infinity-to-integer",
+      "category": "runtime-negative",
+      "source": "fn main(){1.0f64 0.0f64 / i32.cast drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "R004"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R004"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R004"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R004"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "float-narrow-overflow",
+      "category": "runtime-negative",
+      "source": "fn main(){3.5e38f64 f32.cast drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "R004"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R004"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R004"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R004"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "float-nan-and-negative-zero",
+      "category": "arithmetic-positive",
+      "source": "fn main(){0.0f64 0.0f64 / dup != println 1.0f64 0.0f64 neg / 0.0f64 < println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "true\ntrue\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\ntrue\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\ntrue\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\ntrue\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "branch-carried-loop",
+      "category": "control-positive",
+      "source": "fn main(){0 while{dup 5 <}{1 +} dup 5 == if{42 println}else{99 println} drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "42\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "loop-condition-updates-carried-value",
+      "category": "control-positive",
+      "source": "fn main(){0 while{1 + dup 3 <}{} println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "3\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "multiple-results",
+      "category": "control-positive",
+      "source": "fn pair(x i32)->(i32,bool){x true} fn main(){7i32 pair println println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "true\n7\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\n7\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\n7\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "true\n7\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "finite-recursion",
+      "category": "control-positive",
+      "source": "fn fact(n i64)->i64{n 1 <= if{1}else{n n 1 - fact *}} fn main(){6 fact println}",
+      "oracle": {
+        "kind": "factorial",
+        "n": 6,
+        "expected_stdout": "720\n"
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "720\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "720\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "720\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "instruction-budget",
+      "category": "runtime-negative",
+      "source": "fn main(){while{true}{}}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "R100"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R100"
+            ]
+          },
+          "arguments": [
+            "--steps",
+            "15"
+          ]
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "This is an interpreter instruction-budget case; unbounded native/Wasm code is deliberately not run."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "This is an interpreter instruction-budget case; unbounded native/Wasm code is deliberately not run."
+        }
+      }
+    },
+    {
+      "id": "unknown-word",
+      "category": "frontend-negative",
+      "source": "fn main(){missing}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Compiler/source ownership invariant rejection before execution.",
+        "diagnostic_codes": [
+          "E0203"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0203"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        }
+      }
+    },
+    {
+      "id": "stack-underflow",
+      "category": "frontend-negative",
+      "source": "fn main(){+}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Compiler/source ownership invariant rejection before execution.",
+        "diagnostic_codes": [
+          "E0204"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0204"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        }
+      }
+    },
+    {
+      "id": "type-mismatch",
+      "category": "frontend-negative",
+      "source": "fn main(){true 1 + drop}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Compiler/source ownership invariant rejection before execution.",
+        "diagnostic_codes": [
+          "E0205"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0205"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        }
+      }
+    },
+    {
+      "id": "branch-stack-mismatch",
+      "category": "frontend-negative",
+      "source": "fn main(){true if{1}else{}}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Compiler/source ownership invariant rejection before execution.",
+        "diagnostic_codes": [
+          "E0207"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0207"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        }
+      }
+    },
+    {
+      "id": "loop-stack-mismatch",
+      "category": "frontend-negative",
+      "source": "fn main(){while{true}{1}}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Compiler/source ownership invariant rejection before execution.",
+        "diagnostic_codes": [
+          "E0208"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0208"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        }
+      }
+    },
+    {
+      "id": "integer-literal-overflow",
+      "category": "frontend-negative",
+      "source": "fn main(){9223372036854775808 drop}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Compiler/source ownership invariant rejection before execution.",
+        "diagnostic_codes": [
+          "E0105"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0105"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        }
+      }
+    },
+    {
+      "id": "duplicate-function",
+      "category": "frontend-negative",
+      "source": "fn main(){} fn main(){}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Compiler/source ownership invariant rejection before execution.",
+        "diagnostic_codes": [
+          "E0201"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0201"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        }
+      }
+    },
+    {
+      "id": "unsupported-token",
+      "category": "frontend-negative",
+      "source": "fn main(){λ}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Compiler/source ownership invariant rejection before execution.",
+        "diagnostic_codes": [
+          "E0002"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0002"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        }
+      }
+    },
+    {
+      "id": "owner-use-after-move",
+      "category": "ownership-negative",
+      "source": "fn identity(take b Buffer<i64>)->Buffer<i64>{b} fn main(){2 buffer.new let b b identity drop b buffer.len drop}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Compiler/source ownership invariant rejection before execution.",
+        "diagnostic_codes": [
+          "E0300",
+          "O100"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0300",
+              "O100"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        }
+      }
+    },
+    {
+      "id": "shared-exclusive-alias",
+      "category": "ownership-negative",
+      "source": "fn use(in a Buffer<i64>,inout b Buffer<i64>){} fn main(){2 buffer.new let b b b use}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Compiler/source ownership invariant rejection before execution.",
+        "diagnostic_codes": [
+          "E0300",
+          "O101"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0300",
+              "O101"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        }
+      }
+    },
+    {
+      "id": "borrowed-owner-escape",
+      "category": "ownership-negative",
+      "source": "fn escape(in b Buffer<i64>)->Buffer<i64>{b} fn main(){}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Compiler/source ownership invariant rejection before execution.",
+        "diagnostic_codes": [
+          "E0300",
+          "O107"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0300",
+              "O107"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        }
+      }
+    },
+    {
+      "id": "owner-branch-disagreement",
+      "category": "ownership-negative",
+      "source": "fn main(){1 buffer.new let b true if{b buffer.drop}else{}}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Compiler/source ownership invariant rejection before execution.",
+        "diagnostic_codes": [
+          "E0300",
+          "O200"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0300",
+              "O200"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        }
+      }
+    },
+    {
+      "id": "owner-dup",
+      "category": "ownership-negative",
+      "source": "fn main(){1 buffer.new dup drop drop}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Compiler/source ownership invariant rejection before execution.",
+        "diagnostic_codes": [
+          "E0205"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0205"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Source must be rejected before any backend execution."
+        }
+      }
+    },
+    {
+      "id": "buffer-zero-initialization",
+      "category": "buffer-positive",
+      "source": "fn main(){3 buffer.new let b b 0 buffer.get println b buffer.len println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "0\n3\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0\n3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0\n3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0\n3\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "buffer-borrowed-mutation",
+      "category": "buffer-positive",
+      "source": "fn write(inout b Buffer<i64>){b 0 42 buffer.set} fn read(in b Buffer<i64>)->i64{b 0 buffer.get} fn main(){2 buffer.new let b b write b read println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "42\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 3 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "42\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "buffer-bounds-output-preserved",
+      "category": "buffer-negative",
+      "source": "fn fail(inout b Buffer<i64>){9 println b 1 3 buffer.set} fn main(){1 buffer.new let b b fail}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "9\n",
+        "diagnostic_codes": [
+          "R005"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 2 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "9\n",
+            "diagnostic_codes": [
+              "R005"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "9\n",
+            "diagnostic_codes": [
+              "R005"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "9\n",
+            "diagnostic_codes": [
+              "R005"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "buffer-negative-allocation",
+      "category": "buffer-negative",
+      "source": "fn main(){-1 buffer.new drop}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Independent expected result from the documented operation/control/resource contract; not derived from compiler output.",
+        "expected_stdout": "",
+        "diagnostic_codes": [
+          "R105"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "R105"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "float-print-f32-roundtrip",
+      "category": "float-print-positive",
+      "source": "fn main(){0.1f32 println -0.0f32 println 0.1f32 0.2f32 + println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Frozen reference/native scalar Display contract before the Wasm formatter change: shortest type-specific round-trip decimal in plain notation, signed zero, and NaN/inf/-inf; not derived from Wasm output.",
+        "expected_stdout": "0.1\n-0\n0.3\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0.1\n-0\n0.3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0.1\n-0\n0.3\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0.1\n-0\n0.3\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "float-print-f64-decimal-scale",
+      "category": "float-print-positive",
+      "source": "fn main(){1e-8f64 println 1e21f64 println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Frozen reference/native scalar Display contract before the Wasm formatter change: shortest type-specific round-trip decimal in plain notation, signed zero, and NaN/inf/-inf; not derived from Wasm output.",
+        "expected_stdout": "0.00000001\n1000000000000000000000\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0.00000001\n1000000000000000000000\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0.00000001\n1000000000000000000000\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0.00000001\n1000000000000000000000\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "float-print-f32-special",
+      "category": "float-print-positive",
+      "source": "fn main(){0.0f32 0.0f32 / println 1.0f32 0.0f32 / println -1.0f32 0.0f32 / println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Frozen reference/native scalar Display contract before the Wasm formatter change: shortest type-specific round-trip decimal in plain notation, signed zero, and NaN/inf/-inf; not derived from Wasm output.",
+        "expected_stdout": "NaN\ninf\n-inf\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "NaN\ninf\n-inf\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "NaN\ninf\n-inf\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "NaN\ninf\n-inf\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "float-print-f64-special",
+      "category": "float-print-positive",
+      "source": "fn main(){0.0f64 0.0f64 / println 1.0f64 0.0f64 / println -1.0f64 0.0f64 / println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Frozen reference/native scalar Display contract before the Wasm formatter change: shortest type-specific round-trip decimal in plain notation, signed zero, and NaN/inf/-inf; not derived from Wasm output.",
+        "expected_stdout": "NaN\ninf\n-inf\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "NaN\ninf\n-inf\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "NaN\ninf\n-inf\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "NaN\ninf\n-inf\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "float-print-subnormal",
+      "category": "float-print-positive",
+      "source": "fn main(){1e-45f32 println 5e-324f64 println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Frozen reference/native scalar Display contract before the Wasm formatter change: shortest type-specific round-trip decimal in plain notation, signed zero, and NaN/inf/-inf; not derived from Wasm output.",
+        "expected_stdout": "0.000000000000000000000000000000000000000000001\n0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0.000000000000000000000000000000000000000000001\n0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0.000000000000000000000000000000000000000000001\n0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "0.000000000000000000000000000000000000000000001\n0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "float-print-shortest-decimal-ties",
+      "category": "float-print-positive",
+      "source": "fn main(){1000000000000000.25f64 println -1000000000000000.25f64 println 700882402927233.25f64 println 1048576.25f32 println 1048576.75f32 println}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Exact binary quarter values admit equally short decimal neighbours. Freeze the existing Rust reference/native Display tie choice (away from zero in these examples), separately from binary arithmetic rounding; never derive the golden from JavaScript String().",
+        "expected_stdout": "1000000000000000.3\n-1000000000000000.3\n700882402927233.3\n1048576.3\n1048576.8\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1000000000000000.3\n-1000000000000000.3\n700882402927233.3\n1048576.3\n1048576.8\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1000000000000000.3\n-1000000000000000.3\n700882402927233.3\n1048576.3\n1048576.8\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1000000000000000.3\n-1000000000000000.3\n700882402927233.3\n1048576.3\n1048576.8\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    }
+  ],
+  "change_history": [
+    {
+      "previous_version": "local-scalar-resources-1",
+      "previous_corpus_sha256": "ddd347387e79d50638b94e3b17873f3fbd9acb48c39d22b17b3b3e37b1b08700",
+      "legacy_37_source_expectation_projection_sha256": "2e2d39d026e9a67e7c1a77a62c12b4ec17d2b6b9a70f9c0497dee8f844697d72",
+      "preserved": "All 37 legacy IDs, sources and exact stdout/diagnostic expectations; no golden rebaseline.",
+      "promoted_cells": [
+        {
+          "case_id": "buffer-zero-initialization",
+          "environment": "native"
+        },
+        {
+          "case_id": "buffer-zero-initialization",
+          "environment": "wasm"
+        },
+        {
+          "case_id": "buffer-borrowed-mutation",
+          "environment": "native"
+        },
+        {
+          "case_id": "buffer-borrowed-mutation",
+          "environment": "wasm"
+        },
+        {
+          "case_id": "buffer-bounds-output-preserved",
+          "environment": "native"
+        },
+        {
+          "case_id": "buffer-bounds-output-preserved",
+          "environment": "wasm"
+        },
+        {
+          "case_id": "buffer-negative-allocation",
+          "environment": "native"
+        },
+        {
+          "case_id": "buffer-negative-allocation",
+          "environment": "wasm"
+        }
+      ],
+      "review_basis": "Coordinator authorized required buffer backend cells after five actual native source scenarios and actual Wasm resource direct/Worker execution; new complete-corpus observations remain necessary.",
+      "feature_evidence_sources": [
+        "khan/tests/native.rs::native_source_resource_modes_returns_and_cleanup_match_reference",
+        "khan/runtime/buffers.rs",
+        "khan/web/buffer-runtime.mjs",
+        "khan/web/wasm-runtime.mjs",
+        "khan/web/test/buffer-runtime.test.mjs"
+      ],
+      "added_cases": [
+        "float-print-f32-roundtrip",
+        "float-print-f64-decimal-scale",
+        "float-print-f32-special",
+        "float-print-f64-special",
+        "float-print-subnormal"
+      ],
+      "qualification": false
+    }
+  ],
+  "change_record": {
+    "previous_version": "local-scalar-resources-print-2",
+    "previous_corpus_sha256": "654648383b85ff4767cd657d2c34a91433e5b22ded8cd89fe84b4ee8415efbd9",
+    "legacy_42_source_expectation_projection_sha256": "f496ce694680475feffedc969792d536ce02cd37ccc7d776d7f5c68dccd7ec25",
+    "preserved": "All 42 earlier IDs, sources and exact expected output/diagnostic fields; no rebaseline.",
+    "added_cases": [
+      "float-print-shortest-decimal-ties"
+    ],
+    "review_basis": "Coordinator requested explicit shortest-decimal tie regressions after independent Rust/JavaScript disagreement was reproduced.",
+    "qualification": false
+  }
+}

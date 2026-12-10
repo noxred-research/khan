@@ -1,0 +1,3852 @@
+{
+ "schema_version": 1,
+ "kind": "khan-gpu-vm-host-qualification-receipt",
+ "profile_id": "playwright-chromium-1254",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "Both common32 GPU VM WGSL dispatch forms (switch, select-chain) executed through the production GPU VM host (createGpuVmSession on a GpuRuntime) in the engine's WebGPU adapter, compared with the native CPU VM and independent Python reference over same-PC, distinct-PC and continuation-fault workloads; under-dispatch and lane-collision launch shapes refused by the host (with raw-device negative controls); static WGSL structure checked for collectives and returns in the interpreter loop. Chromium-family runs need command-line WebGPU flags (experimental). No performance, wall-clock preemption, cross-adapter or profile qualification claim.",
+ "measured_at_utc": "2026-11-14T06:37:48.451Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "chromium",
+  "source": "Playwright cache chromium-1254",
+  "executable": "~/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome",
+  "version_output": "Google Chrome for Testing 158.0.8127.18",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+ },
+ "inputs": {
+  "harness_sha256": {
+   "khan/vm/web/gpu-qualification-run.mjs": "51b009477d724d628fdf4639c4f43a04d7f8fa45e0aa356bd80512723848811d",
+   "khan/vm/web/gpu-qualification-page.mjs": "823b34c9e5e4cec9807343fac1a0d8572b0761d88e93dc22c79314614e05604a",
+   "khan/vm/web/gpu-qualification-lib.mjs": "e0f4f24988a9b1812ff8277e85820f2b096d037e2d19dcc7940246f5429a79c5",
+   "khan/vm/web/gpu-static-check.mjs": "77325d41996cc4c3c8a9b128094431aa7f60957844807d3813fb3101de699c72",
+   "khan/vm/web/gpu-host.mjs": "4ed74878cac5b44e76b13bd47edd25d8cd343912773b640e5108828533a3682c",
+   "khan/vm/web/gpu-package.mjs": "91b1d9e6452f588820cdd2552118b4d8643446c40a265a92cfccd50cb1808200",
+   "khan/vm/web/gpu-differential.mjs": "7b0c9c0c0f4ab14d757211d86aefedf17d222cf417039369ae3f3920671d635c",
+   "khan/vm/web/test-gpu-vm.mjs": "bf86e06cb1e6b245a7c51f1d05c7ad25f164e0850477023eda72410d52d8c944",
+   "khan/vm/web/contract.mjs": "be100666d49411eaa8992c1e920a0213ec4cb1de65c30023ecce63e01559b9bc",
+   "khan/vm/examples/gpu_qualification_corpus.rs": "3b8bddf0f0f09d62ac13210c5a374ed3916db629da3eb9f01afc84b36f7d9736",
+   "khan/vm/examples/gpu_corpus.rs": "34e0b31458967080e490d68702f0558cebb7e785751da28e2cf4ae32fd8dc5d2",
+   "khan/vm/src/wgsl.rs": "f0fd377a994a561a2320e5a198c3550d76b13c81600523a88a904c822cd6e61d",
+   "khan/vm/generated/vm-switch.wgsl": "e16aea7f6d2d1163b86043b645e444c491025759b2a7213174e34acef0081fd4",
+   "khan/vm/generated/vm-select.wgsl": "d7545bee1c28b6edf13cfc1a4c64e9ed022074cfb95266bcfb881d020ae6322e",
+   "khan/vm/generated/gpu-contract.mjs": "3369a2933e6f962b6d90460179985364ca3b2f71234b1e4016faaa2515a2fcce",
+   "khan/vm/generated/reference.py": "dbca1e0d4a82695d0593e8ab821c5172c2686ddc6ed5101517b6d1e3883feaa3",
+   "khan/web/runtime.mjs": "3f645a0e629ebfe7d6e7ddb6006a63c49f6dad0c33e3f1bdc604d6bcf075c7dd",
+   "khan/web/qualification/engines.mjs": "410dbc74e1790e84d649544e920d3f2b7aabffbe59fb35b8a869c9d4d7bdd174",
+   "khan/web/qualification/run-webgpu.mjs": "c38628eec386ebb07ef75fbd40abcadb1e6f7d23431df4aaa4a6606f06662659"
+  },
+  "qualification_corpus": {
+   "manifest": "gpu-qualification-corpus.json",
+   "manifest_sha256": "61c7a0431ba49aac6534d1d5e46f16b0fc733f2d381ba6d5bf08b07dee570365",
+   "cases": 21,
+   "packages": 42,
+   "package_sha256_of_sorted": "d22147d134dec3adb31b5fdbb0b92cf7457b0ec745461848d06276b908e9aac5",
+   "claim_class": "production-cpu-independent-reference-oracle-not-device-evidence"
+  },
+  "baseline_corpus": {
+   "manifest": "gpu-corpus.json",
+   "manifest_sha256": "4c37309c856ed877e6fbcfdd05bdb8bc06c72ac3d3c53540af54e14c15198d08",
+   "cases": 59,
+   "packages": 118,
+   "package_sha256_of_sorted": "7c613bbf870a76879fa4d0afdf91781ef54867223678b5c046ab75fed82a5f14",
+   "claim_class": "production-cpu-independent-reference-oracle-not-device-evidence"
+  }
+ },
+ "launch_attempts": [
+  {
+   "attempt": 1,
+   "outcome": "report",
+   "launch_failure": null,
+   "seconds": 11
+  }
+ ],
+ "flags": [
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--disable-extensions",
+  "--disable-sync",
+  "--disable-background-networking",
+  "--proxy-server=http://127.0.0.1:9",
+  "--proxy-bypass-list=<-loopback>;127.0.0.1",
+  "--user-data-dir=<fresh private profile>",
+  "--enable-unsafe-webgpu",
+  "--ignore-gpu-blocklist",
+  "--enable-features=Vulkan",
+  "--use-angle=vulkan",
+  "--disable-vulkan-surface",
+  "--no-sandbox"
+ ],
+ "experimental": true,
+ "display": "xvfb (headed)",
+ "adapter": {
+  "available": true,
+  "vendor": "nvidia",
+  "architecture": "blackwell",
+  "device": "",
+  "description": "",
+  "isFallbackAdapter": false,
+  "features": [
+   "atomic-vec2u-min-max",
+   "bgra8unorm-storage",
+   "chromium-experimental-multi-draw-indirect",
+   "chromium-experimental-sampling-resource-table",
+   "chromium-experimental-subgroup-matrix",
+   "chromium-experimental-timestamp-query-inside-passes",
+   "clip-distances",
+   "core-features-and-limits",
+   "depth-clip-control",
+   "depth32float-stencil8",
+   "dual-source-blending",
+   "float32-blendable",
+   "float32-filterable",
+   "indirect-first-instance",
+   "primitive-index",
+   "rg11b10ufloat-renderable",
+   "shader-f16",
+   "subgroup-size-control",
+   "subgroups",
+   "texture-component-swizzle",
+   "texture-compression-bc",
+   "texture-compression-bc-sliced-3d",
+   "texture-compression-unaligned",
+   "texture-formats-tier1",
+   "texture-formats-tier2",
+   "timestamp-query"
+  ],
+  "limits": {
+   "maxStorageBuffersPerShaderStage": 16,
+   "maxUniformBuffersPerShaderStage": 12,
+   "maxUniformBufferBindingSize": 65536,
+   "maxBindingsPerBindGroup": 1000,
+   "maxComputeWorkgroupsPerDimension": 65535,
+   "maxComputeInvocationsPerWorkgroup": 1024,
+   "maxStorageBufferBindingSize": 2147483644,
+   "maxBufferSize": 4294967292
+  }
+ },
+ "adapter_kind": "hardware-or-driver-reported",
+ "counts": {
+  "same-pc/switch": {
+   "passed": 8,
+   "failed": 0,
+   "observed": 0
+  },
+  "same-pc/select-chain": {
+   "passed": 8,
+   "failed": 0,
+   "observed": 0
+  },
+  "distinct-pc/switch": {
+   "passed": 8,
+   "failed": 0,
+   "observed": 0
+  },
+  "distinct-pc/select-chain": {
+   "passed": 8,
+   "failed": 0,
+   "observed": 0
+  },
+  "continuation-fault/switch": {
+   "passed": 5,
+   "failed": 0,
+   "observed": 0
+  },
+  "continuation-fault/select-chain": {
+   "passed": 5,
+   "failed": 0,
+   "observed": 0
+  },
+  "under-dispatch/switch": {
+   "passed": 24,
+   "failed": 0,
+   "observed": 0
+  },
+  "under-dispatch/select-chain": {
+   "passed": 24,
+   "failed": 0,
+   "observed": 0
+  },
+  "lane-collision/switch": {
+   "passed": 21,
+   "failed": 0,
+   "observed": 6
+  },
+  "lane-collision/select-chain": {
+   "passed": 21,
+   "failed": 0,
+   "observed": 6
+  },
+  "static-wgsl/switch": {
+   "passed": 1,
+   "failed": 0,
+   "observed": 0
+  },
+  "static-wgsl/select-chain": {
+   "passed": 1,
+   "failed": 0,
+   "observed": 0
+  }
+ },
+ "rows": [
+  {
+   "family": "same-pc",
+   "id": "same-pc-affine-2",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 2,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 14,
+    "padding": 18,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 1,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "136b9090a54c4b2d49dbb64f456606f64bab16a9f395463720b81c38089c7514",
+    "elapsedMs": 34
+   }
+  },
+  {
+   "family": "same-pc",
+   "id": "same-pc-affine-2",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 2,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 14,
+    "padding": 18,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 1,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "0020b1160f94f69f4fa858faf154aea778aaf91dc0c8f722e523e6730dc60fa6",
+    "elapsedMs": 40
+   }
+  },
+  {
+   "family": "same-pc",
+   "id": "same-pc-affine-64",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 64,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 448,
+    "padding": 576,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 1,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "136b9090a54c4b2d49dbb64f456606f64bab16a9f395463720b81c38089c7514",
+    "elapsedMs": 10
+   }
+  },
+  {
+   "family": "same-pc",
+   "id": "same-pc-affine-64",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 64,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 448,
+    "padding": 576,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 1,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "0020b1160f94f69f4fa858faf154aea778aaf91dc0c8f722e523e6730dc60fa6",
+    "elapsedMs": 10
+   }
+  },
+  {
+   "family": "same-pc",
+   "id": "same-pc-affine-257",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 257,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 1799,
+    "padding": 2313,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 1,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "136b9090a54c4b2d49dbb64f456606f64bab16a9f395463720b81c38089c7514",
+    "elapsedMs": 14
+   }
+  },
+  {
+   "family": "same-pc",
+   "id": "same-pc-affine-257",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 257,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 1799,
+    "padding": 2313,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 1,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "0020b1160f94f69f4fa858faf154aea778aaf91dc0c8f722e523e6730dc60fa6",
+    "elapsedMs": 14
+   }
+  },
+  {
+   "family": "same-pc",
+   "id": "same-pc-affine-4096",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 4096,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 28672,
+    "padding": 36864,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 1,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "136b9090a54c4b2d49dbb64f456606f64bab16a9f395463720b81c38089c7514",
+    "elapsedMs": 120
+   }
+  },
+  {
+   "family": "same-pc",
+   "id": "same-pc-affine-4096",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 4096,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 28672,
+    "padding": 36864,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 1,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "0020b1160f94f69f4fa858faf154aea778aaf91dc0c8f722e523e6730dc60fa6",
+    "elapsedMs": 118
+   }
+  },
+  {
+   "family": "same-pc",
+   "id": "same-pc-memory-64",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 64,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 576,
+    "padding": 448,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 1,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "1974b81fc6f60f8486807f4d004c863b23850caa244ed9bea4834a293b86640f",
+    "elapsedMs": 30
+   }
+  },
+  {
+   "family": "same-pc",
+   "id": "same-pc-memory-64",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 64,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 576,
+    "padding": 448,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 1,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "477fb5e11bb58313330e832298859392fc99b1b38d42fcc88dd196ae3f8f2b4a",
+    "elapsedMs": 35
+   }
+  },
+  {
+   "family": "same-pc",
+   "id": "same-pc-memory-1024",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 1024,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 9216,
+    "padding": 7168,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 1,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "bf1fcef0193fe4c86e6ff7753cac72ca0c04b5b2465be74e52e0589bcf48369d",
+    "elapsedMs": 51
+   }
+  },
+  {
+   "family": "same-pc",
+   "id": "same-pc-memory-1024",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 1024,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 9216,
+    "padding": 7168,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 1,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "b844b2ce2a01de6ae8ebba3cca5e9fca99098f4903305fa9ce45c32dcf357093",
+    "elapsedMs": 56
+   }
+  },
+  {
+   "family": "same-pc",
+   "id": "same-pc-atomic-65",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 65,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 195,
+    "padding": 325,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 1,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "0b325ba8db4590e1157833bd44674799a8453ce95be6efa485c813135e676575",
+    "elapsedMs": 31
+   }
+  },
+  {
+   "family": "same-pc",
+   "id": "same-pc-atomic-65",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 65,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 195,
+    "padding": 325,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 1,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "7fafe793adc20dfa1fdaf8d4e632cc2096d5164779237fd764721f0b6b73f75d",
+    "elapsedMs": 41
+   }
+  },
+  {
+   "family": "same-pc",
+   "id": "same-pc-atomic-1024",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 1024,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 3072,
+    "padding": 5120,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 1,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "0b325ba8db4590e1157833bd44674799a8453ce95be6efa485c813135e676575",
+    "elapsedMs": 26
+   }
+  },
+  {
+   "family": "same-pc",
+   "id": "same-pc-atomic-1024",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 1024,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 3072,
+    "padding": 5120,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 1,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "7fafe793adc20dfa1fdaf8d4e632cc2096d5164779237fd764721f0b6b73f75d",
+    "elapsedMs": 29
+   }
+  },
+  {
+   "family": "distinct-pc",
+   "id": "distinct-pc-branch-2",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 2,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 7,
+    "padding": 9,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 2,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "962fc7fc013cf270cb8240574f1c2144afe113f8a4e709a607e997de8d03eae1",
+    "elapsedMs": 34
+   }
+  },
+  {
+   "family": "distinct-pc",
+   "id": "distinct-pc-branch-2",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 2,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 7,
+    "padding": 9,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 2,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "4af30364f1da26b8a6262388b366e8dff973a58a593e4ad5bcaa6bb5ec007073",
+    "elapsedMs": 33
+   }
+  },
+  {
+   "family": "distinct-pc",
+   "id": "distinct-pc-branch-64",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 64,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 224,
+    "padding": 288,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 2,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "962fc7fc013cf270cb8240574f1c2144afe113f8a4e709a607e997de8d03eae1",
+    "elapsedMs": 7
+   }
+  },
+  {
+   "family": "distinct-pc",
+   "id": "distinct-pc-branch-64",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 64,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 224,
+    "padding": 288,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 2,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "4af30364f1da26b8a6262388b366e8dff973a58a593e4ad5bcaa6bb5ec007073",
+    "elapsedMs": 7
+   }
+  },
+  {
+   "family": "distinct-pc",
+   "id": "distinct-pc-branch-1000",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 1000,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 3501,
+    "padding": 4499,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 2,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "962fc7fc013cf270cb8240574f1c2144afe113f8a4e709a607e997de8d03eae1",
+    "elapsedMs": 32
+   }
+  },
+  {
+   "family": "distinct-pc",
+   "id": "distinct-pc-branch-1000",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 1000,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 3501,
+    "padding": 4499,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 2,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "4af30364f1da26b8a6262388b366e8dff973a58a593e4ad5bcaa6bb5ec007073",
+    "elapsedMs": 27
+   }
+  },
+  {
+   "family": "distinct-pc",
+   "id": "distinct-pc-countdown-64-single-quantum",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 64,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 10720,
+    "padding": 22048,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 64,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "efa38fcbdc53e61806650bc8eca815059915a5ddfe0ccbbd25ff8643d1d5ea06",
+    "elapsedMs": 36
+   }
+  },
+  {
+   "family": "distinct-pc",
+   "id": "distinct-pc-countdown-64-single-quantum",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 64,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 10720,
+    "padding": 22048,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 64,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "0626f21456a7edf6ddb841a64e757a6a77623a6de0726f08f6a91f36cdf1e998",
+    "elapsedMs": 43
+   }
+  },
+  {
+   "family": "distinct-pc",
+   "id": "distinct-pc-countdown-64-resumed-yielded",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 64,
+    "status": "Complete",
+    "dispatches": 9,
+    "steps": [
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Complete"
+    ],
+    "executed": 10720,
+    "padding": 12320,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 64,
+    "faults": null,
+    "negatives": {
+     "tamperedCheckpointBytes": 8,
+     "copiedAuthority": "VM_CONTINUATION",
+     "consumedReplay": "VM_CONTINUATION"
+    },
+    "packageSha256": "efa38fcbdc53e61806650bc8eca815059915a5ddfe0ccbbd25ff8643d1d5ea06",
+    "elapsedMs": 55
+   }
+  },
+  {
+   "family": "distinct-pc",
+   "id": "distinct-pc-countdown-64-resumed-yielded",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 64,
+    "status": "Complete",
+    "dispatches": 9,
+    "steps": [
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Complete"
+    ],
+    "executed": 10720,
+    "padding": 12320,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 64,
+    "faults": null,
+    "negatives": {
+     "tamperedCheckpointBytes": 8,
+     "copiedAuthority": "VM_CONTINUATION",
+     "consumedReplay": "VM_CONTINUATION"
+    },
+    "packageSha256": "0626f21456a7edf6ddb841a64e757a6a77623a6de0726f08f6a91f36cdf1e998",
+    "elapsedMs": 47
+   }
+  },
+  {
+   "family": "distinct-pc",
+   "id": "distinct-pc-countdown-64-fuel-exhausted-refill",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 64,
+    "status": "Complete",
+    "dispatches": 9,
+    "steps": [
+     "Yielded",
+     "Yielded",
+     "FuelExhausted",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Complete"
+    ],
+    "executed": 10720,
+    "padding": 11040,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 64,
+    "faults": null,
+    "negatives": {
+     "tamperedCheckpointBytes": 8,
+     "copiedAuthority": "VM_CONTINUATION",
+     "consumedReplay": "VM_CONTINUATION"
+    },
+    "packageSha256": "efa38fcbdc53e61806650bc8eca815059915a5ddfe0ccbbd25ff8643d1d5ea06",
+    "elapsedMs": 48
+   }
+  },
+  {
+   "family": "distinct-pc",
+   "id": "distinct-pc-countdown-64-fuel-exhausted-refill",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 64,
+    "status": "Complete",
+    "dispatches": 9,
+    "steps": [
+     "Yielded",
+     "Yielded",
+     "FuelExhausted",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Complete"
+    ],
+    "executed": 10720,
+    "padding": 11040,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 64,
+    "faults": null,
+    "negatives": {
+     "tamperedCheckpointBytes": 8,
+     "copiedAuthority": "VM_CONTINUATION",
+     "consumedReplay": "VM_CONTINUATION"
+    },
+    "packageSha256": "0626f21456a7edf6ddb841a64e757a6a77623a6de0726f08f6a91f36cdf1e998",
+    "elapsedMs": 49
+   }
+  },
+  {
+   "family": "distinct-pc",
+   "id": "distinct-pc-countdown-256-resumed-wide",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 256,
+    "status": "Complete",
+    "dispatches": 14,
+    "steps": [
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "…",
+     "Yielded",
+     "Complete"
+    ],
+    "executed": 165760,
+    "padding": 178304,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 256,
+    "faults": null,
+    "negatives": {
+     "tamperedCheckpointBytes": 8,
+     "copiedAuthority": "VM_CONTINUATION",
+     "consumedReplay": "VM_CONTINUATION"
+    },
+    "packageSha256": "efa38fcbdc53e61806650bc8eca815059915a5ddfe0ccbbd25ff8643d1d5ea06",
+    "elapsedMs": 183
+   }
+  },
+  {
+   "family": "distinct-pc",
+   "id": "distinct-pc-countdown-256-resumed-wide",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 256,
+    "status": "Complete",
+    "dispatches": 14,
+    "steps": [
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "Yielded",
+     "…",
+     "Yielded",
+     "Complete"
+    ],
+    "executed": 165760,
+    "padding": 178304,
+    "distinctFinalPcs": 1,
+    "distinctExecutedCounts": 256,
+    "faults": null,
+    "negatives": {
+     "tamperedCheckpointBytes": 8,
+     "copiedAuthority": "VM_CONTINUATION",
+     "consumedReplay": "VM_CONTINUATION"
+    },
+    "packageSha256": "0626f21456a7edf6ddb841a64e757a6a77623a6de0726f08f6a91f36cdf1e998",
+    "elapsedMs": 186
+   }
+  },
+  {
+   "family": "distinct-pc",
+   "id": "distinct-pc-pairwise-64",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 64,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 6560,
+    "padding": 26208,
+    "distinctFinalPcs": 64,
+    "distinctExecutedCounts": 64,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "0b2a81a6f3ac72ffbe78ebfab3ff31e936ba9ab6ca979a54cb12d1d078ebc8ef",
+    "elapsedMs": 34
+   }
+  },
+  {
+   "family": "distinct-pc",
+   "id": "distinct-pc-pairwise-64",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 64,
+    "status": "Complete",
+    "dispatches": 1,
+    "steps": [
+     "Complete"
+    ],
+    "executed": 6560,
+    "padding": 26208,
+    "distinctFinalPcs": 64,
+    "distinctExecutedCounts": 64,
+    "faults": null,
+    "negatives": {},
+    "packageSha256": "7b9d5e5eb667f5dc4d5c273bc0e9586485eda532739d5f439af406d56bad179d",
+    "elapsedMs": 44
+   }
+  },
+  {
+   "family": "continuation-fault",
+   "id": "fault-mixed-lanes-8",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 8,
+    "status": "Faulted",
+    "dispatches": 1,
+    "steps": [
+     "Faulted"
+    ],
+    "executed": 142,
+    "padding": 370,
+    "distinctFinalPcs": 8,
+    "distinctExecutedCounts": 8,
+    "faults": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     7
+    ],
+    "negatives": {
+     "faultedRunRefused": "VM_ORDER",
+     "faultedResumeRefused": "VM_CONTINUATION"
+    },
+    "packageSha256": "09b9e679c28d24d4dec61963ca6a1cb1ecc2191d4fe5e8cacfb7a7a70335133b",
+    "elapsedMs": 29
+   }
+  },
+  {
+   "family": "continuation-fault",
+   "id": "fault-mixed-lanes-8",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 8,
+    "status": "Faulted",
+    "dispatches": 1,
+    "steps": [
+     "Faulted"
+    ],
+    "executed": 142,
+    "padding": 370,
+    "distinctFinalPcs": 8,
+    "distinctExecutedCounts": 8,
+    "faults": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     7
+    ],
+    "negatives": {
+     "faultedRunRefused": "VM_ORDER",
+     "faultedResumeRefused": "VM_CONTINUATION"
+    },
+    "packageSha256": "db577bcf81052c4cce0f91f28b208d50b9ddc1f6d911125e3700a0f81f4b15a6",
+    "elapsedMs": 41
+   }
+  },
+  {
+   "family": "continuation-fault",
+   "id": "fault-after-resume-16-q16",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 16,
+    "status": "Faulted",
+    "dispatches": 2,
+    "steps": [
+     "Yielded",
+     "Faulted"
+    ],
+    "executed": 464,
+    "padding": 48,
+    "distinctFinalPcs": 3,
+    "distinctExecutedCounts": 5,
+    "faults": [
+     0,
+     1
+    ],
+    "negatives": {
+     "tamperedCheckpointBytes": 8,
+     "copiedAuthority": "VM_CONTINUATION",
+     "consumedReplay": "VM_CONTINUATION",
+     "faultedRunRefused": "VM_ORDER",
+     "faultedResumeRefused": "VM_CONTINUATION"
+    },
+    "packageSha256": "57bb8ea4b0c3d57c9cad434e2ecc9ba547283f819e440a1564693287b187928e",
+    "elapsedMs": 44
+   }
+  },
+  {
+   "family": "continuation-fault",
+   "id": "fault-after-resume-16-q16",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 16,
+    "status": "Faulted",
+    "dispatches": 2,
+    "steps": [
+     "Yielded",
+     "Faulted"
+    ],
+    "executed": 464,
+    "padding": 48,
+    "distinctFinalPcs": 3,
+    "distinctExecutedCounts": 5,
+    "faults": [
+     0,
+     1
+    ],
+    "negatives": {
+     "tamperedCheckpointBytes": 8,
+     "copiedAuthority": "VM_CONTINUATION",
+     "consumedReplay": "VM_CONTINUATION",
+     "faultedRunRefused": "VM_ORDER",
+     "faultedResumeRefused": "VM_CONTINUATION"
+    },
+    "packageSha256": "340a4ccbad16b0d1b9e8f97957fe58881ec2cc1c284767bdda53398bf2a93c3c",
+    "elapsedMs": 42
+   }
+  },
+  {
+   "family": "continuation-fault",
+   "id": "fault-after-resume-16-q7",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 16,
+    "status": "Faulted",
+    "dispatches": 3,
+    "steps": [
+     "Yielded",
+     "Yielded",
+     "Faulted"
+    ],
+    "executed": 324,
+    "padding": 12,
+    "distinctFinalPcs": 3,
+    "distinctExecutedCounts": 3,
+    "faults": [
+     0,
+     1
+    ],
+    "negatives": {
+     "tamperedCheckpointBytes": 8,
+     "copiedAuthority": "VM_CONTINUATION",
+     "consumedReplay": "VM_CONTINUATION",
+     "faultedRunRefused": "VM_ORDER",
+     "faultedResumeRefused": "VM_CONTINUATION"
+    },
+    "packageSha256": "57bb8ea4b0c3d57c9cad434e2ecc9ba547283f819e440a1564693287b187928e",
+    "elapsedMs": 16
+   }
+  },
+  {
+   "family": "continuation-fault",
+   "id": "fault-after-resume-16-q7",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 16,
+    "status": "Faulted",
+    "dispatches": 3,
+    "steps": [
+     "Yielded",
+     "Yielded",
+     "Faulted"
+    ],
+    "executed": 324,
+    "padding": 12,
+    "distinctFinalPcs": 3,
+    "distinctExecutedCounts": 3,
+    "faults": [
+     0,
+     1
+    ],
+    "negatives": {
+     "tamperedCheckpointBytes": 8,
+     "copiedAuthority": "VM_CONTINUATION",
+     "consumedReplay": "VM_CONTINUATION",
+     "faultedRunRefused": "VM_ORDER",
+     "faultedResumeRefused": "VM_CONTINUATION"
+    },
+    "packageSha256": "340a4ccbad16b0d1b9e8f97957fe58881ec2cc1c284767bdda53398bf2a93c3c",
+    "elapsedMs": 13
+   }
+  },
+  {
+   "family": "continuation-fault",
+   "id": "fault-after-resume-64-q8",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 64,
+    "status": "Faulted",
+    "dispatches": 3,
+    "steps": [
+     "Yielded",
+     "Yielded",
+     "Faulted"
+    ],
+    "executed": 1517,
+    "padding": 19,
+    "distinctFinalPcs": 4,
+    "distinctExecutedCounts": 4,
+    "faults": [
+     0,
+     1
+    ],
+    "negatives": {
+     "tamperedCheckpointBytes": 8,
+     "copiedAuthority": "VM_CONTINUATION",
+     "consumedReplay": "VM_CONTINUATION",
+     "faultedRunRefused": "VM_ORDER",
+     "faultedResumeRefused": "VM_CONTINUATION"
+    },
+    "packageSha256": "57bb8ea4b0c3d57c9cad434e2ecc9ba547283f819e440a1564693287b187928e",
+    "elapsedMs": 35
+   }
+  },
+  {
+   "family": "continuation-fault",
+   "id": "fault-after-resume-64-q8",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 64,
+    "status": "Faulted",
+    "dispatches": 3,
+    "steps": [
+     "Yielded",
+     "Yielded",
+     "Faulted"
+    ],
+    "executed": 1517,
+    "padding": 19,
+    "distinctFinalPcs": 4,
+    "distinctExecutedCounts": 4,
+    "faults": [
+     0,
+     1
+    ],
+    "negatives": {
+     "tamperedCheckpointBytes": 8,
+     "copiedAuthority": "VM_CONTINUATION",
+     "consumedReplay": "VM_CONTINUATION",
+     "faultedRunRefused": "VM_ORDER",
+     "faultedResumeRefused": "VM_CONTINUATION"
+    },
+    "packageSha256": "340a4ccbad16b0d1b9e8f97957fe58881ec2cc1c284767bdda53398bf2a93c3c",
+    "elapsedMs": 20
+   }
+  },
+  {
+   "family": "continuation-fault",
+   "id": "fault-store-suppression-16",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "lanes": 16,
+    "status": "Faulted",
+    "dispatches": 1,
+    "steps": [
+     "Faulted"
+    ],
+    "executed": 24,
+    "padding": 104,
+    "distinctFinalPcs": 2,
+    "distinctExecutedCounts": 2,
+    "faults": [
+     0,
+     4
+    ],
+    "negatives": {
+     "faultedRunRefused": "VM_ORDER",
+     "faultedResumeRefused": "VM_CONTINUATION"
+    },
+    "packageSha256": "746794c4721ec811d4869e76032b7c639c73efec955f8da9f0c8f5954846fc16",
+    "elapsedMs": 33
+   }
+  },
+  {
+   "family": "continuation-fault",
+   "id": "fault-store-suppression-16",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "lanes": 16,
+    "status": "Faulted",
+    "dispatches": 1,
+    "steps": [
+     "Faulted"
+    ],
+    "executed": 24,
+    "padding": 104,
+    "distinctFinalPcs": 2,
+    "distinctExecutedCounts": 2,
+    "faults": [
+     0,
+     4
+    ],
+    "negatives": {
+     "faultedRunRefused": "VM_ORDER",
+     "faultedResumeRefused": "VM_CONTINUATION"
+    },
+    "packageSha256": "db877f8ac7d51f35c3739d719257aa31f809f6da3b86b16ab44457e0892ab51f",
+    "elapsedMs": 45
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "all-dispatched-packages-switch",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "packagesChecked": 21,
+    "failures": [],
+    "facts": {
+     "entryLine": 28,
+     "loopLines": [
+      42,
+      406
+     ],
+     "loopBodyBytes": 16732,
+     "nestedLoops": 0
+    }
+   }
+  },
+  {
+   "family": "static-wgsl",
+   "id": "all-dispatched-packages-select-chain",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "packagesChecked": 21,
+    "failures": [],
+    "facts": {
+     "entryLine": 28,
+     "loopLines": [
+      42,
+      405
+     ],
+     "loopBodyBytes": 20850,
+     "nestedLoops": 0
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-x-one-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-one-short",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-x-single-group",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-single-group",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-x-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-x-half",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-half",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-all-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-all-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/declared-lanes-one-short-dispatch-full",
+   "status": "passed",
+   "detail": {
+    "mutation": "declared-lanes-one-short-dispatch-full",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/dispatch-two-dimensional-product-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "dispatch-two-dimensional-product-short",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-x-over-by-one",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-over-by-one",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-x-double",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-double",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroup-size-two-same-count",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroup-size-two-same-count",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroup-size-lanes-single-group",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroup-size-lanes-single-group",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-y-two-duplicates-x-ids",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-y-two-duplicates-x-ids",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-z-two-duplicates-x-ids",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-z-two-duplicates-x-ids",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-2d-split-half-x",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-2d-split-half-x",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/lanes-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "lanes-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/lanes-over-canonical-limit",
+   "status": "passed",
+   "detail": {
+    "mutation": "lanes-over-canonical-limit",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/partitions-fewer-than-invocations",
+   "status": "passed",
+   "detail": {
+    "mutation": "partitions-fewer-than-invocations",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Partition count and invocation count differ",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/partitions-more-than-invocations",
+   "status": "passed",
+   "detail": {
+    "mutation": "partitions-more-than-invocations",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Partition count and invocation count differ",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/lane-partitioned-backing-one-word-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "lane-partitioned-backing-one-word-short",
+    "expectedCodes": [
+     "VM_BOUNDS"
+    ],
+    "observedCode": "VM_BOUNDS",
+    "observedClass": "GpuVmError",
+    "message": "Physical guest backing is too short",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-x-one-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-one-short",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-x-single-group",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-single-group",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-x-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-x-half",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-half",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/workgroups-all-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-all-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/declared-lanes-one-short-dispatch-full",
+   "status": "passed",
+   "detail": {
+    "mutation": "declared-lanes-one-short-dispatch-full",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/dispatch-two-dimensional-product-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "dispatch-two-dimensional-product-short",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-x-over-by-one",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-over-by-one",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-x-double",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-double",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroup-size-two-same-count",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroup-size-two-same-count",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroup-size-lanes-single-group",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroup-size-lanes-single-group",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-y-two-duplicates-x-ids",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-y-two-duplicates-x-ids",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-z-two-duplicates-x-ids",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-z-two-duplicates-x-ids",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/workgroups-2d-split-half-x",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-2d-split-half-x",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/lanes-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "lanes-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/lanes-over-canonical-limit",
+   "status": "passed",
+   "detail": {
+    "mutation": "lanes-over-canonical-limit",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/partitions-fewer-than-invocations",
+   "status": "passed",
+   "detail": {
+    "mutation": "partitions-fewer-than-invocations",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Partition count and invocation count differ",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/partitions-more-than-invocations",
+   "status": "passed",
+   "detail": {
+    "mutation": "partitions-more-than-invocations",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Partition count and invocation count differ",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/lane-partitioned-backing-one-word-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "lane-partitioned-backing-one-word-short",
+    "expectedCodes": [
+     "VM_BOUNDS"
+    ],
+    "observedCode": "VM_BOUNDS",
+    "observedClass": "GpuVmError",
+    "message": "Physical guest backing is too short",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-x-one-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-one-short",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-x-single-group",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-single-group",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-x-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-x-half",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-half",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-all-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-all-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/declared-lanes-one-short-dispatch-full",
+   "status": "passed",
+   "detail": {
+    "mutation": "declared-lanes-one-short-dispatch-full",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/dispatch-two-dimensional-product-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "dispatch-two-dimensional-product-short",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-x-over-by-one",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-over-by-one",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-x-double",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-double",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroup-size-two-same-count",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroup-size-two-same-count",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroup-size-lanes-single-group",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroup-size-lanes-single-group",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-y-two-duplicates-x-ids",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-y-two-duplicates-x-ids",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-z-two-duplicates-x-ids",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-z-two-duplicates-x-ids",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-2d-split-half-x",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-2d-split-half-x",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/lanes-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "lanes-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/lanes-over-canonical-limit",
+   "status": "passed",
+   "detail": {
+    "mutation": "lanes-over-canonical-limit",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/initial-rows-duplicate-extra-lane",
+   "status": "passed",
+   "detail": {
+    "mutation": "initial-rows-duplicate-extra-lane",
+    "expectedCodes": [
+     "VM_INPUT",
+     "VM_QUOTA"
+    ],
+    "observedCode": "VM_QUOTA",
+    "observedClass": "GpuVmError",
+    "message": "initial: count exceeds budget",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/initial-rows-one-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "initial-rows-one-short",
+    "expectedCodes": [
+     "VM_INPUT",
+     "VM_QUOTA"
+    ],
+    "observedCode": "VM_INPUT",
+    "observedClass": "GpuVmError",
+    "message": "One exact register input row per lane",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "switch"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-x-one-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-one-short",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-x-single-group",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-single-group",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-x-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-x-half",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-half",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/workgroups-all-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-all-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/declared-lanes-one-short-dispatch-full",
+   "status": "passed",
+   "detail": {
+    "mutation": "declared-lanes-one-short-dispatch-full",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/dispatch-two-dimensional-product-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "dispatch-two-dimensional-product-short",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-x-over-by-one",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-over-by-one",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-x-double",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-x-double",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroup-size-two-same-count",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroup-size-two-same-count",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroup-size-lanes-single-group",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroup-size-lanes-single-group",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-y-two-duplicates-x-ids",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-y-two-duplicates-x-ids",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-z-two-duplicates-x-ids",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-z-two-duplicates-x-ids",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/workgroups-2d-split-half-x",
+   "status": "passed",
+   "detail": {
+    "mutation": "workgroups-2d-split-half-x",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/lanes-zero",
+   "status": "passed",
+   "detail": {
+    "mutation": "lanes-zero",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/lanes-over-canonical-limit",
+   "status": "passed",
+   "detail": {
+    "mutation": "lanes-over-canonical-limit",
+    "expectedCodes": [
+     "VM_LAUNCH"
+    ],
+    "observedCode": "VM_LAUNCH",
+    "observedClass": "GpuVmError",
+    "message": "Exact one-dimensional dispatch must match every lane and partition",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "lane-collision",
+   "id": "distinct-pc-branch-64/initial-rows-duplicate-extra-lane",
+   "status": "passed",
+   "detail": {
+    "mutation": "initial-rows-duplicate-extra-lane",
+    "expectedCodes": [
+     "VM_INPUT",
+     "VM_QUOTA"
+    ],
+    "observedCode": "VM_QUOTA",
+    "observedClass": "GpuVmError",
+    "message": "initial: count exceeds budget",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "distinct-pc-branch-64/initial-rows-one-short",
+   "status": "passed",
+   "detail": {
+    "mutation": "initial-rows-one-short",
+    "expectedCodes": [
+     "VM_INPUT",
+     "VM_QUOTA"
+    ],
+    "observedCode": "VM_INPUT",
+    "observedClass": "GpuVmError",
+    "message": "One exact register input row per lane",
+    "deviceUntouched": true,
+    "sessionCreated": false
+   },
+   "form": "select-chain"
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/raw-exact-dispatch-harness-fidelity",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "raw-device-harness-control",
+    "scopeError": null,
+    "controlMatchesCpuOracle": true,
+    "hostPredicate": {
+     "accepted": true
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/raw-device-one-short",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "raw-device-detection",
+    "groups": [
+     63,
+     1,
+     1
+    ],
+    "lanesNeverReached": 1,
+    "expectedUnreached": 1,
+    "hostReadbackPredicate": {
+     "accepted": false,
+     "code": "VM_PROTOCOL",
+     "message": "Full-width continuation identity/fuel changed"
+    },
+    "scopeError": null
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/raw-device-single-group",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "raw-device-detection",
+    "groups": [
+     1,
+     1,
+     1
+    ],
+    "lanesNeverReached": 63,
+    "expectedUnreached": 63,
+    "hostReadbackPredicate": {
+     "accepted": false,
+     "code": "VM_PROTOCOL",
+     "message": "Full-width continuation identity/fuel changed"
+    },
+    "scopeError": null
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/raw-device-zero-groups",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "raw-device-detection",
+    "groups": [
+     0,
+     1,
+     1
+    ],
+    "lanesNeverReached": 64,
+    "expectedUnreached": 64,
+    "hostReadbackPredicate": {
+     "accepted": false,
+     "code": "VM_PROTOCOL",
+     "message": "Full-width continuation identity/fuel changed"
+    },
+    "scopeError": null
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/raw-device-over-by-one",
+   "form": "switch",
+   "status": "observed",
+   "detail": {
+    "role": "raw-device-negative-control-not-a-production-path",
+    "groups": [
+     65,
+     1,
+     1
+    ],
+    "hostReadbackPredicate": {
+     "accepted": true
+    },
+    "revisionsAllOne": true,
+    "controlEqualsCpuOracle": true,
+    "guestMemoryEqualsCpuOracle": true,
+    "collisionCorruptedGuestMemory": false,
+    "corruptionUndetectedByReadbackPredicate": false,
+    "scopeError": null,
+    "note": "the production host refuses these shapes before submission; this probe only records what the device does if the refusal were absent"
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/raw-device-y-two",
+   "form": "switch",
+   "status": "observed",
+   "detail": {
+    "role": "raw-device-negative-control-not-a-production-path",
+    "groups": [
+     64,
+     2,
+     1
+    ],
+    "hostReadbackPredicate": {
+     "accepted": true
+    },
+    "revisionsAllOne": true,
+    "controlEqualsCpuOracle": true,
+    "guestMemoryEqualsCpuOracle": true,
+    "collisionCorruptedGuestMemory": false,
+    "corruptionUndetectedByReadbackPredicate": false,
+    "scopeError": null,
+    "note": "the production host refuses these shapes before submission; this probe only records what the device does if the refusal were absent"
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/raw-device-z-two",
+   "form": "switch",
+   "status": "observed",
+   "detail": {
+    "role": "raw-device-negative-control-not-a-production-path",
+    "groups": [
+     64,
+     1,
+     2
+    ],
+    "hostReadbackPredicate": {
+     "accepted": true
+    },
+    "revisionsAllOne": true,
+    "controlEqualsCpuOracle": true,
+    "guestMemoryEqualsCpuOracle": true,
+    "collisionCorruptedGuestMemory": false,
+    "corruptionUndetectedByReadbackPredicate": false,
+    "scopeError": null,
+    "note": "the production host refuses these shapes before submission; this probe only records what the device does if the refusal were absent"
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/raw-exact-dispatch-harness-fidelity",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "raw-device-harness-control",
+    "scopeError": null,
+    "controlMatchesCpuOracle": true,
+    "hostPredicate": {
+     "accepted": true
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/raw-device-one-short",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "raw-device-detection",
+    "groups": [
+     63,
+     1,
+     1
+    ],
+    "lanesNeverReached": 1,
+    "expectedUnreached": 1,
+    "hostReadbackPredicate": {
+     "accepted": false,
+     "code": "VM_PROTOCOL",
+     "message": "Full-width continuation identity/fuel changed"
+    },
+    "scopeError": null
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/raw-device-single-group",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "raw-device-detection",
+    "groups": [
+     1,
+     1,
+     1
+    ],
+    "lanesNeverReached": 63,
+    "expectedUnreached": 63,
+    "hostReadbackPredicate": {
+     "accepted": false,
+     "code": "VM_PROTOCOL",
+     "message": "Full-width continuation identity/fuel changed"
+    },
+    "scopeError": null
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-memory-64/raw-device-zero-groups",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "raw-device-detection",
+    "groups": [
+     0,
+     1,
+     1
+    ],
+    "lanesNeverReached": 64,
+    "expectedUnreached": 64,
+    "hostReadbackPredicate": {
+     "accepted": false,
+     "code": "VM_PROTOCOL",
+     "message": "Full-width continuation identity/fuel changed"
+    },
+    "scopeError": null
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/raw-device-over-by-one",
+   "form": "select-chain",
+   "status": "observed",
+   "detail": {
+    "role": "raw-device-negative-control-not-a-production-path",
+    "groups": [
+     65,
+     1,
+     1
+    ],
+    "hostReadbackPredicate": {
+     "accepted": true
+    },
+    "revisionsAllOne": true,
+    "controlEqualsCpuOracle": true,
+    "guestMemoryEqualsCpuOracle": true,
+    "collisionCorruptedGuestMemory": false,
+    "corruptionUndetectedByReadbackPredicate": false,
+    "scopeError": null,
+    "note": "the production host refuses these shapes before submission; this probe only records what the device does if the refusal were absent"
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/raw-device-y-two",
+   "form": "select-chain",
+   "status": "observed",
+   "detail": {
+    "role": "raw-device-negative-control-not-a-production-path",
+    "groups": [
+     64,
+     2,
+     1
+    ],
+    "hostReadbackPredicate": {
+     "accepted": true
+    },
+    "revisionsAllOne": true,
+    "controlEqualsCpuOracle": true,
+    "guestMemoryEqualsCpuOracle": true,
+    "collisionCorruptedGuestMemory": false,
+    "corruptionUndetectedByReadbackPredicate": false,
+    "scopeError": null,
+    "note": "the production host refuses these shapes before submission; this probe only records what the device does if the refusal were absent"
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-memory-64/raw-device-z-two",
+   "form": "select-chain",
+   "status": "observed",
+   "detail": {
+    "role": "raw-device-negative-control-not-a-production-path",
+    "groups": [
+     64,
+     1,
+     2
+    ],
+    "hostReadbackPredicate": {
+     "accepted": true
+    },
+    "revisionsAllOne": true,
+    "controlEqualsCpuOracle": true,
+    "guestMemoryEqualsCpuOracle": true,
+    "collisionCorruptedGuestMemory": false,
+    "corruptionUndetectedByReadbackPredicate": false,
+    "scopeError": null,
+    "note": "the production host refuses these shapes before submission; this probe only records what the device does if the refusal were absent"
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-atomic-65/raw-exact-dispatch-harness-fidelity",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "raw-device-harness-control",
+    "scopeError": null,
+    "controlMatchesCpuOracle": true,
+    "hostPredicate": {
+     "accepted": true
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-atomic-65/raw-device-one-short",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "raw-device-detection",
+    "groups": [
+     64,
+     1,
+     1
+    ],
+    "lanesNeverReached": 1,
+    "expectedUnreached": 1,
+    "hostReadbackPredicate": {
+     "accepted": false,
+     "code": "VM_PROTOCOL",
+     "message": "Full-width continuation identity/fuel changed"
+    },
+    "scopeError": null
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-atomic-65/raw-device-single-group",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "raw-device-detection",
+    "groups": [
+     1,
+     1,
+     1
+    ],
+    "lanesNeverReached": 64,
+    "expectedUnreached": 64,
+    "hostReadbackPredicate": {
+     "accepted": false,
+     "code": "VM_PROTOCOL",
+     "message": "Full-width continuation identity/fuel changed"
+    },
+    "scopeError": null
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-atomic-65/raw-device-zero-groups",
+   "form": "switch",
+   "status": "passed",
+   "detail": {
+    "role": "raw-device-detection",
+    "groups": [
+     0,
+     1,
+     1
+    ],
+    "lanesNeverReached": 65,
+    "expectedUnreached": 65,
+    "hostReadbackPredicate": {
+     "accepted": false,
+     "code": "VM_PROTOCOL",
+     "message": "Full-width continuation identity/fuel changed"
+    },
+    "scopeError": null
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-atomic-65/raw-device-over-by-one",
+   "form": "switch",
+   "status": "observed",
+   "detail": {
+    "role": "raw-device-negative-control-not-a-production-path",
+    "groups": [
+     66,
+     1,
+     1
+    ],
+    "hostReadbackPredicate": {
+     "accepted": true
+    },
+    "revisionsAllOne": true,
+    "controlEqualsCpuOracle": true,
+    "guestMemoryEqualsCpuOracle": true,
+    "collisionCorruptedGuestMemory": false,
+    "corruptionUndetectedByReadbackPredicate": false,
+    "scopeError": null,
+    "note": "the production host refuses these shapes before submission; this probe only records what the device does if the refusal were absent"
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-atomic-65/raw-device-y-two",
+   "form": "switch",
+   "status": "observed",
+   "detail": {
+    "role": "raw-device-negative-control-not-a-production-path",
+    "groups": [
+     65,
+     2,
+     1
+    ],
+    "hostReadbackPredicate": {
+     "accepted": true
+    },
+    "revisionsAllOne": true,
+    "controlEqualsCpuOracle": true,
+    "guestMemoryEqualsCpuOracle": false,
+    "collisionCorruptedGuestMemory": true,
+    "corruptionUndetectedByReadbackPredicate": true,
+    "scopeError": null,
+    "note": "the production host refuses these shapes before submission; this probe only records what the device does if the refusal were absent"
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-atomic-65/raw-device-z-two",
+   "form": "switch",
+   "status": "observed",
+   "detail": {
+    "role": "raw-device-negative-control-not-a-production-path",
+    "groups": [
+     65,
+     1,
+     2
+    ],
+    "hostReadbackPredicate": {
+     "accepted": true
+    },
+    "revisionsAllOne": true,
+    "controlEqualsCpuOracle": true,
+    "guestMemoryEqualsCpuOracle": false,
+    "collisionCorruptedGuestMemory": true,
+    "corruptionUndetectedByReadbackPredicate": true,
+    "scopeError": null,
+    "note": "the production host refuses these shapes before submission; this probe only records what the device does if the refusal were absent"
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-atomic-65/raw-exact-dispatch-harness-fidelity",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "raw-device-harness-control",
+    "scopeError": null,
+    "controlMatchesCpuOracle": true,
+    "hostPredicate": {
+     "accepted": true
+    }
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-atomic-65/raw-device-one-short",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "raw-device-detection",
+    "groups": [
+     64,
+     1,
+     1
+    ],
+    "lanesNeverReached": 1,
+    "expectedUnreached": 1,
+    "hostReadbackPredicate": {
+     "accepted": false,
+     "code": "VM_PROTOCOL",
+     "message": "Full-width continuation identity/fuel changed"
+    },
+    "scopeError": null
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-atomic-65/raw-device-single-group",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "raw-device-detection",
+    "groups": [
+     1,
+     1,
+     1
+    ],
+    "lanesNeverReached": 64,
+    "expectedUnreached": 64,
+    "hostReadbackPredicate": {
+     "accepted": false,
+     "code": "VM_PROTOCOL",
+     "message": "Full-width continuation identity/fuel changed"
+    },
+    "scopeError": null
+   }
+  },
+  {
+   "family": "under-dispatch",
+   "id": "same-pc-atomic-65/raw-device-zero-groups",
+   "form": "select-chain",
+   "status": "passed",
+   "detail": {
+    "role": "raw-device-detection",
+    "groups": [
+     0,
+     1,
+     1
+    ],
+    "lanesNeverReached": 65,
+    "expectedUnreached": 65,
+    "hostReadbackPredicate": {
+     "accepted": false,
+     "code": "VM_PROTOCOL",
+     "message": "Full-width continuation identity/fuel changed"
+    },
+    "scopeError": null
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-atomic-65/raw-device-over-by-one",
+   "form": "select-chain",
+   "status": "observed",
+   "detail": {
+    "role": "raw-device-negative-control-not-a-production-path",
+    "groups": [
+     66,
+     1,
+     1
+    ],
+    "hostReadbackPredicate": {
+     "accepted": true
+    },
+    "revisionsAllOne": true,
+    "controlEqualsCpuOracle": true,
+    "guestMemoryEqualsCpuOracle": true,
+    "collisionCorruptedGuestMemory": false,
+    "corruptionUndetectedByReadbackPredicate": false,
+    "scopeError": null,
+    "note": "the production host refuses these shapes before submission; this probe only records what the device does if the refusal were absent"
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-atomic-65/raw-device-y-two",
+   "form": "select-chain",
+   "status": "observed",
+   "detail": {
+    "role": "raw-device-negative-control-not-a-production-path",
+    "groups": [
+     65,
+     2,
+     1
+    ],
+    "hostReadbackPredicate": {
+     "accepted": true
+    },
+    "revisionsAllOne": true,
+    "controlEqualsCpuOracle": true,
+    "guestMemoryEqualsCpuOracle": false,
+    "collisionCorruptedGuestMemory": true,
+    "corruptionUndetectedByReadbackPredicate": true,
+    "scopeError": null,
+    "note": "the production host refuses these shapes before submission; this probe only records what the device does if the refusal were absent"
+   }
+  },
+  {
+   "family": "lane-collision",
+   "id": "same-pc-atomic-65/raw-device-z-two",
+   "form": "select-chain",
+   "status": "observed",
+   "detail": {
+    "role": "raw-device-negative-control-not-a-production-path",
+    "groups": [
+     65,
+     1,
+     2
+    ],
+    "hostReadbackPredicate": {
+     "accepted": true
+    },
+    "revisionsAllOne": true,
+    "controlEqualsCpuOracle": true,
+    "guestMemoryEqualsCpuOracle": false,
+    "collisionCorruptedGuestMemory": true,
+    "corruptionUndetectedByReadbackPredicate": true,
+    "scopeError": null,
+    "note": "the production host refuses these shapes before submission; this probe only records what the device does if the refusal were absent"
+   }
+  }
+ ],
+ "baseline_differential": {
+  "ok": true,
+  "claim_class": "real-webgpu-execution-unqualified",
+  "adapter": {
+   "vendor": "nvidia",
+   "architecture": "blackwell",
+   "isFallbackAdapter": false
+  },
+  "cases": 118,
+  "negative_cases": 48,
+  "covered_opcodes": 49,
+  "outcomes_sha256": "ad9f0b7b5872926c4eaf06a97fe8cb7e1fe0742fc6f29876c898303d8f99b8bd",
+  "outcomes": [
+   {
+    "case": "ADD_I32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "ADD_I32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "ADD_U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "ADD_U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "SUB_I32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "SUB_I32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "SUB_U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "SUB_U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "MUL_I32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "MUL_I32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "MUL_U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "MUL_U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "DIV_I32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "DIV_I32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "DIV_U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "DIV_U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "REM_I32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "REM_I32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "REM_U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "REM_U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "SHL_I32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "SHL_I32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "SHL_U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "SHL_U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "SHR_I32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "SHR_I32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "SHR_U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "SHR_U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "BIT_AND_I32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "BIT_AND_I32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "BIT_AND_U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "BIT_AND_U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "BIT_OR_I32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "BIT_OR_I32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "BIT_OR_U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "BIT_OR_U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "BIT_XOR_I32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "BIT_XOR_I32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "BIT_XOR_U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "BIT_XOR_U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "EQ_I32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "EQ_I32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "EQ_U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "EQ_U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "LT_I32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "LT_I32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "LT_U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "LT_U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "NEG_I32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "NEG_I32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "NEG_U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "NEG_U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "BIT_NOT_I32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "BIT_NOT_I32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "BIT_NOT_U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "BIT_NOT_U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "AND_Bool",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "AND_Bool",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "OR_Bool",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "OR_Bool",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "EQ_Bool",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "EQ_Bool",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "NOT_Bool",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "NOT_Bool",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "ROTL_U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "ROTL_U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "ROTR_U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "ROTR_U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "shift_zero",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "shift_zero",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "rotate_zero",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "rotate_zero",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "div_one",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "div_one",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "zero_dividend",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "zero_dividend",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "fault-DIV_I32-1",
+    "form": "switch",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-DIV_I32-1",
+    "form": "select-chain",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-DIV_U32-1",
+    "form": "switch",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-DIV_U32-1",
+    "form": "select-chain",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-REM_I32-1",
+    "form": "switch",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-REM_I32-1",
+    "form": "select-chain",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-REM_U32-1",
+    "form": "switch",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-REM_U32-1",
+    "form": "select-chain",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-DIV_I32-2",
+    "form": "switch",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-DIV_I32-2",
+    "form": "select-chain",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-REM_I32-2",
+    "form": "switch",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-REM_I32-2",
+    "form": "select-chain",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-SHL_I32-3",
+    "form": "switch",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-SHL_I32-3",
+    "form": "select-chain",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-SHL_U32-3",
+    "form": "switch",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-SHL_U32-3",
+    "form": "select-chain",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-SHR_I32-3",
+    "form": "switch",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-SHR_I32-3",
+    "form": "select-chain",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-SHR_U32-3",
+    "form": "switch",
+    "status": "Faulted"
+   },
+   {
+    "case": "fault-SHR_U32-3",
+    "form": "select-chain",
+    "status": "Faulted"
+   },
+   {
+    "case": "fuel-resume",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "fuel-resume",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "full-width-fuel",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "full-width-fuel",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "control-flags-halted-mask",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "control-flags-halted-mask",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "explicit-trap",
+    "form": "switch",
+    "status": "Faulted"
+   },
+   {
+    "case": "explicit-trap",
+    "form": "select-chain",
+    "status": "Faulted"
+   },
+   {
+    "case": "memory-I32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "memory-I32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "memory-U32",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "memory-U32",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "cross-lane-offset",
+    "form": "switch",
+    "status": "Faulted"
+   },
+   {
+    "case": "cross-lane-offset",
+    "form": "select-chain",
+    "status": "Faulted"
+   },
+   {
+    "case": "status-overwrite-offset",
+    "form": "switch",
+    "status": "Faulted"
+   },
+   {
+    "case": "status-overwrite-offset",
+    "form": "select-chain",
+    "status": "Faulted"
+   },
+   {
+    "case": "atomic-and-global-lane-id",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "atomic-and-global-lane-id",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "divergent-pcs",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "divergent-pcs",
+    "form": "select-chain",
+    "status": "Complete"
+   },
+   {
+    "case": "pairwise-distinct-pcs",
+    "form": "switch",
+    "status": "Complete"
+   },
+   {
+    "case": "pairwise-distinct-pcs",
+    "form": "select-chain",
+    "status": "Complete"
+   }
+  ],
+  "remaining_runtime": {
+   "state": "active",
+   "generation": 1,
+   "allocatedBytes": 0,
+   "pendingJobs": 0,
+   "lastFailure": {
+    "code": "CANCELLED",
+    "jobId": 125
+   },
+   "quarantinedResources": 0
+  },
+  "non_claims": [
+   "no-wallclock-preemption",
+   "no-profile-qualification",
+   "no-four-family-performance-promotion",
+   "not-proof-of-hardware-authentication"
+  ]
+ },
+ "host_refusal_codes_observed": [
+  "VM_BOUNDS",
+  "VM_INPUT",
+  "VM_LAUNCH",
+  "VM_QUOTA"
+ ],
+ "runtime_log": [],
+ "failures": [],
+ "family_status": {
+  "same-pc": {
+   "switch": "observed-all-passed",
+   "select-chain": "observed-all-passed"
+  },
+  "distinct-pc": {
+   "switch": "observed-all-passed",
+   "select-chain": "observed-all-passed"
+  },
+  "continuation-fault": {
+   "switch": "observed-all-passed",
+   "select-chain": "observed-all-passed"
+  },
+  "under-dispatch": {
+   "switch": "observed-all-passed",
+   "select-chain": "observed-all-passed"
+  },
+  "lane-collision": {
+   "switch": "observed-all-passed",
+   "select-chain": "observed-all-passed"
+  },
+  "static-wgsl": {
+   "switch": "observed-all-passed",
+   "select-chain": "observed-all-passed"
+  }
+ },
+ "unexpected_loopback_requests": [],
+ "status": "observed-all-passed"
+}

@@ -1,0 +1,66 @@
+{
+ "client": {
+  "trusted_types": {
+   "policy": "khan-worker"
+  }
+ },
+ "description": "require-trusted-types-for 'script' with trusted-types other: the page's trustedTypes.createPolicy('khan-worker', ...) is refused (a trusted-types violation; createPolicy throws), so the scheduler gets no policy and the Worker is refused like the plain-URL case. Engines without Trusted Types are recorded with the observed tt.supported.",
+ "expect": {
+  "doc.add": "42",
+  "doc.eval": "refused:*",
+  "doc.load": "ok",
+  "doc.loader_import": "ok",
+  "doc.manifest_fetch": "ok",
+  "doc.raw_compile": "ok",
+  "doc.streaming_compile": "ok",
+  "tt.plain_worker": "refused:*",
+  "tt.policy_created": "refused:TypeError",
+  "tt.policy_violation": "true",
+  "tt.sink_violation": "true",
+  "tt.supported": "true",
+  "violation.refused_has_event": "true",
+  "worker.add": "failed:*",
+  "worker.load": "refused:*",
+  "worker.route": "loader.runInWorker"
+ },
+ "expect_weakens": {
+  "document": [
+   "CSP_WEAKENS_TOKEN_ADDED",
+   "CSP_WEAKENS_TOKEN_DROPPED"
+  ]
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types other",
+   "x-content-type-options": "nosniff"
+  },
+  "worker": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "tt-policy-name-forbidden",
+ "lint": {
+  "document": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "require_trusted_types": true,
+   "role": "compute-document"
+  },
+  "worker": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-worker"
+  }
+ },
+ "required": "tt-policy-khan-worker",
+ "role": "compute-document+compute-worker",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {}
+ }
+}

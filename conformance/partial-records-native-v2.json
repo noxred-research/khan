@@ -1,0 +1,782 @@
+{
+  "schema_version": 1,
+  "kind": "khan-production-conformance-corpus",
+  "corpus_version": "local-partial-records-native-2",
+  "policy": "Explicit native support promotion for the twelve exact historical positive sources under the private partial-records-native-0 experimental LLVM runtime contract. Sources, independent manual oracles, exact expected results, case IDs, categories, selected language profile and all other environment cells remain unchanged. Wasm remains pending. The immutable source-v1 corpus retains its historical support labels and denominator. This corpus provides local regression observations only; no language, ABI, browser, Worker or package qualification follows.",
+  "cases": [
+    {
+      "id": "partial-optional-true",
+      "category": "partial-source-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p true if {3 buffer.new p field.replace P a} else {} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Selected arm installs a three-element field; sibling remains two.",
+        "expected_stdout": "3\n2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Full partial-record runtime/code generation remains required under the frozen new ABI; current rejection is preserved as an actual failure.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n2\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "partial-optional-false",
+      "category": "partial-source-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p false if {3 buffer.new p field.replace P a} else {} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Unselected installation leaves both original fields unchanged.",
+        "expected_stdout": "1\n2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Full partial-record runtime/code generation remains required under the frozen new ABI; current rejection is preserved as an actual failure.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n2\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "partial-different-true",
+      "category": "partial-source-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p true if {3 buffer.new p field.replace P a} else {4 buffer.new p field.replace P b} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Only selected first-field replacement executes.",
+        "expected_stdout": "3\n2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Full partial-record runtime/code generation remains required under the frozen new ABI; current rejection is preserved as an actual failure.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n2\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "partial-different-false",
+      "category": "partial-source-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p false if {3 buffer.new p field.replace P a} else {4 buffer.new p field.replace P b} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Only selected second-field replacement executes.",
+        "expected_stdout": "1\n4\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n4\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n4\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Full partial-record runtime/code generation remains required under the frozen new ABI; current rejection is preserved as an actual failure.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "1\n4\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "partial-loan-optional-true",
+      "category": "partial-source-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p p field.with P b in {true if {3 buffer.new p field.replace P a} else {} buffer.len println} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The disjoint borrowed sibling stays two across selected replacement.",
+        "expected_stdout": "2\n3\n2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n3\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n3\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Full partial-record runtime/code generation remains required under the frozen new ABI; current rejection is preserved as an actual failure.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n3\n2\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "partial-loan-optional-false",
+      "category": "partial-source-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p p field.with P b in {false if {3 buffer.new p field.replace P a} else {} buffer.len println} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The disjoint loan and both original fields survive the unchanged arm.",
+        "expected_stdout": "2\n1\n2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n1\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n1\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Full partial-record runtime/code generation remains required under the frozen new ABI; current rejection is preserved as an actual failure.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n1\n2\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "partial-loan-both-arms",
+      "category": "partial-source-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p p field.with P b in {false if {3 buffer.new p field.replace P a} else {4 buffer.new p field.replace P a} buffer.len println} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Both alternatives restore the same slot; selected replacement has four elements.",
+        "expected_stdout": "2\n4\n2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n4\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n4\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Full partial-record runtime/code generation remains required under the frozen new ABI; current rejection is preserved as an actual failure.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n4\n2\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "partial-loop-optional",
+      "category": "partial-source-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p 0 while {dup 2 <} {1 + dup 1 == if {3 buffer.new p field.replace P a} else {}} drop p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "First iteration replaces first field; second iteration retains it.",
+        "expected_stdout": "3\n2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Full partial-record runtime/code generation remains required under the frozen new ABI; current rejection is preserved as an actual failure.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n2\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "partial-loop-different",
+      "category": "partial-source-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p 0 while {dup 2 <} {1 + dup 1 == if {3 buffer.new p field.replace P a} else {4 buffer.new p field.replace P b}} drop p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Two iterations update distinct fields while preserving complete parent.",
+        "expected_stdout": "3\n4\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n4\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n4\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Full partial-record runtime/code generation remains required under the frozen new ABI; current rejection is preserved as an actual failure.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n4\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "partial-loop-loan-optional",
+      "category": "partial-source-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p p field.with P b in {0 while {dup 2 <} {1 + dup 1 == if {3 buffer.new p field.replace P a} else {}} drop buffer.len println} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "A live sibling loan survives changed and retained returning iterations.",
+        "expected_stdout": "2\n3\n2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n3\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n3\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Full partial-record runtime/code generation remains required under the frozen new ABI; current rejection is preserved as an actual failure.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "2\n3\n2\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "partial-condition-replace",
+      "category": "partial-source-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p 0 while {3 buffer.new p field.replace P a dup 2 <} {1 +} drop p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "Actual final false condition also installs the three-element first field.",
+        "expected_stdout": "3\n2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Full partial-record runtime/code generation remains required under the frozen new ABI; current rejection is preserved as an actual failure.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n2\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "partial-branch-trap-cleanup",
+      "category": "partial-source-positive",
+      "language_profile": "data-types-experiment-0",
+      "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p true if {3 buffer.new p field.replace P a} else {trap} p field.with P a in {buffer.len println} p field.with P b in {buffer.len println}}",
+      "oracle": {
+        "kind": "contract-table",
+        "basis": "The unselected terminal arm cannot use or drop the selected arm revision.",
+        "expected_stdout": "3\n2\n",
+        "diagnostic_codes": []
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "checked 1 functions\n",
+            "diagnostic_codes": []
+          }
+        },
+        "reference": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "native": {
+          "support": "required",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n2\n",
+            "diagnostic_codes": []
+          }
+        },
+        "wasm": {
+          "support": "pending",
+          "reason": "Full partial-record runtime/code generation remains required under the frozen new ABI; current rejection is preserved as an actual failure.",
+          "expected": {
+            "exit": "zero",
+            "stdout": "3\n2\n",
+            "diagnostic_codes": []
+          }
+        }
+      }
+    },
+    {
+      "id": "partial-read-taken",
+      "category": "partial-source-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p p field.take P a buffer.drop p field.take P a buffer.drop}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "A taken field is absent and cannot be taken again.",
+        "diagnostic_codes": [
+          "E0300",
+          "O104"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0300",
+              "O104"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Static source legality case; executable backend behavior is asserted by separate positive cases."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Static source legality case; executable backend behavior is asserted by separate positive cases."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Static source legality case; executable backend behavior is asserted by separate positive cases."
+        }
+      }
+    },
+    {
+      "id": "partial-init-present",
+      "category": "partial-source-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p 3 buffer.new p field.init P a}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "Initialization may not overwrite present storage.",
+        "diagnostic_codes": [
+          "E0300",
+          "O103"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0300",
+              "O103"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Static source legality case; executable backend behavior is asserted by separate positive cases."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Static source legality case; executable backend behavior is asserted by separate positive cases."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Static source legality case; executable backend behavior is asserted by separate positive cases."
+        }
+      }
+    },
+    {
+      "id": "partial-overlapping-loan",
+      "category": "partial-source-negative",
+      "language_profile": "data-types-experiment-0",
+      "source": "record P {a Buffer<i64>,b Buffer<i64>} fn main() effects [allocation trap host-io nontermination-possible] {1 buffer.new 2 buffer.new record.new P let p p field.with P a in {3 buffer.new p field.replace P a buffer.len drop}}",
+      "oracle": {
+        "kind": "static-contract",
+        "basis": "An exclusive destructive operation cannot overlap the live borrowed path.",
+        "diagnostic_codes": [
+          "E0300",
+          "O101"
+        ]
+      },
+      "environments": {
+        "check": {
+          "support": "required",
+          "expected": {
+            "exit": "nonzero",
+            "stdout": "",
+            "diagnostic_codes": [
+              "E0300",
+              "O101"
+            ]
+          }
+        },
+        "reference": {
+          "support": "not_applicable",
+          "reason": "Static source legality case; executable backend behavior is asserted by separate positive cases."
+        },
+        "native": {
+          "support": "not_applicable",
+          "reason": "Static source legality case; executable backend behavior is asserted by separate positive cases."
+        },
+        "wasm": {
+          "support": "not_applicable",
+          "reason": "Static source legality case; executable backend behavior is asserted by separate positive cases."
+        }
+      }
+    }
+  ],
+  "change_record": {
+    "previous_version": "local-partial-records-source-1",
+    "previous_corpus_path": "khan/conformance/partial-records-source-v1.json",
+    "previous_corpus_sha256": "643483010f1845ddfcab22973d7d56ba82d997dd1b7d658d61421acb21bcf4dc",
+    "legacy_15_source_oracle_expectation_projection_sha256": "9c750fa44d19db758045db757605053e01be23dd4e1b435521e7aeef58899ef1",
+    "preserved": "All15 IDs/categories/language profiles/source texts/manual oracles/exact output and diagnostic expectations; all60 cells including12 pending Wasm and9 not-applicable cells.",
+    "promoted_cells": [
+      {
+        "case_id": "partial-optional-true",
+        "environment": "native",
+        "previous_support": "pending",
+        "support": "required"
+      },
+      {
+        "case_id": "partial-optional-false",
+        "environment": "native",
+        "previous_support": "pending",
+        "support": "required"
+      },
+      {
+        "case_id": "partial-different-true",
+        "environment": "native",
+        "previous_support": "pending",
+        "support": "required"
+      },
+      {
+        "case_id": "partial-different-false",
+        "environment": "native",
+        "previous_support": "pending",
+        "support": "required"
+      },
+      {
+        "case_id": "partial-loan-optional-true",
+        "environment": "native",
+        "previous_support": "pending",
+        "support": "required"
+      },
+      {
+        "case_id": "partial-loan-optional-false",
+        "environment": "native",
+        "previous_support": "pending",
+        "support": "required"
+      },
+      {
+        "case_id": "partial-loan-both-arms",
+        "environment": "native",
+        "previous_support": "pending",
+        "support": "required"
+      },
+      {
+        "case_id": "partial-loop-optional",
+        "environment": "native",
+        "previous_support": "pending",
+        "support": "required"
+      },
+      {
+        "case_id": "partial-loop-different",
+        "environment": "native",
+        "previous_support": "pending",
+        "support": "required"
+      },
+      {
+        "case_id": "partial-loop-loan-optional",
+        "environment": "native",
+        "previous_support": "pending",
+        "support": "required"
+      },
+      {
+        "case_id": "partial-condition-replace",
+        "environment": "native",
+        "previous_support": "pending",
+        "support": "required"
+      },
+      {
+        "case_id": "partial-branch-trap-cleanup",
+        "environment": "native",
+        "previous_support": "pending",
+        "support": "required"
+      }
+    ],
+    "added_cases": [],
+    "runtime_contract": "partial-records-native-0",
+    "runtime_contract_scope": "Private coordinator-labeled experimental native LLVM route; not a source language-profile flag or public artifact/package version.",
+    "review_basis": "Coordinator requested explicit v2 promotion after independent frozen native implementation review and actual unchanged-v1 replay of all12native source cases; matching observations do not auto-promote v1.",
+    "feature_evidence_sources": [
+      ".planning/implementation/partial-native-review/NATIVE_REVIEW.md",
+      ".planning/implementation/partial-native-review/NATIVE_SOURCE_FREEZE.json",
+      ".planning/implementation/partial-native-conformance/source-v1-observations.json"
+    ],
+    "promotion_observations_sha256": "8a11d244bc73c2605e80b157e12de0cc2c20bee15d2767617ee0b2d163fdf364",
+    "qualification": false,
+    "publication_authorized": false
+  }
+}

@@ -1,0 +1,21 @@
+# Owned buffer written and read through a loop with lexical cleanup.
+fn main() {
+    1000 buffer.new let b
+    0
+    while { dup 1000 < } {
+        dup let i
+        b i i i * buffer.set
+        1 +
+    }
+    drop
+    0 0
+    while { dup 1000 < } {
+        dup let i
+        b i buffer.get
+        rot + swap
+        1 +
+    }
+    drop
+    println
+    b buffer.len println
+}

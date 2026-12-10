@@ -1,0 +1,8 @@
+# P004-T05 / K008-AC01: user-written colliding histogram, elementwise-atomic-add-0 (Proposed).
+# bins[values[i]] += 1 as a relaxed device atomic add, modulo 2^32. The index is data-dependent and
+# bounds-checked: a value >= the bin count faults with the minimum failing invocation index.
+# `bins` is accumulated into (initial contents are the base) and admits no plain access.
+# NVIDIA native target only; this is not a reference fn main program.
+kernel atomic_histogram(in values Buffer<u32>, inout bins Buffer<u32>) {
+    bins values gpu.index gpu.load 1u32 gpu.atomic.add
+}

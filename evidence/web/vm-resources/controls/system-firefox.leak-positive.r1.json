@@ -1,0 +1,704 @@
+{
+ "schema_version": 1,
+ "kind": "khan-vm-resources-receipt",
+ "mode": "leak-positive",
+ "profile_id": "system-firefox",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "CPU VM (common32-wasm-v1) in module Workers: process-group PSS and CPU time at stage markers around sixty create/run/dispose sessions, one real engine, loopback http, shared noisy host",
+ "measured_at_utc": "2026-11-14T22:31:55.733Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "gecko",
+  "source": "system package",
+  "executable": "/usr/bin/firefox",
+  "version_output": "Mozilla Firefox 160.0",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:160.0) Gecko/20100101 Firefox/160.0"
+ },
+ "inputs": {
+  "module_sha256": "50e5a2d4486527a3f5e6127f4b47109b3c5de1595abea9e4f08de852d83a6a33",
+  "corpus_sha256": "f337c8d172c45149c4c3e5af79d5584abae741a33b3fee6cce244c604b40930f",
+  "budgets_sha256": "8b1771fb844b625a7dddf8f9da6da854261b299e8541a1cd2df9bcf368f23661",
+  "harness_file_sha256": {
+   "khan/vm/web/vm-resources-run.mjs": "ace8e504cbc8090939e809c18b3f2ff1ee66ae5077c4b28d479a94812aa58665",
+   "khan/vm/web/vm-resources-page.mjs": "885aceb8be42001090580e26d4c9886c0076e02c00de207ff45b45ccbc752f92",
+   "khan/vm/web/vm-resources-attribution.mjs": "f605455727abac4adfbeece51d3d012e58f5b14d0c74a832a8d15503c85f7350",
+   "khan/vm/web/loader.mjs": "e951e3e2b24ae20b16a7a730371ce54386d2d5ae5977be0d257924f4c24c7f1b",
+   "khan/vm/web/worker-host.mjs": "fb6199efcf4e692f1c3717c632c9760b18f70b94ed4ea9eaf799fc5627da75d1",
+   "khan/vm/web/worker.mjs": "fd2b6c034b83e428c0aa0f5ec08d1045ef8df1b684c54edf43934fd03c6f21c9",
+   "khan/vm/web/contract.mjs": "be100666d49411eaa8992c1e920a0213ec4cb1de65c30023ecce63e01559b9bc"
+  },
+  "clk_tck": 100
+ },
+ "flags": [
+  "--headless",
+  "--no-remote",
+  "--profile",
+  "/tmp/khan-qual-UOGXe1"
+ ],
+ "page": {
+  "sessions": 60,
+  "matching_native": 60,
+  "warm_matches_native": true,
+  "cycles_wall_ms": 640,
+  "workers_alive_after_cycles": 0,
+  "workers_alive_after_idle": 0
+ },
+ "stages": {
+  "baseline": {
+   "pss_kb": 370732,
+   "processes": 6,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "Isolated Web Co": 1,
+    "RDD Process": 1,
+    "Socket Process": 1,
+    "WebExtensions": 1,
+    "firefox": 1,
+    "forkserver": 1
+   },
+   "by_pid": [
+    {
+     "pid": 3459393,
+     "ppid": 3456028,
+     "comm": "firefox",
+     "role": "browser",
+     "pss_kb": 256144,
+     "cpu_ms": 1100
+    },
+    {
+     "pid": 3459482,
+     "ppid": 3459393,
+     "comm": "Socket Process",
+     "role": "socket",
+     "pss_kb": 15174,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3459500,
+     "ppid": 3459393,
+     "comm": "forkserver",
+     "role": "forkserver",
+     "pss_kb": 4475,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3459555,
+     "ppid": 3459500,
+     "comm": "WebExtensions",
+     "role": "tab",
+     "pss_kb": 50819,
+     "cpu_ms": 130
+    },
+    {
+     "pid": 3459564,
+     "ppid": 3459500,
+     "comm": "RDD Process",
+     "role": "rdd",
+     "pss_kb": 13715,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3459612,
+     "ppid": 3459500,
+     "comm": "Isolated Web Co",
+     "role": "tab",
+     "pss_kb": 30405,
+     "cpu_ms": 60
+    }
+   ],
+   "cpu_ms": 1340,
+   "cpu_processes": 6
+  },
+  "warm-done": {
+   "pss_kb": 510357,
+   "processes": 9,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "Isolated Web Co": 1,
+    "Privileged Cont": 1,
+    "RDD Process": 1,
+    "Socket Process": 1,
+    "Utility Process": 1,
+    "Web Content": 1,
+    "WebExtensions": 1,
+    "firefox": 1,
+    "forkserver": 1
+   },
+   "by_pid": [
+    {
+     "pid": 3459393,
+     "ppid": 3456028,
+     "comm": "firefox",
+     "role": "browser",
+     "pss_kb": 317637,
+     "cpu_ms": 1690
+    },
+    {
+     "pid": 3459482,
+     "ppid": 3459393,
+     "comm": "Socket Process",
+     "role": "socket",
+     "pss_kb": 14610,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3459500,
+     "ppid": 3459393,
+     "comm": "forkserver",
+     "role": "forkserver",
+     "pss_kb": 2278,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3459555,
+     "ppid": 3459500,
+     "comm": "WebExtensions",
+     "role": "tab",
+     "pss_kb": 45775,
+     "cpu_ms": 130
+    },
+    {
+     "pid": 3459564,
+     "ppid": 3459500,
+     "comm": "RDD Process",
+     "role": "rdd",
+     "pss_kb": 11553,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3459612,
+     "ppid": 3459500,
+     "comm": "Isolated Web Co",
+     "role": "tab",
+     "pss_kb": 33897,
+     "cpu_ms": 70
+    },
+    {
+     "pid": 3459714,
+     "ppid": 3459500,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 16040,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3459733,
+     "ppid": 3459500,
+     "comm": "Utility Process",
+     "role": "utility",
+     "pss_kb": 3222,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3459762,
+     "ppid": 3459500,
+     "comm": "Privileged Cont",
+     "role": "tab",
+     "pss_kb": 65345,
+     "cpu_ms": 200
+    }
+   ],
+   "cpu_ms": 2240,
+   "cpu_processes": 15
+  },
+  "cycles-begin": {
+   "pss_kb": 550258,
+   "processes": 12,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "Isolated Web Co": 1,
+    "Privileged Cont": 1,
+    "RDD Process": 1,
+    "Socket Process": 1,
+    "Utility Process": 1,
+    "Web Content": 4,
+    "WebExtensions": 1,
+    "firefox": 1,
+    "forkserver": 1
+   },
+   "by_pid": [
+    {
+     "pid": 3459393,
+     "ppid": 3456028,
+     "comm": "firefox",
+     "role": "browser",
+     "pss_kb": 317458,
+     "cpu_ms": 1750
+    },
+    {
+     "pid": 3459482,
+     "ppid": 3459393,
+     "comm": "Socket Process",
+     "role": "socket",
+     "pss_kb": 14473,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3459500,
+     "ppid": 3459393,
+     "comm": "forkserver",
+     "role": "forkserver",
+     "pss_kb": 2522,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3459555,
+     "ppid": 3459500,
+     "comm": "WebExtensions",
+     "role": "tab",
+     "pss_kb": 45669,
+     "cpu_ms": 130
+    },
+    {
+     "pid": 3459564,
+     "ppid": 3459500,
+     "comm": "RDD Process",
+     "role": "rdd",
+     "pss_kb": 11671,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3459612,
+     "ppid": 3459500,
+     "comm": "Isolated Web Co",
+     "role": "tab",
+     "pss_kb": 33611,
+     "cpu_ms": 70
+    },
+    {
+     "pid": 3459714,
+     "ppid": 3459500,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 15855,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3459733,
+     "ppid": 3459500,
+     "comm": "Utility Process",
+     "role": "utility",
+     "pss_kb": 3374,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3459762,
+     "ppid": 3459500,
+     "comm": "Privileged Cont",
+     "role": "tab",
+     "pss_kb": 64987,
+     "cpu_ms": 200
+    },
+    {
+     "pid": 3459867,
+     "ppid": 3459500,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13801,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3459873,
+     "ppid": 3459500,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13277,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3459879,
+     "ppid": 3459500,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13560,
+     "cpu_ms": 30
+    }
+   ],
+   "cpu_ms": 2330,
+   "cpu_processes": 12
+  },
+  "cycles-end": {
+   "pss_kb": 833231,
+   "processes": 12,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "Isolated Web Co": 1,
+    "Privileged Cont": 1,
+    "RDD Process": 1,
+    "Socket Process": 1,
+    "Utility Process": 1,
+    "Web Content": 4,
+    "WebExtensions": 1,
+    "firefox": 1,
+    "forkserver": 1
+   },
+   "by_pid": [
+    {
+     "pid": 3459393,
+     "ppid": 3456028,
+     "comm": "firefox",
+     "role": "browser",
+     "pss_kb": 336561,
+     "cpu_ms": 2090
+    },
+    {
+     "pid": 3459482,
+     "ppid": 3459393,
+     "comm": "Socket Process",
+     "role": "socket",
+     "pss_kb": 14464,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3459500,
+     "ppid": 3459393,
+     "comm": "forkserver",
+     "role": "forkserver",
+     "pss_kb": 2844,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3459555,
+     "ppid": 3459500,
+     "comm": "WebExtensions",
+     "role": "tab",
+     "pss_kb": 45606,
+     "cpu_ms": 130
+    },
+    {
+     "pid": 3459564,
+     "ppid": 3459500,
+     "comm": "RDD Process",
+     "role": "rdd",
+     "pss_kb": 11774,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3459612,
+     "ppid": 3459500,
+     "comm": "Isolated Web Co",
+     "role": "tab",
+     "pss_kb": 297590,
+     "cpu_ms": 910
+    },
+    {
+     "pid": 3459714,
+     "ppid": 3459500,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 15884,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3459733,
+     "ppid": 3459500,
+     "comm": "Utility Process",
+     "role": "utility",
+     "pss_kb": 3489,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3459762,
+     "ppid": 3459500,
+     "comm": "Privileged Cont",
+     "role": "tab",
+     "pss_kb": 63778,
+     "cpu_ms": 200
+    },
+    {
+     "pid": 3459867,
+     "ppid": 3459500,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13755,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3459873,
+     "ppid": 3459500,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13615,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3459879,
+     "ppid": 3459500,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13871,
+     "cpu_ms": 30
+    }
+   ],
+   "cpu_ms": 3510,
+   "cpu_processes": 12
+  },
+  "idle-end": {
+   "pss_kb": 1000521,
+   "processes": 12,
+   "unreadable": 0,
+   "excluded_helpers": 0,
+   "by_comm": {
+    "Isolated Web Co": 1,
+    "Privileged Cont": 1,
+    "RDD Process": 1,
+    "Socket Process": 1,
+    "Utility Process": 1,
+    "Web Content": 4,
+    "WebExtensions": 1,
+    "firefox": 1,
+    "forkserver": 1
+   },
+   "by_pid": [
+    {
+     "pid": 3459393,
+     "ppid": 3456028,
+     "comm": "firefox",
+     "role": "browser",
+     "pss_kb": 496404,
+     "cpu_ms": 2950
+    },
+    {
+     "pid": 3459482,
+     "ppid": 3459393,
+     "comm": "Socket Process",
+     "role": "socket",
+     "pss_kb": 14617,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3459500,
+     "ppid": 3459393,
+     "comm": "forkserver",
+     "role": "forkserver",
+     "pss_kb": 2866,
+     "cpu_ms": 20
+    },
+    {
+     "pid": 3459555,
+     "ppid": 3459500,
+     "comm": "WebExtensions",
+     "role": "tab",
+     "pss_kb": 45443,
+     "cpu_ms": 130
+    },
+    {
+     "pid": 3459564,
+     "ppid": 3459500,
+     "comm": "RDD Process",
+     "role": "rdd",
+     "pss_kb": 11975,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3459612,
+     "ppid": 3459500,
+     "comm": "Isolated Web Co",
+     "role": "tab",
+     "pss_kb": 294664,
+     "cpu_ms": 910
+    },
+    {
+     "pid": 3459714,
+     "ppid": 3459500,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 15818,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3459733,
+     "ppid": 3459500,
+     "comm": "Utility Process",
+     "role": "utility",
+     "pss_kb": 3692,
+     "cpu_ms": 0
+    },
+    {
+     "pid": 3459762,
+     "ppid": 3459500,
+     "comm": "Privileged Cont",
+     "role": "tab",
+     "pss_kb": 73698,
+     "cpu_ms": 260
+    },
+    {
+     "pid": 3459867,
+     "ppid": 3459500,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13797,
+     "cpu_ms": 30
+    },
+    {
+     "pid": 3459873,
+     "ppid": 3459500,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13648,
+     "cpu_ms": 40
+    },
+    {
+     "pid": 3459879,
+     "ppid": 3459500,
+     "comm": "Web Content",
+     "role": "tab",
+     "pss_kb": 13899,
+     "cpu_ms": 30
+    }
+   ],
+   "cpu_ms": 4430,
+   "cpu_processes": 12
+  }
+ },
+ "attribution": {
+  "interval": {
+   "from": "warm-done",
+   "to": "idle-end"
+  },
+  "split": {
+   "group_growth_kb": 490164,
+   "persisting_growth_kb": 448820,
+   "spawned_kb": 41344,
+   "exited_kb": 0,
+   "by_role": {
+    "browser": {
+     "persisting_growth_kb": 178767,
+     "persisting": 1,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "forkserver": {
+     "persisting_growth_kb": 588,
+     "persisting": 1,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "rdd": {
+     "persisting_growth_kb": 422,
+     "persisting": 1,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "socket": {
+     "persisting_growth_kb": 7,
+     "persisting": 1,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "tab": {
+     "persisting_growth_kb": 268566,
+     "persisting": 4,
+     "spawned_kb": 41344,
+     "spawned": 3,
+     "exited_kb": 0,
+     "exited": 0
+    },
+    "utility": {
+     "persisting_growth_kb": 470,
+     "persisting": 1,
+     "spawned_kb": 0,
+     "spawned": 0,
+     "exited_kb": 0,
+     "exited": 0
+    }
+   }
+  },
+  "host": {
+   "pid": 3459612,
+   "role": "tab",
+   "cycle_cpu_ms": 840,
+   "next_cpu_ms": 0,
+   "candidates": [
+    {
+     "pid": 3459612,
+     "cpu_ms": 840
+    },
+    {
+     "pid": 3459714,
+     "cpu_ms": 0
+    }
+   ],
+   "pss_kb": {
+    "warm-done": 33897,
+    "cycles-begin": 33611,
+    "cycles-end": 297590,
+    "idle-end": 294664
+   },
+   "growth_kb": 260767
+  }
+ },
+ "rows": [
+  {
+   "id": "vm.pss_growth_after_cycles_kb",
+   "metric": "Summed process-tree PSS (kB) after the 60 Worker cycles and a 3 s idle minus summed PSS after the warm-up",
+   "unit": "kB",
+   "direction": "max",
+   "threshold": 131072,
+   "observed": 490164,
+   "verdict": "over-budget"
+  },
+  {
+   "id": "vm.cpu_ms_per_session",
+   "metric": "Browser process-group CPU time (utime + stime, ms) during the cycle stage divided by the 60 sessions",
+   "unit": "ms",
+   "direction": "max",
+   "threshold": 400,
+   "observed": 19.666666666666668,
+   "verdict": "within-budget"
+  },
+  {
+   "id": "vm.workers_alive_after_cycles",
+   "metric": "Worker objects constructed by the page and not terminated when the cycle stage ends",
+   "unit": "workers",
+   "direction": "max",
+   "threshold": 0,
+   "observed": 0,
+   "verdict": "within-budget"
+  },
+  {
+   "id": "vm.sessions_matching_native",
+   "metric": "Sessions (of 60) whose every observation equals the native CPU session recorded in the corpus",
+   "unit": "sessions",
+   "direction": "min",
+   "threshold": 60,
+   "observed": 60,
+   "verdict": "within-budget"
+  },
+  {
+   "id": "vm.host_process_pss_growth_kb",
+   "metric": "PSS (kB) of the single content process that hosted the page's Workers after the 60 Worker cycles and a 3 s idle minus its PSS after the warm-up",
+   "unit": "kB",
+   "direction": "max",
+   "threshold": 131072,
+   "observed": 260767,
+   "verdict": "over-budget",
+   "note": "host process 3459612 (tab)"
+  }
+ ],
+ "counts": {
+  "budgets": 5,
+  "within": 3,
+  "over": 2,
+  "unmeasured": 0
+ },
+ "status": "observed-with-over-budget"
+}

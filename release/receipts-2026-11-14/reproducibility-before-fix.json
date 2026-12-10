@@ -1,0 +1,372 @@
+{
+ "builds": {
+  "a": {
+   "base": "/tmp/rbA",
+   "command": [
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--target-dir",
+    "/tmp/rbA/target",
+    "--bin",
+    "khan",
+    "--bin",
+    "khan-macro-worker"
+   ],
+   "environment": {
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_ENCODED_RUSTFLAGS": "--remap-path-prefix=/tmp/rbA/src/khan=/build/khan",
+    "CARGO_HOME": "/tmp/rbA/home-a/.cargo",
+    "CARGO_INCREMENTAL": "0",
+    "HOME": "/tmp/rbA/home-a",
+    "LANG": "C",
+    "LC_ALL": "C",
+    "LOGNAME": "builder-a",
+    "RUSTUP_HOME": "/home/me/.rustup",
+    "SOURCE_DATE_EPOCH": "1794622506",
+    "TMPDIR": "/tmp/rbA/tmp-a",
+    "TZ": "UTC",
+    "USER": "builder-a"
+   },
+   "finished_epoch": 1794623147.7757587,
+   "label": "a",
+   "outputs": {
+    "khan": {
+     "bytes": 33527936,
+     "path": "/tmp/rbA/target/release/khan",
+     "sha256": "016a8f91110dbebc6adecfaab2bc0680d9ebd5b009be279acdfcdfc871320e1a"
+    },
+    "khan-macro-worker": {
+     "bytes": 26242216,
+     "path": "/tmp/rbA/target/release/khan-macro-worker",
+     "sha256": "9652a4ebe3d68b15332ccafc24f3492448c8b934a4b8b19b71875763206a96da"
+    }
+   },
+   "started_epoch": 1794622913.5369332,
+   "uid_in_build": 1000
+  },
+  "b": {
+   "base": "/tmp/rb-other/deeper/path/rbB",
+   "command": [
+    "unshare",
+    "--user",
+    "--map-root-user",
+    "cargo",
+    "build",
+    "--release",
+    "--locked",
+    "--offline",
+    "--target-dir",
+    "/tmp/rb-other/deeper/path/rbB/target",
+    "--bin",
+    "khan",
+    "--bin",
+    "khan-macro-worker"
+   ],
+   "environment": {
+    "CARGO_BUILD_JOBS": "16",
+    "CARGO_ENCODED_RUSTFLAGS": "--remap-path-prefix=/tmp/rb-other/deeper/path/rbB/src/khan=/build/khan",
+    "CARGO_HOME": "/tmp/rb-other/deeper/path/rbB/home-b/.cargo",
+    "CARGO_INCREMENTAL": "0",
+    "HOME": "/tmp/rb-other/deeper/path/rbB/home-b",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "LOGNAME": "builder-b",
+    "RUSTUP_HOME": "/home/me/.rustup",
+    "SOURCE_DATE_EPOCH": "1794622506",
+    "TMPDIR": "/tmp/rb-other/deeper/path/rbB/tmp-b",
+    "TZ": "America/Los_Angeles",
+    "USER": "builder-b"
+   },
+   "finished_epoch": 1794623173.903977,
+   "label": "b",
+   "outputs": {
+    "khan": {
+     "bytes": 33527936,
+     "path": "/tmp/rb-other/deeper/path/rbB/target/release/khan",
+     "sha256": "59b23bee783e7566784eb8b104bd9dbc041b04c0eae6bce61f2b5881e286cb7b"
+    },
+    "khan-macro-worker": {
+     "bytes": 26242216,
+     "path": "/tmp/rb-other/deeper/path/rbB/target/release/khan-macro-worker",
+     "sha256": "858c6e4263a4050206304f0d81d417cb634da2fe4549bf771fa6a9834154eb67"
+    }
+   },
+   "started_epoch": 1794622943.5377588,
+   "uid_in_build": 0
+  }
+ },
+ "commit": {
+  "commit": "74fd71a377b30bcf6f1c35e2152a883411a65443",
+  "source_date_epoch": 1794622506
+ },
+ "comparison": {
+  "all_identical": false,
+  "artifacts": {
+   "khan": {
+    "a_bytes": 33527936,
+    "a_sha256": "016a8f91110dbebc6adecfaab2bc0680d9ebd5b009be279acdfcdfc871320e1a",
+    "b_bytes": 33527936,
+    "b_sha256": "59b23bee783e7566784eb8b104bd9dbc041b04c0eae6bce61f2b5881e286cb7b",
+    "differing_byte_ranges": 100363,
+    "differing_bytes": 1286640,
+    "elf": {
+     "differing_sections": [
+      {
+       "a_size": 36,
+       "b_size": 36,
+       "differing_bytes": 20,
+       "ranges": 1,
+       "section": ".note.gnu.build-id",
+       "strings_only_in_a": [],
+       "strings_only_in_b": []
+      },
+      {
+       "a_size": 220584,
+       "b_size": 220584,
+       "differing_bytes": 523,
+       "ranges": 474,
+       "section": ".rela.dyn",
+       "strings_only_in_a": [],
+       "strings_only_in_b": []
+      },
+      {
+       "a_size": 3504320,
+       "b_size": 3504320,
+       "differing_bytes": 19124,
+       "ranges": 1000,
+       "section": ".rodata",
+       "strings_only_in_a": [
+        "|native-lines-v1|generate-line-info|verbose--machine=64--fmad=false--opt-level=3--split-compile=1--warning-as-error--generate-line-info--verbose--output-fileCUDA assembler/input/output identity changed during compilationnative assembler report byte budgetPTX input digest differs from compiler sealinvalid cubin section indexlinked Wasm integer overflowprepared shared Wasm physical contract driftedshared Wasm callback table budget exhaustedunsupported shared Wasm callback table limitsshared Wasm callback table must be funcrefinvalid linked Wasm callback table sectionshared Wasm requires at most one private callback tableduplicate linked Wasm table sectioninvalid or oversized linked shared Wasm modulekhan-shared-wasm-package-physical-v1tripledata_layoutphysical_layout_sha256runtime_fingerprint_sha256package source cannot use standalone Wasm entry authoritymax_resource_bytesmax_resource_handlesduplicate shared Wasm public or physical entryshared Wasm public names require 1..128 ASCII identifier bytesshared Wasm requires an explicit original source export or main entryshared Wasm requires exact compiler SHA-256khan-shared-wasm-standalone-source-v1invalid authenticated shared source contract digestkhan-wasm-shared-packagecompiled-rust-sharedmvpatomics-bulk-memoryallocator_versionsource_contract_sha256/tmp/rbA/src/khantarget/shared-wasm-runtimetools/build_shared_wasm_runtime.pypython3--mode--out--data-layoutruntime.jsonarchiveruntime archive path must be absolutearchive_sha256contract_sha256clang-print-prog-name=wasm-ldkhan-shared-wasm-runtime-v1//! Checked source Wasm packages with the compiled Rust ownership runtime."
+       ],
+       "strings_only_in_b": [
+        "|native-lines-v1|generate-line-info|verbose--machine=64--fmad=false--opt-level=3--split-compile=1--warning-as-error--generate-line-info--verbose--output-fileCUDA assembler/input/output identity changed during compilationnative assembler report byte budgetPTX input digest differs from compiler sealinvalid cubin section indexlinked Wasm integer overflowprepared shared Wasm physical contract driftedshared Wasm callback table budget exhaustedunsupported shared Wasm callback table limitsshared Wasm callback table must be funcrefinvalid linked Wasm callback table sectionshared Wasm requires at most one private callback tableduplicate linked Wasm table sectioninvalid or oversized linked shared Wasm modulekhan-shared-wasm-package-physical-v1tripledata_layoutphysical_layout_sha256runtime_fingerprint_sha256package source cannot use standalone Wasm entry authoritymax_resource_bytesmax_resource_handlesduplicate shared Wasm public or physical entryshared Wasm public names require 1..128 ASCII identifier bytesshared Wasm requires an explicit original source export or main entryshared Wasm requires exact compiler SHA-256khan-shared-wasm-standalone-source-v1invalid authenticated shared source contract digestkhan-wasm-shared-packagecompiled-rust-sharedmvpatomics-bulk-memoryallocator_versionsource_contract_sha256/tmp/rb-other/deeper/path/rbB/src/khantarget/shared-wasm-runtimetools/build_shared_wasm_runtime.pypython3--mode--out--data-layoutruntime.jsonarchiveruntime archive path must be absolutearchive_sha256contract_sha256clang-print-prog-name=wasm-ldkhan-shared-wasm-runtime-v1//! Checked source Wasm packages with the compiled Rust ownership runtime."
+       ]
+      },
+      {
+       "a_size": 20633194,
+       "b_size": 20633194,
+       "differing_bytes": 1104,
+       "ranges": 1000,
+       "section": ".text",
+       "strings_only_in_a": [],
+       "strings_only_in_b": []
+      },
+      {
+       "a_size": 1059672,
+       "b_size": 1059672,
+       "differing_bytes": 451,
+       "ranges": 406,
+       "section": ".symtab",
+       "strings_only_in_a": [],
+       "strings_only_in_b": []
+      },
+      {
+       "a_size": 5037451,
+       "b_size": 5037451,
+       "differing_bytes": 918,
+       "ranges": 51,
+       "section": ".strtab",
+       "strings_only_in_a": [
+        "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs7QmutGBpf1K_10serde_json5value5ValueECs9d3iZ80DOM9_4khan.llvm.1491290488973660333",
+        "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs7QmutGBpf1K_10serde_json5value3ser12SerializeVecECs9d3iZ80DOM9_4khan.llvm.1491290488973660333",
+        "_RINvXNtNtCs7QmutGBpf1K_10serde_json5value3serNtB5_5ValueNtNtCs4ajFMw8tDxn_10serde_core3ser9Serialize9serializeQINtNtB7_3ser10SerializerQINtNtCscdodAO9FK5_5alloc3vec3VechENtB1O_15PrettyFormatterEECs9d3iZ80DOM9_4khan.llvm.1491290488973660333",
+        "_RINvXNtNtCs7QmutGBpf1K_10serde_json5value3serNtB5_5ValueNtNtCs4ajFMw8tDxn_10serde_core3ser9Serialize9serializeQINtNtB7_3ser10SerializerQNtNtCs9d3iZ80DOM9_4khan3lsp11BoundedJsonEEB2e_.llvm.1491290488973660333",
+        "_RINvXs0_NtNtCs7QmutGBpf1K_10serde_json5value3serNtB6_12SerializeVecNtNtCs4ajFMw8tDxn_10serde_core3ser12SerializeSeq17serialize_elementRNtNtCscdodAO9FK5_5alloc6string6StringECs9d3iZ80DOM9_4khan.llvm.1491290488973660333",
+        "_RINvXs0_NtNtCs7QmutGBpf1K_10serde_json5value3serNtB6_12SerializeVecNtNtCs4ajFMw8tDxn_10serde_core3ser12SerializeSeq17serialize_elementRReECs9d3iZ80DOM9_4khan.llvm.1491290488973660333",
+        "_RINvXs1H_NtNtCs4ajFMw8tDxn_10serde_core3ser5implsRNtNtCs7QmutGBpf1K_10serde_json5value5ValueNtB9_9Serialize9serializeNtNtBO_3ser10SerializerECs9d3iZ80DOM9_4khan.llvm.1491290488973660333",
+        "_RINvXs1_NtNtCs7QmutGBpf1K_10serde_json5value3serNtB6_12SerializeVecNtNtCs4ajFMw8tDxn_10serde_core3ser14SerializeTuple17serialize_elementReECs9d3iZ80DOM9_4khan.llvm.1491290488973660333",
+        "_RINvYNtNtNtCs7QmutGBpf1K_10serde_json5value3ser10SerializerNtNtCs4ajFMw8tDxn_10serde_core3ser10Serializer11collect_seqRINtNtCscdodAO9FK5_5alloc3vec3VecNtB7_5ValueEECs9d3iZ80DOM9_4khan.llvm.1491290488973660333",
+        "_RNCNvNtCs9d3iZ80DOM9_4khan3gpu22checked_binding_extent0B5_.llvm.1491290488973660333",
+        "_RNCNvNtCs9d3iZ80DOM9_4khan3gpu22checked_binding_extents_0B5_.llvm.1491290488973660333",
+        "_RNvNtNtCs9d3iZ80DOM9_4khan6macros4wire12write_origin.llvm.1491290488973660333"
+       ],
+       "strings_only_in_b": [
+        "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtCs7QmutGBpf1K_10serde_json5value5ValueECs9d3iZ80DOM9_4khan.llvm.1132757049332335642",
+        "_RINvNtCs4NRVxsYgnAr_4core3ptr9drop_glueNtNtNtCs7QmutGBpf1K_10serde_json5value3ser12SerializeVecECs9d3iZ80DOM9_4khan.llvm.1132757049332335642",
+        "_RINvXNtNtCs7QmutGBpf1K_10serde_json5value3serNtB5_5ValueNtNtCs4ajFMw8tDxn_10serde_core3ser9Serialize9serializeQINtNtB7_3ser10SerializerQINtNtCscdodAO9FK5_5alloc3vec3VechENtB1O_15PrettyFormatterEECs9d3iZ80DOM9_4khan.llvm.1132757049332335642",
+        "_RINvXNtNtCs7QmutGBpf1K_10serde_json5value3serNtB5_5ValueNtNtCs4ajFMw8tDxn_10serde_core3ser9Serialize9serializeQINtNtB7_3ser10SerializerQNtNtCs9d3iZ80DOM9_4khan3lsp11BoundedJsonEEB2e_.llvm.1132757049332335642",
+        "_RINvXs0_NtNtCs7QmutGBpf1K_10serde_json5value3serNtB6_12SerializeVecNtNtCs4ajFMw8tDxn_10serde_core3ser12SerializeSeq17serialize_elementRNtNtCscdodAO9FK5_5alloc6string6StringECs9d3iZ80DOM9_4khan.llvm.1132757049332335642",
+        "_RINvXs0_NtNtCs7QmutGBpf1K_10serde_json5value3serNtB6_12SerializeVecNtNtCs4ajFMw8tDxn_10serde_core3ser12SerializeSeq17serialize_elementRReECs9d3iZ80DOM9_4khan.llvm.1132757049332335642",
+        "_RINvXs1H_NtNtCs4ajFMw8tDxn_10serde_core3ser5implsRNtNtCs7QmutGBpf1K_10serde_json5value5ValueNtB9_9Serialize9serializeNtNtBO_3ser10SerializerECs9d3iZ80DOM9_4khan.llvm.1132757049332335642",
+        "_RINvXs1_NtNtCs7QmutGBpf1K_10serde_json5value3serNtB6_12SerializeVecNtNtCs4ajFMw8tDxn_10serde_core3ser14SerializeTuple17serialize_elementReECs9d3iZ80DOM9_4khan.llvm.1132757049332335642",
+        "_RINvYNtNtNtCs7QmutGBpf1K_10serde_json5value3ser10SerializerNtNtCs4ajFMw8tDxn_10serde_core3ser10Serializer11collect_seqRINtNtCscdodAO9FK5_5alloc3vec3VecNtB7_5ValueEECs9d3iZ80DOM9_4khan.llvm.1132757049332335642",
+        "_RNCNvNtCs9d3iZ80DOM9_4khan3gpu22checked_binding_extent0B5_.llvm.1132757049332335642",
+        "_RNCNvNtCs9d3iZ80DOM9_4khan3gpu22checked_binding_extents_0B5_.llvm.1132757049332335642",
+        "_RNvNtNtCs9d3iZ80DOM9_4khan6macros4wire12write_origin.llvm.1132757049332335642"
+       ]
+      }
+     ],
+     "section_names_differ": false,
+     "sections": 37
+    },
+    "first_ranges": [
+     {
+      "a_hex": "1400000003000000474e5500fdd80587de0d3caab5b309b37e52084bec7aa4d2000000000000000000000000",
+      "b_hex": "1400000003000000474e5500fa8078fd96cf185f174c0ccf5b628ce1de85ee00000000000000000000000000",
+      "end": 832,
+      "start": 812
+     },
+     {
+      "a_hex": "0000000008000000000000002d22310000000000f071a00100",
+      "b_hex": "0000000008000000000000004522310000000000f071a00100",
+      "end": 30169,
+      "start": 30168
+     },
+     {
+      "a_hex": "0000000008000000000000003422310000000000f871a00100",
+      "b_hex": "0000000008000000000000004c22310000000000f871a00100",
+      "end": 30193,
+      "start": 30192
+     },
+     {
+      "a_hex": "0000000008000000000000003b223100000000000072a00100",
+      "b_hex": "00000000080000000000000053223100000000000072a00100",
+      "end": 30217,
+      "start": 30216
+     },
+     {
+      "a_hex": "00000000080000000000000040223100000000000872a00100",
+      "b_hex": "00000000080000000000000058223100000000000872a00100",
+      "end": 30241,
+      "start": 30240
+     },
+     {
+      "a_hex": "000000000800000000000000d5213100000000001872a00100",
+      "b_hex": "000000000800000000000000ed213100000000001872a00100",
+      "end": 30289,
+      "start": 30288
+     },
+     {
+      "a_hex": "000000000800000000000000de213100000000002072a00100",
+      "b_hex": "000000000800000000000000f6213100000000002072a00100",
+      "end": 30313,
+      "start": 30312
+     },
+     {
+      "a_hex": "0000000008000000000000003b223100000000002872a00100",
+      "b_hex": "00000000080000000000000053223100000000002872a00100",
+      "end": 30337,
+      "start": 30336
+     }
+    ],
+    "identical": false,
+    "ranges_capped": false
+   },
+   "khan-macro-worker": {
+    "a_bytes": 26242216,
+    "a_sha256": "9652a4ebe3d68b15332ccafc24f3492448c8b934a4b8b19b71875763206a96da",
+    "b_bytes": 26242216,
+    "b_sha256": "858c6e4263a4050206304f0d81d417cb634da2fe4549bf771fa6a9834154eb67",
+    "differing_byte_ranges": 20,
+    "differing_bytes": 362,
+    "elf": {
+     "differing_sections": [
+      {
+       "a_size": 36,
+       "b_size": 36,
+       "differing_bytes": 20,
+       "ranges": 1,
+       "section": ".note.gnu.build-id",
+       "strings_only_in_a": [],
+       "strings_only_in_b": []
+      },
+      {
+       "a_size": 4388200,
+       "b_size": 4388200,
+       "differing_bytes": 342,
+       "ranges": 19,
+       "section": ".strtab",
+       "strings_only_in_a": [
+        "_RNvNtNtCs9d3iZ80DOM9_4khan6macros4wire12write_origin.llvm.1491290488973660333",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.12.llvm.1491290488973660333",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.13.llvm.1491290488973660333",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.14.llvm.1491290488973660333",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.225.llvm.1491290488973660333",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.226.llvm.1491290488973660333",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.227.llvm.1491290488973660333",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.412.llvm.1491290488973660333",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.413.llvm.1491290488973660333",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.567.llvm.1491290488973660333",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.568.llvm.1491290488973660333",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.68.llvm.1491290488973660333"
+       ],
+       "strings_only_in_b": [
+        "_RNvNtNtCs9d3iZ80DOM9_4khan6macros4wire12write_origin.llvm.1132757049332335642",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.12.llvm.1132757049332335642",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.13.llvm.1132757049332335642",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.14.llvm.1132757049332335642",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.225.llvm.1132757049332335642",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.226.llvm.1132757049332335642",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.227.llvm.1132757049332335642",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.412.llvm.1132757049332335642",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.413.llvm.1132757049332335642",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.567.llvm.1132757049332335642",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.568.llvm.1132757049332335642",
+        "anon.1b1ee2673e05acdcbac459b148bd79ad.68.llvm.1132757049332335642"
+       ]
+      }
+     ],
+     "section_names_differ": false,
+     "sections": 37
+    },
+    "first_ranges": [
+     {
+      "a_hex": "1400000003000000474e55008ea00cad858c0988e6bda436397043d9715d00ae000000000000000000000000",
+      "b_hex": "1400000003000000474e5500ad02f37145c6b8733846fbae43288218f5bf0827000000000000000000000000",
+      "end": 832,
+      "start": 812
+     },
+     {
+      "a_hex": "61642e36382e6c6c766d2e3134393132393034383839373336363033333300616e6f6e2e316231656532",
+      "b_hex": "61642e36382e6c6c766d2e3131333237353730343933333233333536343200616e6f6e2e316231656532",
+      "end": 25448381,
+      "start": 25448363
+     },
+     {
+      "a_hex": "61642e31332e6c6c766d2e31343931323930343838393733363630333333005f52494e764d73335f4e74",
+      "b_hex": "61642e31332e6c6c766d2e31313332373537303439333332333335363432005f52494e764d73335f4e74",
+      "end": 25448447,
+      "start": 25448429
+     },
+     {
+      "a_hex": "61642e31342e6c6c766d2e3134393132393034383839373336363033333300616e6f6e2e316231656532",
+      "b_hex": "61642e31342e6c6c766d2e3131333237353730343933333233333536343200616e6f6e2e316231656532",
+      "end": 25448782,
+      "start": 25448764
+     },
+     {
+      "a_hex": "61642e36392e6c6c766d2e31343931323930343838393733363630333333005f52494e764d73335f4e74",
+      "b_hex": "61642e36392e6c6c766d2e31313332373537303439333332333335363432005f52494e764d73335f4e74",
+      "end": 25448848,
+      "start": 25448830
+     },
+     {
+      "a_hex": "642e3431322e6c6c766d2e3134393132393034383839373336363033333300616e6f6e2e316231656532",
+      "b_hex": "642e3431322e6c6c766d2e3131333237353730343933333233333536343200616e6f6e2e316231656532",
+      "end": 25449617,
+      "start": 25449599
+     },
+     {
+      "a_hex": "642e3232352e6c6c766d2e3134393132393034383839373336363033333300616e6f6e2e316231656532",
+      "b_hex": "642e3232352e6c6c766d2e3131333237353730343933333233333536343200616e6f6e2e316231656532",
+      "end": 25449684,
+      "start": 25449666
+     },
+     {
+      "a_hex": "642e3431332e6c6c766d2e31343931323930343838393733363630333333005f524e764e744e74437339",
+      "b_hex": "642e3431332e6c6c766d2e31313332373537303439333332333335363432005f524e764e744e74437339",
+      "end": 25449751,
+      "start": 25449733
+     }
+    ],
+    "identical": false,
+    "ranges_capped": false
+   }
+  }
+ },
+ "kind": "khan-reproducibility-comparison-before-fix",
+ "note": "Commit 74fd71a, before src/wasm_shared.rs stopped embedding env!(CARGO_MANIFEST_DIR). The builds differ because the build checkout path is baked into .rodata (strings /tmp/rbA/src/khan versus /tmp/rb-other/deeper/path/rbB/src/khan), which shifts everything after it, and because LLVM ThinLTO local-symbol suffixes (.llvm.<module hash>) differ in .strtab/.symtab. No toolchain-path remap was applied in this run. The second build ran as uid 0 in a user namespace. Retained unchanged as the failing attempt."
+}

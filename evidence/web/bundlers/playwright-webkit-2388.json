@@ -1,0 +1,246 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-web-bundler-receipt",
+ "profile_id": "playwright-webkit-2388",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "K028-AC01 bundler clause: the same fixture app built with esbuild, webpack 5 and Vite, with the web-dist relocated to a separate output subdirectory and loaded through an explicit baseUrl, once with the dist loader bundled into the app and once imported at run time; mutated served views must be refused with the loader/verifier codes; on one local engine; no CDN, dev server, GPU or performance measurement",
+ "measured_at_utc": "2026-12-10T09:54:48.553Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.7-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "xvfb (headed)"
+ },
+ "engine": {
+  "family": "webkit",
+  "source": "Playwright cache webkit-2388 (WebKitGTK MiniBrowser)",
+  "executable": "~/.cache/ms-playwright/webkit-2388/minibrowser-gtk/MiniBrowser",
+  "missing_shared_libraries": [
+   "libicudata.so.74",
+   "libicui18n.so.74",
+   "libicuuc.so.74",
+   "libjpeg.so.8"
+  ]
+ },
+ "toolchain": {
+  "pins_file": "qualification/bundler-pins.json",
+  "package_lock_sha256": "025c21d2ac44a7a7aa71c943baa41105d9a18cb9a0381353b337d75829728c33",
+  "source_url": "https://registry.npmjs.org/",
+  "node": "v26.15.0",
+  "installed": {
+   "vite": "8.4.2",
+   "webpack": "5.113.0",
+   "webpack-cli": "7.3.3",
+   "esbuild": "0.28.2",
+   "@esbuild/linux-x64": "0.28.2"
+  }
+ },
+ "inputs": {
+  "compiler_sha256": "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1",
+  "dist": {
+   "name": "a",
+   "manifest_sha256": "9dedf5c11fe30bf51dcc1d835e9edde9c4b0221a6eac7c94166938f29f06c277",
+   "build_id": "0c97e522e045a9063215cfb930a5965ca45c699ab4c47affd9f0b58613737a0a",
+   "files": 28,
+   "source": "programs/add-a.kh"
+  },
+  "relocated_path": "static/moved/v9/",
+  "variants": [
+   "bundled",
+   "external"
+  ],
+  "scenarios_per_bundler": 30
+ },
+ "bundlers": {
+  "esbuild": {
+   "version": "0.28.2",
+   "tarball_sha256": "e045f94c235c7adc50e77ba2a579c7bec41b496b6b47c3a7845f7c1e19959a88",
+   "config_files": [
+    "bundlers/configs/esbuild.mjs"
+   ],
+   "build": {
+    "name": "esbuild",
+    "command": [
+     "esbuild",
+     "src/app.mjs",
+     "--bundle",
+     "--format=esm",
+     "--target=es2022",
+     "--minify",
+     "--entry-names=assets/[name]-[hash]",
+     "--outdir=<work>/esbuild/out",
+     "--metafile=<work>/esbuild/metafile.json",
+     "--log-level=info"
+    ],
+    "relocated_dir": "static/moved/v9/",
+    "output_files": [
+     {
+      "path": "assets/app-A7IO5AP4.js",
+      "size": 229563,
+      "sha256": "6b43e243440a8b9e3f0d897a53c169cb39097824ae0a4dec7c08e0b1f00a068e"
+     },
+     {
+      "path": "index.html",
+      "size": 148,
+      "sha256": "f0e2e4663dabb4b2f98d775d3b42aa747b4a98c8dbb582d865cbf4de231b79de"
+     }
+    ],
+    "entry": "assets/app-A7IO5AP4.js",
+    "entry_contains_loader_code": true,
+    "entry_names_the_dist_loader_file": false,
+    "relocated_dist": {
+     "files": 29,
+     "verified_modules": 3,
+     "identical_to_original": true,
+     "build_id": "0c97e522e045a9063215cfb930a5965ca45c699ab4c47affd9f0b58613737a0a"
+    },
+    "tool_output": []
+   },
+   "default_config_probe": {
+    "tool": "esbuild",
+    "arguments": [
+     "src/app.mjs",
+     "--bundle",
+     "--format=esm",
+     "--outdir=<work>/esbuild-default-out",
+     "--log-level=warning"
+    ],
+    "exit_status": 0,
+    "diagnostics": []
+   }
+  },
+  "webpack": {
+   "version": "5.113.0",
+   "tarball_sha256": "095755cb8e271b3f38615ae794264f314b1e4dd3158c5677e8700aee9ea20bb7",
+   "config_files": [
+    "bundlers/configs/webpack.config.mjs"
+   ],
+   "build": {
+    "name": "webpack",
+    "command": [
+     "webpack",
+     "--config",
+     "qualification/bundlers/configs/webpack.config.mjs"
+    ],
+    "relocated_dir": "static/moved/v9/",
+    "output_files": [
+     {
+      "path": "assets/app.b1f5477ffe4c.js",
+      "size": 230028,
+      "sha256": "8e567f26b23f1e311a4ca2985e45b1a405c49e245f61c6024188d2aad5cc3fd2"
+     },
+     {
+      "path": "index.html",
+      "size": 152,
+      "sha256": "a799040646a2bb8985652a641bb9ab306b502333fae12e514c94b5b5bca96e37"
+     }
+    ],
+    "entry": "assets/app.b1f5477ffe4c.js",
+    "entry_contains_loader_code": true,
+    "entry_names_the_dist_loader_file": false,
+    "relocated_dist": {
+     "files": 29,
+     "verified_modules": 3,
+     "identical_to_original": true,
+     "build_id": "0c97e522e045a9063215cfb930a5965ca45c699ab4c47affd9f0b58613737a0a"
+    },
+    "tool_output": []
+   },
+   "default_config_probe": {
+    "tool": "webpack",
+    "arguments": [
+     "--config",
+     "qualification/bundlers/configs/webpack.default.config.mjs"
+    ],
+    "exit_status": 1,
+    "diagnostics": [
+     "ERROR in ../original/js/worker-runtime.1421f12da288.mjs 130:31-78",
+     "Module not found: Error: Can't resolve './scalar-worker.mjs' in '<work>/original/js'",
+     "ERROR in node:worker_threads",
+     "Module build failed: UnhandledSchemeError: Reading from \"node:worker_threads\" is not handled by plugins (Unhandled scheme)."
+    ]
+   }
+  },
+  "vite": {
+   "version": "8.4.2",
+   "tarball_sha256": "b5b11206a57709faf460c32d1819f8fb9fe88dd4099d407720a9ee2d7e821dfc",
+   "config_files": [
+    "bundlers/configs/vite.config.mjs"
+   ],
+   "build": {
+    "name": "vite",
+    "command": [
+     "vite",
+     "build",
+     "--config",
+     "qualification/bundlers/configs/vite.config.mjs"
+    ],
+    "relocated_dir": "static/moved/v9/",
+    "output_files": [
+     {
+      "path": "assets/__vite-browser-external-BtQTJ51O.js",
+      "size": 103,
+      "sha256": "61962c8d2c74650d620d3ac34aa44dcca98cf3af83898e106ed8aad41f1cf70b"
+     },
+     {
+      "path": "assets/index-BNAB_KX1.js",
+      "size": 228687,
+      "sha256": "a05dd7807ab684cef885da259f3a58c432e3f6b01ad05a4f654d5d787f2a2492"
+     },
+     {
+      "path": "assets/rolldown-runtime-BLXQ4ufn.js",
+      "size": 779,
+      "sha256": "a48dc314a578fa826f7bf2a99d74dd7a1459021e1a723eaf44bf290ec0e676d6"
+     },
+     {
+      "path": "index.html",
+      "size": 244,
+      "sha256": "977631a1993567c3ad4b87c1e7b75633701c8553ae9a9ff93300d59742495501"
+     }
+    ],
+    "entry": "assets/index-BNAB_KX1.js",
+    "entry_contains_loader_code": true,
+    "entry_names_the_dist_loader_file": false,
+    "relocated_dist": {
+     "files": 29,
+     "verified_modules": 3,
+     "identical_to_original": true,
+     "build_id": "0c97e522e045a9063215cfb930a5965ca45c699ab4c47affd9f0b58613737a0a"
+    },
+    "tool_output": [
+     "new URL('./scalar-worker.mjs', import.meta.url) doesn't exist at build time, it will remain unchanged to be resolved at runtime. If this is intended, you can use the /* @vite-ignore */ comment to suppress this warning.",
+     "[plugin rolldown:vite-resolve] Module \"node:worker_threads\" has been externalized for browser compatibility, imported by \"<work>/original/js/worker-runtime.1421f12da288.mjs\". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details."
+    ]
+   },
+   "default_config_probe": {
+    "tool": "vite",
+    "arguments": [
+     "build",
+     "--config",
+     "qualification/bundlers/configs/vite.default.config.mjs"
+    ],
+    "exit_status": 0,
+    "diagnostics": [
+     "new URL('./scalar-worker.mjs', import.meta.url) doesn't exist at build time, it will remain unchanged to be resolved at runtime. If this is intended, you can use the /* @vite-ignore */ comment to suppress this warning.",
+     "[plugin rolldown:vite-resolve] Module \"node:worker_threads\" has been externalized for browser compatibility, imported by \"<work>/original/js/worker-runtime.1421f12da288.mjs\". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details."
+    ]
+   }
+  }
+ },
+ "passes": {
+  "plain": {
+   "status": "unmeasured",
+   "flags": [],
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "stderr_tail": ""
+  },
+  "isolated": {
+   "status": "unmeasured",
+   "flags": [],
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "stderr_tail": ""
+  }
+ },
+ "status": "unmeasured"
+}

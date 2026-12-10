@@ -1,0 +1,2689 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-webgpu-cts-receipt",
+ "profile_id": "system-chrome",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "Pinned WebGPU CTS (gpuweb/cts e18f9fbfea25ff9419b5fa8355c68a61592c915c) subset only: the queries listed in `queries`, run in the main thread of the engine's page on the adapter recorded in `adapter`; skip and warn are never counted as pass; a run that needs a command-line flag is experimental; CTS success is not Khan language soundness proof",
+ "requested_adapter_mode": "fallback-software",
+ "measured_at_utc": "2026-11-14T04:12:22.475Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "chromium",
+  "source": "system package",
+  "executable": "/usr/bin/google-chrome",
+  "version_output": "Google Chrome 157.0.8103.78",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36"
+ },
+ "pinned_cts": {
+  "repository": "github.com/gpuweb/cts",
+  "commit": "e18f9fbfea25ff9419b5fa8355c68a61592c915c",
+  "source_tarball_sha256": "cfa93772304ac9a3e821d64152c604b5a30c8d5dea0698f16d1d18657193cf6a",
+  "build": "npm ci --no-audit --no-fund --ignore-scripts && npx grunt standalone (node v24.18.0, npm 11.16.0)",
+  "directory": "/buildspace/workspace/khan-offline-toolchains-2026-10-14/conformance-suites/gpuweb-cts",
+  "verified_source_tarball": "/buildspace/workspace/khan-offline-toolchains-2026-10-14/conformance-suites/gpuweb-cts.tar.gz",
+  "verified_source_tarball_sha256": "cfa93772304ac9a3e821d64152c604b5a30c8d5dea0698f16d1d18657193cf6a",
+  "verified_file_sha256": {
+   "package-lock.json": "31ff03f3a7019cb51ade511eb14520869f30efa662e62fb49b3b73b2da2875ee",
+   "out/resources/cache/hashes.json": "d9623d35279d7abd2579ecf33a09b3da6343188e36e4318e6a5357295661c73b"
+  },
+  "resources_cache_hashes_json_sha256": "d9623d35279d7abd2579ecf33a09b3da6343188e36e4318e6a5357295661c73b"
+ },
+ "queries": [
+  "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+  "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+  "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+  "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+  "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+  "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+  "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+  "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+  "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+  "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+  "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+  "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+  "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+  "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+  "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+  "webgpu:shader,execution,expression,call,builtin,atan2:f16:*"
+ ],
+ "query_list_sha256": "cc1cfd4ef31dc53529fc73071420eab80a344b75aa6986273a890f7364cca061",
+ "queries_file": null,
+ "max_cases_per_query": null,
+ "cts_options": {
+  "worker": "none (main thread)",
+  "compatibility": false,
+  "unrollConstEvalLoops": false,
+  "forceFallbackAdapter": true,
+  "expectations": "none"
+ },
+ "flags": [
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--disable-extensions",
+  "--disable-sync",
+  "--disable-background-networking",
+  "--proxy-server=http://127.0.0.1:9",
+  "--proxy-bypass-list=<-loopback>;127.0.0.1",
+  "--user-data-dir=<fresh private profile>",
+  "--enable-unsafe-webgpu",
+  "--ignore-gpu-blocklist",
+  "--use-webgpu-adapter=swiftshader",
+  "--use-angle=swiftshader",
+  "--enable-features=Vulkan",
+  "--no-sandbox"
+ ],
+ "experimental": true,
+ "display": "xvfb (headed)",
+ "wall_time_ms": 8527,
+ "adapter": {
+  "available": true,
+  "requestOptions": {
+   "forceFallbackAdapter": true
+  },
+  "isFallbackAdapter": false,
+  "vendor": "google",
+  "architecture": "swiftshader",
+  "device": "",
+  "description": "",
+  "features": [
+   "bgra8unorm-storage",
+   "chromium-experimental-sampling-resource-table",
+   "chromium-experimental-timestamp-query-inside-passes",
+   "clip-distances",
+   "core-features-and-limits",
+   "depth-clip-control",
+   "depth32float-stencil8",
+   "float32-blendable",
+   "float32-filterable",
+   "indirect-first-instance",
+   "rg11b10ufloat-renderable",
+   "subgroup-size-control",
+   "subgroups",
+   "texture-component-swizzle",
+   "texture-compression-astc",
+   "texture-compression-astc-sliced-3d",
+   "texture-compression-bc",
+   "texture-compression-bc-sliced-3d",
+   "texture-compression-etc2",
+   "texture-compression-unaligned",
+   "timestamp-query"
+  ],
+  "limits": {
+   "maxTextureDimension1D": 8192,
+   "maxTextureDimension2D": 8192,
+   "maxTextureDimension3D": 2048,
+   "maxTextureArrayLayers": 256,
+   "maxBindGroups": 4,
+   "maxBindGroupsPlusVertexBuffers": 24,
+   "maxBindingsPerBindGroup": 1000,
+   "maxDynamicUniformBuffersPerPipelineLayout": 8,
+   "maxDynamicStorageBuffersPerPipelineLayout": 4,
+   "maxSampledTexturesPerShaderStage": 16,
+   "maxSamplersPerShaderStage": 16,
+   "maxStorageBuffersPerShaderStage": 10,
+   "maxStorageTexturesPerShaderStage": 4,
+   "maxUniformBuffersPerShaderStage": 12,
+   "maxUniformBufferBindingSize": 65536,
+   "maxStorageBufferBindingSize": 1073741824,
+   "minUniformBufferOffsetAlignment": 256,
+   "minStorageBufferOffsetAlignment": 256,
+   "maxVertexBuffers": 8,
+   "maxBufferSize": 1073741824,
+   "maxVertexAttributes": 16,
+   "maxVertexBufferArrayStride": 2048,
+   "maxInterStageShaderVariables": 28,
+   "maxColorAttachments": 8,
+   "maxColorAttachmentBytesPerSample": 128,
+   "maxComputeWorkgroupStorageSize": 32768,
+   "maxComputeInvocationsPerWorkgroup": 256,
+   "maxComputeWorkgroupSizeX": 256,
+   "maxComputeWorkgroupSizeY": 256,
+   "maxComputeWorkgroupSizeZ": 64,
+   "maxComputeWorkgroupsPerDimension": 65535,
+   "maxImmediateSize": 64,
+   "maxStorageBuffersInFragmentStage": 10,
+   "maxStorageTexturesInFragmentStage": 4,
+   "maxStorageBuffersInVertexStage": 10,
+   "maxStorageTexturesInVertexStage": 4
+  }
+ },
+ "adapter_label": "fallback-software",
+ "hardware_claim_eligible": false,
+ "adapter_label_note": "software adapter requested (--use-webgpu-adapter=swiftshader, forceFallbackAdapter); the engine reported isFallbackAdapter=false and architecture \"swiftshader\"",
+ "counts": {
+  "discovered": 256,
+  "executed": 256,
+  "pass": 128,
+  "fail": 0,
+  "warn": 0,
+  "skip": 128,
+  "other": 0
+ },
+ "groups": [
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 552,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 361,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 289,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 785,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 663,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 195,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 1347,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 16,
+   "fail": 0,
+   "warn": 0,
+   "skip": 0,
+   "other": 0,
+   "wall_ms": 296,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 0,
+   "fail": 0,
+   "warn": 0,
+   "skip": 16,
+   "other": 0,
+   "wall_ms": 8,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 0,
+   "fail": 0,
+   "warn": 0,
+   "skip": 16,
+   "other": 0,
+   "wall_ms": 14,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 0,
+   "fail": 0,
+   "warn": 0,
+   "skip": 16,
+   "other": 0,
+   "wall_ms": 12,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 0,
+   "fail": 0,
+   "warn": 0,
+   "skip": 16,
+   "other": 0,
+   "wall_ms": 19,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 0,
+   "fail": 0,
+   "warn": 0,
+   "skip": 16,
+   "other": 0,
+   "wall_ms": 9,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 0,
+   "fail": 0,
+   "warn": 0,
+   "skip": 16,
+   "other": 0,
+   "wall_ms": 8,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 0,
+   "fail": 0,
+   "warn": 0,
+   "skip": 16,
+   "other": 0,
+   "wall_ms": 4,
+   "error": null,
+   "page_tally_matches": true
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "discovered": 16,
+   "executed": 16,
+   "pass": 0,
+   "fail": 0,
+   "warn": 0,
+   "skip": 16,
+   "other": 0,
+   "wall_ms": 5,
+   "error": null,
+   "page_tally_matches": true
+  }
+ ],
+ "rows": [
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 166.5,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 38.201,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 25.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 38.601,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 23,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 15.6,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 12.6,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 14.801,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 12.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 19,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 9.701,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 12.6,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 11.801,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 10.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 15.7,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f32:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 12,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 62.401,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 39,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 39.2,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 34.601,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 24.5,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 11,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 14,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 13.8,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 10.8,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 11.6,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 15.2,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 16,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 9.301,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 11.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 14.7,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f32:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 10.5,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 47.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 29,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 24.301,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 21.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 21.3,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 14.3,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 11.701,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 11.901,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 7.801,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 6.801,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 9.4,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 10.3,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 10,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 16.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 16.901,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f32:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 18.901,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 165.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 137.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 116.6,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 123.6,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 27.601,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 27.6,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 26.2,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 29.201,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 20.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 13.301,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 13.5,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 27.2,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 11.401,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 12.401,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 11.401,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f32:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 10.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 134.5,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 116.9,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 93.6,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 112,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 23.301,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 19.801,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 22,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 24.701,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 10.401,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 12.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 10,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 18.3,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 14.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 16.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 14.2,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f32:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 12.6,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 25.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 10.801,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 9.401,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 14.401,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 11.5,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 13.201,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 12.5,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 14.801,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 10.701,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 7.901,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 12.901,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 10.5,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 8,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 7.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 9.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f32:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 7.401,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 359.5,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 302.901,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 268.5,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 162.6,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 22.201,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 28.401,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 27.401,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 33.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 15,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 17.5,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 13.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 14.7,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 9.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 17.6,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 25.2,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f32:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 22.2,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 26.6,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"const\";vectorize=2",
+   "status": "pass",
+   "timems": 15.901,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"const\";vectorize=3",
+   "status": "pass",
+   "timems": 22.301,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"const\";vectorize=4",
+   "status": "pass",
+   "timems": 14,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 20.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"uniform\";vectorize=2",
+   "status": "pass",
+   "timems": 17,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"uniform\";vectorize=3",
+   "status": "pass",
+   "timems": 17.401,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"uniform\";vectorize=4",
+   "status": "pass",
+   "timems": 24.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 12.6,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"storage_r\";vectorize=2",
+   "status": "pass",
+   "timems": 13.5,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"storage_r\";vectorize=3",
+   "status": "pass",
+   "timems": 33.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"storage_r\";vectorize=4",
+   "status": "pass",
+   "timems": 23.301,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "pass",
+   "timems": 9.201,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"storage_rw\";vectorize=2",
+   "status": "pass",
+   "timems": 8.6,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"storage_rw\";vectorize=3",
+   "status": "pass",
+   "timems": 14.901,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f32:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f32:inputSource=\"storage_rw\";vectorize=4",
+   "status": "pass",
+   "timems": 12.1,
+   "logs": [],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 3.5,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"const\";vectorize=2",
+   "status": "skip",
+   "timems": 0.4,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"const\";vectorize=3",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"const\";vectorize=4",
+   "status": "skip",
+   "timems": 0.301,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"uniform\";vectorize=2",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"uniform\";vectorize=3",
+   "status": "skip",
+   "timems": 0.201,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"uniform\";vectorize=4",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.401,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"storage_r\";vectorize=2",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"storage_r\";vectorize=3",
+   "status": "skip",
+   "timems": 0.101,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"storage_r\";vectorize=4",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"storage_rw\";vectorize=2",
+   "status": "skip",
+   "timems": 0.201,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"storage_rw\";vectorize=3",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sin:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sin:f16:inputSource=\"storage_rw\";vectorize=4",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.701,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"const\";vectorize=2",
+   "status": "skip",
+   "timems": 0.901,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"const\";vectorize=3",
+   "status": "skip",
+   "timems": 0.3,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"const\";vectorize=4",
+   "status": "skip",
+   "timems": 0.201,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.5,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"uniform\";vectorize=2",
+   "status": "skip",
+   "timems": 1.3,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"uniform\";vectorize=3",
+   "status": "skip",
+   "timems": 0.301,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"uniform\";vectorize=4",
+   "status": "skip",
+   "timems": 1.301,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.7,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"storage_r\";vectorize=2",
+   "status": "skip",
+   "timems": 0.5,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"storage_r\";vectorize=3",
+   "status": "skip",
+   "timems": 0.5,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"storage_r\";vectorize=4",
+   "status": "skip",
+   "timems": 0.3,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.401,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"storage_rw\";vectorize=2",
+   "status": "skip",
+   "timems": 1.701,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"storage_rw\";vectorize=3",
+   "status": "skip",
+   "timems": 1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,cos:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,cos:f16:inputSource=\"storage_rw\";vectorize=4",
+   "status": "skip",
+   "timems": 0.5,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 1.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"const\";vectorize=2",
+   "status": "skip",
+   "timems": 2.8,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"const\";vectorize=3",
+   "status": "skip",
+   "timems": 0.901,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"const\";vectorize=4",
+   "status": "skip",
+   "timems": 0.401,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.601,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"uniform\";vectorize=2",
+   "status": "skip",
+   "timems": 0.3,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"uniform\";vectorize=3",
+   "status": "skip",
+   "timems": 0.801,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"uniform\";vectorize=4",
+   "status": "skip",
+   "timems": 1.5,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.401,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"storage_r\";vectorize=2",
+   "status": "skip",
+   "timems": 0.3,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"storage_r\";vectorize=3",
+   "status": "skip",
+   "timems": 0.301,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"storage_r\";vectorize=4",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"storage_rw\";vectorize=2",
+   "status": "skip",
+   "timems": 0.4,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"storage_rw\";vectorize=3",
+   "status": "skip",
+   "timems": 0.201,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,exp:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,exp:f16:inputSource=\"storage_rw\";vectorize=4",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 1.901,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"const\";vectorize=2",
+   "status": "skip",
+   "timems": 2.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"const\";vectorize=3",
+   "status": "skip",
+   "timems": 1.201,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"const\";vectorize=4",
+   "status": "skip",
+   "timems": 0.6,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 5,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"uniform\";vectorize=2",
+   "status": "skip",
+   "timems": 1.101,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"uniform\";vectorize=3",
+   "status": "skip",
+   "timems": 0.5,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"uniform\";vectorize=4",
+   "status": "skip",
+   "timems": 0.6,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.3,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"storage_r\";vectorize=2",
+   "status": "skip",
+   "timems": 0.5,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"storage_r\";vectorize=3",
+   "status": "skip",
+   "timems": 0.301,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"storage_r\";vectorize=4",
+   "status": "skip",
+   "timems": 0.201,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.5,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"storage_rw\";vectorize=2",
+   "status": "skip",
+   "timems": 0.3,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"storage_rw\";vectorize=3",
+   "status": "skip",
+   "timems": 0.401,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,log:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,log:f16:inputSource=\"storage_rw\";vectorize=4",
+   "status": "skip",
+   "timems": 0.301,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.801,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"const\";vectorize=2",
+   "status": "skip",
+   "timems": 0.801,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"const\";vectorize=3",
+   "status": "skip",
+   "timems": 0.5,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"const\";vectorize=4",
+   "status": "skip",
+   "timems": 1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"uniform\";vectorize=2",
+   "status": "skip",
+   "timems": 0.301,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"uniform\";vectorize=3",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"uniform\";vectorize=4",
+   "status": "skip",
+   "timems": 0.6,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.301,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"storage_r\";vectorize=2",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"storage_r\";vectorize=3",
+   "status": "skip",
+   "timems": 0.101,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"storage_r\";vectorize=4",
+   "status": "skip",
+   "timems": 0.3,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.101,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"storage_rw\";vectorize=2",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"storage_rw\";vectorize=3",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,inversesqrt:f16:inputSource=\"storage_rw\";vectorize=4",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 1.5,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"const\";vectorize=2",
+   "status": "skip",
+   "timems": 0.901,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"const\";vectorize=3",
+   "status": "skip",
+   "timems": 0.6,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"const\";vectorize=4",
+   "status": "skip",
+   "timems": 0.201,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"uniform\";vectorize=2",
+   "status": "skip",
+   "timems": 0.701,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"uniform\";vectorize=3",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"uniform\";vectorize=4",
+   "status": "skip",
+   "timems": 0.201,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"storage_r\";vectorize=2",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"storage_r\";vectorize=3",
+   "status": "skip",
+   "timems": 0.201,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"storage_r\";vectorize=4",
+   "status": "skip",
+   "timems": 0,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.3,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"storage_rw\";vectorize=2",
+   "status": "skip",
+   "timems": 0.201,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"storage_rw\";vectorize=3",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,sqrt:f16:inputSource=\"storage_rw\";vectorize=4",
+   "status": "skip",
+   "timems": 0.5,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.7,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"const\";vectorize=2",
+   "status": "skip",
+   "timems": 0.3,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"const\";vectorize=3",
+   "status": "skip",
+   "timems": 0.201,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"const\";vectorize=4",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"uniform\";vectorize=2",
+   "status": "skip",
+   "timems": 0.301,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"uniform\";vectorize=3",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"uniform\";vectorize=4",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"storage_r\";vectorize=2",
+   "status": "skip",
+   "timems": 0,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"storage_r\";vectorize=3",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"storage_r\";vectorize=4",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"storage_rw\";vectorize=2",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"storage_rw\";vectorize=3",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,fma:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,fma:f16:inputSource=\"storage_rw\";vectorize=4",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"const\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.5,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"const\";vectorize=2",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"const\";vectorize=3",
+   "status": "skip",
+   "timems": 0.201,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"const\";vectorize=4",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"uniform\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.101,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"uniform\";vectorize=2",
+   "status": "skip",
+   "timems": 0.1,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"uniform\";vectorize=3",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"uniform\";vectorize=4",
+   "status": "skip",
+   "timems": 0.201,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"storage_r\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"storage_r\";vectorize=2",
+   "status": "skip",
+   "timems": 0.301,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"storage_r\";vectorize=3",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"storage_r\";vectorize=4",
+   "status": "skip",
+   "timems": 0.301,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"storage_rw\";vectorize=\"_undef_\"",
+   "status": "skip",
+   "timems": 0.5,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"storage_rw\";vectorize=2",
+   "status": "skip",
+   "timems": 0.3,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"storage_rw\";vectorize=3",
+   "status": "skip",
+   "timems": 0.201,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  },
+  {
+   "query": "webgpu:shader,execution,expression,call,builtin,atan2:f16:*",
+   "name": "webgpu:shader,execution,expression,call,builtin,atan2:f16:inputSource=\"storage_rw\";vectorize=4",
+   "status": "skip",
+   "timems": 0.2,
+   "logs": [
+    "SKIP: device does not have feature: 'shader-f16'"
+   ],
+   "adapter_label": "fallback-software"
+  }
+ ],
+ "page_tally_matches": true,
+ "cts_version": "unknown",
+ "first_failures": [],
+ "unexpected_loopback_requests": [],
+ "status": "observed-with-warnings-or-skips"
+}

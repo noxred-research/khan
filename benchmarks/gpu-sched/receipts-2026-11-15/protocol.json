@@ -1,0 +1,2641 @@
+{
+  "arms": {
+    "cublas-sgemm": {
+      "kind": "cublas",
+      "scope": "library call plus stream synchronize; no fault word, no Khan runtime admission"
+    },
+    "khan-baseline-8x8": {
+      "kind": "khan",
+      "schedule": "baseline-8x8x8-w64",
+      "scope": "production launch path: every pass launched, completion awaited, private fault word read back"
+    },
+    "khan-heuristic-exact": {
+      "kind": "khan",
+      "schedule": "heuristic",
+      "scope": "production launch path: every pass launched, completion awaited, private fault word read back"
+    }
+  },
+  "binaries": {
+    "gpu_sched_bench": "1a25880ea239f469e4453bcaeca6635c746b2ec0c9b7247e96f2e048c57f4e93",
+    "gpu_sched_cublas": "e007d8d427cd1f8fa8366003a81b67e75546489b6d8e7d9eb4c7d285a482c44c"
+  },
+  "bootstrap": {
+    "confidence": 0.95,
+    "method": "benchmark.bootstrap_efficiency: paired percentile ratio of medians; no outlier removal",
+    "resamples": 10000
+  },
+  "cases": {
+    "batched16x256": {
+      "shape_batch_m_k_n": [
+        16,
+        256,
+        256,
+        256
+      ]
+    },
+    "ragged1000": {
+      "shape_batch_m_k_n": [
+        1,
+        1000,
+        1000,
+        1000
+      ]
+    },
+    "sq1024": {
+      "shape_batch_m_k_n": [
+        1,
+        1024,
+        1024,
+        1024
+      ]
+    }
+  },
+  "correctness": {
+    "cublas-sgemm|batched16x256": {
+      "check": "within 64*k*2^-24 relative-to-max(|ref|,1) of the f64 reference",
+      "max_error": 7.566573875239513e-06,
+      "ok": true,
+      "output_sha256": "32e5be094f68a9ff01b22bd9a2412e4d26821839b4543a551cb4ab4ca12dc964"
+    },
+    "cublas-sgemm|ragged1000": {
+      "check": "within 64*k*2^-24 relative-to-max(|ref|,1) of the f64 reference",
+      "max_error": 2.0921915098170984e-05,
+      "ok": true,
+      "output_sha256": "b2826fda883834bfdbe95c3a8bdb47ad3fa6834050768b534fccc4967474e206"
+    },
+    "cublas-sgemm|sq1024": {
+      "check": "within 64*k*2^-24 relative-to-max(|ref|,1) of the f64 reference",
+      "max_error": 1.5482979335068592e-05,
+      "ok": true,
+      "output_sha256": "815f06e1cbfa61dc5df89776d7d94020dc85e21914e7f1b3e27204c8a4083518"
+    },
+    "khan-baseline-8x8|batched16x256": {
+      "check": "bit-identical to the independent sequential-f32 oracle",
+      "ok": true,
+      "output_sha256": "af12f88bbb08a0d857c11f7904872de29ea769f0d6634d89b070fac3c9609c48"
+    },
+    "khan-baseline-8x8|ragged1000": {
+      "check": "bit-identical to the independent sequential-f32 oracle",
+      "ok": true,
+      "output_sha256": "d95c347df0dac82afe5fe1709ca9f99a9ca9c0cf951bedc271f2831a94a85a04"
+    },
+    "khan-baseline-8x8|sq1024": {
+      "check": "bit-identical to the independent sequential-f32 oracle",
+      "ok": true,
+      "output_sha256": "e9733e1dc26f5a49b35a3ad633b9c5f217b20b9ef4765b1ff85e4b8db265b20f"
+    },
+    "khan-heuristic-exact|batched16x256": {
+      "check": "bit-identical to the independent sequential-f32 oracle",
+      "ok": true,
+      "output_sha256": "af12f88bbb08a0d857c11f7904872de29ea769f0d6634d89b070fac3c9609c48"
+    },
+    "khan-heuristic-exact|ragged1000": {
+      "check": "bit-identical to the independent sequential-f32 oracle",
+      "ok": true,
+      "output_sha256": "d95c347df0dac82afe5fe1709ca9f99a9ca9c0cf951bedc271f2831a94a85a04"
+    },
+    "khan-heuristic-exact|sq1024": {
+      "check": "bit-identical to the independent sequential-f32 oracle",
+      "ok": true,
+      "output_sha256": "e9733e1dc26f5a49b35a3ad633b9c5f217b20b9ef4765b1ff85e4b8db265b20f"
+    }
+  },
+  "cv_ceiling": 0.2,
+  "heuristic_decisions": {
+    "batched16x256": {
+      "record": "khan-tile-schedule-decision-v1|shape=16x256x256x256|relu=false|right_transposed=false|mode=exact-f32|caps=sm_120|cp.async=true|mma.m16n8k16=true|threads<=1024|shared<=49152|sms=170|schedule=tiled-64x64x16-t4x4-sync-padded|class=portable-exact|reason=fills-device-low-waste-largest-tile|ranked=[tiled-64x64x16-t4x4-sync-padded,tiled-64x64x16-t4x4-cpasync2-padded,tiled-64x64x8-t4x4-sync-padded,tiled-64x64x8-t4x4-cpasync2-padded,tiled-64x64x32-t4x4-sync-padded,tiled-64x64x32-t4x4-cpasync2-padded,tiled-32x64x16-t4x4-sync-padded,tiled-64x32x16-t4x4-sync-padded]",
+      "schedule": "tiled-64x64x16-t4x4-sync-padded"
+    },
+    "ragged1000": {
+      "record": "khan-tile-schedule-decision-v1|shape=1x1000x1000x1000|relu=false|right_transposed=false|mode=exact-f32|caps=sm_120|cp.async=true|mma.m16n8k16=true|threads<=1024|shared<=49152|sms=170|schedule=tiled-64x64x16-t4x4-sync-padded|class=portable-exact|reason=fills-device-low-waste-largest-tile|ranked=[tiled-64x64x16-t4x4-sync-padded,tiled-64x64x16-t4x4-cpasync2-padded,tiled-64x64x8-t4x4-sync-padded,tiled-64x64x8-t4x4-cpasync2-padded,tiled-64x64x32-t4x4-sync-padded,tiled-64x64x32-t4x4-cpasync2-padded,tiled-32x64x16-t4x4-sync-padded,tiled-64x32x16-t4x4-sync-padded]",
+      "schedule": "tiled-64x64x16-t4x4-sync-padded"
+    },
+    "sq1024": {
+      "record": "khan-tile-schedule-decision-v1|shape=1x1024x1024x1024|relu=false|right_transposed=false|mode=exact-f32|caps=sm_120|cp.async=true|mma.m16n8k16=true|threads<=1024|shared<=49152|sms=170|schedule=tiled-64x64x16-t4x4-sync-padded|class=portable-exact|reason=fills-device-low-waste-largest-tile|ranked=[tiled-64x64x16-t4x4-sync-padded,tiled-64x64x16-t4x4-cpasync2-padded,tiled-64x64x8-t4x4-sync-padded,tiled-64x64x8-t4x4-cpasync2-padded,tiled-64x64x32-t4x4-sync-padded,tiled-64x64x32-t4x4-cpasync2-padded,tiled-32x64x16-t4x4-sync-padded,tiled-64x32x16-t4x4-sync-padded]",
+      "schedule": "tiled-64x64x16-t4x4-sync-padded"
+    }
+  },
+  "host": {
+    "cpu_count": 32,
+    "cpu_model": "AMD Ryzen 9 9950X 16-Core Processor",
+    "nvidia_smi": "name, driver_version, compute_cap, persistence_mode\nNVIDIA GeForce RTX 5090, 620.70.06, 12.0, Enabled",
+    "platform": "Linux-7.3.3-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "snapshot": {
+      "compute_processes": [
+        "4280, /usr/libexec/gnome-remote-desktop-daemon, 504",
+        "2963, /usr/local/lib/kyc-inference/test/kyc-inference, 10258",
+        "3020047, /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --disable-dev-shm-usage --disable-breakpad --ozone-platform=wayland --render-node-override=/dev/dri/renderD128 --use-angle=gl --enable-unsafe-swiftshader --crashpad-handler-pid=3020002 --enable-crash-reporter=? --user-data-dir=/workspace/tmp/spatial-cmp-prof-O00RZG --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAAAhAAAGAAAAAAAAAAAAAGAASAAAAAAAAAABAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAMAAAAAQAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --use-gl=angle --shared-files --metrics-shmem-handle=4?i?5449329956189314242?1839138298717434975?262144 --field-trial-handle=3?i?1008100295860491408?2146019478129119238?262144 --enable-features=CDPScreenshotNewSurface?SkipListAccountsWithoutGaiaCookies --disable-features=AimEnabled?AvoidCorsURLLoaderRestartOnRedirect?AvoidUnnecessaryBeforeUnloadCheckSync?DestroyProfileOnBrowserClose?HttpsFirstBalancedModeAutoEnable?HttpsUpgrades?LensOverlay?MediaRouter?NetworkTimeServiceQuerying?OptimizationHints?PaintHolding?PreconnectToSearch?TcpPortRandomizationWin?ThirdPartyStoragePartitioning?msEdgeUpdateLaunchServicesPreferredVersion?msForceBrowserSignIn --variations-seed-version --pseudonymization-salt-handle=7?i?4730555324216921868?13139133539154803393?4 --trace-process-track-uuid=3190708988185955192, 1285",
+        "3537908, /opt/google/chrome/chrome --type=gpu-process --gpu-recent-crash-count=0 --no-sandbox --ozone-platform=x11 --use-angle=vulkan --crashpad-handler-pid=3537870 --enable-crash-reporter=? --user-data-dir=/tmp/khan-qual-CW7oNW --disable-breakpad --change-stack-guard-on-fork=enable --gpu-preferences=YAAAAAAAAACgAAAmAAAAAAAAAAAAAGAASAAAAAAAAAACAAAAAgAAAEAAAAAAAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAwAAAAAAAAAAEAAAAAAAAACAAAAAAAAAAQAAAAAgAAAAEAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --metrics-shmem-handle=4?i?16461461873894083727?2487880282253592689?262144 --field-trial-handle=3?i?5147749131406722645?3038811257374640812?262144 --enable-features=Vulkan --variations-seed-version --pseudonymization-salt-handle=7?i?9377031403437219594?15430753855426661215?4 --trace-process-track-uuid=3190708988185955192, 39"
+      ],
+      "gpu_util_percent": 20,
+      "load1": 14.87,
+      "ok": true,
+      "power_w": 96.92,
+      "sm_clock_max_mhz": 3090,
+      "sm_clock_mhz": 2677,
+      "temperature_c": 52
+    }
+  },
+  "kind": "khan-gpu-sched-benchmark-protocol",
+  "limitations": [
+    "Wall-clock regions inside one process per repetition on a shared host and a shared GPU; no clock locking, power or thermal control is available to this user. A quiet verdict needs the registered load and idle-GPU conditions at every pair.",
+    "Khan and cuBLAS timed regions have different scopes (Khan includes the private fault-word readback and runtime admission); the external pair is a library-dispatch comparison and its ratio is not a kernel-only ratio.",
+    "Exact f32 means separately rounded multiply then add in ascending K order; cuBLAS uses its own accumulation order, so its results are validated by tolerance against an f64 reference, never by bit equality.",
+    "Three shapes only (one square, one ragged, one batched); nothing is said about other shapes, dtypes, tensor-core modes, devices or drivers.",
+    "No outlier removal. A series whose variance ceiling, controls or quiet condition fails is reported unmeasured, never as a win or a loss.",
+    "The RTX 5090 is shared with a desktop session and other users; the recorded GPU utilization and compute-process list are snapshots, not isolation."
+  ],
+  "operand_data": {
+    "cases": {
+      "batched16x256": {
+        "a_sha256": "64d90d11e5309827e0b74b014ec098a895d2cd83eff78626c31fc842f90cb851",
+        "b_sha256": "6174eed75031589be122d72a2023c5e920ec9d6de17182d1c79c2945b9c05022",
+        "exact_f32_output_sha256": "af12f88bbb08a0d857c11f7904872de29ea769f0d6634d89b070fac3c9609c48",
+        "f64_reference_checksum": 3088.224250936121,
+        "shape": [
+          16,
+          256,
+          256,
+          256
+        ]
+      },
+      "ragged1000": {
+        "a_sha256": "58c6ad0abb56d2528d1824bf3358ef499a86517e81488f14c15081691fd2499b",
+        "b_sha256": "a3790006b60b01c0bed5d03c7420a86062d5529d8c18d4f935346fad55cbdb75",
+        "exact_f32_output_sha256": "d95c347df0dac82afe5fe1709ca9f99a9ca9c0cf951bedc271f2831a94a85a04",
+        "f64_reference_checksum": -22343.01418677589,
+        "shape": [
+          1,
+          1000,
+          1000,
+          1000
+        ]
+      },
+      "sq1024": {
+        "a_sha256": "5afa7d2cb74ffe8cbd85696f61e9127133470d150a4fa12224aba2b842e7d9c4",
+        "b_sha256": "9f5fbe0559e276c16fa33ecbd5b9f6fb969f72798fa7fc517dcc1526459c7865",
+        "exact_f32_output_sha256": "e9733e1dc26f5a49b35a3ad633b9c5f217b20b9ef4765b1ff85e4b8db265b20f",
+        "f64_reference_checksum": -8105.957135198097,
+        "shape": [
+          1,
+          1024,
+          1024,
+          1024
+        ]
+      }
+    },
+    "generator": "numpy default_rng uniform(-1, 1) as float32",
+    "seed": 20261115
+  },
+  "pilots": {
+    "cublas-sgemm|batched16x256": {
+      "cubin_sha256": null,
+      "iterations": 4000,
+      "pilot_ns_per_invocation": 22171.966666666667,
+      "schedule": "cublas-sgemm-default-math",
+      "status": "calibrated",
+      "warmup": 10
+    },
+    "cublas-sgemm|ragged1000": {
+      "cubin_sha256": null,
+      "iterations": 1879,
+      "pilot_ns_per_invocation": 53239.26666666667,
+      "schedule": "cublas-sgemm-default-math",
+      "status": "calibrated",
+      "warmup": 10
+    },
+    "cublas-sgemm|sq1024": {
+      "cubin_sha256": null,
+      "iterations": 2089,
+      "pilot_ns_per_invocation": 47871.53333333333,
+      "schedule": "cublas-sgemm-default-math",
+      "status": "calibrated",
+      "warmup": 10
+    },
+    "khan-baseline-8x8|batched16x256": {
+      "cubin_sha256": [
+        "7d39dca101a24302abd7214d878445243c5c66ac00aee20b08d22c979bd4cbe9"
+      ],
+      "iterations": 449,
+      "pilot_ns_per_invocation": 223176.53333333333,
+      "schedule": "baseline-8x8x8-w64",
+      "status": "calibrated",
+      "warmup": 10
+    },
+    "khan-baseline-8x8|ragged1000": {
+      "cubin_sha256": [
+        "7d39dca101a24302abd7214d878445243c5c66ac00aee20b08d22c979bd4cbe9"
+      ],
+      "iterations": 159,
+      "pilot_ns_per_invocation": 632794.7,
+      "schedule": "baseline-8x8x8-w64",
+      "status": "calibrated",
+      "warmup": 10
+    },
+    "khan-baseline-8x8|sq1024": {
+      "cubin_sha256": [
+        "7d39dca101a24302abd7214d878445243c5c66ac00aee20b08d22c979bd4cbe9"
+      ],
+      "iterations": 160,
+      "pilot_ns_per_invocation": 625848.6666666666,
+      "schedule": "baseline-8x8x8-w64",
+      "status": "calibrated",
+      "warmup": 10
+    },
+    "khan-heuristic-exact|batched16x256": {
+      "cubin_sha256": [
+        "f5bb25915f2c29431d2a6f59669588a3869ad74f3e39c300c55dd8fb50f2dd4f"
+      ],
+      "iterations": 1044,
+      "pilot_ns_per_invocation": 95873.6,
+      "schedule": "tiled-64x64x16-t4x4-sync-padded",
+      "status": "calibrated",
+      "warmup": 10
+    },
+    "khan-heuristic-exact|ragged1000": {
+      "cubin_sha256": [
+        "f5bb25915f2c29431d2a6f59669588a3869ad74f3e39c300c55dd8fb50f2dd4f"
+      ],
+      "iterations": 582,
+      "pilot_ns_per_invocation": 171992.13333333333,
+      "schedule": "tiled-64x64x16-t4x4-sync-padded",
+      "status": "calibrated",
+      "warmup": 10
+    },
+    "khan-heuristic-exact|sq1024": {
+      "cubin_sha256": [
+        "f5bb25915f2c29431d2a6f59669588a3869ad74f3e39c300c55dd8fb50f2dd4f"
+      ],
+      "iterations": 448,
+      "pilot_ns_per_invocation": 223464.76666666666,
+      "schedule": "tiled-64x64x16-t4x4-sync-padded",
+      "status": "calibrated",
+      "warmup": 10
+    }
+  },
+  "quiet_rule": {
+    "gpu_util_max_percent": 5,
+    "load1_max": 6.0
+  },
+  "ratio_definition": "baseline median per-invocation duration divided by candidate median; greater than 1 means the candidate arm is faster",
+  "region": {
+    "max_iterations": 4000,
+    "min_iterations": 20,
+    "target_ns": 100000000,
+    "timed": "iterations back-to-back launches per process; compile, upload, load and output readback excluded",
+    "warmup_invocations": 10
+  },
+  "registered_utc": "2026-11-14T22:35:29+00:00",
+  "repetitions": 30,
+  "schedule": [
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 18,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 5,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 22,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 22,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 21,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 1,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 17,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 12,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 15,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 1,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 11,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 9,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 5,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 6,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 4,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 28,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 15,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 8,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 24,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 14,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 0,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 8,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 26,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 26,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 27,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 10,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 25,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 16,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 25,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 12,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 22,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 23,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 19,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 4,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 25,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 20,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 6,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 9,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 17,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 16,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 6,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 8,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 14,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 3,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 24,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 2,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 22,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 15,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 23,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 24,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 6,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 10,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 20,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 9,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 0,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 18,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 17,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 19,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 12,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 12,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 22,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 19,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 6,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 18,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 1,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 12,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 21,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 27,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 2,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 13,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 10,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 13,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 24,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 2,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 9,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 11,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 7,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 18,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 18,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 5,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 27,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 20,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 11,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 6,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 13,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 1,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 22,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 24,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 18,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 13,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 16,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 21,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 29,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 3,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 4,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 20,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 19,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 17,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 15,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 5,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 19,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 2,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 26,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 6,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 3,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 1,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 29,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 10,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 28,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 26,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 1,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 27,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 17,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 25,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 13,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 0,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 21,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 23,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 7,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 16,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 14,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 28,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 17,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 28,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 6,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 14,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 20,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 20,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 7,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 26,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 13,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 11,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 16,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 3,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 25,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 3,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 16,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 25,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 12,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 10,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 16,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 18,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 23,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 11,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 20,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 21,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 14,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 15,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 13,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 3,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 8,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 9,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 4,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 24,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 10,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 18,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 2,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 4,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 29,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 25,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 1,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 14,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 7,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 4,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 28,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 17,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 24,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 22,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 5,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 28,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 28,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 23,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 7,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 5,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 12,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 13,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 9,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 23,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 15,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 2,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 5,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 19,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 11,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 29,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 27,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 21,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 9,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 15,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 8,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 5,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 14,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 27,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 1,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 12,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 8,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 20,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 3,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 21,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 9,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 10,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 4,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 0,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 0,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 8,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 2,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 11,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 0,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 26,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 7,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 28,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 14,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 21,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 19,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 26,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 29,
+      "series": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 29,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 2,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 0,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 7,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 0,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 23,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 11,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 29,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 4,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 10,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 22,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 29,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 8,
+      "series": "control-double",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 3,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 26,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 27,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 24,
+      "series": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 17,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 23,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 19,
+      "series": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "workload": "batched16x256"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 25,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 27,
+      "series": "control-sensitivity",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "baseline",
+        "candidate"
+      ],
+      "repetition": 16,
+      "series": "khan-heuristic-vs-khan-baseline@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 15,
+      "series": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "workload": "sq1024"
+    },
+    {
+      "order": [
+        "candidate",
+        "baseline"
+      ],
+      "repetition": 7,
+      "series": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "workload": "ragged1000"
+    }
+  ],
+  "schedule_algorithm": "balanced-pair-shuffle-v2",
+  "schedule_seed": 2906,
+  "schema_version": 1,
+  "series": [
+    {
+      "baseline": {
+        "arm": "khan-baseline-8x8",
+        "transform": "single"
+      },
+      "candidate": {
+        "arm": "khan-heuristic-exact",
+        "transform": "single"
+      },
+      "case": "sq1024",
+      "id": "khan-heuristic-vs-khan-baseline@sq1024",
+      "kind": "comparison",
+      "scope": "internal",
+      "threshold": null
+    },
+    {
+      "baseline": {
+        "arm": "cublas-sgemm",
+        "transform": "single"
+      },
+      "candidate": {
+        "arm": "khan-heuristic-exact",
+        "transform": "single"
+      },
+      "case": "sq1024",
+      "id": "khan-heuristic-vs-cublas-sgemm@sq1024",
+      "kind": "comparison",
+      "scope": "external-library-dispatch",
+      "threshold": {
+        "id": "PERF-GPU-SPEC",
+        "ratio": 0.8,
+        "stage": "alpha",
+        "status": "proposed-not-approved"
+      }
+    },
+    {
+      "baseline": {
+        "arm": "khan-baseline-8x8",
+        "transform": "single"
+      },
+      "candidate": {
+        "arm": "khan-heuristic-exact",
+        "transform": "single"
+      },
+      "case": "ragged1000",
+      "id": "khan-heuristic-vs-khan-baseline@ragged1000",
+      "kind": "comparison",
+      "scope": "internal",
+      "threshold": null
+    },
+    {
+      "baseline": {
+        "arm": "cublas-sgemm",
+        "transform": "single"
+      },
+      "candidate": {
+        "arm": "khan-heuristic-exact",
+        "transform": "single"
+      },
+      "case": "ragged1000",
+      "id": "khan-heuristic-vs-cublas-sgemm@ragged1000",
+      "kind": "comparison",
+      "scope": "external-library-dispatch",
+      "threshold": {
+        "id": "PERF-GPU-SPEC",
+        "ratio": 0.8,
+        "stage": "alpha",
+        "status": "proposed-not-approved"
+      }
+    },
+    {
+      "baseline": {
+        "arm": "khan-baseline-8x8",
+        "transform": "single"
+      },
+      "candidate": {
+        "arm": "khan-heuristic-exact",
+        "transform": "single"
+      },
+      "case": "batched16x256",
+      "id": "khan-heuristic-vs-khan-baseline@batched16x256",
+      "kind": "comparison",
+      "scope": "internal",
+      "threshold": null
+    },
+    {
+      "baseline": {
+        "arm": "cublas-sgemm",
+        "transform": "single"
+      },
+      "candidate": {
+        "arm": "khan-heuristic-exact",
+        "transform": "single"
+      },
+      "case": "batched16x256",
+      "id": "khan-heuristic-vs-cublas-sgemm@batched16x256",
+      "kind": "comparison",
+      "scope": "external-library-dispatch",
+      "threshold": {
+        "id": "PERF-GPU-SPEC",
+        "ratio": 0.8,
+        "stage": "alpha",
+        "status": "proposed-not-approved"
+      }
+    },
+    {
+      "baseline": {
+        "arm": "khan-heuristic-exact",
+        "transform": "single"
+      },
+      "candidate": {
+        "arm": "khan-heuristic-exact",
+        "transform": "double"
+      },
+      "case": "sq1024",
+      "id": "control-double",
+      "kind": "double",
+      "scope": "control",
+      "threshold": null
+    },
+    {
+      "baseline": {
+        "arm": "khan-heuristic-exact",
+        "transform": "single"
+      },
+      "candidate": {
+        "arm": "khan-heuristic-exact",
+        "delay_fraction": 0.03,
+        "delay_ns": 6703,
+        "transform": "delay"
+      },
+      "case": "sq1024",
+      "id": "control-sensitivity",
+      "kind": "sensitivity",
+      "scope": "control",
+      "threshold": null
+    }
+  ],
+  "statement": "Registered before any timed repetition. Frozen: cases, arms, pairs, repetitions, schedule, region sizes, controls, quiet rule, variance ceiling and thresholds. No result changes them.",
+  "tasks": [
+    "P006-T02",
+    "P006-T03",
+    "P006-T04",
+    "P006-T05"
+  ],
+  "threshold_registry_snapshot": {
+    "file": "khan/tools/benchmark_thresholds.json",
+    "sha256": "86512d05b9c53a9bbd1dc3681abd6c8a6647d344655fb321317ce8ffbd5f9aab"
+  },
+  "tools": {
+    "g++": {
+      "command": [
+        "g++",
+        "--version"
+      ],
+      "output": "g++ (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+      "returncode": 0
+    },
+    "llc": {
+      "command": [
+        "llc",
+        "--version"
+      ],
+      "output": "LLVM (http://llvm.org/):\n  LLVM version 22.1.8\n  Optimized build.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: znver5\n\n  Registered Targets:\n    amdgcn  - AMD GCN GPUs\n    nvptx   - NVIDIA PTX 32-bit\n    nvptx64 - NVIDIA PTX 64-bit\n    r600    - AMD GPUs HD2XXX-HD6XXX\n    x86     - 32-bit X86: Pentium-Pro and above\n    x86-64  - 64-bit X86: EM64T and AMD64",
+      "returncode": 0
+    },
+    "numpy": {
+      "command": [
+        "/usr/bin/python3",
+        "-c",
+        "import numpy; print(numpy.__version__)"
+      ],
+      "output": "2.4.6",
+      "returncode": 0
+    },
+    "ptxas": {
+      "command": [
+        "ptxas",
+        "--version"
+      ],
+      "output": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_May_27_02:18:05_PDT_2025\nCuda compilation tools, release 12.9, V12.9.86\nBuild cuda_12.9.r12.9/compiler.36037853_0",
+      "returncode": 0
+    },
+    "python": "3.14.10 (main, Oct 26 2026, 00:00:00) [GCC 16.2.1 20260819 (Red Hat 16.2.1-2)]"
+  }
+}

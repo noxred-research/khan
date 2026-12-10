@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "kind": "khan-private-bootstrap-experiment-pin",
+  "architecture_selected": true,
+  "selected_boundary": "rust-frontend-pinned-text-tools",
+  "selection_authority": "owner-conversation-2026-10-14",
+  "publication_authorized": false,
+  "scope": "LLVM23.1.7 three-arm comparison pin; owner selected Rust frontend plus pinned text tools for private implementation, not task or target qualification",
+  "upstream": {
+    "status": "experimental-upstream-pin-signature-verified-locally-human-key-confirmation-open",
+    "tag": "llvmorg-23.1.7",
+    "tag_object": "93e9f48a188da98f9a6d28aeed459da11f8a7c3f",
+    "commit": "6532c21545b74e8dbc62183785d397da73e2442e",
+    "source_archive_url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz",
+    "source_archive_bytes": 179158188,
+    "source_archive_sha256": "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c",
+    "archive_digest_matched_github_release_metadata": true,
+    "github_reports_tag_signature_verified": true,
+    "local_tag_and_archive_signature_verification": "performed with GnuPG by upstream_signature.py (tag object reconstructed to the pinned id; tag and archive signatures by FFB3368980F3E6BB5737145A316C56D064CACBA5); signer key corroborated by independent TLS key sources, see upgrade/receipts/2026-12-10/upstream-signature.json",
+    "independent_local_tag_signature_verification": false,
+    "newer_release_observation": "LLVM23.1.7 (2026-12-01) was the latest stable release when selected; it supersedes the 22.1.8 pin"
+  },
+  "mlir_sys": {
+    "version": "230.0.2",
+    "registry_checksum": "af55946104703fa7658138f96ec4a258a070783e6067c0614b4ae543b0f85232"
+  },
+  "input_limits": {
+    "source_and_ir_bytes": 67108864,
+    "compiler_snapshot_bytes": 268435456,
+    "process_output_bytes": 4194304,
+    "process_seconds": 60
+  },
+  "compatibility": {
+    "llvm_version": "23.1.7",
+    "version_report": "LLVM version 23.1.7",
+    "pass_pipeline": "builtin.module(convert-math-to-llvm,convert-arith-to-llvm,convert-cf-to-llvm,convert-func-to-llvm,reconcile-unrealized-casts)",
+    "pin_id": "llvm-23.1.7",
+    "baseline_toolchain": "llvm-23.1.7-source-x86_64",
+    "corpus_manifest": "corpus/manifest.json",
+    "registry": "upgrade/toolchains.json",
+    "golden_directory": "upgrade/golden/llvm-23.1.7",
+    "review_record": "upgrade/reviews/llvm-23.1.7.json",
+    "policy": "Exact tag/commit/archive SHA-256 and exact tool and library digests; any drift is refused before a corpus case runs. A candidate is compared against the reviewed baseline golden; every difference hunk is approved by a recorded human review or reported as unexplained. See docs/spec/mlir.md."
+  }
+}

@@ -1,0 +1,81 @@
+record Bundle {text Text, bytes Bytes, marker i64}
+enum Choice {Textual Text, Binary Bytes}
+record Node {data Buffer<i64>, item Choice, next __WEAK__[Node], child __STRONG__[i64]}
+enum Chain {End i64, Next __STRONG__[Link]}
+record Link {chain Chain, backlink __WEAK__[Link]}
+fn data(in node Node)->in node.data Buffer<i64> effects [] {node field.borrow Node data in}
+fn view(in owner __STRONG__[Node])->in owner.payload.data Buffer<i64> effects [] {owner __FAMILY__.shared.payload[Node] data}
+fn text_of(in bundle Bundle)->in bundle.text Text effects [] {bundle field.borrow Bundle text in}
+fn bytes_of(in bundle Bundle)->in bundle.bytes Bytes effects [] {bundle field.borrow Bundle bytes in}
+fn shared_text(in owner __STRONG__[Bundle])->in owner.payload.text Text effects [] {owner __FAMILY__.shared.payload[Bundle] text_of}
+fn shared_bytes(in owner __STRONG__[Bundle])->in owner.payload.bytes Bytes effects [] {owner __FAMILY__.shared.payload[Bundle] bytes_of}
+fn square(x i64)->i64 effects [trap] {x x *}
+fn main() effects [allocation trap nontermination-possible host-io] {
+  2 buffer.new let b b 0 12 buffer.set
+  b "payload" enum.new Choice Textual __FAMILY__.weak.empty[Node]
+  7 __FAMILY__.shared.new[i64] record.new Node __FAMILY__.shared.new[Node] let owner
+  owner view let borrowed borrowed 0 buffer.get square println borrowed drop
+  owner __FAMILY__.shared.drop[Node]
+}
+fn recover() effects [allocation trap nontermination-possible] {
+  "live" __FAMILY__.shared.new[Text] let owner
+  owner __FAMILY__.shared.payload[Text] text.len drop trap
+}
+fn after_output_failure() effects [allocation trap nontermination-possible host-io] {
+  "live" __FAMILY__.shared.new[Text] let owner
+  owner __FAMILY__.shared.payload[Text] text.len drop
+  "firstλ" text.print trap
+}
+fn chunked_output() effects [allocation trap nontermination-possible host-io] {
+  "__CHUNKED__" text.print
+}
+fn loans()->i64 effects [allocation trap nontermination-possible] {
+  "hé\0λ" b"\x00\xff\x80" 29 record.new Bundle __FAMILY__.shared.new[Bundle] let owner
+  owner shared_text let text text text.len text 1 3 text.slice.with {text.len} + text drop
+  owner shared_bytes let bytes bytes 1 bytes.get + bytes drop
+  owner __FAMILY__.shared.drop[Bundle]
+}
+fn recursive()->i64 effects [allocation trap nontermination-possible] {
+  1 enum.new Chain End __FAMILY__.weak.empty[Link] record.new Link __FAMILY__.shared.new[Link]
+  enum.new Chain Next __FAMILY__.weak.empty[Link] record.new Link __FAMILY__.shared.new[Link]
+  __FAMILY__.shared.drop[Link] 42
+}
+fn weak_counts()->i64 effects [allocation trap nontermination-possible] {
+  17 __FAMILY__.shared.new[i64] let owner
+  owner __FAMILY__.shared.downgrade[i64] let weak weak __FAMILY__.weak.retain[i64] let second_weak
+  owner __FAMILY__.shared.retain[i64] let twin
+  weak __FAMILY__.weak.upgrade.match[i64] {let hit hit __FAMILY__.shared.payload[i64] hit __FAMILY__.shared.drop[i64]} {-100}
+  owner __FAMILY__.shared.try_unwrap.match[i64] {drop -200} {
+    __FAMILY__.shared.try_unwrap.match[i64] {drop -500} {let same same __FAMILY__.shared.payload[i64] same __FAMILY__.shared.drop[i64]}
+  } +
+  twin __FAMILY__.shared.try_unwrap.match[i64] {} {__FAMILY__.shared.drop[i64] -300} +
+  second_weak __FAMILY__.weak.upgrade.match[i64] {__FAMILY__.shared.drop[i64] -400} {5} +
+  weak __FAMILY__.weak.drop[i64] second_weak __FAMILY__.weak.drop[i64]
+}
+fn binary_arm()->i64 effects [allocation trap nontermination-possible] {
+  b"\x00\xff\x80" enum.new Choice Binary __FAMILY__.shared.new[Choice] let owner
+  owner __FAMILY__.shared.payload[Choice] enum.match Choice {Textual {text.len} Binary {1 bytes.get}}
+  owner __FAMILY__.shared.drop[Choice]
+}
+fn invalid_utf8() effects [allocation trap] {b"\xff" bytes.decode drop}
+fn quota() effects [allocation trap] {2097153 buffer.new drop}
+fn echo_i64(x i64)->i64 effects [] {x}
+fn echo_i32(x i32)->i32 effects [] {x}
+fn echo_bool(x bool)->bool effects [] {x}
+fn echo_f32(x f32)->f32 effects [] {x}
+fn echo_f64(x f64)->f64 effects [] {x}
+fn confined_local()->i64 effects [allocation trap] {
+  7 local.shared.new[i64] let owner
+  owner local.shared.payload[i64] owner local.shared.drop[i64]
+}
+fn step_limit() effects [allocation trap nontermination-possible] {
+  "retained" __FAMILY__.shared.new[Text] let owner
+  while {true} {}
+}
+fn descend(n i64) effects [trap nontermination-possible] {
+  n 0 > if {n 1 - descend}
+}
+fn depth_limit() effects [allocation trap nontermination-possible] {
+  "retained" __FAMILY__.shared.new[Text] let owner
+  32 descend
+}

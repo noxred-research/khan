@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Private common32 Wasm smoke</title>
+<body><pre id="result">RUNNING</pre>
+<script type="module">
+import { createSession } from './loader.mjs';
+import { createWorkerSession } from './worker-host.mjs';
+
+const output = document.getElementById('result');
+const live = new Set();
+let finished = false;
+function finish(value) {
+  if (finished) return;
+  finished = true;
+  clearTimeout(timer);
+  for (const session of live) session.dispose();
+  live.clear();
+  output.textContent = JSON.stringify(value);
+  document.documentElement.dataset.smoke = value.ok ? 'pass' : 'fail';
+}
+const timer = setTimeout(() => finish({ ok: false, error: 'browser smoke deadline' }), 30_000);
+function equal(actual, expected, context) {
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error(`${context}: ${JSON.stringify(actual)} != ${JSON.stringify(expected)}`);
+}
+try {
+  // Development qualification only: this loopback server/build receipt is the
+  // trusted source of both pins. Production hosts need their own trust decision.
+  const manifest = await (await fetch('../target/common32-wasm-v1.json')).json();
+  const moduleBytes = new Uint8Array(await (await fetch(`../${manifest.artifact}`)).arrayBuffer());
+  const corpus = await (await fetch('../target/wasm-corpus.json')).json();
+  const results = [];
+  for (const [route, create] of [['direct', createSession], ['worker', createWorkerSession]]) {
+    for (const name of ['add', 'fuel', 'memory_lanes', 'div_zero']) {
+      const c = corpus.cases.find(c => c.name === name);
+      if (!c) throw new Error(`missing corpus case ${name}`);
+      const options = { moduleBytes, moduleSha256: manifest.module_sha256, ...structuredClone(c.options), bytecode: Uint8Array.from(c.options.bytecode) };
+      const session = await create(options); live.add(session);
+      if (finished) { session.dispose(); break; }
+      if ('memory' in session || 'instance' in session || !Object.isFrozen(session)) throw new Error('private API violation');
+      let result = await session.run();
+      equal(result.observation, c.cpu[0], `${route}/${name}/run`);
+      const statuses = [result.observation.status];
+      for (const [i, refill] of c.refills.entries()) {
+        const previous = result.continuation;
+        result = await session.resume(previous, refill);
+        equal(result.observation, c.cpu[i + 1], `${route}/${name}/resume/${i}`);
+        let replayRefused = false;
+        try { await session.resume(previous, 0); } catch { replayRefused = true; }
+        if (!replayRefused) throw new Error('continuation replay accepted');
+        statuses.push(result.observation.status);
+      }
+      for (const [key, value] of Object.entries(c.manual)) equal(key === 'faults' ? result.observation.lanes.map(l => l.fault) : result.observation[key], value, `${route}/${name}/manual/${key}`);
+      if (!Object.isFrozen(result.observation)) throw new Error('mutable observation');
+      results.push({ route, name, statuses, outputs: result.observation.outputs, executed: result.observation.executed, padding: result.observation.padding });
+      session.dispose(); live.delete(session);
+    }
+  }
+  finish({ ok: true, abi: manifest.abi, module_sha256: manifest.module_sha256, results });
+} catch (error) { finish({ ok: false, error: String(error.stack ?? error) }); }
+</script>
+</body>
+</html>

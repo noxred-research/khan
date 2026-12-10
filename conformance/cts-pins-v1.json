@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "kind": "khan-conformance-suite-pins",
+  "root_env": "KHAN_CTS_SUITES_DIR",
+  "default_root": "/buildspace/workspace/khan-offline-toolchains-2026-10-14/conformance-suites",
+  "note": "Archives were fetched from codeload.github.com at the full commit hash; archive digests are the fetch identity, subset digests are what the adapters verify before every run.",
+  "wasm_spec_testsuite": {
+    "repository": "https://github.com/WebAssembly/testsuite",
+    "commit": "92a3d806c7d70f5b63f125e6155b8d76304509f1",
+    "archive": "wasm-testsuite.tar.gz",
+    "archive_sha256": "f06810ed049df0a51bafe867bcd5f6cd7716764b3e6f9ce15886b62b36c2ab69",
+    "directory": "wasm-testsuite",
+    "files": {
+      "i32.wast": "f3b7e8fd641893ea0989a8ab801fce0654d276d27b5cad9cf482291a422cffe8",
+      "i64.wast": "7d0e27a617565e0685aef56cee01b2b4890084068e3989168c41d14c56b1945e",
+      "f32.wast": "91c9e9edf5500659040c6b7657fbaa942ad6c0526d80d2ea558e406257a8674f",
+      "f64.wast": "b8b85a753f13ae27d20ca8cb97ab58b30606854deb4fb829caac93785a90b0f7",
+      "f32_cmp.wast": "dc16e4361250dbf9ef2b91481e25964d6c31f9f593f2e31f08d5b4f5028a376f",
+      "f64_cmp.wast": "aabcd2c5af0670a9f7ce2cfd19befd3142c300fa5091575fad21a3726dcfb8c0",
+      "f32_bitwise.wast": "8a514cd0c6c34cccbcd4deda8b3f1898cab2985a360d0ec10a4b1725027f0b64",
+      "f64_bitwise.wast": "efd4e70d58ee853b4509352292058841b775ccea4cfd3060ddd350b8ccd4db32",
+      "conversions.wast": "70eeec77b5c5c4fa6c9547f97ac56c1e21ebd5e2a10e7318f2e22100d5f6f056"
+    }
+  },
+  "wgsl_specification": {
+    "repository": "https://github.com/gpuweb/gpuweb",
+    "commit": "10be35c70d7bfc37e0557f2d0e38ec42742aba63",
+    "archive": "gpuweb-spec.tar.gz",
+    "archive_sha256": "2ef5789bab8c30ca608d022023f4dbc6bcce0958ad7a92531a0213e2a6ef6a51",
+    "directory": "gpuweb-spec",
+    "files": {
+      "wgsl/index.bs": "839281f70fe12031e179a27b4a82439eb54462545b651af93a7516a49a2127c6"
+    },
+    "accuracy_section": "Floating Point Accuracy {#floating-point-accuracy}, line 14434"
+  },
+  "webgpu_cts": {
+    "repository": "https://github.com/gpuweb/cts",
+    "commit": "e18f9fbfea25ff9419b5fa8355c68a61592c915c",
+    "archive": "gpuweb-cts.tar.gz",
+    "archive_sha256": "cfa93772304ac9a3e821d64152c604b5a30c8d5dea0698f16d1d18657193cf6a",
+    "directory": "gpuweb-cts",
+    "build": "npm ci --no-audit --no-fund --ignore-scripts && npx grunt standalone (node v24.18.0, npm 11.16.0)",
+    "files": {
+      "package-lock.json": "31ff03f3a7019cb51ade511eb14520869f30efa662e62fb49b3b73b2da2875ee",
+      "out/resources/cache/hashes.json": "d9623d35279d7abd2579ecf33a09b3da6343188e36e4318e6a5357295661c73b"
+    }
+  }
+}

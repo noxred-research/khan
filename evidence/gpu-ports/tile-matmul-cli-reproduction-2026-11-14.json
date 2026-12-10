@@ -1,0 +1,76 @@
+{
+  "architecture": "sm_120",
+  "builds": [
+    {
+      "cliCubinSha256": "7d39dca101a24302abd7214d878445243c5c66ac00aee20b08d22c979bd4cbe9",
+      "command": "khan build /data/buildspace/workspace/khan-language/khan/examples/gpu-ports/tile-matmul.kh --target nvptx64 --gpu-arch sm_120 --emit cubin -o /tmp/khan-gpu-tile-cli-1734361-5-cubin/tile-matmul.cubin",
+      "libraryLowerSourceCubinSha256": "7d39dca101a24302abd7214d878445243c5c66ac00aee20b08d22c979bd4cbe9",
+      "shapeIndependent": "library lower_source cubins for shapes 1x1x1 and 3x17x9x10 are byte-identical",
+      "source": "khan/examples/gpu-ports/tile-matmul.kh",
+      "sourceSha256": "1958bcaac18e892a1eb954c2336b036969b5c6eabda5ee7743330c66af1f234c"
+    },
+    {
+      "cliCubinSha256": "c0c6df0c82a9c66f12bfa76749659e416c507ae17b166019c0209331f7e8f3a5",
+      "command": "khan build /data/buildspace/workspace/khan-language/khan/examples/gpu-ports/tile-matmul-relu.kh --target nvptx64 --gpu-arch sm_120 --emit cubin -o /tmp/khan-gpu-tile-cli-1734361-5-cubin/tile-matmul-relu.cubin",
+      "libraryLowerSourceCubinSha256": "c0c6df0c82a9c66f12bfa76749659e416c507ae17b166019c0209331f7e8f3a5",
+      "shapeIndependent": "library lower_source cubins for shapes 1x1x1 and 3x17x9x10 are byte-identical",
+      "source": "khan/examples/gpu-ports/tile-matmul-relu.kh",
+      "sourceSha256": "85152c2447dda1af5b82fd495c9135309865ff1cf8c3e575c02d685b15a90f0e"
+    }
+  ],
+  "expectedCount": 4,
+  "expectedCubinSha256": [
+    "7d39dca101a24302abd7214d878445243c5c66ac00aee20b08d22c979bd4cbe9",
+    "8a6528ea7f0ec245729827d0ce45a320656d1a95b479ce59ca8f24fd7b30d963",
+    "b420b643a95aa5ef1454159096f83b1868d6038ff43356f4fc1ceecc964129d2",
+    "c0c6df0c82a9c66f12bfa76749659e416c507ae17b166019c0209331f7e8f3a5"
+  ],
+  "kind": "khan-gpu-tile-matmul-cli-reproduction",
+  "libraryIrBuilds9x9x9": [
+    {
+      "cubinSha256": "7d39dca101a24302abd7214d878445243c5c66ac00aee20b08d22c979bd4cbe9",
+      "relu": false,
+      "rightLayout": "stored"
+    },
+    {
+      "cubinSha256": "8a6528ea7f0ec245729827d0ce45a320656d1a95b479ce59ca8f24fd7b30d963",
+      "relu": false,
+      "rightLayout": "transposed"
+    },
+    {
+      "cubinSha256": "c0c6df0c82a9c66f12bfa76749659e416c507ae17b166019c0209331f7e8f3a5",
+      "relu": true,
+      "rightLayout": "stored"
+    },
+    {
+      "cubinSha256": "b420b643a95aa5ef1454159096f83b1868d6038ff43356f4fc1ceecc964129d2",
+      "relu": true,
+      "rightLayout": "transposed"
+    }
+  ],
+  "matchedByCli": [
+    "7d39dca101a24302abd7214d878445243c5c66ac00aee20b08d22c979bd4cbe9",
+    "c0c6df0c82a9c66f12bfa76749659e416c507ae17b166019c0209331f7e8f3a5"
+  ],
+  "matchedCount": 2,
+  "receipt": "rtx5090-tile-matmul-receipt-2026-11-14.json",
+  "schemaVersion": 1,
+  "task": "P006-T01",
+  "unmatched": [
+    {
+      "libraryBuilds": [
+        "lower_ir(matmul_program(shape, relu=false, RightLayout::Transposed, names))"
+      ],
+      "reason": "reproduced only by the IR-only transposed-right-layout program; source `tile::compile` always builds RightLayout::Stored, so no `a b c gpu.tensor.matmul[.relu]` source spells it",
+      "sha256": "8a6528ea7f0ec245729827d0ce45a320656d1a95b479ce59ca8f24fd7b30d963"
+    },
+    {
+      "libraryBuilds": [
+        "lower_ir(matmul_program(shape, relu=true, RightLayout::Transposed, names))"
+      ],
+      "reason": "reproduced only by the IR-only transposed-right-layout program; source `tile::compile` always builds RightLayout::Stored, so no `a b c gpu.tensor.matmul[.relu]` source spells it",
+      "sha256": "b420b643a95aa5ef1454159096f83b1868d6038ff43356f4fc1ceecc964129d2"
+    }
+  ],
+  "workgroupSize": "none (tile images use the fixed 64-lane schedule; other values are rejected, 64 is accepted)"
+}

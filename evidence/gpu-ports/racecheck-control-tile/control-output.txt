@@ -1,0 +1,13 @@
+== tile: 2 bar.sync in Khan PTX, 0 in mutant
+-- tile racecheck
+khan_native_tile_matmul_b590955914306050: fault=0xffffffff elements-not-equal-11: 0 of 90
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+-- tile synccheck
+khan_native_tile_matmul_b590955914306050: fault=0xffffffff elements-not-equal-11: 0 of 90
+========= ERROR SUMMARY: 0 errors
+-- tile.mutant racecheck
+khan_native_tile_matmul_b590955914306050: fault=0xffffffff elements-not-equal-11: 0 of 90
+========= RACECHECK SUMMARY: 2 hazards displayed (1 error, 1 warning)
+-- tile.mutant synccheck
+khan_native_tile_matmul_b590955914306050: fault=0xffffffff elements-not-equal-11: 18 of 90
+========= ERROR SUMMARY: 0 errors

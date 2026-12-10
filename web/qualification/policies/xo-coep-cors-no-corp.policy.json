@@ -1,0 +1,40 @@
+{
+ "description": "Isolated document, second origin with CORS but no CORP: CORS-mode loads are exempt from COEP and succeed; a no-cors load is blocked; the Worker is refused (cross-origin).",
+ "expect": {
+  "doc.add": "42",
+  "doc.load": "ok",
+  "doc.loader_import": "ok",
+  "doc.manifest_fetch": "ok",
+  "doc.no_cors_fetch": "refused:TypeError",
+  "doc.raw_compile": "ok",
+  "doc.streaming_compile": "ok",
+  "isolation.cross_origin_isolated": "true",
+  "isolation.feature_set": "threads",
+  "worker.add": [
+   "failed:*",
+   "n/a:document-load-refused"
+  ],
+  "worker.load": "refused:*"
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "cross-origin-embedder-policy": "require-corp",
+   "cross-origin-opener-policy": "same-origin",
+   "x-content-type-options": "nosniff"
+  },
+  "other_origin_assets": {
+   "access-control-allow-origin": "*",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "xo-coep-cors-no-corp",
+ "role": "compute-document-no-csp",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "other",
+  "media_types": {}
+ }
+}

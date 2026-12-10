@@ -1,0 +1,43 @@
+{
+ "description": "Sibling ES modules of the loader served as text/plain: the loader import graph is refused by the browser.",
+ "expect": {
+  "doc.load": "n/a:loader-import-refused",
+  "doc.loader_import": "refused:TypeError",
+  "doc.manifest_fetch": "ok",
+  "worker.add": "n/a:document-load-refused"
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+   "x-content-type-options": "nosniff"
+  },
+  "worker": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "mime-module-text-plain",
+ "lint": {
+  "document": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-document"
+  },
+  "worker": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-worker"
+  }
+ },
+ "role": "compute-document",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {
+   "module": "text/plain"
+  }
+ }
+}

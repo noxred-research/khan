@@ -1,0 +1,24 @@
+[package]
+name = "khan_browser_compiler"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.1"
+publish = false
+description = "Private bounded Khan Legacy source to verified common32 image compiler"
+
+[dependencies]
+khan = { path = ".." }
+khan_common_vm = { path = "../vm", features = ["source"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["rlib", "cdylib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"

@@ -1,0 +1,27 @@
+# Linear-congruential stream scattered into 4096 buckets of a Buffer<i64>, then a weighted checksum.
+# Bucket indices are data dependent. Every intermediate fits signed i64 (state < 2^31, multiplier < 2^31).
+fn scatter(inout buckets Buffer<i64>, n i64) {
+    12345 0
+    while { dup n < } {
+        let i
+        1103515245 * 12345 + 2147483648 %
+        dup 65536 / 4096 % let b
+        buckets b buckets b buffer.get 1 + buffer.set
+        i 1 +
+    }
+    drop drop
+}
+fn checksum(in buckets Buffer<i64>) -> i64 {
+    0 0
+    while { dup buckets buffer.len < } {
+        let i
+        i 1 + buckets i buffer.get * +
+        i 1 +
+    }
+    drop
+}
+fn main() {
+    4096 buffer.new let buckets
+    buckets 8000000 scatter
+    buckets checksum println
+}

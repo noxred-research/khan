@@ -1,0 +1,11 @@
+# Proposed structured-workgroup-0: reverse each workgroup's tile of x into y.
+# Every invocation stores its own slot, the workgroup meets at one barrier, then each reads
+# the mirrored slot. Tail invocations of the last workgroup hold the inactive-load fill (0).
+kernel tile_reverse(in x Buffer<u32>, inout y Buffer<u32>) {
+    workgroup tile u32
+    tile gpu.local.index x gpu.index gpu.load gpu.workgroup.store
+    gpu.workgroup.barrier
+    y gpu.index
+    tile gpu.workgroup.size 1u32 gpu.sub.wrap gpu.local.index gpu.sub.wrap gpu.workgroup.load
+    gpu.store
+}

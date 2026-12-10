@@ -1,0 +1,14 @@
+{"dir":"client_to_agent","frame":{"id":1,"jsonrpc":"2.0","method":"initialize","params":{"clientCapabilities":{},"protocolVersion":1}},"seq":1}
+{"dir":"agent_to_client","frame":{"id":1,"jsonrpc":"2.0","result":{"agentCapabilities":{"loadSession":false,"promptCapabilities":{},"sessionCapabilities":{"close":{}}},"agentInfo":{"name":"khan-acp-fixture","version":"0.0.0"},"authMethods":[],"protocolVersion":1}},"seq":2}
+{"dir":"client_to_agent","frame":{"id":2,"jsonrpc":"2.0","method":"session/new","params":{"cwd":"/khan-acp-fixture/project","mcpServers":[]}},"seq":3}
+{"dir":"agent_to_client","frame":{"id":2,"jsonrpc":"2.0","result":{"sessionId":"sess-0001"}},"seq":4}
+{"dir":"client_to_agent","frame":{"id":3,"jsonrpc":"2.0","method":"session/prompt","params":{"prompt":[{"text":"<134 bytes sha256:e81908bee956804baf215d6bea87abde736a316340f74d775eae2ae7330e5631>","type":"text"}],"sessionId":"sess-0001"}},"seq":5}
+{"dir":"agent_to_client","frame":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"sess-0001","update":{"content":{"text":"Hello ","type":"text"},"sessionUpdate":"agent_message_chunk"}}},"seq":6}
+{"dir":"agent_to_client","frame":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"sess-0001","update":{"content":{"text":"world","type":"text"},"sessionUpdate":"agent_message_chunk"}}},"seq":7}
+{"dir":"agent_to_client","frame":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"sess-0001","update":{"entries":[{"content":"Review selection","priority":"high","status":"pending"}],"sessionUpdate":"plan"}}},"seq":8}
+{"dir":"agent_to_client","frame":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"sess-0001","update":{"kind":"search","locations":[{"line":1,"path":"/etc/passwd"}],"sessionUpdate":"tool_call","status":"pending","title":"Search docs","toolCallId":"call-1"}}},"seq":9}
+{"dir":"agent_to_client","frame":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"sess-0001","update":{"sessionUpdate":"tool_call_update","status":"completed","toolCallId":"call-1"}}},"seq":10}
+{"dir":"agent_to_client","frame":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"sess-0001","update":{"content":{"text":"\u001b[31mdone\u001b[0m","type":"text"},"sessionUpdate":"agent_message_chunk"}}},"seq":11}
+{"dir":"agent_to_client","frame":{"id":3,"jsonrpc":"2.0","result":{"stopReason":"end_turn"}},"seq":12}
+{"dir":"client_to_agent","frame":{"id":4,"jsonrpc":"2.0","method":"session/close","params":{"sessionId":"sess-0001"}},"seq":13}
+{"dir":"agent_to_client","frame":{"id":4,"jsonrpc":"2.0","result":{}},"seq":14}

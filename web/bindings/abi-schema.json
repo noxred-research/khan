@@ -1,0 +1,80 @@
+{
+ "schema_version": 1,
+ "kind": "khan-web-binding-schema",
+ "binding_abi_version": "khan-js-scalar-binding-0",
+ "note": "Versioned input of khan/tools/generate_web_bindings.py. A generated loader embeds the sha256 of this file and of error-table.json; the committed outputs are regenerated and compared in CI.",
+ "package": {
+  "schema_version": 1,
+  "kind": "khan-web-package",
+  "abi_version": "scalar-wasm-0",
+  "feature_sets": [
+   "mvp"
+  ],
+  "experimental": true,
+  "max_memory_bytes": 16777216,
+  "export_pattern": "^khan_[a-f0-9]+$",
+  "function_name_pattern": "^[A-Za-z_][A-Za-z0-9_.]*$",
+  "max_functions": 4096
+ },
+ "types": {
+  "i32": {
+   "typescript": "number",
+   "check": "integer",
+   "minimum": "-2147483648",
+   "maximum": "2147483647"
+  },
+  "i64": {
+   "typescript": "bigint",
+   "check": "bigint",
+   "minimum": "-9223372036854775808",
+   "maximum": "9223372036854775807"
+  },
+  "bool": {
+   "typescript": "boolean",
+   "check": "boolean"
+  },
+  "f32": {
+   "typescript": "number",
+   "check": "f32"
+  },
+  "f64": {
+   "typescript": "number",
+   "check": "f64"
+  }
+ },
+ "config": {
+  "max_output_bytes": 1048576,
+  "identity": [
+   "bytes",
+   "output",
+   "maxOutputBytes"
+  ]
+ },
+ "module_members": {
+  "reserved": [
+   "dispose",
+   "disposed",
+   "state",
+   "constructor",
+   "prototype",
+   "__proto__",
+   "toString",
+   "valueOf",
+   "hasOwnProperty"
+  ]
+ },
+ "states": [
+  "ready",
+  "executing",
+  "poisoned",
+  "disposed"
+ ],
+ "unsafe": {
+  "subpath": "./unsafe",
+  "members": [
+   "memory",
+   "exports"
+  ],
+  "note": "WebAssembly.Memory, raw exports and allocator entry points are reachable only through the generated unsafe subpath."
+ }
+}

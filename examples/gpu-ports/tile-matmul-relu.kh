@@ -1,0 +1,5 @@
+# P006-T01 (Proposed tensor profile): tiled f32 matmul with the ReLU epilogue fused after the
+# complete ordered dot product; there is no caller-visible pre-activation. NVIDIA native only.
+kernel tile_matmul_relu(in a Buffer<f32>, in b Buffer<f32>, inout c Buffer<f32>) {
+    a b c gpu.tensor.matmul.relu
+}

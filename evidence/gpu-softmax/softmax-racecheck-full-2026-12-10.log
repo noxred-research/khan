@@ -1,0 +1,27 @@
+# Full-length softmax racecheck (no KHAN_GPU_SOFTMAX_QUICK): 21 shapes incl. 1048573x1, 1x1048573, 4x262139, 2048x511; compute-sanitizer --tool racecheck --target-processes application-only, run at nice 19.
+# Measured rate: 4096 / 16384 / 65536 single-row-block shapes took 13.2 / 47.6 / 188.3 s whole-process (about 0.41 ms per block per launch); the 1048573x1 shape (1,048,573 blocks x 7 input kinds) took 3513 s. Slow, not hung: the earlier 35-minute run was killed before it reached the end of that shape.
+softmax shape 1x1 (1 elements) starting at 681.0ns
+softmax shape 1x2 (2 elements) starting at 80.6ms
+softmax shape 3x1 (3 elements) starting at 155.6ms
+softmax shape 5x63 (315 elements) starting at 237.1ms
+softmax shape 5x255 (1275 elements) starting at 320.5ms
+softmax shape 5x256 (1280 elements) starting at 403.2ms
+softmax shape 5x257 (1285 elements) starting at 485.3ms
+softmax shape 3x511 (1533 elements) starting at 568.0ms
+softmax shape 2x512 (1024 elements) starting at 649.4ms
+softmax shape 2x513 (1026 elements) starting at 727.7ms
+softmax shape 9x1025 (9225 elements) starting at 805.4ms
+softmax shape 1x4099 (4099 elements) starting at 925.3ms
+softmax shape 1000x3 (3000 elements) starting at 999.4ms
+softmax shape 64x4097 (262208 elements) starting at 3.9s
+softmax shape 1x20000 (20000 elements) starting at 4.9s
+softmax shape 257x65 (16705 elements) starting at 5.0s
+softmax shape 1031x1017 (1048527 elements) starting at 5.9s
+softmax shape 1x1048573 (1048573 elements) starting at 11.9s
+softmax shape 1048573x1 (1048573 elements) starting at 15.0s
+softmax shape 4x262139 (1048556 elements) starting at 3527.9s
+softmax shape 2048x511 (1046528 elements) starting at 3533.7s
+softmax cells 147; worst error/tolerance 0.3413; worst relative error 4.035710225529914e-6
+test sm120_softmax_is_bit_identical_to_the_definition_and_inside_the_tolerance_on_ragged_shapes ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 3548.56s
+RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)

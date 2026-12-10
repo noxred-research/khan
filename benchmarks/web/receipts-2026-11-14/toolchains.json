@@ -1,0 +1,80 @@
+{
+ "assemblyscript": {
+  "install_root": "/buildspace/workspace/khan-offline-toolchains-2026-10-14/web-bench/as",
+  "installed_asc_version": "Version 0.28.20",
+  "registry_integrity": "sha512-5PM7GZpvcLypHcLmi30aP8mqm5HjU+LL3BdV1xDyA3USGtL2w+iMiUnhtH+vW8+2kOuHlAyPu7M+QgyEw5he1g==",
+  "source_url": "https://registry.npmjs.org/assemblyscript/-/assemblyscript-0.28.20.tgz",
+  "tarball_sha256": "26696c1bbb716bd85a0fbd38c7efbda186c83bc648ba4f78369d432081b4b1cb",
+  "version": "0.28.20"
+ },
+ "emscripten": {
+  "component_note": "emsdk verifies no hash for this archive; the installed clang and wasm-opt binaries are hashed below",
+  "component_url": "https://storage.googleapis.com/webassembly/emscripten-releases-builds/linux/f04ea239d533260dd1db760dd2d668d5f9a88d6b/wasm-binaries.tar.xz",
+  "emcc_version": "emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.9 (4e4223852a0835923411059a3929907d7df1232e)",
+  "emsdk_commit": "5eb0bde7585670252e8ba05e9d361627bffd08b5",
+  "emsdk_tag": "6.0.9",
+  "install_root": "/buildspace/workspace/khan-offline-toolchains-2026-10-14/web-bench/emsdk",
+  "installed_binaries": {
+   "clang": "107e4af1c18238a15601730f925e5c254e1905477999099d8024f1ec3311d73d",
+   "wasm-ld": "575829944225ee37159184bc472964fb928b4938f5b88468db8572c994f70a77",
+   "wasm-opt": "ece1f96898dc8df0190f21a9641e7323b995eb16aae1a381bd608e80dac3a963"
+  },
+  "source_sha256": "c5e3ed2e15d977c824e30da32c17e18879786e69fffc425e729fce0f2efb5530",
+  "source_url": "https://github.com/emscripten-core/emsdk/archive/refs/tags/6.0.9.tar.gz"
+ },
+ "feature_choices": {
+  "assemblyscript": "asc -O3 --runtime stub --noAssert; no --enable/--disable (defaults at 0.28.20: mutable-globals, sign-extension, nontrapping-f2i, bulk-memory enabled, per asc --help)",
+  "emscripten": "emcc -O3 with STANDALONE_WASM, --no-entry, no -m feature flags (target-cpu generic; default feature set of Emscripten 6.0.9 and its binaryen post-pass)",
+  "khan": "khan build --target wasm32-web, scalar-wasm-0 ABI, feature_set recorded per module in its .web.json (mvp); the khan-wasm-opt arm adds wasm-opt -O3 with default features",
+  "rust": "default wasm32-unknown-unknown target features (listed above), -C opt-level=3 -C panic=abort -C codegen-units=1 -C strip=symbols; overflow-checks off (rust-wrapping) or on (rust-checked)"
+ },
+ "khan_cli": {
+  "copied_from": "khan/target/debug/khan (debug build present in the workspace at 2026-11-14 03:5x +03, copied to a private path before measurement; identified only by sha256)",
+  "note": "debug build of the compiler used only to emit Wasm and WGSL; its speed is not measured",
+  "path": "(private copy, removed after the run)",
+  "sha256": "846523fee4ce9030c5f23222a6c2e1f10132f235e5c10dd81a7aa7634f506bed"
+ },
+ "kind": "khan-web-bench-toolchain-pins",
+ "node": {
+  "command": [
+   "/home/me/.nvm/versions/node/v24.18.0/bin/node",
+   "--version"
+  ],
+  "output": "v24.18.0",
+  "returncode": 0
+ },
+ "note": "Toolchains are installed outside the repository (no global install, no repository dependency change). This file pins what was used.",
+ "rust": {
+  "default_target_features": [
+   "bulk-memory",
+   "multivalue",
+   "mutable-globals",
+   "nontrapping-fptoint",
+   "reference-types",
+   "sign-ext"
+  ],
+  "rustc": {
+   "command": [
+    "rustc",
+    "--version",
+    "--verbose"
+   ],
+   "output": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6",
+   "returncode": 0
+  },
+  "target": "wasm32-unknown-unknown"
+ },
+ "schema_version": 1,
+ "wasm_opt": {
+  "path": "/usr/bin/wasm-opt",
+  "sha256": "50e943d309d30c03f1b9bcfc74cd10886d12010b49ece91eb4f382ec9888faa8",
+  "version": {
+   "command": [
+    "wasm-opt",
+    "--version"
+   ],
+   "output": "wasm-opt version 126",
+   "returncode": 0
+  }
+ }
+}

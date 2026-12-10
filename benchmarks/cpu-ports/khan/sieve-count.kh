@@ -1,0 +1,22 @@
+# Sieve of Eratosthenes over a Buffer<i64> flag array; prints the number of primes up to the bound in main.
+# Every flag read and write is a checked buffer access.
+fn count(n i64) -> i64 {
+    n 1 + buffer.new let flags
+    0 2
+    while { dup n <= } {
+        dup let p
+        flags p buffer.get 0 == if {
+            swap 1 + swap
+            p p *
+            while { dup n <= } {
+                flags over 1 buffer.set
+                p +
+            }
+            drop
+        }
+        1 +
+    }
+    drop
+    flags drop
+}
+fn main() { 2000000 count println }

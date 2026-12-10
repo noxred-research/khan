@@ -1,0 +1,165 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-webgpu-tiles-index",
+ "task": "P010-T05",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "note": "Local observations. Chromium-family runs used command-line WebGPU flags and are experimental; no environment here is a qualified state.",
+ "scenarios_sha256": "54ff39242e4944a45fc702d885898259a4142b065f6526c52a33e813f9fa29ac",
+ "receipts": [
+  {
+   "file": "system-chrome.json",
+   "profile_id": "system-chrome",
+   "status": "observed-all-passed",
+   "adapter_kind": "hardware-or-driver-reported",
+   "experimental": true,
+   "counts": {
+    "control": {
+     "passed": 4,
+     "failed": 0
+    },
+    "matmul": {
+     "passed": 84,
+     "failed": 0
+    },
+    "matmul-fault": {
+     "passed": 9,
+     "failed": 0
+    },
+    "softmax": {
+     "passed": 103,
+     "failed": 0
+    },
+    "softmax-fault": {
+     "passed": 6,
+     "failed": 0
+    }
+   },
+   "reason": null
+  },
+  {
+   "file": "system-edge.json",
+   "profile_id": "system-edge",
+   "status": "observed-all-passed",
+   "adapter_kind": "hardware-or-driver-reported",
+   "experimental": true,
+   "counts": {
+    "control": {
+     "passed": 4,
+     "failed": 0
+    },
+    "matmul": {
+     "passed": 84,
+     "failed": 0
+    },
+    "matmul-fault": {
+     "passed": 9,
+     "failed": 0
+    },
+    "softmax": {
+     "passed": 103,
+     "failed": 0
+    },
+    "softmax-fault": {
+     "passed": 6,
+     "failed": 0
+    }
+   },
+   "reason": null
+  },
+  {
+   "file": "playwright-chromium-1254.json",
+   "profile_id": "playwright-chromium-1254",
+   "status": "observed-all-passed",
+   "adapter_kind": "hardware-or-driver-reported",
+   "experimental": true,
+   "counts": {
+    "control": {
+     "passed": 4,
+     "failed": 0
+    },
+    "matmul": {
+     "passed": 84,
+     "failed": 0
+    },
+    "matmul-fault": {
+     "passed": 9,
+     "failed": 0
+    },
+    "softmax": {
+     "passed": 103,
+     "failed": 0
+    },
+    "softmax-fault": {
+     "passed": 6,
+     "failed": 0
+    }
+   },
+   "reason": null
+  },
+  {
+   "file": "system-chrome-sw-adapter.json",
+   "profile_id": "system-chrome-sw-adapter",
+   "status": "observed-all-passed",
+   "adapter_kind": "sw-adapter",
+   "experimental": true,
+   "counts": {
+    "control": {
+     "passed": 4,
+     "failed": 0
+    },
+    "matmul": {
+     "passed": 84,
+     "failed": 0
+    },
+    "matmul-fault": {
+     "passed": 9,
+     "failed": 0
+    },
+    "softmax": {
+     "passed": 103,
+     "failed": 0
+    },
+    "softmax-fault": {
+     "passed": 6,
+     "failed": 0
+    }
+   },
+   "reason": null
+  }
+ ],
+ "unmeasured_gates": [
+  {
+   "id": "safari-ios-android-windows-macos-hosts",
+   "reason": "no such host or device was run"
+  },
+  {
+   "id": "non-nvidia-adapters",
+   "reason": "only the adapter(s) of this host were observed; AMD, Intel, Apple and mobile adapters were not run"
+  },
+  {
+   "id": "webgpu-in-firefox-and-webkitgtk",
+   "reason": "the installed Firefox and WebKitGTK builds expose no navigator.gpu here"
+  },
+  {
+   "id": "bit-exactness-across-adapters",
+   "reason": "WGSL permits fused, regrouped and flushed floating-point behaviour; the shaders defeat fusion with an integer guard and compute the quotient with integers, but bit-identity was observed only on the adapters listed in the receipts"
+  },
+  {
+   "id": "subnormal-operands-in-matmul",
+   "reason": "the contract excludes subnormal operands and products (a device may flush them); no matmul case with subnormal data was compared"
+  },
+  {
+   "id": "performance-and-timing",
+   "reason": "no GPU timing, throughput or speedup claim; ms fields are wall-clock of one submission on a shared host"
+  },
+  {
+   "id": "device-loss-and-memory-pressure",
+   "reason": "no device loss, out-of-memory or quota condition was induced on a real device"
+  },
+  {
+   "id": "right-operand-transposed-layout",
+   "reason": "the WGSL matmul covers the stored [K][N] right operand only; the transposed view exists in the NVPTX IR path alone"
+  }
+ ]
+}

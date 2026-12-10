@@ -1,0 +1,56 @@
+{
+  "name": "Khan infrastructure private correctness (provisioning required)",
+  "on": {
+    "pull_request": {},
+    "push": {
+      "branches": [
+        "main"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "jobs": {
+    "correctness": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 30,
+      "steps": [
+        {
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Exact node identity",
+          "run": "test \"$(node --version)\" = \"v26.15.0\""
+        },
+        {
+          "name": "Local rehearsal tests",
+          "run": "node --test --test-isolation=none test/*.test.mjs"
+        }
+      ]
+    },
+    "qualification-report": {
+      "needs": [
+        "correctness"
+      ],
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 10,
+      "steps": [
+        {
+          "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "with": {
+            "persist-credentials": false
+          }
+        },
+        {
+          "name": "Qualification report (not evaluated)",
+          "run": "printf '%s\\n' 'qualification: not-evaluated' 'remote_qualification: not-performed' 'publication_authorized: false'"
+        }
+      ]
+    }
+  }
+}

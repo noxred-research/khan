@@ -1,0 +1,21 @@
+(component
+  (import "khan:scalar/meter@0.1.0" (instance $meter (export "tick" (func (param "count" s32)))))
+  @KHAN_CORE@
+  (core module $shim
+    (import "host" "tick" (func $tick (param i32)))
+    (import "khan" "@KHAN_EXPORT@" (func $khan (param i64 i64) (result i64)))
+    (func (export "add") (param i64 i64) (result i64)
+      i32.const 1
+      call $tick
+      local.get 0
+      local.get 1
+      call $khan))
+  (alias export $meter "tick" (func $tick))
+  (core func $tick-lowered (canon lower (func $tick)))
+  (core instance $host (export "tick" (func $tick-lowered)))
+  (core instance $k (instantiate $khan))
+  (core instance $s (instantiate $shim (with "host" (instance $host)) (with "khan" (instance $k))))
+  (func $add (param "a" s64) (param "b" s64) (result s64) (canon lift (core func $s "add")))
+  (instance $ops (export "add" (func $add)))
+  (export "khan:scalar/ops@0.1.0" (instance $ops))
+)

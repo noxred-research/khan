@@ -1,0 +1,1 @@
+record Box generic [T] where [T Copy] {b Buffer<i64>,value T} word select generic [T] where [T Copy] [T -- Box[T]] effects [allocation trap] {let v true if {1 buffer.new v record.new Box[T]} else {2 buffer.new v record.new Box[T]}} fn main() effects [] {}

@@ -1,0 +1,122 @@
+{
+ "schema_version": 1,
+ "kind": "khan-vm-cpu-lifecycle-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "note": "Local observations of the CPU VM lifecycle on one Linux host, headless/xvfb. No engine here is a support-ledger qualified state; the host runs other agents concurrently, so timings carry that load.",
+ "module_sha256": "50e5a2d4486527a3f5e6127f4b47109b3c5de1595abea9e4f08de852d83a6a33",
+ "corpus_sha256": "f337c8d172c45149c4c3e5af79d5584abae741a33b3fee6cce244c604b40930f",
+ "harness_file_sha256": {
+  "khan/vm/web/vm-lifecycle-run.mjs": "adb49d427469f9e4146dac7515e1420f89f99f1897260cc511c96428888d2b2b",
+  "khan/vm/web/vm-lifecycle-page.mjs": "c2eab65fba95be91ac69b04a3a8b6af5c31160ecb5427648f271340a34867868",
+  "khan/vm/web/vm-lifecycle-scenarios.mjs": "f0de717760a988c2b7804509018b60b48a7a7eb6ff26485ab9e3bbac88bccb42",
+  "khan/vm/web/vm-lifecycle-probe-worker.mjs": "4345c1328ebfee7fa5432c1039b3819188d5101a67d82d2511fa6a79d6b0fcc8",
+  "khan/vm/web/loader.mjs": "e951e3e2b24ae20b16a7a730371ce54386d2d5ae5977be0d257924f4c24c7f1b",
+  "khan/vm/web/worker-host.mjs": "fb6199efcf4e692f1c3717c632c9760b18f70b94ed4ea9eaf799fc5627da75d1",
+  "khan/vm/web/worker.mjs": "fd2b6c034b83e428c0aa0f5ec08d1045ef8df1b684c54edf43934fd03c6f21c9",
+  "khan/vm/web/contract.mjs": "be100666d49411eaa8992c1e920a0213ec4cb1de65c30023ecce63e01559b9bc"
+ },
+ "receipts": [
+  {
+   "file": "playwright-chromium-1254.json",
+   "profile_id": "playwright-chromium-1254",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome for Testing 158.0.8127.18",
+   "counts": {
+    "passed": 14,
+    "failed": 0
+   }
+  },
+  {
+   "file": "playwright-firefox-1572.json",
+   "profile_id": "playwright-firefox-1572",
+   "status": "observed-all-passed",
+   "engine": "Mozilla Firefox 159.0",
+   "counts": {
+    "passed": 14,
+    "failed": 0
+   }
+  },
+  {
+   "file": "playwright-webkit-2370.json",
+   "profile_id": "playwright-webkit-2370",
+   "status": "unmeasured",
+   "engine": "Playwright cache webkit-2370 (WebKitGTK MiniBrowser)",
+   "counts": null,
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}"
+  },
+  {
+   "file": "system-chrome.json",
+   "profile_id": "system-chrome",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome 157.0.8103.78",
+   "counts": {
+    "passed": 14,
+    "failed": 0
+   }
+  },
+  {
+   "file": "system-edge.json",
+   "profile_id": "system-edge",
+   "status": "observed-all-passed",
+   "engine": "Microsoft Edge 157.0.4341.46",
+   "counts": {
+    "passed": 14,
+    "failed": 0
+   }
+  },
+  {
+   "file": "system-epiphany.json",
+   "profile_id": "system-epiphany",
+   "status": "observed-all-passed",
+   "engine": "Web 50.6",
+   "counts": {
+    "passed": 14,
+    "failed": 0
+   }
+  },
+  {
+   "file": "system-firefox.json",
+   "profile_id": "system-firefox",
+   "status": "observed-all-passed",
+   "engine": "Mozilla Firefox 160.0",
+   "counts": {
+    "passed": 14,
+    "failed": 0
+   }
+  }
+ ],
+ "unmeasured_gates": [
+  {
+   "id": "playwright-webkit-2370",
+   "kind": "installed-but-not-runnable",
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "missing_shared_libraries": [
+    "libicudata.so.74",
+    "libicui18n.so.74",
+    "libicuuc.so.74",
+    "libjpeg.so.8"
+   ]
+  },
+  {
+   "id": "safari-macos",
+   "reason": "no macOS host; Safari was not run, and WebKitGTK builds are not Safari"
+  },
+  {
+   "id": "safari-ios-and-other-ios-browsers",
+   "reason": "no iOS device or simulator; every iOS browser uses WebKit and was not run"
+  },
+  {
+   "id": "chrome-android",
+   "reason": "no Android device or emulator was driven"
+  },
+  {
+   "id": "production-headers-and-deployed-origin",
+   "reason": "a loopback origin with a fixed CSP served the page; no deployed origin, CDN or production header set was exercised"
+  },
+  {
+   "id": "worker-process-memory-and-cpu-time",
+   "reason": "only observable behaviour is recorded; Worker process memory and CPU time were not measured here"
+  }
+ ]
+}

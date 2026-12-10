@@ -1,0 +1,4 @@
+# Whole-tensor modulo-2^32 sum. Unicode comments retain exact source: λ.
+kernel sum_words(in values Buffer<u32>, inout sum Buffer<u32>) {
+    values sum tensor.reduce.add.wrap
+}

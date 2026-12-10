@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "kind": "khan-private-correctness-policy",
+  "publication_authorized": false,
+  "tools": {
+    "rustc": "1.100.1",
+    "cargo": "1.100.1",
+    "node": "26.15.0",
+    "python": "3.14.11",
+    "clang": "23.1.7",
+    "llvm-as": "23.1.7",
+    "llc": "23.1.7",
+    "wasm-ld": "23.1.7",
+    "naga": "31.0.1",
+    "rustdoc": "1.100.1"
+  },
+  "checkout": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+  "minimum_toolchain": "1.100.1",
+  "runner": "ubuntu-24.04",
+  "provisioning": "operator-provisioned-exact-tools-required",
+  "remote_qualification": "not-performed",
+  "toolchain_contract": {
+    "path": "rust-toolchain.toml",
+    "version": "1.100.1",
+    "sha256": "7b16a1848c7f6d33fa6f19eb638f590069b46300c8e247c59802b858b4c48cf9"
+  },
+  "protected_refs": [
+    "main"
+  ],
+  "repository_layouts": {
+    "khan-language/khan": {
+      "workflow_source": "ci/workflows/correctness.yml",
+      "name": "Khan private correctness (provisioning required)",
+      "integrated_prefix": "khan/",
+      "required_paths": [
+        "Cargo.toml",
+        "rust-toolchain.toml",
+        "tools/ci.py",
+        "tools/test_ci.py",
+        "ci/policy.json",
+        "ci/workflows/correctness.yml"
+      ],
+      "tools": [],
+      "commands": [
+        {
+          "name": "Exact tools, locked matrix and nonempty tests",
+          "run": "python3 tools/ci.py run --out target/ci-run"
+        }
+      ],
+      "report_command": "python3 tools/ci.py report"
+    },
+    "khan-language/design": {
+      "workflow_source": "ci/workflows/design-correctness.yml",
+      "name": "Khan design private correctness (provisioning required)",
+      "integrated_prefix": "",
+      "required_paths": [
+        "docs/Khan_Plans_and_ADRs/",
+        "scripts/check_docs.py",
+        "scripts/test_check_docs.py"
+      ],
+      "tools": [
+        "python"
+      ],
+      "commands": [
+        {
+          "name": "Documentation graph check",
+          "run": "python3 scripts/check_docs.py"
+        },
+        {
+          "name": "Documentation checker tests",
+          "run": "python3 scripts/test_check_docs.py"
+        }
+      ],
+      "report_command": "printf '%s\\n' 'qualification: not-evaluated' 'remote_qualification: not-performed' 'publication_authorized: false'"
+    },
+    "khan-language/website": {
+      "workflow_source": "ci/workflows/website-correctness.yml",
+      "name": "Khan website private correctness (provisioning required)",
+      "integrated_prefix": "website/",
+      "required_paths": [
+        "package.json",
+        "src/",
+        "test/",
+        "wrangler.jsonc"
+      ],
+      "tools": [
+        "node"
+      ],
+      "commands": [
+        {
+          "name": "Site tests",
+          "run": "node --test --test-isolation=none test/*.test.mjs"
+        }
+      ],
+      "report_command": "printf '%s\\n' 'qualification: not-evaluated' 'remote_qualification: not-performed' 'publication_authorized: false'"
+    },
+    "khan-language/infrastructure": {
+      "workflow_source": "ci/workflows/infrastructure-correctness.yml",
+      "name": "Khan infrastructure private correctness (provisioning required)",
+      "integrated_prefix": "infrastructure/",
+      "required_paths": [
+        "package.json",
+        "src/",
+        "test/",
+        "repo-map.json"
+      ],
+      "tools": [
+        "node"
+      ],
+      "commands": [
+        {
+          "name": "Local rehearsal tests",
+          "run": "node --test --test-isolation=none test/*.test.mjs"
+        }
+      ],
+      "report_command": "printf '%s\\n' 'qualification: not-evaluated' 'remote_qualification: not-performed' 'publication_authorized: false'"
+    }
+  }
+}

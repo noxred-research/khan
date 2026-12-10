@@ -1,0 +1,62 @@
+# khan build <kernel> --target <target> through the production CLI; exit status and stderr verbatim
+# khan khan 0.1.0 (local experimental)
+== divergent-in-repeat.kh --target webgpu-wgsl
+examples/gpu-structured/rejected/divergent-in-repeat.kh:5:31: E0521: workgroup barrier is under non-uniform control flow (K014): the `if` at 5:26 branches on a value that varies per invocation, derived from `gpu.index` at 5:9, through `>` at 5:24; every invocation of the workgroup must reach the barrier
+exit=1
+== divergent-in-repeat.kh --target nvptx64
+examples/gpu-structured/rejected/divergent-in-repeat.kh:5:31: E0521: workgroup barrier is under non-uniform control flow (K014): the `if` at 5:26 branches on a value that varies per invocation, derived from `gpu.index` at 5:9, through `>` at 5:24; every invocation of the workgroup must reach the barrier
+exit=1
+== divergent-loaded-data.kh --target webgpu-wgsl
+examples/gpu-structured/rejected/divergent-loaded-data.kh:4:39: E0521: workgroup barrier is under non-uniform control flow (K014): the `if` at 4:34 branches on a value that varies per invocation, derived from `gpu.load` at 4:17, through `!=` at 4:31; every invocation of the workgroup must reach the barrier
+exit=1
+== divergent-loaded-data.kh --target nvptx64
+examples/gpu-structured/rejected/divergent-loaded-data.kh:4:39: E0521: workgroup barrier is under non-uniform control flow (K014): the `if` at 4:34 branches on a value that varies per invocation, derived from `gpu.load` at 4:17, through `!=` at 4:31; every invocation of the workgroup must reach the barrier
+exit=1
+== divergent-local-index.kh --target webgpu-wgsl
+examples/gpu-structured/rejected/divergent-local-index.kh:7:9: E0521: workgroup barrier is under non-uniform control flow (K014): the `if` at 6:28 branches on a value that varies per invocation, derived from `gpu.local.index` at 6:5, through `<` at 6:26; every invocation of the workgroup must reach the barrier
+exit=1
+== divergent-local-index.kh --target nvptx64
+examples/gpu-structured/rejected/divergent-local-index.kh:7:9: E0521: workgroup barrier is under non-uniform control flow (K014): the `if` at 6:28 branches on a value that varies per invocation, derived from `gpu.local.index` at 6:5, through `<` at 6:26; every invocation of the workgroup must reach the barrier
+exit=1
+== divergent-nested.kh --target webgpu-wgsl
+examples/gpu-structured/rejected/divergent-nested.kh:8:13: E0521: workgroup barrier is under non-uniform control flow (K014): the `if` at 5:33 branches on a value that varies per invocation, derived from `gpu.local.index` at 5:9, through `==` at 5:30; every invocation of the workgroup must reach the barrier
+exit=1
+== divergent-nested.kh --target nvptx64
+examples/gpu-structured/rejected/divergent-nested.kh:8:13: E0521: workgroup barrier is under non-uniform control flow (K014): the `if` at 5:33 branches on a value that varies per invocation, derived from `gpu.local.index` at 5:9, through `==` at 5:30; every invocation of the workgroup must reach the barrier
+exit=1
+== divergent-select-chain.kh --target webgpu-wgsl
+examples/gpu-structured/rejected/divergent-select-chain.kh:6:12: E0521: workgroup barrier is under non-uniform control flow (K014): the `if` at 6:7 branches on a value that varies per invocation, derived from `gpu.local.index` at 4:5, through `gpu.add.wrap` at 4:26, through `<` at 5:17, through `select` at 5:24; every invocation of the workgroup must reach the barrier
+exit=1
+== divergent-select-chain.kh --target nvptx64
+examples/gpu-structured/rejected/divergent-select-chain.kh:6:12: E0521: workgroup barrier is under non-uniform control flow (K014): the `if` at 6:7 branches on a value that varies per invocation, derived from `gpu.local.index` at 4:5, through `gpu.add.wrap` at 4:26, through `<` at 5:17, through `select` at 5:24; every invocation of the workgroup must reach the barrier
+exit=1
+== divergent-tail-mask.kh --target webgpu-wgsl
+examples/gpu-structured/rejected/divergent-tail-mask.kh:5:21: E0521: workgroup barrier is under non-uniform control flow (K014): the `if` at 5:16 branches on a value that varies per invocation, derived from `gpu.active` at 5:5; every invocation of the workgroup must reach the barrier
+exit=1
+== divergent-tail-mask.kh --target nvptx64
+examples/gpu-structured/rejected/divergent-tail-mask.kh:5:21: E0521: workgroup barrier is under non-uniform control flow (K014): the `if` at 5:16 branches on a value that varies per invocation, derived from `gpu.active` at 5:5; every invocation of the workgroup must reach the barrier
+exit=1
+== early-return.kh --target webgpu-wgsl
+examples/gpu-structured/rejected/early-return.kh:4:21: E0503: unsupported GPU word/call/collective: return (only literal-bounded repeat and structured if exist; there is no early exit)
+exit=1
+== early-return.kh --target nvptx64
+examples/gpu-structured/rejected/early-return.kh:4:21: E0503: unsupported GPU word/call/collective: return (only literal-bounded repeat and structured if exist; there is no early exit)
+exit=1
+== secret-branch.kh --target webgpu-wgsl
+examples/gpu-structured/rejected/secret-branch.kh:5:36: E0524: secret-dependent control flow: the `if` condition derives from secret `secret binding key` at 5:19, through `==` at 5:33; secret-role kernels may not branch on secrets (source-shape lint, no constant-time claim)
+exit=1
+== secret-branch.kh --target nvptx64
+examples/gpu-structured/rejected/secret-branch.kh:5:36: E0524: secret-dependent control flow: the `if` condition derives from secret `secret binding key` at 5:19, through `==` at 5:33; secret-role kernels may not branch on secrets (source-shape lint, no constant-time claim)
+exit=1
+== secret-indexed.kh --target webgpu-wgsl
+examples/gpu-structured/rejected/secret-indexed.kh:7:46: E0524: secret-indexed memory access: the index of the load from workgroup memory derives from secret `secret binding key` at 7:37; secret-role kernels may not index memory by secrets (source-shape lint, no constant-time claim)
+exit=1
+== secret-indexed.kh --target nvptx64
+examples/gpu-structured/rejected/secret-indexed.kh:7:46: E0524: secret-indexed memory access: the index of the load from workgroup memory derives from secret `secret binding key` at 7:37; secret-role kernels may not index memory by secrets (source-shape lint, no constant-time claim)
+exit=1
+== secret-through-memory.kh --target webgpu-wgsl
+examples/gpu-structured/rejected/secret-through-memory.kh:9:64: E0524: secret-indexed memory access: the index of the load from workgroup memory derives from secret `secret binding key` at 6:41; secret-role kernels may not index memory by secrets (source-shape lint, no constant-time claim)
+exit=1
+== secret-through-memory.kh --target nvptx64
+examples/gpu-structured/rejected/secret-through-memory.kh:9:64: E0524: secret-indexed memory access: the index of the load from workgroup memory derives from secret `secret binding key` at 6:41; secret-role kernels may not index memory by secrets (source-shape lint, no constant-time claim)
+exit=1

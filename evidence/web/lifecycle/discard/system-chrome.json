@@ -1,0 +1,59 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-discard-receipt",
+ "profile_id": "system-chrome",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "real browser tab discard (chrome.tabs.discard from a probe extension) of the production lifecycle and offline-cache pages; one Linux host, synthetic loopback http",
+ "measured_at_utc": "2026-11-14T22:07:41.951Z",
+ "flags": [
+  "--disable-gpu",
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--disable-sync",
+  "--disable-background-networking",
+  "--proxy-server=http://127.0.0.1:9",
+  "--proxy-bypass-list=<-loopback>;127.0.0.1",
+  "--user-data-dir=<private profile>",
+  "--remote-debugging-port=0",
+  "--remote-debugging-address=127.0.0.1",
+  "--load-extension=<probe extension>",
+  "--disable-features=DisableLoadExtensionCommandLineSwitch"
+ ],
+ "status": "unmeasured",
+ "engine": {
+  "family": "chromium",
+  "source": "system package",
+  "executable": "/usr/bin/google-chrome",
+  "version_output": "Google Chrome 157.0.8103.78"
+ },
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "scenarios": [
+  {
+   "id": "discarded-tab-delivers-no-late-success-and-restores-a-clean-document",
+   "status": "unmeasured",
+   "checks": [],
+   "reason": "pass failed: the probe extension service worker never appeared (the browser did not load the extension)"
+  },
+  {
+   "id": "discarded-tab-reloads-the-retained-release-offline-without-network",
+   "status": "unmeasured",
+   "checks": [],
+   "reason": "pass failed: the probe extension service worker never appeared (the browser did not load the extension)"
+  }
+ ],
+ "counts": {
+  "scenarios": 2,
+  "passed": 0,
+  "failed": 0,
+  "unmeasured": 2,
+  "checks": 0,
+  "checks_passed": 0
+ },
+ "reason": "pass failed: the probe extension service worker never appeared (the browser did not load the extension)"
+}

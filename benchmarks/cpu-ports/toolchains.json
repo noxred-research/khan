@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "kind": "khan-cpu-port-toolchain-pins",
+  "status": "exact pins of the baseline toolchains behind the CPU port extension; registration refuses any difference. The Khan CLI is pinned per protocol by SHA-256 because it changes with every commit.",
+  "pinned_on": "2026-11-14",
+  "clang": {
+    "resolved_path": "/usr/bin/clang-22",
+    "sha256": "4ea85504401d9f5c05109d6cb05778b241aa8d56fde1da2e5bc7ba46cffd44f5",
+    "version_line": "clang version 22.1.8 (Fedora 22.1.8-4.fc44)",
+    "configuration_file": {
+      "path": "/etc/clang/x86_64-redhat-linux-gnu-clang.cfg",
+      "sha256": "d45889a8c6a6661ef3683f1be018e2c089d1753d7a1980b7c7eb4d0a92ca760b"
+    },
+    "note": "Fedora clang 22.1.8 package; invoked as /usr/bin/clang; also the clang that khan build links with when it is first on PATH"
+  },
+  "rustc": {
+    "compiler_component_path": "/home/me/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu/bin/rustc",
+    "sha256": "d3a664c970a9fd8361b64194861bebc1ae37b9054e5ee3400dc1c9e691797eea",
+    "release": "1.97.1",
+    "commit_hash": "8bab26f4f68e0e26f0bb7960be334d5b520ea452",
+    "commit_date": "2026-07-14",
+    "llvm_version": "22.1.6",
+    "host": "x86_64-unknown-linux-gnu",
+    "note": "rustup toolchain 1.97.1; baseline builds invoke this component binary directly, not the rustup launcher"
+  },
+  "cc": {
+    "resolved_path": "/usr/bin/gcc",
+    "sha256": "f71c9b95b020cd56378a766e7f1cbfecc9818a4e12db831579ee0d0a5d148154",
+    "version_line": "cc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)",
+    "note": "the linker driver rustc invokes"
+  },
+  "ld": {
+    "resolved_path": "/usr/bin/ld.bfd",
+    "sha256": "eccfdb2b11bcae1ca6e2915a40db609299f46d7def305dab744c0da0aaf54370",
+    "version_line": "GNU ld version 2.46.1-1.fc44",
+    "note": "the linker clang invokes"
+  },
+  "libc": {
+    "version_line": "ldd (GNU libc) 2.43"
+  },
+  "flags": {
+    "khan": [
+      "--experimental-llvm"
+    ],
+    "clang": [
+      "-O2",
+      "-std=c11"
+    ],
+    "rustc": [
+      "--edition",
+      "2021",
+      "-C",
+      "opt-level=2",
+      "-C",
+      "codegen-units=1",
+      "-C",
+      "debuginfo=0"
+    ]
+  },
+  "flag_choices": {
+    "clang": "identical to the frozen original corpus baseline: -O2 -std=c11, generic x86-64 target (no -march), no fast-math",
+    "rustc": "opt-level=2 to match clang -O2; codegen-units=1 for deterministic output; default panic=unwind so checked-indexing refusals exit 101; overflow checks stay at the release default (off) because every port keeps its intermediates in range and the Khan numeric contract wraps",
+    "khan": "--experimental-llvm native executable, as in the historical reports"
+  }
+}

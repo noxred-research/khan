@@ -1,0 +1,16 @@
+# Sum of i^65537 mod 1000003 for i in 1..=bound, by square-and-multiply. The modulus and every product fit i64.
+fn modpow(base i64) -> i64 {
+    1 base 65537
+    while { dup 0 != } {
+        let e let b let r
+        e 2 % 1 == if { r b * 1000003 % } else { r }
+        b b * 1000003 %
+        e 2 /
+    }
+    drop drop
+}
+fn main() {
+    0 1
+    while { dup 1000000 <= } { dup modpow rot + swap 1 + }
+    drop println
+}

@@ -1,0 +1,3170 @@
+{
+  "schema_version": 1,
+  "kind": "khan-cross-native-differential",
+  "task": "P002-T02",
+  "target": "aarch64-unknown-linux-musl",
+  "created_at_utc": "2026-11-14T22:55:21.245101+00:00",
+  "label": "EMULATED, NOT HARDWARE-QUALIFIED: AArch64 code ran under qemu user mode on an x86-64 host; B-ARM (native AArch64 execution) stays open",
+  "qualification": false,
+  "publication_authorized": false,
+  "environment": {
+    "platform": "Linux-7.3.3-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "machine": "x86_64",
+    "python": "3.14.10"
+  },
+  "tools": {
+    "khan": {
+      "available": true,
+      "invoked_path": "/tmp/khan-tgt-gpunext/debug/khan",
+      "resolved_path": "/tmp/khan-tgt-gpunext/debug/khan",
+      "sha256": "f234b550c5c657d7101328efe9701b10a805b513a0afe2f1caccfb35b0d63547",
+      "version_probe": {
+        "command": [
+          "/tmp/khan-tgt-gpunext/debug/khan",
+          "--version"
+        ],
+        "termination": "exited",
+        "returncode": 0,
+        "stdout": "khan 0.1.0 (local experimental)\n",
+        "stderr": "",
+        "diagnostic_codes": [],
+        "stdout_sha256": "19fce208020cfb86d2597536a645e77703ced09dc55be0743b4b4a8d959a31cb",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "captured_bytes": 32,
+        "elapsed_seconds": 0.05331876201671548
+      }
+    },
+    "clang": {
+      "available": true,
+      "invoked_path": "/usr/bin/clang",
+      "resolved_path": "/usr/bin/clang-22",
+      "sha256": "4ea85504401d9f5c05109d6cb05778b241aa8d56fde1da2e5bc7ba46cffd44f5",
+      "version_probe": {
+        "command": [
+          "/usr/bin/clang",
+          "--version"
+        ],
+        "termination": "exited",
+        "returncode": 0,
+        "stdout": "clang version 22.1.8 (Fedora 22.1.8-4.fc44)\nTarget: x86_64-redhat-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin\nConfiguration file: /etc/clang/x86_64-redhat-linux-gnu-clang.cfg\n",
+        "stderr": "",
+        "diagnostic_codes": [],
+        "stdout_sha256": "b9427ba8eb4c01f9459e58047587d1e2a794814a46fa5c49bbd6e3c2b98114bb",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "captured_bytes": 184,
+        "elapsed_seconds": 0.01373668501037173
+      }
+    },
+    "rustc": {
+      "available": true,
+      "invoked_path": "/home/me/.cargo/bin/rustc",
+      "resolved_path": "/home/me/.cargo/bin/rustup",
+      "sha256": "20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c",
+      "version_probe": {
+        "command": [
+          "/home/me/.cargo/bin/rustc",
+          "--version"
+        ],
+        "termination": "exited",
+        "returncode": 0,
+        "stdout": "rustc 1.97.1 (8bab26f4f 2026-07-14)\n",
+        "stderr": "",
+        "diagnostic_codes": [],
+        "stdout_sha256": "4ad84f16acc2f3bdcfbc7b0788f1e74a4e649b962154a585b8f8d0b28eb0dd06",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "captured_bytes": 36,
+        "elapsed_seconds": 0.033016943983966485
+      },
+      "compiler_component": {
+        "resolved_path": "/home/me/.rustup/toolchains/1.97.1-x86_64-unknown-linux-gnu/bin/rustc",
+        "sha256": "d3a664c970a9fd8361b64194861bebc1ae37b9054e5ee3400dc1c9e691797eea"
+      }
+    },
+    "ld.lld": {
+      "available": true,
+      "invoked_path": "/usr/bin/ld.lld",
+      "resolved_path": "/usr/bin/lld",
+      "sha256": "2fb44dd81f694f227964b67d60df9520f0c875505dcff1f3aae8e64b163f1621",
+      "version_probe": {
+        "command": [
+          "/usr/bin/ld.lld",
+          "--version"
+        ],
+        "termination": "exited",
+        "returncode": 0,
+        "stdout": "LLD 22.1.8 (compatible with GNU linkers)\n",
+        "stderr": "",
+        "diagnostic_codes": [],
+        "stdout_sha256": "40dbea2ca8ecd142f8fd7659c29973d56dc574c998fac97128b752243cd68651",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "captured_bytes": 41,
+        "elapsed_seconds": 0.012802310986444354
+      }
+    },
+    "emulator": {
+      "available": true,
+      "invoked_path": "/usr/bin/qemu-aarch64-static",
+      "resolved_path": "/usr/bin/qemu-aarch64-static",
+      "sha256": "e4cbe197554147c4944a9a2593cd4e46bc00f630cb58196dc9170659ef1f253d",
+      "version_probe": {
+        "command": [
+          "/usr/bin/qemu-aarch64-static",
+          "--version"
+        ],
+        "termination": "exited",
+        "returncode": 0,
+        "stdout": "qemu-aarch64 version 10.2.2 (qemu-10.2.2-1.fc44)\nCopyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers\n",
+        "stderr": "",
+        "diagnostic_codes": [],
+        "stdout_sha256": "d012a8e398fcbdc98a2e31a87af6e8de2460f380fa3abb1ead19c348061f0a52",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "captured_bytes": 121,
+        "elapsed_seconds": 0.0016748539928812534
+      }
+    }
+  },
+  "harness_sha256": "1586275b21629eb440ed306fa25835589ae3b4cceb0dd4d13a0df21f3665f09c",
+  "corpus": {
+    "path": "/data/buildspace/workspace/khan-language/khan/conformance/fixtures.json",
+    "sha256": "c49e4ddf4b1d8a7e95c45b167758c0ba4892c6d1c2f833168461842cccc2d89a"
+  },
+  "declared_targets": [
+    "aarch64-unknown-linux-musl"
+  ],
+  "unmeasured_targets": {
+    "aarch64-unknown-linux-gnu": "rust-std for the triple is installed, but no AArch64 glibc sysroot (crt1.o, libc.so, loader) or cross linker exists on this host (the Flatpak runtime ships an empty aarch64 library directory); a glibc AArch64 build and its run are unmeasured",
+    "riscv64gc-unknown-linux-gnu / -musl": "the active Rust toolchain ships no riscv64 standard library, so the Khan runtime archive cannot be built; qemu-riscv64 is registered but there is nothing to run. No RISC-V target is declared by the plans.",
+    "aarch64 physical CPU": "no AArch64 hardware is available (gap-map B-ARM); emulation is not native execution"
+  },
+  "results": [
+    {
+      "case_id": "i64-wrap",
+      "category": "arithmetic-positive",
+      "source_sha256": "3d63ce0f5ddbe9162facdbd5338e5a4fac4ed3d21edfe1a55947c2fb88c9aeec",
+      "expected": {
+        "exit": "zero",
+        "stdout": "-9223372036854775808\n9223372036854775807\n-9223372036854775808\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "2c7c5089245bd7bdb40ae8b2398c19b43a6ed7fc8f1e8399a6a97152b42f3e63",
+        "aarch64_sha256": "cff64e17e742ff428bd587af22ba27badecf8feddf08f39259afc67edbd0ae1b",
+        "aarch64_target_record_sha256": "2e57214a5cd3ab5d3b43b5ecd8e363e16acd79b1b259e658ad345c4cedb77899",
+        "aarch64_llvm_sha256": "7b6c270c87f1d34607ceb917c967b2cf5eb277f02d0d073d664293ccf63118c4"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/i64-wrap.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/i64-wrap.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/i64-wrap.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "8f285a95bc98b26add238bbc8d77b9c8a8e26773bd98a159773165b17cde0fe5",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 45,
+          "elapsed_seconds": 1.4448395729996264
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/i64-wrap.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/i64-wrap.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/i64-wrap.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "887a5f11d118b2f54d8790750185ee6b578ede185db2535fc2ffd73e9f372c55",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 48,
+          "elapsed_seconds": 2.1862709949782584
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/i64-wrap.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "-9223372036854775808\n9223372036854775807\n-9223372036854775808\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "fe442966642a0be1f5def155698f168abc317fba5554c084ee0c709b56d5e8f5",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 62,
+          "elapsed_seconds": 0.0009040269942488521
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/i64-wrap.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "-9223372036854775808\n9223372036854775807\n-9223372036854775808\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "fe442966642a0be1f5def155698f168abc317fba5554c084ee0c709b56d5e8f5",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 62,
+          "elapsed_seconds": 0.02470157601055689
+        }
+      ]
+    },
+    {
+      "case_id": "i32-wrap",
+      "category": "arithmetic-positive",
+      "source_sha256": "565203619982ded08ddde385a1dc5110d45480482e923efe1d69312d8e8a0ef9",
+      "expected": {
+        "exit": "zero",
+        "stdout": "-2147483648\n-2147483648\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "163deb845a5b0ca013d6aa03dfa2c2f32243323797a30a8f11338970858d2bb6",
+        "aarch64_sha256": "55679a097b8555ed0c5f76979da7d668a5c2ded799eb6193f2dd58c1f8637c73",
+        "aarch64_target_record_sha256": "c09b47e6484b9c1313cb042d5ab4b7cddfa9c5784d26f4e724e5262128ca24c4",
+        "aarch64_llvm_sha256": "b111e2724bc0454ea24b64c1e361c61450b3bfbbd87c148c411b8ddf725a5487"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/i32-wrap.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/i32-wrap.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/i32-wrap.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "f39b5f06d9a7285b4adc78ef45f67a64e19e78d9a4a4fe38a2ec2d1b560be348",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 45,
+          "elapsed_seconds": 1.628578108997317
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/i32-wrap.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/i32-wrap.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/i32-wrap.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "3913ab0cc7cec7b78fb2f8677071a64d75401e37da080a0b5bdfa60a744117ab",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 48,
+          "elapsed_seconds": 2.6339880299929064
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/i32-wrap.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "-2147483648\n-2147483648\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "dabb81948aa8abc250e48529a3117ac6c74b2f9f3019111ed1d3be8684e2678a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 24,
+          "elapsed_seconds": 0.0010662709828466177
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/i32-wrap.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "-2147483648\n-2147483648\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "dabb81948aa8abc250e48529a3117ac6c74b2f9f3019111ed1d3be8684e2678a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 24,
+          "elapsed_seconds": 0.005818280973471701
+        }
+      ]
+    },
+    {
+      "case_id": "signed-div-rem-shift",
+      "category": "arithmetic-positive",
+      "source_sha256": "b2b840f74ff174432f5f238a9af23edf3b029724d25b7913420e6200e9ccf120",
+      "expected": {
+        "exit": "zero",
+        "stdout": "-2\n-1\n-2\n-9223372036854775808\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "6a5d70e0a3d78de2f8405e78d1fd94fa870b8925e43e0ccd7ca6e474d8e7d95e",
+        "aarch64_sha256": "d12dbdb624f08b999e409285eebd25419eb2d3c90da4d59d0b4293f35c6a6fff",
+        "aarch64_target_record_sha256": "132fe619b09bf700f3316dd8e7ef2c29264a5744bc3b552e8d716b7e978feacc",
+        "aarch64_llvm_sha256": "ba93334fdcf3a5b7dc0266f5d75cd27e734a2eba7ec7affd91988105066865d2"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/signed-div-rem-shift.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/signed-div-rem-shift.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/signed-div-rem-shift.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "53b16a312c252ba574eab0091d815f09c2face44f802febc21880623b1636804",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 57,
+          "elapsed_seconds": 1.455974933982361
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/signed-div-rem-shift.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/signed-div-rem-shift.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/signed-div-rem-shift.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "207b8dbaaaec76fb96284c59c8a7b515c12ba5ca9b0c7dc8d32be8c2a2e6434f",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 60,
+          "elapsed_seconds": 1.94026543101063
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/signed-div-rem-shift.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "-2\n-1\n-2\n-9223372036854775808\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "8b1b1d14d69d1a460e4e5009bbc992b44fdaa5ea5206256118ecdac0eaef4db1",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 30,
+          "elapsed_seconds": 0.0006224789831321687
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/signed-div-rem-shift.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "-2\n-1\n-2\n-9223372036854775808\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "8b1b1d14d69d1a460e4e5009bbc992b44fdaa5ea5206256118ecdac0eaef4db1",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 30,
+          "elapsed_seconds": 0.0035861310025211424
+        }
+      ]
+    },
+    {
+      "case_id": "zero-divisor-output-preserved",
+      "category": "runtime-negative",
+      "source_sha256": "b1476681bb0064901ceb57d724a6ca5a4d9908e5c26e16039d76986b4b418f41",
+      "expected": {
+        "exit": "nonzero",
+        "stdout": "7",
+        "diagnostic_codes": [
+          "R001"
+        ]
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "d778ce3c320bf64ca0d4a47e51f51c9260df1d164b67ed746b09e7f02cfe290e",
+        "aarch64_sha256": "44a34a1a30f6773ab736e4928dcd8efee88091a48e68b55563eb2795cbfc7459",
+        "aarch64_target_record_sha256": "550560ee4709ec1021cf463d914281ef75ce14a590ffe81fbeb76d8f15e083ed",
+        "aarch64_llvm_sha256": "d0086cb8ed89d9d68e4707546f2a223db8750fb6d63069c27eb8a9b941534b1f"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/zero-divisor-output-preserved.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/zero-divisor-output-preserved.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/zero-divisor-output-preserved.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "f226ca3534bd6e29860697c487d3c3a18e4a6fe24d6fd0d93763e75722027783",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 66,
+          "elapsed_seconds": 1.193230520002544
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/zero-divisor-output-preserved.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/zero-divisor-output-preserved.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/zero-divisor-output-preserved.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "52fe3e67f3dd2990732e572b03174fd51716dbbd7728ed630fc5429273796540",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 69,
+          "elapsed_seconds": 2.1683353680127766
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/zero-divisor-output-preserved.host"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "7",
+          "stderr": "R001: division or remainder by zero\n",
+          "diagnostic_codes": [
+            "R001"
+          ],
+          "stdout_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+          "stderr_sha256": "b5ae152bde347b47bf033286092d7e09bce078df5913d4616e04cc492a423e87",
+          "captured_bytes": 37,
+          "elapsed_seconds": 0.0007629120082128793
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/zero-divisor-output-preserved.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "7",
+          "stderr": "R001: division or remainder by zero\n",
+          "diagnostic_codes": [
+            "R001"
+          ],
+          "stdout_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451",
+          "stderr_sha256": "b5ae152bde347b47bf033286092d7e09bce078df5913d4616e04cc492a423e87",
+          "captured_bytes": 37,
+          "elapsed_seconds": 0.004888035007752478
+        }
+      ]
+    },
+    {
+      "case_id": "zero-remainder",
+      "category": "runtime-negative",
+      "source_sha256": "f22f27a94c6ace76216f5e4b84309bb3f0ef8d1a6b48599f5d331ef17023eb50",
+      "expected": {
+        "exit": "nonzero",
+        "stdout": "",
+        "diagnostic_codes": [
+          "R001"
+        ]
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "ae9d60c5f5e7410ecb2476711768dbcb383c246a399e6ed45e3dda154734159a",
+        "aarch64_sha256": "b6b93a7727b57716dd4cec034da575f31496e173898e57397563285783c95b50",
+        "aarch64_target_record_sha256": "877bf320e1fb29cbccebe134817c58611d96c0c6b6f3d415dc8a4cc45aa9f681",
+        "aarch64_llvm_sha256": "cda95d8b39883bb8b7a5e28ff468aea325616d935640b9e6c200cf512a8e51bf"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/zero-remainder.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/zero-remainder.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/zero-remainder.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "204796aadfd9ff958ac4f6a310cac6149df809414056dd46298545a6896589dc",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 51,
+          "elapsed_seconds": 1.3206094059860334
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/zero-remainder.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/zero-remainder.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/zero-remainder.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "bf2bf84192b563649bb9f6b68872afeb8a42881d3ce9376900f6c47c2f2f17ab",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 54,
+          "elapsed_seconds": 1.9252683600061573
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/zero-remainder.host"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R001: division or remainder by zero\n",
+          "diagnostic_codes": [
+            "R001"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "b5ae152bde347b47bf033286092d7e09bce078df5913d4616e04cc492a423e87",
+          "captured_bytes": 36,
+          "elapsed_seconds": 0.0009984140051528811
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/zero-remainder.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R001: division or remainder by zero\n",
+          "diagnostic_codes": [
+            "R001"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "b5ae152bde347b47bf033286092d7e09bce078df5913d4616e04cc492a423e87",
+          "captured_bytes": 36,
+          "elapsed_seconds": 0.05534427397651598
+        }
+      ]
+    },
+    {
+      "case_id": "i64-division-overflow",
+      "category": "runtime-negative",
+      "source_sha256": "1374014f4c79d883fbd9550b15feca3ebf83cda81198f35ed6639b0f55f50c40",
+      "expected": {
+        "exit": "nonzero",
+        "stdout": "",
+        "diagnostic_codes": [
+          "R002"
+        ]
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "586ca77cd14fd8795240fca30927b36c6ee742c6c1c9b30b3e64115fd1333a02",
+        "aarch64_sha256": "08b5ad3657d88880f5f1b031f060fd2c48a6568e327f0fdfc5f1ba0d8981e412",
+        "aarch64_target_record_sha256": "98f6c3bd9ad8f32fcc59168a8a9041ca3510345a6e4464642bb1063e8e5dc535",
+        "aarch64_llvm_sha256": "b53db8ea9bf41a016e318840319b9b7291d073857d3ab2197a00fb29ed228977"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/i64-division-overflow.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/i64-division-overflow.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/i64-division-overflow.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "1de954c00fb02e6e3b9dfff742d5fd776d64e92bd0cbab1bfbb490f44072cba9",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 58,
+          "elapsed_seconds": 1.2772202729829587
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/i64-division-overflow.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/i64-division-overflow.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/i64-division-overflow.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "8fb3277b1eb89d43b9c96c8d6f6ee696ef410437de678b811cf1ad865f409fe0",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 61,
+          "elapsed_seconds": 2.0012940439919475
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/i64-division-overflow.host"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R002: signed division or remainder overflow\n",
+          "diagnostic_codes": [
+            "R002"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "8dd8a364b06e69692a01d83bc82b7afee21f4ba1467e35c7f56ba3798331a4e4",
+          "captured_bytes": 44,
+          "elapsed_seconds": 0.0006993830029387027
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/i64-division-overflow.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R002: signed division or remainder overflow\n",
+          "diagnostic_codes": [
+            "R002"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "8dd8a364b06e69692a01d83bc82b7afee21f4ba1467e35c7f56ba3798331a4e4",
+          "captured_bytes": 44,
+          "elapsed_seconds": 0.0034545249945949763
+        }
+      ]
+    },
+    {
+      "case_id": "i32-remainder-overflow",
+      "category": "runtime-negative",
+      "source_sha256": "d4861ef5fc58680941d63c08aabc2d9e6b2a7c25a720bc3e57c78f52dbc626d8",
+      "expected": {
+        "exit": "nonzero",
+        "stdout": "",
+        "diagnostic_codes": [
+          "R002"
+        ]
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "8ea882543643f2aecdf2e1bdc10a182414c0503e42bef5ee3203fd76f37fde3c",
+        "aarch64_sha256": "08b5ad3657d88880f5f1b031f060fd2c48a6568e327f0fdfc5f1ba0d8981e412",
+        "aarch64_target_record_sha256": "a7609f81b19d96dcd47c7a640ccffa8185bed102e8e319c23c4283066ad5cde5",
+        "aarch64_llvm_sha256": "a5eb9394bc81e461896169de0a6d923b79d0447625c84682361c86f459081d43"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/i32-remainder-overflow.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/i32-remainder-overflow.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/i32-remainder-overflow.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "b33272be3404b94c57f1e3d9fc32ac30e86d3b74791f1664e3a0d0f97b12051e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 59,
+          "elapsed_seconds": 1.32822667399887
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/i32-remainder-overflow.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/i32-remainder-overflow.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/i32-remainder-overflow.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "5382d50feed5e0af3382be98e95f8fa3632f412d713663821d642d5048e07b96",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 62,
+          "elapsed_seconds": 2.0179712070093956
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/i32-remainder-overflow.host"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R002: signed division or remainder overflow\n",
+          "diagnostic_codes": [
+            "R002"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "8dd8a364b06e69692a01d83bc82b7afee21f4ba1467e35c7f56ba3798331a4e4",
+          "captured_bytes": 44,
+          "elapsed_seconds": 0.0009378099930472672
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/i32-remainder-overflow.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R002: signed division or remainder overflow\n",
+          "diagnostic_codes": [
+            "R002"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "8dd8a364b06e69692a01d83bc82b7afee21f4ba1467e35c7f56ba3798331a4e4",
+          "captured_bytes": 44,
+          "elapsed_seconds": 0.0034140679927077144
+        }
+      ]
+    },
+    {
+      "case_id": "negative-shift",
+      "category": "runtime-negative",
+      "source_sha256": "106b2f2c775d9456a9da5a83c132bf2f4e26ea8dc4fd64d212a35bbcfa526e9e",
+      "expected": {
+        "exit": "nonzero",
+        "stdout": "",
+        "diagnostic_codes": [
+          "R003"
+        ]
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "255ace36c8062d515a5fa91fbc37c021832f6ea6115745bc64f6be99b8f7113d",
+        "aarch64_sha256": "b3e5f961f6d964292f73a31c4c2f4f4008db43889b8c418d428f4f3da61b6a82",
+        "aarch64_target_record_sha256": "a73befd575f9512cca90efddd721e1e9b547e64ad4dfe5927f9fa9b850a1eebe",
+        "aarch64_llvm_sha256": "40893cbb48db9f66e4244f5af80d217a8754ae44db1ee89af5417e2437b76c56"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/negative-shift.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/negative-shift.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/negative-shift.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "04076581bf46cee8d1d95a0f287a553660d5ea4aabab666f78315afc9b388968",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 51,
+          "elapsed_seconds": 1.2772311639855616
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/negative-shift.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/negative-shift.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/negative-shift.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "4b1cf3ad098ac1e5e7d0877c07deecc370cb9695032ed0765e6ac7cbec7070e7",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 54,
+          "elapsed_seconds": 2.0209271560015623
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/negative-shift.host"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R003: shift count outside operand width\n",
+          "diagnostic_codes": [
+            "R003"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "8e8937bf83c2395bc4c1346fce82f94c30bda4dacec1151ccf94b9fe539d0446",
+          "captured_bytes": 40,
+          "elapsed_seconds": 0.0005508140020538121
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/negative-shift.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R003: shift count outside operand width\n",
+          "diagnostic_codes": [
+            "R003"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "8e8937bf83c2395bc4c1346fce82f94c30bda4dacec1151ccf94b9fe539d0446",
+          "captured_bytes": 40,
+          "elapsed_seconds": 0.0032655200047884136
+        }
+      ]
+    },
+    {
+      "case_id": "width-shift",
+      "category": "runtime-negative",
+      "source_sha256": "ad0ec1045b3a05269e0e7fabb4968b8fa9f2d9d73fc5c65c123657bd7864205a",
+      "expected": {
+        "exit": "nonzero",
+        "stdout": "",
+        "diagnostic_codes": [
+          "R003"
+        ]
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "93884fe82082d529707296b64ea3131d9201b776637f7625f1a26e19210f356c",
+        "aarch64_sha256": "b3e5f961f6d964292f73a31c4c2f4f4008db43889b8c418d428f4f3da61b6a82",
+        "aarch64_target_record_sha256": "a31cbba7b859a01f2f85de2ef8b485f229af6b05e062ef6526a98b23a5b360bf",
+        "aarch64_llvm_sha256": "44d6986a2c95b674c8c971968dd7a1933023e2b1adce96b5ac264bf66a2b82b5"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/width-shift.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/width-shift.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/width-shift.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "284e41d8a3516802de6908ef8a57ac1b7a51e6cc41dea6dc9ec3db6041eaaa16",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 48,
+          "elapsed_seconds": 1.395328448008513
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/width-shift.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/width-shift.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/width-shift.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "2859c41bcec0fb6d7da73d4a2e3c88c44ae12be246af119c3cdc06d7ba36619e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 51,
+          "elapsed_seconds": 2.3300655130005907
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/width-shift.host"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R003: shift count outside operand width\n",
+          "diagnostic_codes": [
+            "R003"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "8e8937bf83c2395bc4c1346fce82f94c30bda4dacec1151ccf94b9fe539d0446",
+          "captured_bytes": 40,
+          "elapsed_seconds": 0.0006897050188854337
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/width-shift.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R003: shift count outside operand width\n",
+          "diagnostic_codes": [
+            "R003"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "8e8937bf83c2395bc4c1346fce82f94c30bda4dacec1151ccf94b9fe539d0446",
+          "captured_bytes": 40,
+          "elapsed_seconds": 0.0036888549802824855
+        }
+      ]
+    },
+    {
+      "case_id": "integer-cast-out-of-range",
+      "category": "runtime-negative",
+      "source_sha256": "69cefa0b0a9d9e0194967f5cfc379b99ae9c5b5c3589e268ef8949bf920afa11",
+      "expected": {
+        "exit": "nonzero",
+        "stdout": "",
+        "diagnostic_codes": [
+          "R004"
+        ]
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "4150a73467d487130f534fef70a619c7c32402a841c20735e99ae9ecfeaac04b",
+        "aarch64_sha256": "fb76b5349acbab8030a89a5c8c9c3b6cee543a2e2fd69a4c3b91251472b7b2e1",
+        "aarch64_target_record_sha256": "1a2fa825defbc13c6823f73505f8d408b4a7e10d91228e58a2049506e470530a",
+        "aarch64_llvm_sha256": "22e7fe12e2a0092f9c670b1aed893ae86f79c247a37f68e963ab28d1187847e9"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/integer-cast-out-of-range.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/integer-cast-out-of-range.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/integer-cast-out-of-range.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "cdb8e402ba80e37bb42df0a69875064e18069e074647cbb90c6e8a66be04f427",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 62,
+          "elapsed_seconds": 1.4380912159977015
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/integer-cast-out-of-range.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/integer-cast-out-of-range.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/integer-cast-out-of-range.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "cd7a037e299ba5788412139f350af8b284cdd7a8bffae122d1e02ef85900ef82",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 65,
+          "elapsed_seconds": 2.1451196809939574
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/integer-cast-out-of-range.host"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R004: numeric conversion outside target range\n",
+          "diagnostic_codes": [
+            "R004"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "c0e25d8f603a1624e4376395e2279f55b551a04f3be658e3ea4fcaa0b5db356d",
+          "captured_bytes": 46,
+          "elapsed_seconds": 0.0005913799977861345
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/integer-cast-out-of-range.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R004: numeric conversion outside target range\n",
+          "diagnostic_codes": [
+            "R004"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "c0e25d8f603a1624e4376395e2279f55b551a04f3be658e3ea4fcaa0b5db356d",
+          "captured_bytes": 46,
+          "elapsed_seconds": 0.0033888909965753555
+        }
+      ]
+    },
+    {
+      "case_id": "float-truncate-lower-bound",
+      "category": "arithmetic-positive",
+      "source_sha256": "97357a63be009ed77a77fdc6477d6e1b8edc5ccfb3e6fc66e2a87a783a95df7c",
+      "expected": {
+        "exit": "zero",
+        "stdout": "-2147483648\n7\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "5b0a1b6bd832d17d06e14d7208de70d49f309203812092df0abd6d90c699acf7",
+        "aarch64_sha256": "60d5d041a264a6c6bdb7ab430ac4985c9ad9c924b8307fa2e7d8d1c01df64ea1",
+        "aarch64_target_record_sha256": "4dd045af86280fe3fac026b90b19c2b500b99db34f68ce33b4a63ba972961d84",
+        "aarch64_llvm_sha256": "8fdd0e4875d6ae9163961d28770562fa7e18c78cc5be252567fe2bac64a1d226"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-truncate-lower-bound.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-truncate-lower-bound.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-truncate-lower-bound.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "c718e8ac61e5d6fd30e3e1b1b8b52c239b852feca750bacecf7511f1589a4bec",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 63,
+          "elapsed_seconds": 1.2488715409999713
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-truncate-lower-bound.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-truncate-lower-bound.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-truncate-lower-bound.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "f21859ab10370ad03d3557386191f9561c539c314cd3890d0f499046ab3cbdff",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 66,
+          "elapsed_seconds": 1.9311915279831737
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/float-truncate-lower-bound.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "-2147483648\n7\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "aa7df6a8013e08f28b0ff86def195ca9dbd3cbe034fc4a85896fc365d2b6e340",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 14,
+          "elapsed_seconds": 0.0006445500184781849
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/float-truncate-lower-bound.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "-2147483648\n7\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "aa7df6a8013e08f28b0ff86def195ca9dbd3cbe034fc4a85896fc365d2b6e340",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 14,
+          "elapsed_seconds": 0.005304656981024891
+        }
+      ]
+    },
+    {
+      "case_id": "nan-to-integer",
+      "category": "runtime-negative",
+      "source_sha256": "f974d2a40ee1d5239705b293c4f4239e3259a8a818ed1bc432989f3196accb08",
+      "expected": {
+        "exit": "nonzero",
+        "stdout": "",
+        "diagnostic_codes": [
+          "R004"
+        ]
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "873d28c627a8ea9fc843cbbb205b94212e15a1fcbe1045e799d8ab04c9c5d95d",
+        "aarch64_sha256": "fb76b5349acbab8030a89a5c8c9c3b6cee543a2e2fd69a4c3b91251472b7b2e1",
+        "aarch64_target_record_sha256": "75a9ef74fd18d5088962edf1e32c43a0fa4c503f25cd99e09e6881b7edb1b7ec",
+        "aarch64_llvm_sha256": "d745c36605c274116d011df317e5a7b9ccc8b5021781385b9a2e1afcd6787664"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/nan-to-integer.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/nan-to-integer.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/nan-to-integer.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "c6a11611e92df855ab62aaefb153a971c8a361cec97baa8ec52f96cc6d4735e5",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 51,
+          "elapsed_seconds": 1.2160866319900379
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/nan-to-integer.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/nan-to-integer.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/nan-to-integer.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "147840ff6ad2e48efef003e00cf38d2a151153ddfcc0be5b4b084473cd93426d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 54,
+          "elapsed_seconds": 2.1087495840038173
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/nan-to-integer.host"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R004: numeric conversion outside target range\n",
+          "diagnostic_codes": [
+            "R004"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "c0e25d8f603a1624e4376395e2279f55b551a04f3be658e3ea4fcaa0b5db356d",
+          "captured_bytes": 46,
+          "elapsed_seconds": 0.0008685899956617504
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/nan-to-integer.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R004: numeric conversion outside target range\n",
+          "diagnostic_codes": [
+            "R004"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "c0e25d8f603a1624e4376395e2279f55b551a04f3be658e3ea4fcaa0b5db356d",
+          "captured_bytes": 46,
+          "elapsed_seconds": 0.0034878870064858347
+        }
+      ]
+    },
+    {
+      "case_id": "infinity-to-integer",
+      "category": "runtime-negative",
+      "source_sha256": "0f38cbe8ffae8af42f0556e89fb431e0ad9961b72b971d725d9db3ce8e5627a3",
+      "expected": {
+        "exit": "nonzero",
+        "stdout": "",
+        "diagnostic_codes": [
+          "R004"
+        ]
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "9f289617db0dda15c27f2ebf6ace6692af616b4ebd701bf19531b4babfbb7f27",
+        "aarch64_sha256": "fb76b5349acbab8030a89a5c8c9c3b6cee543a2e2fd69a4c3b91251472b7b2e1",
+        "aarch64_target_record_sha256": "f0c3ae3a70a24127a474da661ff9b8d9392cbfac05b845e14ea98ede148dda72",
+        "aarch64_llvm_sha256": "169ee9f514479b1e4caadb7658f43a7e2ae0b31e197278e5a03383de2413a095"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/infinity-to-integer.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/infinity-to-integer.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/infinity-to-integer.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "d7d6fee312f3a0a1db4708372994fc4f79db9d69aa3553c328173d780731cae0",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 56,
+          "elapsed_seconds": 1.1458026059844997
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/infinity-to-integer.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/infinity-to-integer.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/infinity-to-integer.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "af529561e8578fba8b0ffdd31e21cd150940ed5387b748fd28efafcaf097ff72",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 59,
+          "elapsed_seconds": 1.8969134869985282
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/infinity-to-integer.host"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R004: numeric conversion outside target range\n",
+          "diagnostic_codes": [
+            "R004"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "c0e25d8f603a1624e4376395e2279f55b551a04f3be658e3ea4fcaa0b5db356d",
+          "captured_bytes": 46,
+          "elapsed_seconds": 0.0006431170040741563
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/infinity-to-integer.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R004: numeric conversion outside target range\n",
+          "diagnostic_codes": [
+            "R004"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "c0e25d8f603a1624e4376395e2279f55b551a04f3be658e3ea4fcaa0b5db356d",
+          "captured_bytes": 46,
+          "elapsed_seconds": 0.0029856239852961153
+        }
+      ]
+    },
+    {
+      "case_id": "float-narrow-overflow",
+      "category": "runtime-negative",
+      "source_sha256": "716e77baff6cdef9491208e9fd9e1c4808d34637f05a28e7292b671aab81f62c",
+      "expected": {
+        "exit": "nonzero",
+        "stdout": "",
+        "diagnostic_codes": [
+          "R004"
+        ]
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "f44c5560b7717d7ee26a824d42f2bfd77daa5d1be5f3d637c6adeaf19a722707",
+        "aarch64_sha256": "fb76b5349acbab8030a89a5c8c9c3b6cee543a2e2fd69a4c3b91251472b7b2e1",
+        "aarch64_target_record_sha256": "e682b3a9f0120bb1e28850b6e4855e7a75a7ab40911e158e0b6e45d8d430fd76",
+        "aarch64_llvm_sha256": "1483e751aedba54e1fea5a7b5f2d109293272acedf5a9563b4bcd780f352a653"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-narrow-overflow.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-narrow-overflow.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-narrow-overflow.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "f18535ff1a625ed12ad824ad9abc5a8c9e47b40fd4b71235772d1b79dce6ecd4",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 58,
+          "elapsed_seconds": 1.2490244880027603
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-narrow-overflow.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-narrow-overflow.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-narrow-overflow.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "317c020a30e7ef633fadcecb82c8c031a37a5b05944e619bbebcb2f64997921b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 61,
+          "elapsed_seconds": 1.8981980080134235
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/float-narrow-overflow.host"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R004: numeric conversion outside target range\n",
+          "diagnostic_codes": [
+            "R004"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "c0e25d8f603a1624e4376395e2279f55b551a04f3be658e3ea4fcaa0b5db356d",
+          "captured_bytes": 46,
+          "elapsed_seconds": 0.0006401609862223268
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/float-narrow-overflow.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R004: numeric conversion outside target range\n",
+          "diagnostic_codes": [
+            "R004"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "c0e25d8f603a1624e4376395e2279f55b551a04f3be658e3ea4fcaa0b5db356d",
+          "captured_bytes": 46,
+          "elapsed_seconds": 0.0030887280008755624
+        }
+      ]
+    },
+    {
+      "case_id": "float-nan-and-negative-zero",
+      "category": "arithmetic-positive",
+      "source_sha256": "2691cd9fd911b3e201f7a08f34cf9b446f83a73b92f6190ecf8938f6fa38c6cf",
+      "expected": {
+        "exit": "zero",
+        "stdout": "true\ntrue\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "f33f59cd6a9f1f364c73c1d2aee32b93af9a5ac15d591c0bc965c1e0cf3b7e48",
+        "aarch64_sha256": "6b9d65e84eb4b2eb7cdc626931da14976cc899e42300d9fdc67b8826c0f60576",
+        "aarch64_target_record_sha256": "9218d829a64ea7347b2b55baba52ba2e115b14e845f97efb625a00adc876434a",
+        "aarch64_llvm_sha256": "477a22209fdfba30997dcc0bd13ca18ceed1bf8980741ecdf74e50ed7e5a480c"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-nan-and-negative-zero.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-nan-and-negative-zero.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-nan-and-negative-zero.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "23184bed8023a7c01d0a9879f63db30544f95a6a2594535dec1fae691aadd9d5",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 64,
+          "elapsed_seconds": 1.242991022998467
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-nan-and-negative-zero.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-nan-and-negative-zero.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-nan-and-negative-zero.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "2cf3a8f95b421c43ed144551169ef031998f6bf85f53439b877a5ee45114f048",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 67,
+          "elapsed_seconds": 1.9174271720112301
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/float-nan-and-negative-zero.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "true\ntrue\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "21d91041c5d1a59661f8936571ee5c87e96f6f0c7a532b52ec17c5b9bea8220b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 10,
+          "elapsed_seconds": 0.0005720039771404117
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/float-nan-and-negative-zero.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "true\ntrue\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "21d91041c5d1a59661f8936571ee5c87e96f6f0c7a532b52ec17c5b9bea8220b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 10,
+          "elapsed_seconds": 0.0035483109822962433
+        }
+      ]
+    },
+    {
+      "case_id": "branch-carried-loop",
+      "category": "control-positive",
+      "source_sha256": "f19697f54f2f6dc5ae703ddcbd546c0c289f5e2bee9ea19442379688aca2248e",
+      "expected": {
+        "exit": "zero",
+        "stdout": "42\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "ecb5215ebade5f0a0c2a15de3ebd2543edeb44f48c718d99ba8df1935e346e9c",
+        "aarch64_sha256": "456da7b398d1dc93f691bc7732e3b98fb48e7ae3848d4c748a767dd33538e9a6",
+        "aarch64_target_record_sha256": "517a2b3e3dc5a8828a0a210a74c20eb1e99506b6fae766a8351d3ca65c9cc2a8",
+        "aarch64_llvm_sha256": "2b8fdd6c0f58a1155d3e4b29f9be2dd9e0f0f49821fec89bcea0f3ab6409010f"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/branch-carried-loop.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/branch-carried-loop.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/branch-carried-loop.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "b543a33338dedff14c2f58246eba7e62e102dd3c367ec48d73b691fdfb30bc00",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 56,
+          "elapsed_seconds": 1.2094375919841696
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/branch-carried-loop.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/branch-carried-loop.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/branch-carried-loop.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "15f492252326654236c9e66c4b0e11842a8c9eb2848c175535797c7694638d4c",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 59,
+          "elapsed_seconds": 1.9436776749789715
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/branch-carried-loop.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "42\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 3,
+          "elapsed_seconds": 0.0005213690164964646
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/branch-carried-loop.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "42\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 3,
+          "elapsed_seconds": 0.003691288991831243
+        }
+      ]
+    },
+    {
+      "case_id": "loop-condition-updates-carried-value",
+      "category": "control-positive",
+      "source_sha256": "f3953aee816bf35391f3e0b2d3cced33997043b31fed4e556a430b301898fb1b",
+      "expected": {
+        "exit": "zero",
+        "stdout": "3\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "9d08beca42ec94a63eb6b71feaf45b09e145b440fdd7a1270c75c6cc88e76531",
+        "aarch64_sha256": "005966cf18ee2c030ca87ccef848ffcb4bfab186842c571a72ebc27543e45984",
+        "aarch64_target_record_sha256": "a3eee393eb024537e197149c6785e203bdf0de4c43e97cfa34f32ecba46361b5",
+        "aarch64_llvm_sha256": "59f17ea9ac0b0a7c21f700c53d499408156a256a9d5cc0f9d171a8c99af9ba7d"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/loop-condition-updates-carried-value.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/loop-condition-updates-carried-value.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/loop-condition-updates-carried-value.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "5fab7c175577f3c6fd93685419f3c379b5f9f9a486c87a190c40916cea62a25b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 73,
+          "elapsed_seconds": 1.163037066027755
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/loop-condition-updates-carried-value.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/loop-condition-updates-carried-value.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/loop-condition-updates-carried-value.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "ad69f7bfdc6c2103634addf82d5cd8be460e1e75eefc955d8901b8e05ba029ad",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 76,
+          "elapsed_seconds": 1.9174171230115462
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/loop-condition-updates-carried-value.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "3\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 2,
+          "elapsed_seconds": 0.0005254969873931259
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/loop-condition-updates-carried-value.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "3\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 2,
+          "elapsed_seconds": 0.0036114380054641515
+        }
+      ]
+    },
+    {
+      "case_id": "multiple-results",
+      "category": "control-positive",
+      "source_sha256": "a37b6905fb5b4129d573d222d914821f4d1bda3eb374ed2991f1b1bf270321c9",
+      "expected": {
+        "exit": "zero",
+        "stdout": "true\n7\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "fee0de9be5f32a7f3b4470f4195f24cab78c55f0474f33cfd0b989738aafc722",
+        "aarch64_sha256": "5593ee2b0acce1260e3a69db41515d83edd69787b1481259c304e2b3114f3c84",
+        "aarch64_target_record_sha256": "ece84120b597484bcc6a8ad75e67e0e58f9c53dc259e49d5c019aa6d8e656a68",
+        "aarch64_llvm_sha256": "292629a11ecaa1a7b76472f6ec0d4e64aa3650c12b4eb29d06c1ae3844a1cb1c"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/multiple-results.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/multiple-results.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/multiple-results.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "183c072a1595805aacaa5c0b40c5d5036569433fd9abc35a6858fb7692b4ca27",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 53,
+          "elapsed_seconds": 1.4302399579901248
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/multiple-results.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/multiple-results.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/multiple-results.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "326351b60b0758b5794ad10bf0ed4e4f24a58d3aa4016928de91bb884da8963e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 56,
+          "elapsed_seconds": 2.070188611978665
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/multiple-results.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "true\n7\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "f19bda883af3e918e6745149fb3a20e4f55cf4b8c1fa9460c8c41a4127159706",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 7,
+          "elapsed_seconds": 0.0005492310156114399
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/multiple-results.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "true\n7\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "f19bda883af3e918e6745149fb3a20e4f55cf4b8c1fa9460c8c41a4127159706",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 7,
+          "elapsed_seconds": 0.004035935009596869
+        }
+      ]
+    },
+    {
+      "case_id": "finite-recursion",
+      "category": "control-positive",
+      "source_sha256": "eb4d794b9fa8f355039a9761ab95558d0741d921e228c47371cf0e4de0f72d93",
+      "expected": {
+        "exit": "zero",
+        "stdout": "720\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "0b622b8e725c799d732463f494e9f85393196367a3b2d1b75423d471bb57eba7",
+        "aarch64_sha256": "abccb1d7720e98bfaeb9cf74e49c42677997a143787311683ed2a1288e37a40d",
+        "aarch64_target_record_sha256": "813069acd877d7c9ff6734374eb810f142e8f446e67a6b68a2a12de33b1ffc6e",
+        "aarch64_llvm_sha256": "fc1735bc3df9756927bd9e290cd34dc7603db45f17a506636a180ab0e21e9497"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/finite-recursion.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/finite-recursion.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/finite-recursion.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "e97ee277215db4f2d2668e1738cc68f5b27c47ea0addbcbdbe8ad36a86dcf09d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 53,
+          "elapsed_seconds": 1.9319331709994003
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/finite-recursion.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/finite-recursion.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/finite-recursion.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "118fadb576d53646276f64515a390cd844057de8ce39d56e26b55780caafbf8f",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 56,
+          "elapsed_seconds": 2.4602764759911224
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/finite-recursion.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "720\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "140154083d726867f5e43282aeaf021f9300ec6287d4d2c874493ee655a766e7",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 4,
+          "elapsed_seconds": 0.0007048330153338611
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/finite-recursion.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "720\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "140154083d726867f5e43282aeaf021f9300ec6287d4d2c874493ee655a766e7",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 4,
+          "elapsed_seconds": 0.008663632004754618
+        }
+      ]
+    },
+    {
+      "case_id": "instruction-budget",
+      "category": "runtime-negative",
+      "status": "not_applicable",
+      "counts_as_pass": false,
+      "reason": "This is an interpreter instruction-budget case; unbounded native/Wasm code is deliberately not run."
+    },
+    {
+      "case_id": "unknown-word",
+      "category": "frontend-negative",
+      "status": "not_applicable",
+      "counts_as_pass": false,
+      "reason": "Source must be rejected before any backend execution."
+    },
+    {
+      "case_id": "stack-underflow",
+      "category": "frontend-negative",
+      "status": "not_applicable",
+      "counts_as_pass": false,
+      "reason": "Source must be rejected before any backend execution."
+    },
+    {
+      "case_id": "type-mismatch",
+      "category": "frontend-negative",
+      "status": "not_applicable",
+      "counts_as_pass": false,
+      "reason": "Source must be rejected before any backend execution."
+    },
+    {
+      "case_id": "branch-stack-mismatch",
+      "category": "frontend-negative",
+      "status": "not_applicable",
+      "counts_as_pass": false,
+      "reason": "Source must be rejected before any backend execution."
+    },
+    {
+      "case_id": "loop-stack-mismatch",
+      "category": "frontend-negative",
+      "status": "not_applicable",
+      "counts_as_pass": false,
+      "reason": "Source must be rejected before any backend execution."
+    },
+    {
+      "case_id": "integer-literal-overflow",
+      "category": "frontend-negative",
+      "status": "not_applicable",
+      "counts_as_pass": false,
+      "reason": "Source must be rejected before any backend execution."
+    },
+    {
+      "case_id": "duplicate-function",
+      "category": "frontend-negative",
+      "status": "not_applicable",
+      "counts_as_pass": false,
+      "reason": "Source must be rejected before any backend execution."
+    },
+    {
+      "case_id": "unsupported-token",
+      "category": "frontend-negative",
+      "status": "not_applicable",
+      "counts_as_pass": false,
+      "reason": "Source must be rejected before any backend execution."
+    },
+    {
+      "case_id": "owner-use-after-move",
+      "category": "ownership-negative",
+      "status": "not_applicable",
+      "counts_as_pass": false,
+      "reason": "Source must be rejected before any backend execution."
+    },
+    {
+      "case_id": "shared-exclusive-alias",
+      "category": "ownership-negative",
+      "status": "not_applicable",
+      "counts_as_pass": false,
+      "reason": "Source must be rejected before any backend execution."
+    },
+    {
+      "case_id": "borrowed-owner-escape",
+      "category": "ownership-negative",
+      "status": "not_applicable",
+      "counts_as_pass": false,
+      "reason": "Source must be rejected before any backend execution."
+    },
+    {
+      "case_id": "owner-branch-disagreement",
+      "category": "ownership-negative",
+      "status": "not_applicable",
+      "counts_as_pass": false,
+      "reason": "Source must be rejected before any backend execution."
+    },
+    {
+      "case_id": "owner-dup",
+      "category": "ownership-negative",
+      "status": "not_applicable",
+      "counts_as_pass": false,
+      "reason": "Source must be rejected before any backend execution."
+    },
+    {
+      "case_id": "buffer-zero-initialization",
+      "category": "buffer-positive",
+      "source_sha256": "50b1f3a8f33b0a7410daaea2e5ec8e88f98a38ea7a0ca51edca92f1567f9d48f",
+      "expected": {
+        "exit": "zero",
+        "stdout": "0\n3\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "89825e7288378d6ac092d3bd78f2ca235991622c91f9c9d90c55a7c71ef2addc",
+        "aarch64_sha256": "5c3c5456f668877c5f6f06f2c46854f2b71e3a7fbf0f4ea1ce9033841d0c84dc",
+        "aarch64_target_record_sha256": "7d430d2615d4b6bb70456302a55a4e74edc8eed6674a0722c31423d95b27e5c1",
+        "aarch64_llvm_sha256": "b52192b0295c5cad2d72551bdcd19ba22796f496a05a55ffb8f861aae4c07f00"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/buffer-zero-initialization.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/buffer-zero-initialization.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/buffer-zero-initialization.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "bc36809cfb7bec79e5cd5cca8c09196b8df6fbf69710cef0abb0d160a3320844",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 63,
+          "elapsed_seconds": 1.302189972018823
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/buffer-zero-initialization.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/buffer-zero-initialization.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/buffer-zero-initialization.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "dece128f8dcb7c7c07060128aa2ad7e8c65126fe365605c1cc6db15eb8eb0d6d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 66,
+          "elapsed_seconds": 2.0041695309919305
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/buffer-zero-initialization.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "0\n3\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "b9490968067ba44d92202e000cd93ac898897cd1744b8a89f02f0108d659b95a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 4,
+          "elapsed_seconds": 0.0009264390100724995
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/buffer-zero-initialization.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "0\n3\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "b9490968067ba44d92202e000cd93ac898897cd1744b8a89f02f0108d659b95a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 4,
+          "elapsed_seconds": 0.01387557599809952
+        }
+      ]
+    },
+    {
+      "case_id": "buffer-borrowed-mutation",
+      "category": "buffer-positive",
+      "source_sha256": "f5514828cefbf644cafd9f531ecb92640dd52c800c55b52b776f2dd5a2ce6afb",
+      "expected": {
+        "exit": "zero",
+        "stdout": "42\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "6038fa2dce6e02ac2302f09b9737b693e53b66783dca490d2cbd2ee371808df2",
+        "aarch64_sha256": "7b444a844351169b542053c337f52cbe58da8e577bb36f086438705974c23179",
+        "aarch64_target_record_sha256": "8bad325f12eb98860ae6cb7ff19fc89909abeacb72f1d878468bb382cdbaa64a",
+        "aarch64_llvm_sha256": "14e5a6e1d272d034a60ebda6aef19e23f929d07bc40bf64ede9545d48f5ef02a"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/buffer-borrowed-mutation.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/buffer-borrowed-mutation.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/buffer-borrowed-mutation.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "9a5bb4283b7e1018bf4d770a1bc362eb4bcf2765f03e343acc918a6d3b750837",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 61,
+          "elapsed_seconds": 1.4939900600002147
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/buffer-borrowed-mutation.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/buffer-borrowed-mutation.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/buffer-borrowed-mutation.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "6c2ea2eaa5542ccc3023888a8338e9586f4502acfcaa2604e5b1e1e943c4b8eb",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 64,
+          "elapsed_seconds": 2.2745448380010203
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/buffer-borrowed-mutation.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "42\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 3,
+          "elapsed_seconds": 0.0014134329976513982
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/buffer-borrowed-mutation.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "42\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "084c799cd551dd1d8d5c5f9a5d593b2e931f5e36122ee5c793c1d08a19839cc0",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 3,
+          "elapsed_seconds": 0.007622147008078173
+        }
+      ]
+    },
+    {
+      "case_id": "buffer-bounds-output-preserved",
+      "category": "buffer-negative",
+      "source_sha256": "1be168b8264e35431225e0064bdf3a79220a3d9b92ee4bf5e9575e787ad0fd4f",
+      "expected": {
+        "exit": "nonzero",
+        "stdout": "9\n",
+        "diagnostic_codes": [
+          "R005"
+        ]
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "cf9682edc058ca7f2e0961fae3c2cdb887c9ced147b592998ba11ca75374a5e9",
+        "aarch64_sha256": "1a97658ec31e7f1d28fda4be95ccbad9bc421ff5201fa0e3f50ed179d0a386b7",
+        "aarch64_target_record_sha256": "57c3a98182f485a0ebed59298c594e7aaa6fd092fd1879bac4cbf318919654b5",
+        "aarch64_llvm_sha256": "f1cd4b4c4f46077115c632ae8c43da10b2ee47e69a117eca9a9fc08146693d69"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/buffer-bounds-output-preserved.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/buffer-bounds-output-preserved.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/buffer-bounds-output-preserved.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "27a9ce4ff0e02de73ed2d5f367d556e46e495429259d3bfc9f0e258dc0045dad",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 67,
+          "elapsed_seconds": 1.5994037259952165
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/buffer-bounds-output-preserved.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/buffer-bounds-output-preserved.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/buffer-bounds-output-preserved.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "3d516f2b66904a6b71feb800b3c0c41abbacf137f8a54005b12f3a8272f17dec",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 70,
+          "elapsed_seconds": 2.3108588719915133
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/buffer-bounds-output-preserved.host"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "9\n",
+          "stderr": "R005: buffer index out of bounds\n",
+          "diagnostic_codes": [
+            "R005"
+          ],
+          "stdout_sha256": "2e6d31a5983a91251bfae5aefa1c0a19d8ba3cf601d0e8a706b4cfa9661a6b8a",
+          "stderr_sha256": "cd88e18bf985a5bc3f98d2fac9ffe2753a90c573e4d297ad13de4f5b1893a77b",
+          "captured_bytes": 35,
+          "elapsed_seconds": 0.0007720190042164177
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/buffer-bounds-output-preserved.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "9\n",
+          "stderr": "R005: buffer index out of bounds\n",
+          "diagnostic_codes": [
+            "R005"
+          ],
+          "stdout_sha256": "2e6d31a5983a91251bfae5aefa1c0a19d8ba3cf601d0e8a706b4cfa9661a6b8a",
+          "stderr_sha256": "cd88e18bf985a5bc3f98d2fac9ffe2753a90c573e4d297ad13de4f5b1893a77b",
+          "captured_bytes": 35,
+          "elapsed_seconds": 0.018601425021188334
+        }
+      ]
+    },
+    {
+      "case_id": "buffer-negative-allocation",
+      "category": "buffer-negative",
+      "source_sha256": "9a03cc4592c49bdadc27f74efc3d3a466b38b47eb765edc1ae3246968bd0feba",
+      "expected": {
+        "exit": "nonzero",
+        "stdout": "",
+        "diagnostic_codes": [
+          "R105"
+        ]
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "f617940127e3c168d2310e40207d73318d59f956ad4985fc675c460b6ced13d0",
+        "aarch64_sha256": "1676433a333ff819478b4b1bdcf6b6d6c9432cc73d48b7a91b8d702150411a76",
+        "aarch64_target_record_sha256": "0fdbd483f8cca44bbb2c4ad062c572e14af93b5a1cb33f87612c20465e0b9843",
+        "aarch64_llvm_sha256": "c53e30eb5ee76715d6db253e10484191d7c6395cc5a1362769c5a439b6589474"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/buffer-negative-allocation.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/buffer-negative-allocation.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/buffer-negative-allocation.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "007b5e073a854f708c9f440f78e70500b59223afb7697b79c42542a5ba70766d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 63,
+          "elapsed_seconds": 1.415449496009387
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/buffer-negative-allocation.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/buffer-negative-allocation.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/buffer-negative-allocation.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "66b241b200fde7939f76bfd4273f4cd5528d5bb98126880ddd2c0faa45fec871",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 66,
+          "elapsed_seconds": 2.0545039720018394
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/buffer-negative-allocation.host"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R105: buffer allocation or resource budget exhausted\n",
+          "diagnostic_codes": [
+            "R105"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "49cd8a730393eedf461cd42a4a9a6918740b7815317e2e9d3042a4d5776e084a",
+          "captured_bytes": 53,
+          "elapsed_seconds": 0.0008147690095938742
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/buffer-negative-allocation.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 1,
+          "stdout": "",
+          "stderr": "R105: buffer allocation or resource budget exhausted\n",
+          "diagnostic_codes": [
+            "R105"
+          ],
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "49cd8a730393eedf461cd42a4a9a6918740b7815317e2e9d3042a4d5776e084a",
+          "captured_bytes": 53,
+          "elapsed_seconds": 0.0042249799880664796
+        }
+      ]
+    },
+    {
+      "case_id": "float-print-f32-roundtrip",
+      "category": "float-print-positive",
+      "source_sha256": "55076b4087b17903f57726fdce683fb47e3aa761b96fce58026a30d3883407a7",
+      "expected": {
+        "exit": "zero",
+        "stdout": "0.1\n-0\n0.3\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "44d8a337a92d1d315ce6bacd691e599fe76d38612c70dc57ae4bd0f0b287e3b8",
+        "aarch64_sha256": "a41d83bfcdb5ed202f06e0c75e1c0492c5067980d85e5db4cc7d1fa21f51f917",
+        "aarch64_target_record_sha256": "ba5aa9efde115ea08f033e402b465bc5d521e8cae5d0ad3f9e82cbdfdcea6221",
+        "aarch64_llvm_sha256": "3803f52f72f8ba886a21f8bde699bbeb282d2403dad769470a029fe83ddb1b8e"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-print-f32-roundtrip.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-print-f32-roundtrip.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-print-f32-roundtrip.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "f172d8d4bd38fa03fbbd75f16123fcd5c3fda580d3a485911b2855d70ed48e6b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 62,
+          "elapsed_seconds": 2.327288670989219
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-print-f32-roundtrip.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-print-f32-roundtrip.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-print-f32-roundtrip.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "4a1c9c3530d089dc9450f143c742197070c4e13e1ad3c4ce22ecc55e95c91b12",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 65,
+          "elapsed_seconds": 3.1076152810128406
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/float-print-f32-roundtrip.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "0.1\n-0\n0.3\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "ff633f650e2473abac859f76965c79dea0a912a831541689f7bd0ea040a1562d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 11,
+          "elapsed_seconds": 0.0008287160017061979
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/float-print-f32-roundtrip.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "0.1\n-0\n0.3\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "ff633f650e2473abac859f76965c79dea0a912a831541689f7bd0ea040a1562d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 11,
+          "elapsed_seconds": 0.012236058013513684
+        }
+      ]
+    },
+    {
+      "case_id": "float-print-f64-decimal-scale",
+      "category": "float-print-positive",
+      "source_sha256": "cd7e05456d928ef5f921fdfcad0b262ac5377790db246b01934f4b78e2aee563",
+      "expected": {
+        "exit": "zero",
+        "stdout": "0.00000001\n1000000000000000000000\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "ebdd5ec59be7e47de0518595933411536109adf5f6da8d9b98c2af47ff821dfd",
+        "aarch64_sha256": "8373cc82cbd7a844558d6a55541bf2a8e46d3c97fb2ae77b36c4423c1e78ef26",
+        "aarch64_target_record_sha256": "54d663fcaa6615002f4e6b4a80aed889b77e5bdeba2cb8c8e50fd06477017e77",
+        "aarch64_llvm_sha256": "c7ae358c7691ffc90da56886db9ae68d0ff4cc3fc529f582d64c995fa6351d36"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-print-f64-decimal-scale.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-print-f64-decimal-scale.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-print-f64-decimal-scale.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "daffbcb24ca29cdd81e66a6c01bd9d3cdabf49d9ec9b895ef4327417ed889f14",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 66,
+          "elapsed_seconds": 1.6086297150177415
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-print-f64-decimal-scale.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-print-f64-decimal-scale.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-print-f64-decimal-scale.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "28254445f16e949bd86ce4c52317a16b0ec486e26bfd20b800ae2f6c0ba827b4",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 69,
+          "elapsed_seconds": 2.114107620989671
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/float-print-f64-decimal-scale.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "0.00000001\n1000000000000000000000\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "125db609da7a6a8bae37df3750036e3115dfac767715692152b013cf1472b8ce",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 34,
+          "elapsed_seconds": 0.0007115649932529777
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/float-print-f64-decimal-scale.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "0.00000001\n1000000000000000000000\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "125db609da7a6a8bae37df3750036e3115dfac767715692152b013cf1472b8ce",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 34,
+          "elapsed_seconds": 0.0048710230039432645
+        }
+      ]
+    },
+    {
+      "case_id": "float-print-f32-special",
+      "category": "float-print-positive",
+      "source_sha256": "dffc91ac63a118fdd4c2cd25bbffc3a2389305e50d5662313859eb68300e5c80",
+      "expected": {
+        "exit": "zero",
+        "stdout": "NaN\ninf\n-inf\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "0f4c010ef1a020ef9be542955d46c62bab1e059232f6bda2e6fd47475bb0e1af",
+        "aarch64_sha256": "b2265678cb9c6dbae621ad5ce96bd019ee9cdab926d9089b8da5381322ba7571",
+        "aarch64_target_record_sha256": "f90a59419ceb3b73b6075910f202018a0b5b5741ea6b51befebf73545e0e02a8",
+        "aarch64_llvm_sha256": "f7ca745fa2eae3fdf3b0ec7ff99f2890a8b1b36d5326b5ef7115a50cb1dfee53"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-print-f32-special.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-print-f32-special.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-print-f32-special.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "fcbadeaa907ecac4263b8784767c3152fb359d435bf3879250d8ef2d0ac0a91a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 60,
+          "elapsed_seconds": 1.352693188993726
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-print-f32-special.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-print-f32-special.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-print-f32-special.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "518442360716ae5f928fe0993d94dba7555dbf947782e604df70c4026e1f22e9",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 63,
+          "elapsed_seconds": 2.061261706025107
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/float-print-f32-special.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "NaN\ninf\n-inf\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "475d093ad37d439c5632836d9520430d55e429076ea798d9306edef30de53891",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 13,
+          "elapsed_seconds": 0.000709451996954158
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/float-print-f32-special.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "NaN\ninf\n-inf\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "475d093ad37d439c5632836d9520430d55e429076ea798d9306edef30de53891",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 13,
+          "elapsed_seconds": 0.008351405995199457
+        }
+      ]
+    },
+    {
+      "case_id": "float-print-f64-special",
+      "category": "float-print-positive",
+      "source_sha256": "68725f75b2f21ea7f1f9c0c95d2d9c9570a3b060c823ddd1743692803aa5cc0f",
+      "expected": {
+        "exit": "zero",
+        "stdout": "NaN\ninf\n-inf\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "e90aaf53837d7266692699c2567077afdda910d798d44298c36c62d1db2cb2ff",
+        "aarch64_sha256": "1533eacdc0c1ad9179a9c7c84e3493f88520a1055866ee486e91be0aadd5cdc7",
+        "aarch64_target_record_sha256": "56e1ff78922d50c67046e78f2d559c0fd5a0a69d166db9fb45a7d20aafe373de",
+        "aarch64_llvm_sha256": "be8c8d545954956d8948616d523bcbcc1ebd5abf78d23b8f612a627f763056ef"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-print-f64-special.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-print-f64-special.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-print-f64-special.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "45d97b77e5bd06a6b73e6f456e494767d07b68c60207bd1767ab79b699037e71",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 60,
+          "elapsed_seconds": 1.3088678469939623
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-print-f64-special.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-print-f64-special.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-print-f64-special.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "2a5dc74dbff601a096e05583ea847711fdaf4735960b0cb50815c8252b729f56",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 63,
+          "elapsed_seconds": 1.969950761005748
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/float-print-f64-special.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "NaN\ninf\n-inf\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "475d093ad37d439c5632836d9520430d55e429076ea798d9306edef30de53891",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 13,
+          "elapsed_seconds": 0.000552337005501613
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/float-print-f64-special.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "NaN\ninf\n-inf\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "475d093ad37d439c5632836d9520430d55e429076ea798d9306edef30de53891",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 13,
+          "elapsed_seconds": 0.02571422600885853
+        }
+      ]
+    },
+    {
+      "case_id": "float-print-subnormal",
+      "category": "float-print-positive",
+      "source_sha256": "a8707d22d4bbe4ae6c6dd990818f9cab6e3317a87b8931f78a2f331cc32bc31a",
+      "expected": {
+        "exit": "zero",
+        "stdout": "0.000000000000000000000000000000000000000000001\n0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "be428d631e34af40efc2a9c516875a474a9acf54f0b6f14f2f31b51abf6e4678",
+        "aarch64_sha256": "7ea666f79c37a6eb3d605387bc69188a2e98a20b11949adb73185cf374e61618",
+        "aarch64_target_record_sha256": "625ba8d60bb92c7df0322316ff68c5a4dd8abe5b227fa125feed055b18b04478",
+        "aarch64_llvm_sha256": "739f886b56c94d7737398a6e777c49b02c663a9a9fe9ab910d56bf897883d190"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-print-subnormal.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-print-subnormal.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-print-subnormal.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "453502aaa7e6693ee20659eb921c038c7c30a188b6341bc0b8a07785625967e9",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 58,
+          "elapsed_seconds": 1.212858482991578
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-print-subnormal.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-print-subnormal.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-print-subnormal.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "4ff828ce3a64226327e8a0d07bde38bdc6f321961103bbc1c6af4b9ff417e383",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 61,
+          "elapsed_seconds": 1.9052361990034115
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/float-print-subnormal.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "0.000000000000000000000000000000000000000000001\n0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "94f88b0cdf9e1bdc080f4c795992b76d6b56fc2a3d670367b356d87f4758b1d6",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 375,
+          "elapsed_seconds": 0.0006833919906057417
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/float-print-subnormal.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "0.000000000000000000000000000000000000000000001\n0.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "94f88b0cdf9e1bdc080f4c795992b76d6b56fc2a3d670367b356d87f4758b1d6",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 375,
+          "elapsed_seconds": 0.02179049199912697
+        }
+      ]
+    },
+    {
+      "case_id": "float-print-shortest-decimal-ties",
+      "category": "float-print-positive",
+      "source_sha256": "8d519927011bebbc4ed871a09b88653ebf7ecd5ea3d9d3cf0a130e2968fac82f",
+      "expected": {
+        "exit": "zero",
+        "stdout": "1000000000000000.3\n-1000000000000000.3\n700882402927233.3\n1048576.3\n1048576.8\n",
+        "diagnostic_codes": []
+      },
+      "status": "passed",
+      "counts_as_pass": true,
+      "mismatches": [],
+      "executed_on": {
+        "host": "x86-64 native",
+        "aarch64": "emulated (qemu user mode), not hardware"
+      },
+      "artifacts": {
+        "host_sha256": "8f70e28b4bb19ac8c5b219310f9e760bbe475783a69924370425b109fee3d040",
+        "aarch64_sha256": "79a126a144180c730ff1f15cfd849cf6ff686474852f36904ba7326e13524439",
+        "aarch64_target_record_sha256": "403b7c27824a02052a292cd5766f8647afcb2f76cf8aca59713ab622c038d653",
+        "aarch64_llvm_sha256": "1830878231dc55473f9a66ecb3c030b0668b9fd242f9df4c868d1a66fb125417"
+      },
+      "observations": [
+        {
+          "stage": "build-host",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-print-shortest-decimal-ties.kh",
+            "--experimental-llvm",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-print-shortest-decimal-ties.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-print-shortest-decimal-ties.host\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "e9a58af8adb7d66df08ee2316ce36403dec276593181a025235a4aff6cabd7b4",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 70,
+          "elapsed_seconds": 1.5483753840089776
+        },
+        {
+          "stage": "build-aarch64",
+          "command": [
+            "/tmp/khan-tgt-gpunext/debug/khan",
+            "build",
+            "/tmp/khan-cross-cibwlmhd/float-print-shortest-decimal-ties.kh",
+            "--experimental-llvm",
+            "--target",
+            "aarch64-unknown-linux-musl",
+            "-o",
+            "/tmp/khan-cross-cibwlmhd/float-print-shortest-decimal-ties.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "built /tmp/khan-cross-cibwlmhd/float-print-shortest-decimal-ties.aarch64\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "f0c53fab75a18fd54fb7e832983db55ebde02c42d46136ae99506d31152beb52",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 73,
+          "elapsed_seconds": 3.719903074001195
+        },
+        {
+          "stage": "run-host",
+          "command": [
+            "/tmp/khan-cross-cibwlmhd/float-print-shortest-decimal-ties.host"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "1000000000000000.3\n-1000000000000000.3\n700882402927233.3\n1048576.3\n1048576.8\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "74849729b91c4359c0a5a0f694434e3f2c64c72f95a85d13b751fa32fc4b89c3",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 77,
+          "elapsed_seconds": 0.051692600012756884
+        },
+        {
+          "stage": "run-aarch64-emulated",
+          "command": [
+            "/usr/bin/qemu-aarch64-static",
+            "/tmp/khan-cross-cibwlmhd/float-print-shortest-decimal-ties.aarch64"
+          ],
+          "termination": "exited",
+          "returncode": 0,
+          "stdout": "1000000000000000.3\n-1000000000000000.3\n700882402927233.3\n1048576.3\n1048576.8\n",
+          "stderr": "",
+          "diagnostic_codes": [],
+          "stdout_sha256": "74849729b91c4359c0a5a0f694434e3f2c64c72f95a85d13b751fa32fc4b89c3",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "captured_bytes": 77,
+          "elapsed_seconds": 0.018074426014209166
+        }
+      ]
+    }
+  ],
+  "identity_changes": [],
+  "denominator": {
+    "frozen_cases": 43,
+    "status_counts": {
+      "passed": 29,
+      "not_applicable": 14
+    }
+  },
+  "required_failures": [],
+  "status": "observed",
+  "limitations": [
+    "Emulation (qemu user mode) is not native AArch64 execution: it shares the host kernel, does not exercise AArch64 memory-ordering hardware, caches, FP corner behavior beyond what QEMU models, or a real kernel ABI. It is differential evidence only.",
+    "Only the musl static target is built; the glibc AArch64 target needs a sysroot this host lacks.",
+    "Scalar/resource --experimental-llvm programs only; language profiles, C ABI, views, shared ownership and CPU feature levels are refused for this target.",
+    "Pending and not-applicable corpus cells are carried as such; a pass applies to the exact source only.",
+    "The AArch64 baseline is the generic LLVM AArch64 default; no feature level was named or dispatched, so multiversion dispatch (ADR-K012) is unmeasured here."
+  ]
+}

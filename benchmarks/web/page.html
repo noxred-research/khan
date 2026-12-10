@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Khan P013-T04 web benchmark page</title>
+<body><pre id="status">LOADING</pre>
+<script type="module">
+// Drained by khan/benchmarks/web/chrome.mjs over CDP. The page performs measurement only.
+import {loadCorpus, runProtocol} from './runner.mjs';
+const rows = [];
+const state = {done: false, error: null, started: false};
+window.khanBench = {
+  start(protocol) {
+    if (state.started) throw new Error('already started');
+    state.started = true;
+    loadCorpus(async name => new Uint8Array(await (await fetch(`/artifacts/${name}`)).arrayBuffer()))
+      .then(corpus => runProtocol(corpus, protocol, {gpu: navigator.gpu, emit: row => rows.push(row)}))
+      .catch(error => { state.error = String(error?.stack ?? error); })
+      .finally(() => { state.done = true; document.getElementById('status').textContent = state.error ? 'FAILED' : 'DONE'; });
+    document.getElementById('status').textContent = 'RUNNING';
+  },
+  drain() { return {rows: rows.splice(0), done: state.done, error: state.error}; },
+};
+document.documentElement.dataset.ready = '1';
+document.getElementById('status').textContent = 'READY';
+</script>
+</body>
+</html>

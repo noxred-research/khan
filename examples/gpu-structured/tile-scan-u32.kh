@@ -1,0 +1,20 @@
+# Proposed structured-workgroup-0: per-workgroup inclusive wrapping u32 prefix sum
+# (Hillis-Steele, eight bounded rounds, offsets 1, 2, 4 .. 128). A lane below the offset
+# keeps its value; the partner index is only formed for lanes at or above it.
+kernel tile_scan(in x Buffer<u32>, inout y Buffer<u32>) {
+    workgroup tile u32
+    tile gpu.local.index x gpu.index gpu.load gpu.workgroup.store
+    gpu.workgroup.barrier
+    repeat 8u32 {
+        1u32 gpu.repeat.index gpu.shl.mod let offset
+        gpu.local.index offset >= let part
+        tile gpu.local.index gpu.workgroup.load let own
+        gpu.local.index gpu.local.index offset gpu.sub.wrap part select let at
+        tile at gpu.workgroup.load let other
+        own own other gpu.add.wrap part select let sum
+        gpu.workgroup.barrier
+        tile gpu.local.index sum gpu.workgroup.store
+        gpu.workgroup.barrier
+    }
+    y gpu.index tile gpu.local.index gpu.workgroup.load gpu.store
+}

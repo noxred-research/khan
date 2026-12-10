@@ -1,0 +1,4980 @@
+{
+ "schema_version": 1,
+ "kind": "khan-rule-fixture-index",
+ "index_id": "ownership-heap-owner-loans-1",
+ "claim_class": "tested",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "Ownership-core operation/diagnostic rules with fixtures; heap-owner/flat-loan rules M01-M10 with finite model, independent replica and Lean calculus",
+ "specs": {
+  "model": "docs/spec/ownership-model.md",
+  "core": "docs/spec/ownership-core.md",
+  "proof": "docs/spec/owner-loans-proof.md"
+ },
+ "proof_identity": {
+  "proofs/toolchain.json": "948572f16d898c45dc7a9527ad99c3fc1fa2daf9d8bb5e519307c4467155a0f5",
+  "proofs/OwnerLoans.lean": "981315e9a3081b298c470edeacf45fc5d5fec8e750157af338d2c526e5c8fe32",
+  "proofs/OwnerLoansConflictMutant.lean": "a6129e596c0a872b9cbaa593d04223a9c5f4672885b818d78ff53ccefb1e6d71",
+  "proofs/OwnerLoansTyped.lean": "9c206abbaf851939117baf5590db7ee982c242893daa8fe6ff9de5df9605e082",
+  "proofs/OwnerLoansTokenMutant.lean": "3ec9794c09c2857380b0a65e9b749a5e65c9c382d4e623c0f328c78d34e03bec",
+  "proofs/OwnerLoansViewMutant.lean": "ea3de6a513bb122a28b05fd8576a653e3528f040908190deedfff22140362d8f",
+  "proofs/OwnerLoansControl.lean": "63a804f608d6d94e02ffcee180daa8adf71d8ec372b4e0b5fe3879f02e937c31",
+  "proofs/OwnerLoansJoinMutant.lean": "48a5a50531e3f65384a0effb25363f6bfc95538cf7274d452f96c5990d9b10f5",
+  "proofs/OwnerLoansLoopMutant.lean": "c1cc1cadc718b62d7bd8d809a30b546b9b9f02966336ab968e1013e2ce14c9b9",
+  "examples/ownership_model.rs": "68b77c167e1ccbf19048e6271eb12e6cd1f9aed79a4d3f729520ff4475920269"
+ },
+ "trusted_components": [
+  {
+   "id": "T1",
+   "name": "Rust toolchain, linker and standard library building the tests and the finite model",
+   "assumption": "Compilation is correct; embedded source hashes identify build inputs but do not authenticate the toolchain."
+  },
+  {
+   "id": "T2",
+   "name": "Production verifier khan::ownership::verify as the correspondence oracle",
+   "assumption": "The finite model is compared with the shipped verifier, which is tested here and not proved; a misreading of a rule shared by model and verifier would not be detected."
+  },
+  {
+   "id": "T3",
+   "name": "Lean 4.36.0 kernel, elaborator and standard foundations pinned in proofs/toolchain.json",
+   "assumption": "Publisher HTTPS digest only; no independent signature or reproducible-toolchain verification."
+  },
+  {
+   "id": "T4",
+   "name": "Host dynamic libraries, kernel and Python interpreter that run the gates",
+   "assumption": "Trusted local inputs; the gates are not a sandbox for arbitrary Lean or Rust code."
+  },
+  {
+   "id": "T5",
+   "name": "Specification tables as authored by their owners",
+   "assumption": "Each rule row states the intended behavior; independent review of the wording is pending."
+  },
+  {
+   "id": "T6",
+   "name": "Trusted type lowering that supplies Transfer/Share capabilities",
+   "assumption": "Capability facts supplied to the verifier are truthful (ownership-core.md, Identity and state)."
+  },
+  {
+   "id": "T7",
+   "name": "Runtime completion authentication for submitted jobs",
+   "assumption": "A lowered runtime ties completion events to the correct job generation; the verifier cannot authenticate a forged event (ownership-core.md, Operations)."
+  }
+ ],
+ "exclusions": [
+  {
+   "id": "X01",
+   "construct": "Borrowed interface inputs (Owned/Shared/Exclusive parameter assumptions)",
+   "reason": "The finite model and Lean calculus have only heap owners and flat loans; input modes are covered by production fixtures only.",
+   "owner_task": "P003-T06",
+   "scope": "model",
+   "model_report_label": "input modes"
+  },
+  {
+   "id": "X02",
+   "construct": "Lexical regions other than the heap region",
+   "reason": "Region ordering and escaping-loan rules are outside the model and the calculus.",
+   "owner_task": "P003-T06",
+   "scope": "model",
+   "model_report_label": "regions other than heap"
+  },
+  {
+   "id": "X03",
+   "construct": "Jobs, leases, completion, abandonment, quarantine and cross-thread capabilities",
+   "reason": "The model and calculus have no asynchronous state; these rules are covered by production fixtures only.",
+   "owner_task": "P003-T05",
+   "scope": "model",
+   "model_report_label": "jobs and leases"
+  },
+  {
+   "id": "X04",
+   "construct": "Typed record paths, initialization holes and partial-record transitions",
+   "reason": "Not represented in the model or calculus.",
+   "owner_task": "P003-T06",
+   "scope": "model",
+   "model_report_label": "record paths"
+  },
+  {
+   "id": "X05",
+   "construct": "Reborrows and projections",
+   "reason": "Not represented in the model or calculus.",
+   "owner_task": "P003-T06",
+   "scope": "model",
+   "model_report_label": "reborrows"
+  },
+  {
+   "id": "X06",
+   "construct": "Authenticated returned-loan call contracts and result-slot edge normalization",
+   "reason": "Views are modeled; the compiler-minted CallReturnedLoans contract and BindReturnedEdges normalization are not constructible outside the crate and are not modeled.",
+   "owner_task": "P003-T06",
+   "scope": "model",
+   "model_report_label": "returned-loan call contracts"
+  },
+  {
+   "id": "X07",
+   "construct": "Shared payload borrows, guarded upgrade/unwrap outcomes and numeric counts",
+   "reason": "Handle tokens are affine bindings only; counts, payload storage and the Present/Absent and Extracted/StillShared outcomes are not modeled.",
+   "owner_task": "P003-T02",
+   "scope": "model",
+   "model_report_label": "shared payload borrows and upgrade/unwrap outcomes"
+  },
+  {
+   "id": "X08",
+   "construct": "Nested and irreducible control flow, joins of more than two predecessors and typed loan normalization",
+   "reason": "Control programs are four-block raw diamonds and natural loops; typed KIR normalizes branch-local loan identifiers to result slots, which raw J01 does not.",
+   "owner_task": "P003-T06",
+   "scope": "model",
+   "model_report_label": "nested and irreducible control flow"
+  },
+  {
+   "id": "X09",
+   "construct": "Physical allocation, destruction, allocation failure and destructors",
+   "reason": "Allocation is an abstract initialized heap owner; physical reclamation is a runtime obligation.",
+   "owner_task": "P003-T06",
+   "scope": "model",
+   "model_report_label": "runtime allocation"
+  },
+  {
+   "id": "X10",
+   "construct": "Concurrency and weak memory",
+   "reason": "No thread, atomic or memory-order semantics in the model or calculus.",
+   "owner_task": "P003-T03",
+   "scope": "model",
+   "model_report_label": "concurrency"
+  },
+  {
+   "id": "X11",
+   "construct": "Unbounded proof for the Rust finite model and refinement from the production verifier to the Lean calculus",
+   "reason": "The finite model closes 3 places and 2 loan identifiers exhaustively; the Lean calculus is unbounded but nothing proves the production verifier refines it.",
+   "owner_task": "P003-T06",
+   "scope": "proof",
+   "model_report_label": "unbounded proof"
+  },
+  {
+   "id": "X12",
+   "construct": "Diagnostic wording and exit-certificate encoding",
+   "reason": "Model and calculus compare acceptance and rejection index, not diagnostic text or certificate bytes.",
+   "owner_task": "P003-T06",
+   "scope": "model"
+  },
+  {
+   "id": "X13",
+   "construct": "Source semantics, FFI, browser and device execution",
+   "reason": "Verifier-level facts grant no backend, source or runtime authority.",
+   "owner_task": "P003-T06",
+   "scope": "source"
+  },
+  {
+   "id": "X14",
+   "construct": "Atomic-family tokens beyond the family-symmetry sequence",
+   "reason": "The Atomic family is not a state dimension; one creation/retain/downgrade/drop sequence and the foreign-shape rejections cover it.",
+   "owner_task": "P003-T06",
+   "scope": "model",
+   "model_report_label": "Atomic-family tokens beyond the symmetry sequences"
+  },
+  {
+   "id": "X15",
+   "construct": "Lean models of handle tokens, views and control flow are abstractions",
+   "reason": "The Typed and Control modules prove invariant preservation, finite support, cleanup progress, join shape and backedge coverage over abstract states; they have no numeric counts, reborrows, typed loan normalization or refinement from the production verifier.",
+   "owner_task": "P003-T06",
+   "scope": "proof"
+  }
+ ],
+ "theorems": [
+  {
+   "name": "cleanup_progress",
+   "role": "cleanup",
+   "rules": [
+    "MC"
+   ],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "cleanup_reaches_empty",
+   "role": "cleanup",
+   "rules": [
+    "MC"
+   ],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "clear_loan_preserves",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "clear_loan_reachable",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "clear_owner_preserves",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "empty_finite",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "empty_invariant",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "exclusive_shared_separation",
+   "role": "invariant",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10"
+   ],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "finite_preservation",
+   "role": "headline",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10"
+   ],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "insert_loan_preserves",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "insert_owner_preserves",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "live_owner_for_every_loan",
+   "role": "invariant",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10"
+   ],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "loans_cleanup",
+   "role": "cleanup",
+   "rules": [
+    "MC"
+   ],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "owners_cleanup",
+   "role": "cleanup",
+   "rules": [
+    "MC"
+   ],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "preservation",
+   "role": "headline",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10"
+   ],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "reach_trans",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "reachable_cleanup",
+   "role": "cleanup",
+   "rules": [
+    "MC"
+   ],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "reachable_finite",
+   "role": "headline",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10"
+   ],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "reachable_invariant",
+   "role": "headline",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10"
+   ],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "set_loan_finite",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "set_owner_finite",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "unique_live_owners",
+   "role": "invariant",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10"
+   ],
+   "namespace": "OwnerLoans"
+  },
+  {
+   "name": "cleanup_progress",
+   "role": "cleanup",
+   "rules": [
+    "MC"
+   ],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "cleanup_reaches_empty",
+   "role": "cleanup",
+   "rules": [
+    "MC"
+   ],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "clear_owner_preserves",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "clear_plain_loan_preserves",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "empty_finite",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "empty_invariant",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "end_view_preserves",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "end_view_reachable",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "exclusive_shared_separation",
+   "role": "invariant",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "V01",
+    "V02",
+    "V03",
+    "V04"
+   ],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "finite_preservation",
+   "role": "headline",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "V01",
+    "V02",
+    "V03",
+    "V04"
+   ],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "insert_owner_preserves",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "insert_plain_loan_preserves",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "insert_view_preserves",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "live_owner_for_every_loan",
+   "role": "invariant",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "V01",
+    "V02",
+    "V03",
+    "V04"
+   ],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "move_view_preserves",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "one_occupant_per_place",
+   "role": "invariant",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "V01",
+    "V02",
+    "V03",
+    "V04"
+   ],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "owners_cleanup",
+   "role": "cleanup",
+   "rules": [
+    "MC"
+   ],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "plain_loans_cleanup",
+   "role": "cleanup",
+   "rules": [
+    "MC"
+   ],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "preservation",
+   "role": "headline",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "V01",
+    "V02",
+    "V03",
+    "V04"
+   ],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "reach_trans",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "reachable_cleanup",
+   "role": "cleanup",
+   "rules": [
+    "MC"
+   ],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "reachable_finite",
+   "role": "headline",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "V01",
+    "V02",
+    "V03",
+    "V04"
+   ],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "reachable_invariant",
+   "role": "headline",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "V01",
+    "V02",
+    "V03",
+    "V04"
+   ],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "set_loan_finite",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "set_owner_finite",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "set_view_finite",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "unique_live_owners",
+   "role": "invariant",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "V01",
+    "V02",
+    "V03",
+    "V04"
+   ],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "view_loan_agreement",
+   "role": "invariant",
+   "rules": [
+    "M01",
+    "M02",
+    "M03",
+    "M04",
+    "M05",
+    "M06",
+    "M07",
+    "M08",
+    "M09",
+    "M10",
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "V01",
+    "V02",
+    "V03",
+    "V04"
+   ],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "views_cleanup",
+   "role": "cleanup",
+   "rules": [
+    "MC"
+   ],
+   "namespace": "OwnerLoans.Typed"
+  },
+  {
+   "name": "backedge_covers",
+   "role": "headline",
+   "rules": [
+    "L01"
+   ],
+   "namespace": "OwnerLoans.Control"
+  },
+  {
+   "name": "covers_backedge",
+   "role": "headline",
+   "rules": [
+    "L01"
+   ],
+   "namespace": "OwnerLoans.Control"
+  },
+  {
+   "name": "join_finite",
+   "role": "headline",
+   "rules": [
+    "J01"
+   ],
+   "namespace": "OwnerLoans.Control"
+  },
+  {
+   "name": "join_invariant",
+   "role": "headline",
+   "rules": [
+    "J01"
+   ],
+   "namespace": "OwnerLoans.Control"
+  },
+  {
+   "name": "join_loans",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Control"
+  },
+  {
+   "name": "join_plan_applies",
+   "role": "headline",
+   "rules": [
+    "J01"
+   ],
+   "namespace": "OwnerLoans.Control"
+  },
+  {
+   "name": "join_refl",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Control"
+  },
+  {
+   "name": "join_shape",
+   "role": "invariant",
+   "rules": [
+    "J01"
+   ],
+   "namespace": "OwnerLoans.Control"
+  },
+  {
+   "name": "loop_exit_cleanup",
+   "role": "cleanup",
+   "rules": [
+    "L01"
+   ],
+   "namespace": "OwnerLoans.Control"
+  },
+  {
+   "name": "loop_header_fixed",
+   "role": "headline",
+   "rules": [
+    "L01"
+   ],
+   "namespace": "OwnerLoans.Control"
+  },
+  {
+   "name": "loop_invariant_iterated",
+   "role": "headline",
+   "rules": [
+    "L01"
+   ],
+   "namespace": "OwnerLoans.Control"
+  },
+  {
+   "name": "toBase_loans_equal",
+   "role": "support",
+   "rules": [],
+   "namespace": "OwnerLoans.Control"
+  }
+ ],
+ "rules": [
+  {
+   "id": "M01",
+   "family": "model-rule",
+   "spec_key": "M01",
+   "title": "Allocate",
+   "status": "covered",
+   "covered_constructs": [
+    "Initialized heap owner at an empty place with a fresh allocation label"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Op::Allocate"
+    },
+    "replica": {
+     "rule": "M01"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "Allocate"
+    },
+    "lean": {
+     "constructors": [
+      "allocate"
+     ],
+     "theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ],
+     "typed_constructors": [
+      "allocate"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/resources.rs",
+     "test": "source_pipeline_exposes_verified_real_resource_operations",
+     "markers": [
+      "Op::Allocate"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/ownership.rs",
+     "test": "moves_transfer_unique_ownership_and_reject_old_owner",
+     "markers": [
+      "\"O103\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_actions_correspond_to_production_with_one_empty_exit_or_candidate_index_rejection",
+     "markers": [
+      "allocate(0)"
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "finite_model_closes_with_the_documented_measurements_against_production_verify",
+     "markers": [
+      "report[\"states\"]",
+      "report[\"actions_per_state\"]",
+      "\"khan::ownership::verify\""
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan",
+     "markers": [
+      "MODEL_MISMATCH",
+      "--canary-allow-conflicting-loans"
+     ],
+     "role": "negative"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_gate_accepts_the_real_executable_and_rejects_stale_or_vacuous_reports",
+     "markers": [
+      "\"khan-finite-ownership-model-gate\"",
+      "canary"
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "M02",
+   "family": "model-rule",
+   "spec_key": "M02",
+   "title": "Move",
+   "status": "covered",
+   "covered_constructs": [
+    "Owner transfer to an empty place when no loan names the storage"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Op::Move"
+    },
+    "replica": {
+     "rule": "M02"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "Move"
+    },
+    "lean": {
+     "constructors": [
+      "move"
+     ],
+     "theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ],
+     "typed_constructors": [
+      "move"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "moves_transfer_unique_ownership_and_reject_old_owner",
+     "markers": [
+      "Op::Move",
+      "\"O100\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/ownership.rs",
+     "test": "loans_enforce_aliasing_and_end_explicitly",
+     "markers": [
+      "Op::Move",
+      "\"O101\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_actions_correspond_to_production_with_one_empty_exit_or_candidate_index_rejection",
+     "markers": [
+      "Op::Move",
+      "Err((\"O101\", Some(2)))"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "finite_model_closes_with_the_documented_measurements_against_production_verify",
+     "markers": [
+      "report[\"states\"]",
+      "report[\"actions_per_state\"]",
+      "\"khan::ownership::verify\""
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan",
+     "markers": [
+      "MODEL_MISMATCH",
+      "--canary-allow-conflicting-loans"
+     ],
+     "role": "negative"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_gate_accepts_the_real_executable_and_rejects_stale_or_vacuous_reports",
+     "markers": [
+      "\"khan-finite-ownership-model-gate\"",
+      "canary"
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "M03",
+   "family": "model-rule",
+   "spec_key": "M03",
+   "title": "Owner read",
+   "status": "covered",
+   "covered_constructs": [
+    "Read access by a live owner when no exclusive loan exists"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Op::Access"
+    },
+    "replica": {
+     "rule": "M03"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "Access"
+    },
+    "lean": {
+     "constructors": [
+      "read"
+     ],
+     "theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ],
+     "typed_constructors": [
+      "read"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "loans_enforce_aliasing_and_end_explicitly",
+     "markers": [
+      "Op::Access",
+      "AccessKind::Read"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/ownership.rs",
+     "test": "moves_transfer_unique_ownership_and_reject_old_owner",
+     "markers": [
+      "Op::Access",
+      "AccessKind::Read"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "finite_model_closes_with_the_documented_measurements_against_production_verify",
+     "markers": [
+      "report[\"states\"]",
+      "report[\"actions_per_state\"]",
+      "\"khan::ownership::verify\""
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan",
+     "markers": [
+      "MODEL_MISMATCH",
+      "--canary-allow-conflicting-loans"
+     ],
+     "role": "negative"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_gate_accepts_the_real_executable_and_rejects_stale_or_vacuous_reports",
+     "markers": [
+      "\"khan-finite-ownership-model-gate\"",
+      "canary"
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "M04",
+   "family": "model-rule",
+   "spec_key": "M04",
+   "title": "Owner write",
+   "status": "covered",
+   "covered_constructs": [
+    "Write access by a live owner when no loan exists"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Op::Access"
+    },
+    "replica": {
+     "rule": "M04"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "Access"
+    },
+    "lean": {
+     "constructors": [
+      "write"
+     ],
+     "theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ],
+     "typed_constructors": [
+      "write"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "loans_enforce_aliasing_and_end_explicitly",
+     "markers": [
+      "Op::Access",
+      "AccessKind::Write",
+      "\"O101\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_actions_correspond_to_production_with_one_empty_exit_or_candidate_index_rejection",
+     "markers": [
+      "AccessKind::Write"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "finite_model_closes_with_the_documented_measurements_against_production_verify",
+     "markers": [
+      "report[\"states\"]",
+      "report[\"actions_per_state\"]",
+      "\"khan::ownership::verify\""
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan",
+     "markers": [
+      "MODEL_MISMATCH",
+      "--canary-allow-conflicting-loans"
+     ],
+     "role": "negative"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_gate_accepts_the_real_executable_and_rejects_stale_or_vacuous_reports",
+     "markers": [
+      "\"khan-finite-ownership-model-gate\"",
+      "canary"
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "M05",
+   "family": "model-rule",
+   "spec_key": "M05",
+   "title": "Drop",
+   "status": "covered",
+   "covered_constructs": [
+    "Owner destruction when no loan names the storage"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Op::Drop"
+    },
+    "replica": {
+     "rule": "M05"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "Drop"
+    },
+    "lean": {
+     "constructors": [
+      "drop"
+     ],
+     "theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ],
+     "typed_constructors": [
+      "drop"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "moves_transfer_unique_ownership_and_reject_old_owner",
+     "markers": [
+      "Op::Drop",
+      "\"O100\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/ownership.rs",
+     "test": "loans_enforce_aliasing_and_end_explicitly",
+     "markers": [
+      "Op::Drop",
+      "\"O101\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_actions_correspond_to_production_with_one_empty_exit_or_candidate_index_rejection",
+     "markers": [
+      "drop_owner(0)"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "finite_model_closes_with_the_documented_measurements_against_production_verify",
+     "markers": [
+      "report[\"states\"]",
+      "report[\"actions_per_state\"]",
+      "\"khan::ownership::verify\""
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan",
+     "markers": [
+      "MODEL_MISMATCH",
+      "--canary-allow-conflicting-loans"
+     ],
+     "role": "negative"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_gate_accepts_the_real_executable_and_rejects_stale_or_vacuous_reports",
+     "markers": [
+      "\"khan-finite-ownership-model-gate\"",
+      "canary"
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "M06",
+   "family": "model-rule",
+   "spec_key": "M06",
+   "title": "Shared borrow",
+   "status": "covered",
+   "covered_constructs": [
+    "Shared loan on a live owner when no exclusive loan exists"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Op::Borrow"
+    },
+    "replica": {
+     "rule": "M06"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "Borrow"
+    },
+    "lean": {
+     "constructors": [
+      "sharedBorrow"
+     ],
+     "theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ],
+     "typed_constructors": [
+      "borrow"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "loans_enforce_aliasing_and_end_explicitly",
+     "markers": [
+      "Op::Borrow",
+      "LoanKind::Shared"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan",
+     "markers": [
+      "LoanKind::Shared"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "finite_model_closes_with_the_documented_measurements_against_production_verify",
+     "markers": [
+      "report[\"states\"]",
+      "report[\"actions_per_state\"]",
+      "\"khan::ownership::verify\""
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan",
+     "markers": [
+      "MODEL_MISMATCH",
+      "--canary-allow-conflicting-loans"
+     ],
+     "role": "negative"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_gate_accepts_the_real_executable_and_rejects_stale_or_vacuous_reports",
+     "markers": [
+      "\"khan-finite-ownership-model-gate\"",
+      "canary"
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "M07",
+   "family": "model-rule",
+   "spec_key": "M07",
+   "title": "Exclusive borrow",
+   "status": "covered",
+   "covered_constructs": [
+    "Exclusive loan on a live owner with no other loan"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Op::Borrow"
+    },
+    "replica": {
+     "rule": "M07"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "Borrow"
+    },
+    "lean": {
+     "constructors": [
+      "exclusiveBorrow"
+     ],
+     "theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ],
+     "typed_constructors": [
+      "borrow"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "exclusive_loan_is_usable_only_through_its_own_handle",
+     "markers": [
+      "Op::Borrow",
+      "LoanKind::Exclusive",
+      "\"O101\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan",
+     "markers": [
+      "LoanKind::Exclusive",
+      "Err((\"O101\", Some(2)))"
+     ],
+     "role": "negative"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "finite_model_closes_with_the_documented_measurements_against_production_verify",
+     "markers": [
+      "report[\"states\"]",
+      "report[\"actions_per_state\"]",
+      "\"khan::ownership::verify\""
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan",
+     "markers": [
+      "MODEL_MISMATCH",
+      "--canary-allow-conflicting-loans"
+     ],
+     "role": "negative"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_gate_accepts_the_real_executable_and_rejects_stale_or_vacuous_reports",
+     "markers": [
+      "\"khan-finite-ownership-model-gate\"",
+      "canary"
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "M08",
+   "family": "model-rule",
+   "spec_key": "M08",
+   "title": "Loan read",
+   "status": "covered",
+   "covered_constructs": [
+    "Read through a live loan handle"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Op::AccessLoan"
+    },
+    "replica": {
+     "rule": "M08"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "AccessLoan"
+    },
+    "lean": {
+     "constructors": [
+      "loanRead"
+     ],
+     "theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ],
+     "typed_constructors": [
+      "loanRead"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "exclusive_loan_is_usable_only_through_its_own_handle",
+     "markers": [
+      "Op::AccessLoan"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/ownership.rs",
+     "test": "loans_enforce_aliasing_and_end_explicitly",
+     "markers": [
+      "Op::AccessLoan",
+      "AccessKind::Read"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "finite_model_closes_with_the_documented_measurements_against_production_verify",
+     "markers": [
+      "report[\"states\"]",
+      "report[\"actions_per_state\"]",
+      "\"khan::ownership::verify\""
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan",
+     "markers": [
+      "MODEL_MISMATCH",
+      "--canary-allow-conflicting-loans"
+     ],
+     "role": "negative"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_gate_accepts_the_real_executable_and_rejects_stale_or_vacuous_reports",
+     "markers": [
+      "\"khan-finite-ownership-model-gate\"",
+      "canary"
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "M09",
+   "family": "model-rule",
+   "spec_key": "M09",
+   "title": "Loan write",
+   "status": "covered",
+   "covered_constructs": [
+    "Write through a live exclusive loan; a shared loan rejects it"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Op::AccessLoan"
+    },
+    "replica": {
+     "rule": "M09"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "AccessLoan"
+    },
+    "lean": {
+     "constructors": [
+      "loanWrite"
+     ],
+     "theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ],
+     "typed_constructors": [
+      "loanWrite"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "exclusive_loan_is_usable_only_through_its_own_handle",
+     "markers": [
+      "Op::AccessLoan",
+      "AccessKind::Write"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "shared_loan_kinds_are_permissions_not_source_shared_owner_types",
+     "markers": [
+      "Op::AccessLoan",
+      "AccessKind::Write",
+      "\"O101\""
+     ],
+     "role": "negative"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "finite_model_closes_with_the_documented_measurements_against_production_verify",
+     "markers": [
+      "report[\"states\"]",
+      "report[\"actions_per_state\"]",
+      "\"khan::ownership::verify\""
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan",
+     "markers": [
+      "MODEL_MISMATCH",
+      "--canary-allow-conflicting-loans"
+     ],
+     "role": "negative"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_gate_accepts_the_real_executable_and_rejects_stale_or_vacuous_reports",
+     "markers": [
+      "\"khan-finite-ownership-model-gate\"",
+      "canary"
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "M10",
+   "family": "model-rule",
+   "spec_key": "M10",
+   "title": "End loan",
+   "status": "covered",
+   "covered_constructs": [
+    "Removal of exactly one loan obligation"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Op::EndLoan"
+    },
+    "replica": {
+     "rule": "M10"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "EndLoan"
+    },
+    "lean": {
+     "constructors": [
+      "endLoan"
+     ],
+     "theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ],
+     "typed_constructors": [
+      "endLoan"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "loans_enforce_aliasing_and_end_explicitly",
+     "markers": [
+      "Op::EndLoan"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_actions_correspond_to_production_with_one_empty_exit_or_candidate_index_rejection",
+     "markers": [
+      "Op::EndLoan"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "finite_model_closes_with_the_documented_measurements_against_production_verify",
+     "markers": [
+      "report[\"states\"]",
+      "report[\"actions_per_state\"]",
+      "\"khan::ownership::verify\""
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan",
+     "markers": [
+      "MODEL_MISMATCH",
+      "--canary-allow-conflicting-loans"
+     ],
+     "role": "negative"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_gate_accepts_the_real_executable_and_rejects_stale_or_vacuous_reports",
+     "markers": [
+      "\"khan-finite-ownership-model-gate\"",
+      "canary"
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "MC",
+   "family": "cleanup",
+   "spec_key": "Terminal cleanup",
+   "title": "Terminal cleanup",
+   "status": "covered",
+   "covered_constructs": [
+    "End every loan, then drop every owner, reaches the empty state from every reachable state",
+    "Return certifies one block-zero exit with no retained or returned allocation"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "fn cleanup"
+    },
+    "replica": {
+     "function": "cleanup_reaches_empty"
+    },
+    "production": {
+     "enum": "Terminator",
+     "variant": "Return"
+    },
+    "lean": {
+     "theorems": [
+      "loans_cleanup",
+      "owners_cleanup",
+      "cleanup_reaches_empty",
+      "reachable_cleanup",
+      "cleanup_progress"
+     ],
+     "typed_theorems": [
+      "views_cleanup",
+      "plain_loans_cleanup",
+      "owners_cleanup",
+      "cleanup_reaches_empty",
+      "cleanup_progress",
+      "reachable_cleanup"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_actions_correspond_to_production_with_one_empty_exit_or_candidate_index_rejection",
+     "markers": [
+      "exit_summaries",
+      "retained_allocations"
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/ownership.rs",
+     "test": "invalid_cfg_and_unclosed_resources_are_rejected",
+     "markers": [
+      "\"O201\""
+     ],
+     "role": "negative"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "finite_model_closes_with_the_documented_measurements_against_production_verify",
+     "markers": [
+      "report[\"states\"]",
+      "report[\"actions_per_state\"]",
+      "\"khan::ownership::verify\""
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_canary_exits_nonzero_because_production_rejects_a_conflicting_loan",
+     "markers": [
+      "MODEL_MISMATCH",
+      "--canary-allow-conflicting-loans"
+     ],
+     "role": "negative"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "model_gate_accepts_the_real_executable_and_rejects_stale_or_vacuous_reports",
+     "markers": [
+      "\"khan-finite-ownership-model-gate\"",
+      "canary"
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "T01",
+   "family": "model-rule",
+   "spec_key": "T01",
+   "title": "Strong creation",
+   "status": "covered",
+   "covered_constructs": [
+    "Strong token consuming a typed heap owner"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Act::New(from, to)"
+    },
+    "replica": {
+     "rule": "T01"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "SharedNew"
+    },
+    "lean": {
+     "typed_constructors": [
+      "strongNew"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/owning_ownership.rs",
+     "test": "shared_creation_consumes_complete_affine_owners_and_not_copy_contracts",
+     "markers": [
+      "shared_creation(",
+      "Op::SharedDrop"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "handle_tokens_are_affine_owners_with_exact_kind_count_operations",
+     "markers": [
+      "h.strong_from(0, 1)",
+      "\"O100\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "typed_and_control_flow_models_close_with_the_documented_measurements",
+     "markers": [
+      "let typed = &report[\"typed_model\"]",
+      "\"foreign_family_rejections\""
+     ],
+     "role": "positive"
+    }
+   ]
+  },
+  {
+   "id": "T02",
+   "family": "model-rule",
+   "spec_key": "T02",
+   "title": "Weak creation",
+   "status": "covered",
+   "covered_constructs": [
+    "Empty weak token"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Act::WeakEmpty(place)"
+    },
+    "replica": {
+     "rule": "T02"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "WeakEmpty"
+    },
+    "lean": {
+     "typed_constructors": [
+      "weakEmpty"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/owning_ownership.rs",
+     "test": "weak_empty_produces_owned_affine_tokens_only_for_weak_families",
+     "markers": [
+      "Op::WeakEmpty"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "handle_tokens_are_affine_owners_with_exact_kind_count_operations",
+     "markers": [
+      "h.weak_empty(0)"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "typed_and_control_flow_models_close_with_the_documented_measurements",
+     "markers": [
+      "let typed = &report[\"typed_model\"]",
+      "\"foreign_family_rejections\""
+     ],
+     "role": "positive"
+    }
+   ]
+  },
+  {
+   "id": "T03",
+   "family": "model-rule",
+   "spec_key": "T03",
+   "title": "Strong retain",
+   "status": "covered",
+   "covered_constructs": [
+    "Retain of a strong token, owned or through a shared view"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Act::Count(handle, from, to)"
+    },
+    "replica": {
+     "rule": "T03"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "SharedRetain"
+    },
+    "lean": {
+     "typed_constructors": [
+      "countOwned",
+      "countViewed"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/owning_ownership.rs",
+     "test": "count_primitives_require_exact_actual_family_payload_and_context",
+     "markers": [
+      "Op::SharedRetain",
+      "\"O107\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "handle_tokens_are_affine_owners_with_exact_kind_count_operations",
+     "markers": [
+      "h.retain(1, 2)",
+      "\"O101\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "typed_and_control_flow_models_close_with_the_documented_measurements",
+     "markers": [
+      "let typed = &report[\"typed_model\"]",
+      "\"foreign_family_rejections\""
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "new_construct_canaries_exit_nonzero_with_the_production_code",
+     "markers": [
+      "TYPED_MISMATCH"
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "T04",
+   "family": "model-rule",
+   "spec_key": "T04",
+   "title": "Strong downgrade",
+   "status": "covered",
+   "covered_constructs": [
+    "Weak token derived from a strong token"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Act::Count(handle, from, to)"
+    },
+    "replica": {
+     "rule": "T04"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "SharedDowngrade"
+    },
+    "lean": {
+     "typed_constructors": [
+      "countOwned",
+      "countViewed"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/owning_ownership.rs",
+     "test": "count_primitives_require_exact_actual_family_payload_and_context",
+     "markers": [
+      "Op::SharedDowngrade"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "handle_tokens_are_affine_owners_with_exact_kind_count_operations",
+     "markers": [
+      "h.downgrade(1, 2)"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "typed_and_control_flow_models_close_with_the_documented_measurements",
+     "markers": [
+      "let typed = &report[\"typed_model\"]",
+      "\"foreign_family_rejections\""
+     ],
+     "role": "positive"
+    }
+   ]
+  },
+  {
+   "id": "T05",
+   "family": "model-rule",
+   "spec_key": "T05",
+   "title": "Weak retain",
+   "status": "covered",
+   "covered_constructs": [
+    "Retain of a weak token"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Act::Count(handle, from, to)"
+    },
+    "replica": {
+     "rule": "T05"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "WeakRetain"
+    },
+    "lean": {
+     "typed_constructors": [
+      "countOwned",
+      "countViewed"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/owning_ownership.rs",
+     "test": "count_primitives_require_exact_actual_family_payload_and_context",
+     "markers": [
+      "Op::WeakRetain"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "handle_tokens_are_affine_owners_with_exact_kind_count_operations",
+     "markers": [
+      "h.weak_retain(0, 1)"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "typed_and_control_flow_models_close_with_the_documented_measurements",
+     "markers": [
+      "let typed = &report[\"typed_model\"]",
+      "\"foreign_family_rejections\""
+     ],
+     "role": "positive"
+    }
+   ]
+  },
+  {
+   "id": "T06",
+   "family": "model-rule",
+   "spec_key": "T06",
+   "title": "Handle drop",
+   "status": "covered",
+   "covered_constructs": [
+    "Drop of an unloaned handle token; a heap owner is rejected"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Act::SharedDrop(place)"
+    },
+    "replica": {
+     "rule": "T06"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "SharedDrop"
+    },
+    "lean": {
+     "typed_constructors": [
+      "handleDrop"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/owning_ownership.rs",
+     "test": "shared_drop_rejects_borrowed_loaned_leased_uninitialized_and_nonhandle_inputs",
+     "markers": [
+      "Op::SharedDrop",
+      "\"O101\"",
+      "\"O107\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "handle_tokens_are_affine_owners_with_exact_kind_count_operations",
+     "markers": [
+      "shared_drop(1)",
+      "\"O101\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "typed_and_control_flow_models_close_with_the_documented_measurements",
+     "markers": [
+      "let typed = &report[\"typed_model\"]",
+      "\"foreign_family_rejections\""
+     ],
+     "role": "positive"
+    }
+   ]
+  },
+  {
+   "id": "V01",
+   "family": "model-rule",
+   "spec_key": "V01",
+   "title": "View borrow",
+   "status": "covered",
+   "covered_constructs": [
+    "Returned-loan view of one owner with its own loan"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Act::ViewBorrow(loan, from, to, exclusive)"
+    },
+    "replica": {
+     "rule": "V01"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "ViewBorrow"
+    },
+    "lean": {
+     "typed_constructors": [
+      "viewBorrow"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/owning_ownership.rs",
+     "test": "count_primitives_reject_retired_or_hidden_binding_views",
+     "markers": [
+      "Op::ViewBorrow",
+      "Op::EndView"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "views_follow_the_returned_loan_lattice_and_end_through_their_place",
+     "markers": [
+      "view(0, 0, 1, shared)",
+      "\"O103\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "typed_and_control_flow_models_close_with_the_documented_measurements",
+     "markers": [
+      "let typed = &report[\"typed_model\"]",
+      "\"foreign_family_rejections\""
+     ],
+     "role": "positive"
+    }
+   ]
+  },
+  {
+   "id": "V02",
+   "family": "model-rule",
+   "spec_key": "V02",
+   "title": "View move",
+   "status": "covered",
+   "covered_constructs": [
+    "Result-slot move of a view that may weaken but never strengthen it"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Act::ViewMove(from, to, exclusive)"
+    },
+    "replica": {
+     "rule": "V02"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "ViewMove"
+    },
+    "lean": {
+     "typed_constructors": [
+      "viewMove"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "views_follow_the_returned_loan_lattice_and_end_through_their_place",
+     "markers": [
+      "Op::ViewMove",
+      "moved(exclusive)",
+      "\"O101\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "typed_and_control_flow_models_close_with_the_documented_measurements",
+     "markers": [
+      "let typed = &report[\"typed_model\"]",
+      "\"foreign_family_rejections\""
+     ],
+     "role": "positive"
+    }
+   ]
+  },
+  {
+   "id": "V03",
+   "family": "model-rule",
+   "spec_key": "V03",
+   "title": "View end",
+   "status": "covered",
+   "covered_constructs": [
+    "End of a view through its own place"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Act::EndView(place)"
+    },
+    "replica": {
+     "rule": "V03"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "EndView"
+    },
+    "lean": {
+     "typed_constructors": [
+      "viewEnd"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/owning_ownership.rs",
+     "test": "count_primitives_preserve_owned_shared_and_explicitly_weakened_bindings",
+     "markers": [
+      "Op::EndView"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "views_follow_the_returned_loan_lattice_and_end_through_their_place",
+     "markers": [
+      "end_view(1)",
+      "\"O201\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "typed_and_control_flow_models_close_with_the_documented_measurements",
+     "markers": [
+      "let typed = &report[\"typed_model\"]",
+      "\"foreign_family_rejections\""
+     ],
+     "role": "positive"
+    }
+   ]
+  },
+  {
+   "id": "V04",
+   "family": "model-rule",
+   "spec_key": "V04",
+   "title": "View access",
+   "status": "covered",
+   "covered_constructs": [
+    "Reads through a view; writes need an exclusive view"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "Act::Access(place, write)"
+    },
+    "replica": {
+     "rule": "V04"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "Access"
+    },
+    "lean": {
+     "typed_constructors": [
+      "viewRead",
+      "viewWrite"
+     ],
+     "typed_theorems": [
+      "preservation",
+      "finite_preservation",
+      "reachable_invariant"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/owning_ownership.rs",
+     "test": "count_primitives_preserve_owned_shared_and_explicitly_weakened_bindings",
+     "markers": [
+      "Op::Access",
+      "Op::ViewBorrow"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "views_follow_the_returned_loan_lattice_and_end_through_their_place",
+     "markers": [
+      "access(1, write)",
+      "\"O101\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "typed_and_control_flow_models_close_with_the_documented_measurements",
+     "markers": [
+      "let typed = &report[\"typed_model\"]",
+      "\"foreign_family_rejections\""
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "new_construct_canaries_exit_nonzero_with_the_production_code",
+     "markers": [
+      "TYPED_MISMATCH"
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "J01",
+   "family": "model-rule",
+   "spec_key": "J01",
+   "title": "Acyclic join",
+   "status": "covered",
+   "covered_constructs": [
+    "Diamond join of two arms: exact loans with creating operations, exact surviving owners, separately created arm owners reconcile"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "fn join(&self"
+    },
+    "replica": {
+     "rule": "J01"
+    },
+    "production": {
+     "enum": "Terminator",
+     "variant": "Branch"
+    },
+    "lean": {
+     "control_definitions": [
+      "CState",
+      "CLoan",
+      "Join",
+      "Named",
+      "toBase"
+     ],
+     "control_theorems": [
+      "join_invariant",
+      "join_shape",
+      "join_loans",
+      "join_plan_applies",
+      "join_finite",
+      "join_refl",
+      "toBase_loans_equal"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "joins_require_the_same_live_owner_and_loan_state",
+     "markers": [
+      "\"O200\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/owning_joins.rs",
+     "test": "fresh_kernel_alternatives_pass_but_caps_disagree",
+     "markers": [
+      "diamond(",
+      "\"O200\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/owning_joins.rs",
+     "test": "renamed_live_loans_are_rejected",
+     "markers": [
+      "Op::Borrow",
+      "\"O200\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "diamond_joins_compare_loan_provenance_and_fresh_owner_identity",
+     "markers": [
+      "diamond(",
+      "\"O200\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "typed_and_control_flow_models_close_with_the_documented_measurements",
+     "markers": [
+      "let control = &report[\"control_flow\"]",
+      "\"loop_backedges_rejected\""
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "new_construct_canaries_exit_nonzero_with_the_production_code",
+     "markers": [
+      "MODEL_CONTROL_MISMATCH"
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "J02",
+   "family": "model-rule",
+   "spec_key": "J02",
+   "title": "Returned-loan join",
+   "status": "covered",
+   "covered_constructs": [
+    "Branch-local returned loans normalize to one result control when both arms name the same root with the same permission; a root or permission disagreement rejects"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "fn join_cases"
+    },
+    "replica": {
+     "rule": "J02"
+    },
+    "production": {
+     "enum": "Op",
+     "variant": "BindReturnedEdges"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/returned_loan_kir.rs",
+     "test": "rl013_identical_branch_root_path_permission_accept",
+     "markers": [
+      "fn choose",
+      "raw("
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/returned_loan_kir.rs",
+     "test": "rl013_different_branch_root_or_same_shaped_path_reject",
+     "markers": [
+      "fn choose",
+      "reject_source("
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/returned_loan_dead.rs",
+     "test": "omitted_join_normalizes_only_identical_actual_view_provenance",
+     "markers": [
+      "compile(&source)",
+      "b view"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "typed_and_control_flow_models_close_with_the_documented_measurements",
+     "markers": [
+      "let joins = &report[\"returned_loan_joins\"]",
+      "\"accepted_with_distinct_creators\""
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "new_construct_canaries_exit_nonzero_with_the_production_code",
+     "markers": [
+      "MODEL_SOURCE_MISMATCH"
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "L01",
+   "family": "model-rule",
+   "spec_key": "L01",
+   "title": "Loop backedge",
+   "status": "covered",
+   "covered_constructs": [
+    "Natural loop backedge returns to the header state exactly, including owner and loan origins"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "model": {
+     "marker": "*end == start || (canary(CANARY_LOOP_REPLACEMENT)"
+    },
+    "replica": {
+     "rule": "L01"
+    },
+    "production": {
+     "enum": "Terminator",
+     "variant": "Goto"
+    },
+    "lean": {
+     "control_definitions": [
+      "Backedge",
+      "Covers",
+      "Iter"
+     ],
+     "control_theorems": [
+      "backedge_covers",
+      "covers_backedge",
+      "loop_header_fixed",
+      "loop_invariant_iterated",
+      "loop_exit_cleanup"
+     ]
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "loop_backedges_preserve_affine_state_but_allow_local_allocate_drop",
+     "markers": [
+      "\"O200\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/owning_joins.rs",
+     "test": "replacing_a_loop_carried_allocation_remains_rejected",
+     "markers": [
+      "\"O200\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "loop_backedges_return_to_the_header_state_exactly",
+     "markers": [
+      "natural_loop(",
+      "\"O200\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "typed_and_control_flow_models_close_with_the_documented_measurements",
+     "markers": [
+      "let control = &report[\"control_flow\"]",
+      "\"loop_backedges_rejected\""
+     ],
+     "role": "positive"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "new_construct_canaries_exit_nonzero_with_the_production_code",
+     "markers": [
+      "MODEL_CONTROL_MISMATCH"
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "OP-allocate",
+   "family": "operation",
+   "spec_key": "Allocate",
+   "title": "Allocate",
+   "status": "covered",
+   "covered_constructs": [
+    "Allocation of an initialized unique owner"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "Allocate"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/resources.rs",
+     "test": "source_pipeline_exposes_verified_real_resource_operations",
+     "markers": [
+      "Op::Allocate"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/ownership.rs",
+     "test": "moves_transfer_unique_ownership_and_reject_old_owner",
+     "markers": [
+      "\"O103\""
+     ],
+     "role": "both"
+    }
+   ],
+   "model_rules": [
+    "M01"
+   ]
+  },
+  {
+   "id": "OP-move",
+   "family": "operation",
+   "spec_key": "Move",
+   "title": "Move",
+   "status": "covered",
+   "covered_constructs": [
+    "Owner move and old-owner rejection"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "Move"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "moves_transfer_unique_ownership_and_reject_old_owner",
+     "markers": [
+      "Op::Move",
+      "\"O100\""
+     ],
+     "role": "both"
+    }
+   ],
+   "model_rules": [
+    "M02"
+   ]
+  },
+  {
+   "id": "OP-access",
+   "family": "operation",
+   "spec_key": "Access",
+   "title": "Access",
+   "status": "covered",
+   "covered_constructs": [
+    "Read/write access compatibility with loans and leases"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "Access"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "loans_enforce_aliasing_and_end_explicitly",
+     "markers": [
+      "Op::Access",
+      "AccessKind::Write",
+      "\"O101\""
+     ],
+     "role": "both"
+    }
+   ],
+   "model_rules": [
+    "M03",
+    "M04"
+   ]
+  },
+  {
+   "id": "OP-pathtake",
+   "family": "operation",
+   "spec_key": "PathTake",
+   "title": "Path take",
+   "status": "covered",
+   "covered_constructs": [
+    "Complete-field extraction with parent absence and aggregate obligation"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "PathTake"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/owning_ownership.rs",
+     "test": "same_nominal_field_replacement_and_reinit_eliminate_actual_new_tag_for_take_and_inout",
+     "markers": [
+      "Op::PathTake"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/partial_transitions.rs",
+     "test": "init_requires_absence_and_replace_requires_initialized_storage",
+     "markers": [
+      "\"O104\""
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "OP-pathinit",
+   "family": "operation",
+   "spec_key": "PathInit",
+   "title": "Path init",
+   "status": "covered",
+   "covered_constructs": [
+    "Installation into genuinely absent storage"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "PathInit"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/owning_ownership.rs",
+     "test": "same_nominal_field_replacement_and_reinit_eliminate_actual_new_tag_for_take_and_inout",
+     "markers": [
+      "Op::PathInit"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/partial_transitions.rs",
+     "test": "init_requires_absence_and_replace_requires_initialized_storage",
+     "markers": [
+      "\"O103\""
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "OP-pathreplace",
+   "family": "operation",
+   "spec_key": "PathReplace",
+   "title": "Path replace",
+   "status": "covered",
+   "covered_constructs": [
+    "Atomic replacement of a present initialized field"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "PathReplace"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/owning_ownership.rs",
+     "test": "same_nominal_field_replacement_and_reinit_eliminate_actual_new_tag_for_take_and_inout",
+     "markers": [
+      "Op::PathReplace"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/partial_transitions.rs",
+     "test": "init_requires_absence_and_replace_requires_initialized_storage",
+     "markers": [
+      "\"O104\""
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "OP-checklive",
+   "family": "operation",
+   "spec_key": "CheckLive",
+   "title": "Check live",
+   "status": "covered",
+   "covered_constructs": [
+    "Deferred named-reference availability that grants no permission"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "CheckLive"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "check_live_validates_availability_and_grants_no_permission",
+     "markers": [
+      "Op::CheckLive",
+      "\"O100\""
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "OP-accesspath",
+   "family": "operation",
+   "spec_key": "AccessPath",
+   "title": "Access path",
+   "status": "covered",
+   "covered_constructs": [
+    "Owner- or view-relative record-path access and initialization"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "AccessPath"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/partial_ownership.rs",
+     "test": "copy_field_storage_has_a_checked_loan_footprint",
+     "markers": [
+      "Op::AccessPath",
+      "\"O101\""
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "OP-drop",
+   "family": "operation",
+   "spec_key": "Drop",
+   "title": "Drop",
+   "status": "covered",
+   "covered_constructs": [
+    "Owner consumption blocked by lexical loans"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "Drop"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "loans_enforce_aliasing_and_end_explicitly",
+     "markers": [
+      "Op::Drop",
+      "\"O101\""
+     ],
+     "role": "both"
+    }
+   ],
+   "model_rules": [
+    "M05"
+   ]
+  },
+  {
+   "id": "OP-dropiflive",
+   "family": "operation",
+   "spec_key": "DropIfLive",
+   "title": "Drop if live",
+   "status": "covered",
+   "covered_constructs": [
+    "Compiler-generated cleanup that does not relax explicit source drops"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "DropIfLive"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/resources.rs",
+     "test": "source_pipeline_exposes_verified_real_resource_operations",
+     "markers": [
+      "Op::DropIfLive"
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "OP-transferout",
+   "family": "operation",
+   "spec_key": "TransferOut",
+   "title": "Transfer out",
+   "status": "covered",
+   "covered_constructs": [
+    "Return-set transfer of an initialized unloaned root-heap owner"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "TransferOut"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/owning_ownership.rs",
+     "test": "typed_results_create_exact_leaf_contract",
+     "markers": [
+      "Op::TransferOut"
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/partial_transitions.rs",
+     "test": "partial_parent_local_move_and_drop_pass_but_call_and_return_reject",
+     "markers": [
+      "Op::TransferOut",
+      "\"O104\""
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "OP-callboundary",
+   "family": "operation",
+   "spec_key": "CallBoundary",
+   "title": "Call boundary",
+   "status": "covered",
+   "covered_constructs": [
+    "Checked synchronous callee contract consuming owned arguments"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "CallBoundary"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/resources.rs",
+     "test": "source_pipeline_exposes_verified_real_resource_operations",
+     "markers": [
+      "Op::CallBoundary"
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "OP-borrow-endloan",
+   "family": "operation",
+   "spec_key": "Borrow / EndLoan",
+   "title": "Borrow and end loan",
+   "status": "covered",
+   "covered_constructs": [
+    "Named shared/exclusive loan creation, region bound and explicit end"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "Borrow"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "loans_enforce_aliasing_and_end_explicitly",
+     "markers": [
+      "Op::Borrow",
+      "Op::EndLoan",
+      "\"O101\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/ownership.rs",
+     "test": "nested_regions_forbid_escaping_loans_and_pending_scoped_storage",
+     "markers": [
+      "Op::Borrow",
+      "\"O102\""
+     ],
+     "role": "both"
+    }
+   ],
+   "model_rules": [
+    "M06",
+    "M07",
+    "M10"
+   ]
+  },
+  {
+   "id": "OP-accessloan",
+   "family": "operation",
+   "spec_key": "AccessLoan",
+   "title": "Access loan",
+   "status": "covered",
+   "covered_constructs": [
+    "Shared loans read only; exclusive loans read and write"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "AccessLoan"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "exclusive_loan_is_usable_only_through_its_own_handle",
+     "markers": [
+      "Op::AccessLoan",
+      "\"O101\""
+     ],
+     "role": "both"
+    }
+   ],
+   "model_rules": [
+    "M08",
+    "M09"
+   ]
+  },
+  {
+   "id": "OP-submit-spawn",
+   "family": "operation",
+   "spec_key": "Submit / Spawn",
+   "title": "Submit and spawn",
+   "status": "covered",
+   "covered_constructs": [
+    "Atomic acquisition of read and write leases; capability-gated spawn"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5",
+    "T6",
+    "T7"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "Submit"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "shared_jobs_allow_reads_but_block_mutation_and_overlapping_writes",
+     "markers": [
+      "Op::Submit",
+      "\"O101\""
+     ],
+     "role": "both"
+    },
+    {
+     "file": "tests/ownership.rs",
+     "test": "cross_thread_rights_require_payload_capabilities",
+     "markers": [
+      "Op::Spawn",
+      "\"O106\""
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "OP-complete",
+   "family": "operation",
+   "spec_key": "Complete",
+   "title": "Complete",
+   "status": "covered",
+   "covered_constructs": [
+    "Completion of a confirmed-success job releasing its leases"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5",
+    "T7"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "Complete"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "completion_releases_allocation_after_owner_and_handle_are_gone",
+     "markers": [
+      "Op::Complete",
+      "Op::Abandon"
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "OP-fail-completion-known",
+   "family": "operation",
+   "spec_key": "Fail, completion known",
+   "title": "Failure with known completion",
+   "status": "covered",
+   "covered_constructs": [
+    "Lease release and output invalidation"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5",
+    "T7"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "Fail"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "failed_outputs_need_explicit_reinitialization",
+     "markers": [
+      "completion_known: true",
+      "\"O104\""
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "OP-fail-completion-unknown",
+   "family": "operation",
+   "spec_key": "Fail, completion unknown",
+   "title": "Failure with unknown completion",
+   "status": "covered",
+   "covered_constructs": [
+    "Quarantine of leases and outputs"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5",
+    "T7"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "Fail"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "unknown_completion_remains_quarantined_even_after_abandonment",
+     "markers": [
+      "completion_known: false",
+      "\"O105\""
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "OP-abandon",
+   "family": "operation",
+   "spec_key": "Abandon",
+   "title": "Abandon",
+   "status": "covered",
+   "covered_constructs": [
+    "Consumption of only the job handle"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5",
+    "T7"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "Abandon"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "forgotten_jobs_retain_memory_and_access_rights",
+     "markers": [
+      "Op::Abandon",
+      "\"O101\""
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "OP-reinitialize",
+   "family": "operation",
+   "spec_key": "Reinitialize",
+   "title": "Reinitialize",
+   "status": "covered",
+   "covered_constructs": [
+    "Restoration of valid contents only without loan or lease conflicts"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5",
+    "T7"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "enum": "Op",
+     "variant": "Reinitialize"
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "failed_outputs_need_explicit_reinitialization",
+     "markers": [
+      "Op::Reinitialize"
+     ],
+     "role": "both"
+    }
+   ]
+  },
+  {
+   "id": "DX-O001",
+   "family": "diagnostic",
+   "spec_key": "O001",
+   "title": "Stable diagnostic O001",
+   "status": "covered",
+   "covered_constructs": [
+    "Rejection with stable code O001 through the production verifier"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "marker": "\"O001\""
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "invalid_cfg_and_unclosed_resources_are_rejected",
+     "markers": [
+      "\"O001\""
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "DX-O002",
+   "family": "diagnostic",
+   "spec_key": "O002",
+   "title": "Stable diagnostic O002",
+   "status": "covered",
+   "covered_constructs": [
+    "Rejection with stable code O002 through the production verifier"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "marker": "\"O002\""
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "invalid_cfg_and_unclosed_resources_are_rejected",
+     "markers": [
+      "\"O002\""
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "DX-O100",
+   "family": "diagnostic",
+   "spec_key": "O100",
+   "title": "Stable diagnostic O100",
+   "status": "covered",
+   "covered_constructs": [
+    "Rejection with stable code O100 through the production verifier"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "marker": "\"O100\""
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "moves_transfer_unique_ownership_and_reject_old_owner",
+     "markers": [
+      "\"O100\""
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "DX-O101",
+   "family": "diagnostic",
+   "spec_key": "O101",
+   "title": "Stable diagnostic O101",
+   "status": "covered",
+   "covered_constructs": [
+    "Rejection with stable code O101 through the production verifier"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "marker": "\"O101\""
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "loans_enforce_aliasing_and_end_explicitly",
+     "markers": [
+      "\"O101\""
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "DX-O102",
+   "family": "diagnostic",
+   "spec_key": "O102",
+   "title": "Stable diagnostic O102",
+   "status": "covered",
+   "covered_constructs": [
+    "Rejection with stable code O102 through the production verifier"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "marker": "\"O102\""
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "nested_regions_forbid_escaping_loans_and_pending_scoped_storage",
+     "markers": [
+      "\"O102\""
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "DX-O103",
+   "family": "diagnostic",
+   "spec_key": "O103",
+   "title": "Stable diagnostic O103",
+   "status": "covered",
+   "covered_constructs": [
+    "Rejection with stable code O103 through the production verifier"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "marker": "\"O103\""
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "moves_transfer_unique_ownership_and_reject_old_owner",
+     "markers": [
+      "\"O103\""
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "DX-O104",
+   "family": "diagnostic",
+   "spec_key": "O104",
+   "title": "Stable diagnostic O104",
+   "status": "covered",
+   "covered_constructs": [
+    "Rejection with stable code O104 through the production verifier"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "marker": "\"O104\""
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "failed_outputs_need_explicit_reinitialization",
+     "markers": [
+      "\"O104\""
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "DX-O105",
+   "family": "diagnostic",
+   "spec_key": "O105",
+   "title": "Stable diagnostic O105",
+   "status": "covered",
+   "covered_constructs": [
+    "Rejection with stable code O105 through the production verifier"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "marker": "\"O105\""
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "unknown_completion_remains_quarantined_even_after_abandonment",
+     "markers": [
+      "\"O105\""
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "DX-O106",
+   "family": "diagnostic",
+   "spec_key": "O106",
+   "title": "Stable diagnostic O106",
+   "status": "covered",
+   "covered_constructs": [
+    "Rejection with stable code O106 through the production verifier"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "marker": "\"O106\""
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "cross_thread_rights_require_payload_capabilities",
+     "markers": [
+      "\"O106\""
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "DX-O107",
+   "family": "diagnostic",
+   "spec_key": "O107",
+   "title": "Stable diagnostic O107",
+   "status": "covered",
+   "covered_constructs": [
+    "Rejection with stable code O107 through the production verifier"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "marker": "\"O107\""
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/owning_ownership.rs",
+     "test": "typed_borrowed_inputs_never_become_owner",
+     "markers": [
+      "\"O107\""
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "DX-O200",
+   "family": "diagnostic",
+   "spec_key": "O200",
+   "title": "Stable diagnostic O200",
+   "status": "covered",
+   "covered_constructs": [
+    "Rejection with stable code O200 through the production verifier"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "marker": "\"O200\""
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "joins_require_the_same_live_owner_and_loan_state",
+     "markers": [
+      "\"O200\""
+     ],
+     "role": "negative"
+    },
+    {
+     "file": "tests/partial_transitions.rs",
+     "test": "loop_backedge_cannot_alpha_rename_new_replacement_allocations",
+     "markers": [
+      "\"O200\""
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "DX-O201",
+   "family": "diagnostic",
+   "spec_key": "O201",
+   "title": "Stable diagnostic O201",
+   "status": "covered",
+   "covered_constructs": [
+    "Rejection with stable code O201 through the production verifier"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "marker": "\"O201\""
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "invalid_cfg_and_unclosed_resources_are_rejected",
+     "markers": [
+      "\"O201\""
+     ],
+     "role": "negative"
+    }
+   ]
+  },
+  {
+   "id": "DX-O300",
+   "family": "diagnostic",
+   "spec_key": "O300",
+   "title": "Stable diagnostic O300",
+   "status": "covered",
+   "covered_constructs": [
+    "Rejection with stable code O300 through the production verifier"
+   ],
+   "trusted": [
+    "T1",
+    "T2",
+    "T5"
+   ],
+   "exclusions": [
+    "X01",
+    "X02",
+    "X03",
+    "X04",
+    "X05",
+    "X06",
+    "X07",
+    "X08",
+    "X09",
+    "X10",
+    "X11",
+    "X12",
+    "X13",
+    "X14",
+    "X15"
+   ],
+   "stages": {
+    "production": {
+     "marker": "\"O300\""
+    }
+   },
+   "fixtures": [
+    {
+     "file": "tests/ownership.rs",
+     "test": "resource_limits_cover_submission_operands_not_only_opcode_count",
+     "markers": [
+      "\"O300\""
+     ],
+     "role": "negative"
+    },
+    {
+     "file": "tests/spec_ownership.rs",
+     "test": "default_verifier_limits_have_the_documented_values_and_are_enforced",
+     "markers": [
+      "\"O300\""
+     ],
+     "role": "negative"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,378 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-host-authority-receipt",
+ "profile_id": "system-firefox",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "approved-import host authorities (default-deny, async fetch state machine, Worker/main-realm bridge, adapter-kind and coarse-adapter-info separation, WASI/component mismatch diagnostics) on one local engine; the adapter scenario reads only isFallbackAdapter/vendor/architecture from the engine WebGPU entry point and is a host-provider measurement, not GPU support, adapter qualification or a performance claim",
+ "measured_at_utc": "2026-12-10T09:31:40.559Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.7-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "gecko",
+  "source": "system package",
+  "executable": "/usr/bin/firefox",
+  "version_output": "Mozilla Firefox 161.0",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:161.0) Gecko/20100101 Firefox/161.0"
+ },
+ "corpus": {
+  "corpus_json_sha256": "0de058a132b41c6c3f27c216c88aa3c68c88ec1c0467150825ff78d966819146",
+  "compiler": {
+   "binary": "khan",
+   "sha256": "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+  },
+  "host_fixtures": {
+   "fetch": "e3f20d45aa81fd98fc65e496561e41be12f7d990bb60914457a1cb552080a774",
+   "dom": "79da23971295fe501433a6bc10144ff4a92b428e023470db266faba475ac7d2b",
+   "adapter-info": "0dedabe91d73b43a82a5084b866aa47c866d44582c33f1c2aabc0a49abd3a7fe",
+   "adapter-compute-and-kind": "ece3a7cd4d031678485a20b4bcce5356d5be9b6f88939f7294a672d31d522d26",
+   "cpu-only": "7db1485b992ec487e268867069e457aab7f0db88ce25872dc0059ecd1fdad731",
+   "forbidden-device": "134fed6adbbda467a8074212919351e49dc2534f6ffeef33b75918da07c71123",
+   "wasi": "2304cd242a97cf1b2dbd5bdacf45c3b16f625cb50a1d8c2f7715a2d52538fc18"
+  },
+  "fixture_note": "clang-built C modules driving the import contract; not Khan compiler output"
+ },
+ "passes": {
+  "plain": {
+   "flags": [
+    "--headless",
+    "--no-remote",
+    "--profile",
+    "/tmp/khan-qual-xGiwvq"
+   ],
+   "unexpected_loopback_requests": [],
+   "status": "observed-all-passed",
+   "cross_origin_isolated": false,
+   "secure_context": true,
+   "counts": {
+    "passed": 14,
+    "failed": 0,
+    "cells": 14
+   },
+   "scenarios": [
+    {
+     "id": "fetch-same-origin-async-state-machine",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "ok:9:slow body"
+      ],
+      "waits": 1,
+      "ticks_while_pending": 31
+     }
+    },
+    {
+     "id": "fetch-ungranted-origin-denied-before-network",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "denied:-1"
+      ]
+     }
+    },
+    {
+     "id": "fetch-granted-cors-origin",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "ok:10:hello cors"
+      ]
+     }
+    },
+    {
+     "id": "fetch-granted-origin-without-cors-headers-fails-closed",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "failed:2:-10"
+      ],
+      "note": "granted by the manifest but unreadable: the browser enforces CORS on top of the allowlist"
+     }
+    },
+    {
+     "id": "fetch-redirect-to-ungranted-origin-not-followed",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "failed:2:-10"
+      ]
+     }
+    },
+    {
+     "id": "fetch-cancel",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "cancelled:3"
+      ]
+     }
+    },
+    {
+     "id": "worker-bridge-dom-text-only-declared-slot",
+     "status": "passed",
+     "detail": {
+      "writes": [
+       [
+        "khan-output",
+        "hi <b>x</b>"
+       ]
+      ],
+      "lines": [
+       "dom:0,-1"
+      ],
+      "element_text": "hi <b>x</b>",
+      "element_children": 0,
+      "imports": [
+       "console_write",
+       "dom_set_text"
+      ]
+     }
+    },
+    {
+     "id": "worker-bridge-fetch-in-worker",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "ok:10:hello main",
+       "denied:-1"
+      ]
+     }
+    },
+    {
+     "id": "compute-only-manifest-cannot-read-adapter-kind",
+     "status": "passed",
+     "detail": {
+      "codes": [
+       "H002",
+       "H003"
+      ]
+     }
+    },
+    {
+     "id": "cpu-only-manifest-rejects-adapter-authorities",
+     "status": "passed",
+     "detail": {
+      "code": "M010"
+     }
+    },
+    {
+     "id": "forbidden-device-import-refused",
+     "status": "passed",
+     "detail": {
+      "code": "H001"
+     }
+    },
+    {
+     "id": "component-and-wasi-mismatch-diagnostics",
+     "status": "passed",
+     "detail": {
+      "wasi": "C002",
+      "component": "C001",
+      "profile": "C003"
+     }
+    },
+    {
+     "id": "adapter-authorities-with-real-provider",
+     "status": "passed",
+     "detail": {
+      "navigator_gpu": "absent",
+      "adapter_returned": false,
+      "adapter_kind": "unreported",
+      "vendor": "",
+      "architecture": "",
+      "module_output": "kind=2 vendor= arch="
+     }
+    },
+    {
+     "id": "jspi-probe-informational",
+     "status": "passed",
+     "detail": {
+      "webassembly_suspending": "function",
+      "webassembly_promising": "function",
+      "note": "recorded only; every scenario above ran on the explicit step state machine and none depends on JSPI"
+     }
+    }
+   ],
+   "side_origin_requests": {
+    "denied": 0,
+    "cors": 1,
+    "nocors": 1
+   },
+   "ungranted_origin_requests": 0,
+   "failures": []
+  },
+  "isolated": {
+   "flags": [
+    "--headless",
+    "--no-remote",
+    "--profile",
+    "/tmp/khan-qual-0GCpme"
+   ],
+   "unexpected_loopback_requests": [],
+   "status": "observed-all-passed",
+   "cross_origin_isolated": true,
+   "secure_context": true,
+   "counts": {
+    "passed": 14,
+    "failed": 0,
+    "cells": 14
+   },
+   "scenarios": [
+    {
+     "id": "fetch-same-origin-async-state-machine",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "ok:9:slow body"
+      ],
+      "waits": 1,
+      "ticks_while_pending": 30
+     }
+    },
+    {
+     "id": "fetch-ungranted-origin-denied-before-network",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "denied:-1"
+      ]
+     }
+    },
+    {
+     "id": "fetch-granted-cors-origin",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "ok:10:hello cors"
+      ]
+     }
+    },
+    {
+     "id": "fetch-granted-origin-without-cors-headers-fails-closed",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "failed:2:-10"
+      ],
+      "note": "granted by the manifest but unreadable: the browser enforces CORS on top of the allowlist"
+     }
+    },
+    {
+     "id": "fetch-redirect-to-ungranted-origin-not-followed",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "failed:2:-10"
+      ]
+     }
+    },
+    {
+     "id": "fetch-cancel",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "cancelled:3"
+      ]
+     }
+    },
+    {
+     "id": "worker-bridge-dom-text-only-declared-slot",
+     "status": "passed",
+     "detail": {
+      "writes": [
+       [
+        "khan-output",
+        "hi <b>x</b>"
+       ]
+      ],
+      "lines": [
+       "dom:0,-1"
+      ],
+      "element_text": "hi <b>x</b>",
+      "element_children": 0,
+      "imports": [
+       "console_write",
+       "dom_set_text"
+      ]
+     }
+    },
+    {
+     "id": "worker-bridge-fetch-in-worker",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "ok:10:hello main",
+       "denied:-1"
+      ]
+     }
+    },
+    {
+     "id": "compute-only-manifest-cannot-read-adapter-kind",
+     "status": "passed",
+     "detail": {
+      "codes": [
+       "H002",
+       "H003"
+      ]
+     }
+    },
+    {
+     "id": "cpu-only-manifest-rejects-adapter-authorities",
+     "status": "passed",
+     "detail": {
+      "code": "M010"
+     }
+    },
+    {
+     "id": "forbidden-device-import-refused",
+     "status": "passed",
+     "detail": {
+      "code": "H001"
+     }
+    },
+    {
+     "id": "component-and-wasi-mismatch-diagnostics",
+     "status": "passed",
+     "detail": {
+      "wasi": "C002",
+      "component": "C001",
+      "profile": "C003"
+     }
+    },
+    {
+     "id": "adapter-authorities-with-real-provider",
+     "status": "passed",
+     "detail": {
+      "navigator_gpu": "absent",
+      "adapter_returned": false,
+      "adapter_kind": "unreported",
+      "vendor": "",
+      "architecture": "",
+      "module_output": "kind=2 vendor= arch="
+     }
+    },
+    {
+     "id": "jspi-probe-informational",
+     "status": "passed",
+     "detail": {
+      "webassembly_suspending": "function",
+      "webassembly_promising": "function",
+      "note": "recorded only; every scenario above ran on the explicit step state machine and none depends on JSPI"
+     }
+    }
+   ],
+   "side_origin_requests": {
+    "denied": 0,
+    "cors": 1,
+    "nocors": 1
+   },
+   "ungranted_origin_requests": 0,
+   "failures": []
+  }
+ },
+ "status": "observed-all-passed"
+}

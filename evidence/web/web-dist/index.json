@@ -1,0 +1,85 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-web-dist-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "note": "Local observations of the web-dist scenarios on one headless Linux host. No environment here is a support-ledger qualified state; no bundler flow (Vite, webpack, esbuild), CSP/Permissions-Policy fixture or production deployment was exercised.",
+ "compiler_sha256": "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1",
+ "receipts": [
+  {
+   "file": "playwright-chromium-1255.json",
+   "profile_id": "playwright-chromium-1255",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome for Testing 159.0.8154.6"
+  },
+  {
+   "file": "playwright-firefox-1572.json",
+   "profile_id": "playwright-firefox-1572",
+   "status": "observed-all-passed",
+   "engine": "Mozilla Firefox 159.0"
+  },
+  {
+   "file": "playwright-webkit-2388.json",
+   "profile_id": "playwright-webkit-2388",
+   "status": "unmeasured",
+   "engine": "Playwright cache webkit-2388 (WebKitGTK MiniBrowser)"
+  },
+  {
+   "file": "system-chrome.json",
+   "profile_id": "system-chrome",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome 158.0.8127.107"
+  },
+  {
+   "file": "system-edge.json",
+   "profile_id": "system-edge",
+   "status": "observed-all-passed",
+   "engine": "Microsoft Edge 158.0.4370.61"
+  },
+  {
+   "file": "system-epiphany.json",
+   "profile_id": "system-epiphany",
+   "status": "observed-all-passed",
+   "engine": "Web 50.6"
+  },
+  {
+   "file": "system-firefox.json",
+   "profile_id": "system-firefox",
+   "status": "observed-all-passed",
+   "engine": "Mozilla Firefox 161.0"
+  }
+ ],
+ "unmeasured_gates": [
+  {
+   "id": "playwright-webkit-2388",
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "missing_shared_libraries": [
+    "libicudata.so.74",
+    "libicui18n.so.74",
+    "libicuuc.so.74",
+    "libjpeg.so.8"
+   ],
+   "kind": "installed-but-not-runnable"
+  },
+  {
+   "id": "bundler-flows-vite-webpack-esbuild",
+   "reason": "only the unbundled ES-module layout was loaded; no Vite, webpack or esbuild relocated-output fixture exists (K028-AC01 bundler clause)"
+  },
+  {
+   "id": "csp-mime-and-worker-policy-fixtures",
+   "reason": "no policy file with a recorded SHA-256 was served; MIME, CSP, worker-src and frame-ancestors responses were not tested against a policy (K028-AC04)"
+  },
+  {
+   "id": "offline-cache-update-rollback",
+   "reason": "no service-worker cache eviction, update or rollback was run against this manifest (K028-AC02)"
+  },
+  {
+   "id": "gpu-shader-reflection-assets",
+   "reason": "no shader or reflection asset was produced or loaded; those sections are validated by fixtures only (PLAN-P010)"
+  },
+  {
+   "id": "safari-ios-android-windows-macos-hosts",
+   "reason": "no such host or device was run"
+  }
+ ]
+}

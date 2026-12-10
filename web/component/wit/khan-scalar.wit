@@ -1,0 +1,22 @@
+package khan:scalar@0.1.0;
+
+/// The one function the sample exports: the Khan scalar entry `add(i64, i64) -> i64`.
+interface ops {
+  add: func(a: s64, b: s64) -> s64;
+}
+
+/// The only host interface a sample may be granted. It carries a scalar and returns nothing.
+interface meter {
+  tick: func(count: s32);
+}
+
+/// No imports: the component has no host authority at all.
+world adder {
+  export ops;
+}
+
+/// Exactly one declared host import.
+world metered-adder {
+  import meter;
+  export ops;
+}

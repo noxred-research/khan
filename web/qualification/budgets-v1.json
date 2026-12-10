@@ -1,0 +1,466 @@
+{
+ "schema_version": 1,
+ "kind": "khan-web-budgets",
+ "note": "Declared BEFORE the recorded run. These are local execution-ticket-style budgets authored by lane P013-T05 for the local fixture app (the add and spin dists built by the production CLI) on this one shared Linux host. They are NOT product-approved release budgets, and no qualification follows from meeting them. A miss is retained as over-budget; the values are never tuned after a recorded run (a change is a new budgets-v2 file). Thresholds were calibrated once against a single exploratory Chrome run whose output is not retained.",
+ "scope": "local fixture app on this host; loopback http; shared-host-noisy",
+ "estimator": "nearest-rank percentile over the stated sample counts; statistic max/min use the sample max/min",
+ "budgets": [
+  {
+   "id": "payload.first_view_br_bytes",
+   "metric": "First-view response-body bytes the loopback server sent with Content-Encoding br (q11) for the add app: manifest + selected feature module + loader ES-module graph + the Worker file and the modules the Worker realm fetches again. Worst case over the cold launches of a pass; an engine that did not negotiate br is unmeasured, not compared.",
+   "domain": "wire-bytes",
+   "unit": "bytes",
+   "statistic": "max",
+   "direction": "max",
+   "threshold": 200000,
+   "adr": "K028-AC03",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "An exploratory Chrome run sent about 130 kB for this app, almost all of it the shared runtime ES modules (the Wasm is under 1 kB). 200 kB is that observation plus ~50 % headroom so the budget catches a regression of the module graph (a new unminified runtime module) without failing on engine differences. Not a product release budget."
+  },
+  {
+   "id": "payload.first_view_requests",
+   "metric": "Number of HTTP requests (all 200) between loader import and the end of one Worker job, per cold launch, worst case",
+   "domain": "request-count",
+   "unit": "requests",
+   "statistic": "max",
+   "direction": "max",
+   "threshold": 60,
+   "adr": "K028-AC03",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "Exploratory Chrome run: 44 requests (25 main realm + 19 in the Worker realm, which has its own module map). 60 leaves headroom for engine differences in preload/module fetching while still catching a graph that fans out."
+  },
+  {
+   "id": "payload.all_files_br_bytes",
+   "metric": "Sum of the brotli q11 sizes of every file in the add dist directory (khan.web.json plus the 27 listed files); computed statically from the dist, not observed by a browser",
+   "domain": "wire-bytes",
+   "unit": "bytes",
+   "statistic": "max",
+   "direction": "max",
+   "threshold": 120000,
+   "adr": "K028-AC03",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "Static size of everything the dist ships (all three feature sets, every module, the worker): 76.9 kB brotli in the exploratory run. 120 kB is ~55 % headroom; it bounds the deploy artifact a CDN must hold."
+  },
+  {
+   "id": "start.fresh_browser_ms",
+   "metric": "Loader module-graph import + loadWebPackage (fetch + verify + compile + instantiate) in the first document of a freshly launched browser, no-store HTTP; statistic max over the cold launches (the number of launches is recorded; it is small because each is a browser process start)",
+   "domain": "wall-clock",
+   "unit": "ms",
+   "statistic": "max",
+   "direction": "max",
+   "threshold": 500,
+   "adr": "K028-AC03",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "Exploratory Chrome run: ~14 ms on loopback. 500 ms is a loose bound for a shared host under load (load average above 20 on 24 cores was observed); it still fails on an accidental synchronous or serial-fetch regression. Loopback excludes network time, so this is not a user-facing start time."
+  },
+  {
+   "id": "start.fresh_document_ms",
+   "metric": "Same measurement in 30 fresh same-origin iframe documents inside an already running browser (own realm and module map, no-store HTTP); nearest-rank p95",
+   "domain": "wall-clock",
+   "unit": "ms",
+   "statistic": "p95",
+   "direction": "max",
+   "threshold": 250,
+   "adr": "K028-AC03",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "Exploratory Chrome run: tens of ms or less. 250 ms p95 tolerates scheduler noise on a shared host while failing a structural slowdown. N=30 gives p95 = the 29th ranked sample."
+  },
+  {
+   "id": "start.warm_load_ms",
+   "metric": "loadWebPackage end to end (fetch manifest + selected module, verify size/SHA-256 and byte-level feature inspection, compile, instantiate) repeated 30 times in the same document after the first load; nearest-rank p95",
+   "domain": "wall-clock",
+   "unit": "ms",
+   "statistic": "p95",
+   "direction": "max",
+   "threshold": 50,
+   "adr": "K028-AC03",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "Exploratory Chrome run: ~1.8 ms p95. 50 ms is the long-task threshold; a warm start that approaches it would be visible as jank."
+  },
+  {
+   "id": "compile.mvp.warm_ms",
+   "metric": "WebAssembly.compile(bytes) of the mvp module, 30 warm samples (the first compile is kept separately in the samples); nearest-rank p95. The engine timer resolution is recorded in the receipt and a sample under it reads as 0 or one tick",
+   "domain": "wall-clock",
+   "unit": "ms",
+   "statistic": "p95",
+   "direction": "max",
+   "threshold": 5,
+   "adr": "K028-AC03",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "The modules are under 1 kB; compile was below 1 ms in the exploratory run (one timer tick, 0.1 ms in Chrome headless). 5 ms still fails a pathological compile and is far above timer quantisation."
+  },
+  {
+   "id": "instantiate.mvp.warm_ms",
+   "metric": "WebAssembly.instantiate(module, imports) of the mvp module including imported/created linear memory, 30 warm samples; nearest-rank p95",
+   "domain": "wall-clock",
+   "unit": "ms",
+   "statistic": "p95",
+   "direction": "max",
+   "threshold": 5,
+   "adr": "K028-AC03",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "Same reasoning as compile: sub-millisecond in the exploratory run."
+  },
+  {
+   "id": "compile.simd128.warm_ms",
+   "metric": "WebAssembly.compile(bytes) of the simd128 module, 30 warm samples (the first compile is kept separately in the samples); nearest-rank p95. The engine timer resolution is recorded in the receipt and a sample under it reads as 0 or one tick",
+   "domain": "wall-clock",
+   "unit": "ms",
+   "statistic": "p95",
+   "direction": "max",
+   "threshold": 5,
+   "adr": "K028-AC03",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "The modules are under 1 kB; compile was below 1 ms in the exploratory run (one timer tick, 0.1 ms in Chrome headless). 5 ms still fails a pathological compile and is far above timer quantisation."
+  },
+  {
+   "id": "instantiate.simd128.warm_ms",
+   "metric": "WebAssembly.instantiate(module, imports) of the simd128 module including imported/created linear memory, 30 warm samples; nearest-rank p95",
+   "domain": "wall-clock",
+   "unit": "ms",
+   "statistic": "p95",
+   "direction": "max",
+   "threshold": 5,
+   "adr": "K028-AC03",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "Same reasoning as compile: sub-millisecond in the exploratory run."
+  },
+  {
+   "id": "compile.threads.warm_ms",
+   "metric": "WebAssembly.compile(bytes) of the threads module, 30 warm samples (the first compile is kept separately in the samples); nearest-rank p95. The engine timer resolution is recorded in the receipt and a sample under it reads as 0 or one tick",
+   "domain": "wall-clock",
+   "unit": "ms",
+   "statistic": "p95",
+   "direction": "max",
+   "threshold": 5,
+   "adr": "K028-AC03",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "The modules are under 1 kB; compile was below 1 ms in the exploratory run (one timer tick, 0.1 ms in Chrome headless). 5 ms still fails a pathological compile and is far above timer quantisation."
+  },
+  {
+   "id": "instantiate.threads.warm_ms",
+   "metric": "WebAssembly.instantiate(module, imports) of the threads module including imported/created linear memory, 30 warm samples; nearest-rank p95",
+   "domain": "wall-clock",
+   "unit": "ms",
+   "statistic": "p95",
+   "direction": "max",
+   "threshold": 5,
+   "adr": "K028-AC03",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "Same reasoning as compile: sub-millisecond in the exploratory run."
+  },
+  {
+   "id": "memory.wasm_declared_max_bytes",
+   "metric": "Largest declared linear-memory maximum across the three modules (defined or imported memory; an undeclared maximum counts as the 4 GiB wasm32 ceiling), from a byte-level read of the memory/import sections",
+   "domain": "wasm-linear-memory",
+   "unit": "bytes",
+   "statistic": "max",
+   "direction": "max",
+   "threshold": 16777216,
+   "adr": "K028-AC02",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "Equals max_memory_bytes of the manifest memory profile wasm32-web-default (16 MiB); a module declaring more than its profile is a defect the loader also refuses."
+  },
+  {
+   "id": "memory.wasm_observed_bytes",
+   "metric": "Largest linear-memory byteLength observed right after instantiating any of the three modules (Memory.buffer.byteLength)",
+   "domain": "wasm-linear-memory",
+   "unit": "bytes",
+   "statistic": "max",
+   "direction": "max",
+   "threshold": 16777216,
+   "adr": "K028-AC02",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "Observed memory must stay under the manifest memory profile ceiling (16 MiB). Exploratory run: 2 MiB."
+  },
+  {
+   "id": "memory.js_heap_used_after_work_bytes",
+   "metric": "performance.memory.usedJSHeapSize after loads, Worker jobs and spin runs; JS heap of the document only, not Wasm memory, not process memory; Chromium only and quantised by the engine",
+   "domain": "js-heap",
+   "unit": "bytes",
+   "statistic": "max",
+   "direction": "max",
+   "threshold": 33554432,
+   "adr": "K028-AC02",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "Exploratory Chrome: ~4 MB. 32 MiB catches a retained-instance leak across 100+ loads and jobs. Other engines are unmeasured by absence of the API."
+  },
+  {
+   "id": "memory.ua_specific_bytes",
+   "metric": "performance.measureUserAgentSpecificMemory().bytes (page + its Workers as the UA attributes them); needs a cross-origin isolated document, so only the isolated pass can measure it",
+   "domain": "ua-specific-memory",
+   "unit": "bytes",
+   "statistic": "max",
+   "direction": "max",
+   "threshold": 67108864,
+   "adr": "K028-AC02",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "Exploratory Chrome isolated pass: ~8 MB. 64 MiB bounds the attributed page memory including the 16 MiB Wasm ceiling with generous headroom."
+  },
+  {
+   "id": "memory.process_tree_pss_delta_kb",
+   "metric": "Growth of summed proportional set size (Pss from /proc/<pid>/smaps_rollup, every process of the browser process group, Xvfb helpers excluded) between the moment the document is first requested and the end of all work; the first sample is taken while the renderer for the page may not exist yet, so this includes renderer process creation. Sampled by the Node runner, a different domain from JS heap and Wasm memory",
+   "domain": "process-tree-pss",
+   "unit": "kB",
+   "statistic": "max",
+   "direction": "max",
+   "threshold": 262144,
+   "adr": "K028-AC02",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "Exploratory Chrome: 18-39 MB growth including renderer start. 256 MiB leaves room for Firefox content processes and Edge; PSS is a coarse whole-process-tree figure on a shared host and is not attributed to Wasm."
+  },
+  {
+   "id": "workers.max_live",
+   "metric": "Maximum number of concurrently live dedicated Workers created by runInWorker (Worker constructor instrumented in the page), over all jobs in the pass",
+   "domain": "worker-count",
+   "unit": "workers",
+   "statistic": "max",
+   "direction": "max",
+   "threshold": 1,
+   "adr": "K025-AC04",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "The scheduler is created with maxWorkers 1 per job and disposed after the job; the app must never hold more than one live Worker."
+  },
+  {
+   "id": "workers.first_message_p95_ms",
+   "metric": "Worker construct to its first message (the scalar Worker posts only its result, so this equals start + instantiate + run of add), 30 jobs; nearest-rank p95",
+   "domain": "wall-clock",
+   "unit": "ms",
+   "statistic": "p95",
+   "direction": "max",
+   "threshold": 100,
+   "adr": "K025-AC04",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "Exploratory Chrome: ~13 ms p95. 100 ms allows Worker process spin-up on a loaded host."
+  },
+  {
+   "id": "workers.end_to_end_p95_ms",
+   "metric": "runInWorker end to end (scheduler create, Worker spawn, job, terminate) for add(40,2), 30 jobs; nearest-rank p95",
+   "domain": "wall-clock",
+   "unit": "ms",
+   "statistic": "p95",
+   "direction": "max",
+   "threshold": 150,
+   "adr": "K025-AC04",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "Exploratory Chrome: ~13.5 ms p95; 150 ms allows scheduler/termination noise on a loaded host."
+  },
+  {
+   "id": "ui.loading_max_gap_ms",
+   "metric": "Largest gap between two consecutive 4 ms setInterval ticks of the main thread while 30 loadWebPackage calls run (includes a 250 ms settle before and 150 ms after the work; ticker restarts at the work start)",
+   "domain": "main-thread-gap",
+   "unit": "ms",
+   "statistic": "max",
+   "direction": "max",
+   "threshold": 50,
+   "adr": "K025-AC04",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "50 ms is the long-task threshold; loading must not block the main thread for that long. Exploratory Chrome: ~4-5 ms."
+  },
+  {
+   "id": "ui.worker_spin_max_gap_ms",
+   "metric": "Largest main-thread tick gap while spin(400000000) (~1.1 s of Wasm CPU) runs through runInWorker; max over 3 runs",
+   "domain": "main-thread-gap",
+   "unit": "ms",
+   "statistic": "max",
+   "direction": "max",
+   "threshold": 50,
+   "adr": "K025-AC04",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "The reason for the Worker route: CPU-bound work in a Worker must keep the main thread under the 50 ms long-task threshold. Exploratory Chrome: ~6 ms."
+  },
+  {
+   "id": "ui.main_spin_control_blocking_ms",
+   "metric": "CONTROL: largest main-thread tick gap while the same spin runs on the MAIN thread; min over 3 runs. Direction is min: the metric must be able to fail, so the main-thread route is required to be observed blocking",
+   "domain": "main-thread-gap",
+   "unit": "ms",
+   "statistic": "min",
+   "direction": "min",
+   "threshold": 500,
+   "adr": "K025-AC04",
+   "sections": [
+    "plain",
+    "isolated"
+   ],
+   "rationale": "spin takes ~1.1 s on this host; if the ticker gap during it is under 500 ms the ticker cannot detect blocking and every ui.* pass is meaningless. Exploratory Chrome: ~1.1 s."
+  },
+  {
+   "id": "hidden.worker_job_completed",
+   "metric": "Worker-run spin completes with the correct value in every run while the tab reports document.visibilityState hidden (1 = all completed, 0 = a job failed or differed); unmeasured unless the tab was confirmed hidden for the whole phase",
+   "domain": "visibility",
+   "unit": "boolean",
+   "statistic": "max",
+   "direction": "min",
+   "threshold": 1,
+   "adr": "K025-AC04",
+   "sections": [
+    "hidden-tab"
+   ],
+   "rationale": "A hidden tab must not break Worker-run Wasm jobs."
+  },
+  {
+   "id": "hidden.worker_spin_slowdown_ratio",
+   "metric": "Median Worker spin completion time hidden / median visible, 3 runs each, same tab",
+   "domain": "wall-clock",
+   "unit": "ratio",
+   "statistic": "max",
+   "direction": "max",
+   "threshold": 2.0,
+   "adr": "K025-AC04",
+   "sections": [
+    "hidden-tab"
+   ],
+   "rationale": "Browsers deprioritise hidden tabs; a hidden Worker spin more than twice as slow as visible would be a notable lifecycle regression. Exploratory Chrome: ~0.97."
+  },
+  {
+   "id": "hidden.load_ms",
+   "metric": "loadWebPackage completion time while the tab is hidden, 10 loads; nearest-rank p95",
+   "domain": "wall-clock",
+   "unit": "ms",
+   "statistic": "p95",
+   "direction": "max",
+   "threshold": 1000,
+   "adr": "K025-AC04",
+   "sections": [
+    "hidden-tab"
+   ],
+   "rationale": "Hidden timers are clamped to 1 s in Chromium, so a load that waits on one timer could take about a second; 1000 ms is that clamp. Exploratory Chrome: ~3 ms."
+  },
+  {
+   "id": "offline.staged_bytes",
+   "metric": "Response-body bytes the server sent while one explicit stage() ran: every release asset, identity-encoded (the offline cache verifies exact byte sizes/digests), worst case over 5 stagings",
+   "domain": "wire-bytes",
+   "unit": "bytes",
+   "statistic": "max",
+   "direction": "max",
+   "threshold": 300000,
+   "adr": "K028-AC02",
+   "sections": [
+    "offline"
+   ],
+   "rationale": "The release is the 27 dist files + khan.web.json + entry page + boot module = 278 451 bytes; 300 kB bounds it with ~8 % headroom so adding assets or double fetching is flagged."
+  },
+  {
+   "id": "offline.stage_ms",
+   "metric": "stage() latency in the service worker (fetch, verify size+digest, put, complete-marker verification, state write), 5 stagings from a clean cache; nearest-rank p95",
+   "domain": "wall-clock",
+   "unit": "ms",
+   "statistic": "p95",
+   "direction": "max",
+   "threshold": 2000,
+   "adr": "K028-AC02",
+   "sections": [
+    "offline"
+   ],
+   "rationale": "Exploratory Chrome: ~40 ms. 2 s allows a loaded host and slower CacheStorage engines."
+  },
+  {
+   "id": "offline.start_p95_ms",
+   "metric": "Start latency of the release entry page loaded from the service worker CacheStorage with the server refusing every release URL: iframe src to the boot module reporting add(40,2)=42; 15 starts; nearest-rank p95",
+   "domain": "wall-clock",
+   "unit": "ms",
+   "statistic": "p95",
+   "direction": "max",
+   "threshold": 500,
+   "adr": "K028-AC02",
+   "sections": [
+    "offline"
+   ],
+   "rationale": "Exploratory Chrome: p50 ~75 ms and p95 ~155 ms under load (each asset is re-verified by SHA-256 on every response). 500 ms is a loose interactive bound."
+  },
+  {
+   "id": "offline.network_requests",
+   "metric": "Requests for release URLs that reached the server during the offline starts (the server refuses them with 503); must be 0 for a genuinely offline start",
+   "domain": "request-count",
+   "unit": "requests",
+   "statistic": "max",
+   "direction": "max",
+   "threshold": 0,
+   "adr": "K028-AC02",
+   "sections": [
+    "offline"
+   ],
+   "rationale": "Offline means the service worker answered every release request from its cache."
+  },
+  {
+   "id": "offline.executed",
+   "metric": "All offline starts executed add(40,2) to 42 through the release page (1 = yes)",
+   "domain": "visibility",
+   "unit": "boolean",
+   "statistic": "max",
+   "direction": "min",
+   "threshold": 1,
+   "adr": "K028-AC02",
+   "sections": [
+    "offline"
+   ],
+   "rationale": "An offline start that does not run the app is not an offline start."
+  }
+ ]
+}

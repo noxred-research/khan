@@ -1,0 +1,135 @@
+{
+ "browser": {
+  "flags": [],
+  "launches": 1,
+  "relaunches": 0
+ },
+ "engine": {
+  "executable": "~/.cache/ms-playwright/webkit-2370/minibrowser-gtk/MiniBrowser",
+  "family": "webkit",
+  "missing_shared_libraries": [
+   "libicudata.so.74",
+   "libicui18n.so.74",
+   "libicuuc.so.74",
+   "libjpeg.so.8"
+  ],
+  "source": "Playwright cache webkit-2370 (WebKitGTK MiniBrowser)"
+ },
+ "host": {
+  "arch": "x64",
+  "display": "xvfb (headed)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "os": "Fedora Linux 44 (i3)"
+ },
+ "inputs": {
+  "compiler": {
+   "path": "/tmp/ca/khan",
+   "sha256": "5453ab3189cde05baf8708ff5e097f47cdcd003899653a290d49590d46b2c0ab"
+  },
+  "component": {
+   "khan_artifact": {
+    "export": "khan_616464",
+    "path": "khan-artifact/add.wasm",
+    "sha256": "a9f9b36007490d71641b89dd4a218082e9e642821dfae8d5b85e1db2f098abfb",
+    "size": 634
+   },
+   "packages": {
+    "adder": {
+     "component_sha256": "80e1ab334487a0645f9b4d6bca93eeae41a5eabfcd3774eca5fa1e4831231224",
+     "mismatch": null,
+     "world": "khan:scalar/adder@0.1.0"
+    },
+    "extra-export": {
+     "component_sha256": "66f4b7e1b66b5af75fb6e1a21ee5059d8e787b18306bd1eeba64adf4cafa9f74",
+     "mismatch": "C003",
+     "world": "khan:scalar/adder@0.1.0"
+    },
+    "metered-adder": {
+     "component_sha256": "fad1b78a5c7d61ba7cb4c6f7d53a1c596d5b579f970b12f3921d76b11d84f81b",
+     "mismatch": null,
+     "world": "khan:scalar/metered-adder@0.1.0"
+    },
+    "undeclared-host": {
+     "component_sha256": "e310585785d72e4e983d0b5450aa50afe0a32863bcfd241f214d5d75211c9a01",
+     "mismatch": "C002",
+     "world": "khan:scalar/adder@0.1.0"
+    },
+    "wasi-random": {
+     "component_sha256": "5dfaab85939e2bc2de466d79660c005b1b5ead330ce40a1d5cb73e9d9431bfe5",
+     "mismatch": "C002",
+     "world": "khan:scalar/adder@0.1.0"
+    },
+    "wrong-version": {
+     "component_sha256": "03ac4aea0b08896f157a330209cb2c5288d1185734991b47def86a616167b834",
+     "mismatch": "C003",
+     "world": "khan:scalar/adder@0.1.0"
+    }
+   },
+   "toolchain": {
+    "jco": {
+     "binary_sha256": null,
+     "version": "1.42.0"
+    },
+    "wasm-tools": {
+     "binary_sha256": "694cb37dcda84a5d557334c1db882b986e43061abdb0af976b41b1614ee4530b",
+     "version": "1.263.0"
+    },
+    "wasmtime": {
+     "binary_sha256": "983e57573a320cf44c93ccaa571a25640cf38b15e8e14160aa7bb919336caae8",
+     "version": "50.0.1"
+    }
+   },
+   "wit_sha256": "a7318b9000901113450c98ba21c416f80ca51d127d14837c3053f3edf2c7bdc5"
+  },
+  "host_fixtures": {
+   "ambient": "ef18bed09e9b84aa51094e00d791e8adfd72fd80f5ed56a485a42d0b28ba07b9",
+   "fetch": "e3f20d45aa81fd98fc65e496561e41be12f7d990bb60914457a1cb552080a774",
+   "fetch-ungranted": "e3f20d45aa81fd98fc65e496561e41be12f7d990bb60914457a1cb552080a774",
+   "forbidden-device": "134fed6adbbda467a8074212919351e49dc2534f6ffeef33b75918da07c71123",
+   "wasi": "2304cd242a97cf1b2dbd5bdacf45c3b16f625cb50a1d8c2f7715a2d52538fc18"
+  },
+  "policy": {
+   "file": "khan/web/host-authority-world.policy.json",
+   "header_sets": [
+    "document",
+    "plugin",
+    "worker",
+    "assets",
+    "data",
+    "granted_origin",
+    "nocors_origin"
+   ],
+   "lint": {
+    "codes": [],
+    "ok": true
+   },
+   "packaged_sha256": "3282b1a190625df7a29b9ba3a44282d18fc37c36519af413ba1ba828ed057511",
+   "sha256sums_entry": "3282b1a190625df7a29b9ba3a44282d18fc37c36519af413ba1ba828ed057511  host-authority-world.policy.json",
+   "shipped_equals_packaged": true,
+   "shipped_sha256": "3282b1a190625df7a29b9ba3a44282d18fc37c36519af413ba1ba828ed057511"
+  },
+  "variants": [
+   "shipped",
+   "mutant-document-connect-src-open",
+   "mutant-no-permissions-policy",
+   "mutant-no-frame-ancestors",
+   "mutant-plugin-not-sandboxed",
+   "mutant-plugin-same-origin",
+   "mutant-worker-connect-src-open",
+   "mutant-assets-without-csp",
+   "mutant-no-wasm-unsafe-eval",
+   "mutant-granted-origin-without-cors"
+  ]
+ },
+ "kind": "khan-browser-host-world-receipt",
+ "measured_at_utc": "2026-11-14T06:29:27.593Z",
+ "profile_id": "playwright-webkit-2370",
+ "publication_authorized": false,
+ "qualification": "not-qualified",
+ "reason": "browser exited: {\"exit\":127,\"signal\":null}; missing shared libraries: libicudata.so.74, libicui18n.so.74, libicuuc.so.74, libjpeg.so.8",
+ "schema_version": 1,
+ "scope": "K021-AC02/03/04: component adapter route, khan-web-host-v1 loader, shipped host-authority policy file (CSP, CORS, Permissions-Policy, frame-ancestors, CSP sandbox) and hostile page/Worker/plugin-frame probes on one local engine over loopback HTTP; the shipped policy plus eight weakened variants each of which must be detected",
+ "status": "unmeasured",
+ "stderr_tail": "",
+ "variants": []
+}

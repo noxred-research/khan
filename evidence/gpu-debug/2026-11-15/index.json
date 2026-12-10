@@ -1,0 +1,844 @@
+{
+  "schemaVersion": 1,
+  "kind": "khan-gpu-debug-evidence-index",
+  "task": "P004-T06",
+  "acceptanceLinks": [
+    "K007-AC03",
+    "K010-AC04"
+  ],
+  "date": "2026-11-15",
+  "status": "experimental; evidence only, not a qualification and not marked verified",
+  "codeCommit": "742356d292d10234ac431178dc8f436741120777",
+  "codeNote": "Bundles, nsys and ncu runs were produced from the working tree whose gpu*.rs, tests, example and tools files equal this commit (formatting-only changes followed the nsys/ncu runs; the hardware test was re-run afterwards and produced byte-identical cubins). The shared tree also held other agents' uncommitted work.",
+  "host": {
+    "gpu": "NVIDIA GeForce RTX 5090 (sm_120)",
+    "driver": "620.70.06",
+    "os": "Linux 7.3.3-200.fc44.x86_64"
+  },
+  "tools": {
+    "llc": "LLVM version 22.1.8",
+    "ptxas": "Cuda compilation tools, release 12.9, V12.9.86 Build cuda_12.9.r12.9/compiler.36037853_0",
+    "nvdisasm": "Cuda compilation tools, release 12.9, V12.9.88 Build cuda_12.9.r12.9/compiler.36061206_0",
+    "cuobjdump": "Cuda compilation tools, release 12.9, V12.9.82 Build cuda_12.9.r12.9/compiler.36001619_0",
+    "nsys": "NVIDIA Nsight Systems version 2025.1.3.140-251335620677v0",
+    "ncu": "Copyright (c) 2018-2025 NVIDIA Corporation Version 2025.2.1.0 (build 35987062) (public-release)",
+    "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "python": "Python 3.14.10"
+  },
+  "scope": [
+    "Private native-program-lines-v1 debug bundles for histogram, reduce, scan, transpose, softmax and three tile matmul schedules (sm_120).",
+    "nsys launch-record correlation only: kernel entry name, grid, block, registersPerThread, shared/local memory, instance counts. Not counter, SASS-metric or source-level profiling.",
+    "ncu counter profiling was denied (ERR_NVGPUCTRPERM); the denial is retained. No permission bypass, sudo or driver parameter was used."
+  ],
+  "results": {
+    "nsysCorrelation": {
+      "result": "pass",
+      "launches": 14,
+      "programs": [
+        "histogram",
+        "reduce",
+        "scan",
+        "transpose",
+        "softmax",
+        "tile-matmul",
+        "tile-matmul-tiled-cpasync"
+      ],
+      "registerFloorObservation": 16,
+      "registerRelations": {
+        "equal": 6,
+        "raised-to-observed-floor": 8,
+        "mismatch": 0
+      },
+      "notExecutedButBundled": [
+        "tile-matmul-mma-f16"
+      ]
+    },
+    "ncuDenial": {
+      "result": "denied",
+      "exitCode": 1,
+      "denialLines": [
+        "==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM"
+      ]
+    },
+    "hardwareTest": "rtx5090_debug_sealed_native_programs_match_cpu_references_with_inspected_cubin_digests passed (bit-exact vs CPU oracles; runtime cubin digests equal the bundle receipts) in the nsys run, in the ncu run and in a later re-run",
+    "testsObserved": {
+      "cargo test -j8 --lib native_debug_rejection_tests": "9 passed (run in a copy of the tree without the concurrently broken src/acp module, which did not compile in lib-test mode)",
+      "cargo test -j8 --test gpu_native_debug": "6 passed, 1 ignored (hardware)",
+      "cargo test -j8 --test gpu_native_program_debug": "5 passed, 1 ignored (hardware, run separately: passed)",
+      "cargo test -j8 --test nvptx --test cuda_native_images": "nvptx 8 passed; cuda_native_images 6 passed, 1 ignored",
+      "python3 khan/tools/test_gpu_profile_correlation.py": "16 passed"
+    }
+  },
+  "reproducibility": {
+    "byteIdentical": "Across the hardware-test publication, a later re-run and the example command, kernel.ll, kernel.ptx, kernel.cubin, kernel.sass, line-map.json, reflection.json, the sealed virtual file and the Khan source snapshot are byte-identical (diff -r).",
+    "notByteIdentical": "ptxas-report.txt holds a wall-clock \"Compile time = N ms\" line, so it and every receipt that hashes it (receipt.json, program-receipt.json) differ between runs; the cubin digests inside them do not."
+  },
+  "commands": [
+    {
+      "id": "bundles-example",
+      "purpose": "regenerate a program bundle without a device (one per family; sources are committed files)",
+      "commands": [
+        "cargo run --manifest-path khan/Cargo.toml --example native_gpu_program_debug -- histogram sm_120 <new-dir>/histogram khan/examples/gpu-ports/histogram.kh 1000 7",
+        "cargo run --manifest-path khan/Cargo.toml --example native_gpu_program_debug -- reduce sm_120 <new-dir>/reduce khan/tests/fixtures/collective-reduce.kh 5000",
+        "cargo run --manifest-path khan/Cargo.toml --example native_gpu_program_debug -- scan sm_120 <new-dir>/scan khan/tests/fixtures/collective-scan.kh 5000",
+        "cargo run --manifest-path khan/Cargo.toml --example native_gpu_program_debug -- transpose sm_120 <new-dir>/transpose khan/tests/fixtures/transpose-f32.kh 20 30",
+        "cargo run --manifest-path khan/Cargo.toml --example native_gpu_program_debug -- softmax sm_120 <new-dir>/softmax 4 300",
+        "cargo run --manifest-path khan/Cargo.toml --example native_gpu_program_debug -- tile-matmul sm_120 <new-dir>/tile-matmul khan/examples/gpu-ports/tile-matmul.kh 40 50 60",
+        "cargo run --manifest-path khan/Cargo.toml --example native_gpu_program_debug -- tile-matmul sm_120 <new-dir>/tile-matmul-tiled-cpasync khan/examples/gpu-ports/tile-matmul.kh 40 50 60 tiled-cpasync",
+        "cargo run --manifest-path khan/Cargo.toml --example native_gpu_program_debug -- tile-matmul sm_120 <new-dir>/tile-matmul-mma-f16 khan/examples/gpu-ports/tile-matmul.kh 40 50 60 mma-f16"
+      ]
+    },
+    {
+      "id": "hardware-nsys",
+      "purpose": "run the hardware test under nsys (CUDA trace only); the test publishes bundles/",
+      "commands": [
+        "CUDA_DISABLE_PTX_JIT=1 KHAN_NATIVE_PROGRAM_DEBUG_BUNDLE=<new-dir>/bundles nsys profile --trace=cuda --sample=none --cpuctxsw=none --output=<out>/native-program-debug cargo test -j8 --test gpu_native_program_debug rtx5090 -- --ignored --nocapture",
+        "nsys export --type sqlite --output <out>/native-program-debug.sqlite <out>/native-program-debug.nsys-rep"
+      ]
+    },
+    {
+      "id": "correlate",
+      "purpose": "join nsys launch rows with the sealed images",
+      "commands": [
+        "python3 khan/tools/gpu_profile_correlation.py correlate --sqlite <out>/native-program-debug.sqlite --bundles <new-dir>/bundles --programs histogram,reduce,scan,transpose,softmax,tile-matmul,tile-matmul-tiled-cpasync --out nsys-launch-correlation.json --command '<the nsys command above>' --nsys-version \"$(nsys --version | head -1)\""
+      ]
+    },
+    {
+      "id": "ncu-denial",
+      "purpose": "one ncu attempt on the same hardware test (kernel filter matches the native program entry symbols khan_native_*; the elementwise symbols khan_kernel_* are not in this test)",
+      "commands": [
+        "CUDA_DISABLE_PTX_JIT=1 KHAN_NATIVE_PROGRAM_DEBUG_BUNDLE=<new-dir> ncu --target-processes all --set basic --kernel-name 'regex:^khan_native_' --export <out> cargo test -j8 --test gpu_native_program_debug rtx5090 -- --ignored --nocapture > ncu-output.txt 2>&1   # exit code 1",
+        "python3 khan/tools/gpu_profile_correlation.py ncu-denial --output ncu-output.txt --exit-code 1 --command <the ncu command> --ncu-version <ncu --version> --driver <nvidia-smi driver> --device \"NVIDIA GeForce RTX 5090 (sm_120)\" --out ncu-counter-denial.json"
+      ]
+    },
+    {
+      "id": "tests",
+      "purpose": "regression and new tests",
+      "commands": [
+        "cargo test -j8 --lib native_debug_rejection_tests",
+        "cargo test -j8 --test gpu_native_debug",
+        "cargo test -j8 --test gpu_native_program_debug",
+        "cargo test -j8 --test nvptx --test cuda_native_images",
+        "CUDA_DISABLE_PTX_JIT=1 cargo test -j8 --test gpu_native_program_debug rtx5090 -- --ignored --nocapture",
+        "python3 khan/tools/test_gpu_profile_correlation.py"
+      ]
+    }
+  ],
+  "limitations": [
+    "Line correlation targets generated kernel LLVM text; Khan source is a program-level tensor-word span; softmax has no Khan source word.",
+    "registersPerThread equals the ptxas register count only for images with 16 or more registers; images with fewer (8, 12, 14) are reported as 16 by the launch record. The floor 16 is an observation on this host, not a documented guarantee.",
+    "No hardware counters, stall reasons, SASS metrics or timing were collected; ncu is denied.",
+    "The tensor-core f16 schedule bundle is compiled and inspected but was not executed or profiled.",
+    "One host, one driver, sm_120 only; pinned tools only."
+  ],
+  "files": [
+    {
+      "path": "bundles/histogram/kernel-00-khan_native_fill_u32/kernel.cubin",
+      "sha256": "3900f720baec52e43f7fd90fbe28c4c33cc25d64f324f1d3b1127d7a8bf905ea",
+      "bytes": 9016,
+      "role": "native-cubin"
+    },
+    {
+      "path": "bundles/histogram/kernel-00-khan_native_fill_u32/kernel.ll",
+      "sha256": "8d9494c7e1cc2f0b11e5ae1af3c932e78b618bfda757d2340ae587c3fb6ea8e5",
+      "bytes": 2918,
+      "role": "debug-annotated-llvm"
+    },
+    {
+      "path": "bundles/histogram/kernel-00-khan_native_fill_u32/kernel.ptx",
+      "sha256": "a69dfda3cdb20808afadab6dce0618d6514376fb1b81fd21c6332c4335174d11",
+      "bytes": 3794,
+      "role": "ptx"
+    },
+    {
+      "path": "bundles/histogram/kernel-00-khan_native_fill_u32/kernel.sass",
+      "sha256": "b744ef216c00d555d931c5e68a75f562254ee5c626f38065e034e2abac020042",
+      "bytes": 4243,
+      "role": "nvdisasm-sass-with-line-info"
+    },
+    {
+      "path": "bundles/histogram/kernel-00-khan_native_fill_u32/khan-e72ce201e6eaa31e81e508b1eb441459081af21845fc53fd1cda5ae2febf7d2d.ll",
+      "sha256": "e72ce201e6eaa31e81e508b1eb441459081af21845fc53fd1cda5ae2febf7d2d",
+      "bytes": 1145,
+      "role": "sealed-virtual-file (ordinary generated LLVM, content-addressed)"
+    },
+    {
+      "path": "bundles/histogram/kernel-00-khan_native_fill_u32/line-map.json",
+      "sha256": "6acf41b4ad78b4c3445450709df58e4b45a81e16c5d4d4827a931e9c0e2708a7",
+      "bytes": 2275,
+      "role": "line-map"
+    },
+    {
+      "path": "bundles/histogram/kernel-00-khan_native_fill_u32/ptxas-report.txt",
+      "sha256": "515922364c91bb5c35c3fa740c8d9dccd93db9d957c0411728f596e4db74afe3",
+      "bytes": 324,
+      "role": "ptxas-resource-report (contains a wall-clock Compile time line)"
+    },
+    {
+      "path": "bundles/histogram/kernel-00-khan_native_fill_u32/receipt.json",
+      "sha256": "a335d91a9492a01cf5588e0dc76b098e5e6df1fd831e44b33deb7b4c36b6a079",
+      "bytes": 3709,
+      "role": "per-kernel-receipt"
+    },
+    {
+      "path": "bundles/histogram/kernel-00-khan_native_fill_u32/reflection.json",
+      "sha256": "43fd5cd62f777a870983cf70850d8eeed20335ddf28b4b1ecdf9674db6abfc5f",
+      "bytes": 929,
+      "role": "reflection"
+    },
+    {
+      "path": "bundles/histogram/kernel-01-khan_native_histogram_u32/kernel.cubin",
+      "sha256": "4d288fb6e7fa1efbe47dd083e5e1455079a35365f6130265c7c46dc41a8cfdca",
+      "bytes": 9968,
+      "role": "native-cubin"
+    },
+    {
+      "path": "bundles/histogram/kernel-01-khan_native_histogram_u32/kernel.ll",
+      "sha256": "02d90a68b741ce5275e32c45b574852d48bcdb8d43c01e1d625e760bc58b66b4",
+      "bytes": 3540,
+      "role": "debug-annotated-llvm"
+    },
+    {
+      "path": "bundles/histogram/kernel-01-khan_native_histogram_u32/kernel.ptx",
+      "sha256": "35d02326e6971fc6afc493387c5eb5d76aa909db87bd07b599d64f7bd8e72a43",
+      "bytes": 4928,
+      "role": "ptx"
+    },
+    {
+      "path": "bundles/histogram/kernel-01-khan_native_histogram_u32/kernel.sass",
+      "sha256": "eca30e3c083c8579844c1912e72deadd9c204ea669b6446a3cf1105392bb2c35",
+      "bytes": 5657,
+      "role": "nvdisasm-sass-with-line-info"
+    },
+    {
+      "path": "bundles/histogram/kernel-01-khan_native_histogram_u32/khan-9fd5682d302be3ab285c68e9f501b092d41a72ff79ca1d24b19cce0f3ad54891.ll",
+      "sha256": "9fd5682d302be3ab285c68e9f501b092d41a72ff79ca1d24b19cce0f3ad54891",
+      "bytes": 1457,
+      "role": "sealed-virtual-file (ordinary generated LLVM, content-addressed)"
+    },
+    {
+      "path": "bundles/histogram/kernel-01-khan_native_histogram_u32/line-map.json",
+      "sha256": "384b7dd941b1ebda5d4b8beba5f8e5ed2ca8a7369c77f79b3572eb742091dd86",
+      "bytes": 2598,
+      "role": "line-map"
+    },
+    {
+      "path": "bundles/histogram/kernel-01-khan_native_histogram_u32/ptxas-report.txt",
+      "sha256": "b27028e7caa7ad058443e99f7dd67c0b08e3262c769129710cf9fada331cef5a",
+      "bytes": 334,
+      "role": "ptxas-resource-report (contains a wall-clock Compile time line)"
+    },
+    {
+      "path": "bundles/histogram/kernel-01-khan_native_histogram_u32/receipt.json",
+      "sha256": "7afa543d5121a8fce64eae7fdb1d3bba2b8a8fe887f60353764a0137e30a81a7",
+      "bytes": 3961,
+      "role": "per-kernel-receipt"
+    },
+    {
+      "path": "bundles/histogram/kernel-01-khan_native_histogram_u32/reflection.json",
+      "sha256": "33a6d79f9e694ac877e31e37e2d75c7cc2ca7e7ba750b53d84ce3040becefb1a",
+      "bytes": 1176,
+      "role": "reflection"
+    },
+    {
+      "path": "bundles/histogram/khan-db540b58bb9cbde88fb08f9c0876eaf3bb423ac9173067601a18b92b3d606123.kh",
+      "sha256": "db540b58bb9cbde88fb08f9c0876eaf3bb423ac9173067601a18b92b3d606123",
+      "bytes": 422,
+      "role": "khan-source-snapshot (committed example/fixture source)"
+    },
+    {
+      "path": "bundles/histogram/program-receipt.json",
+      "sha256": "ac39b6bfd02678dfe30c4854cb236411a2c4172a576237c2d98f341f075f434e",
+      "bytes": 2807,
+      "role": "program-receipt"
+    },
+    {
+      "path": "bundles/reduce/kernel-00-khan_native_reduce_u32_w64/kernel.cubin",
+      "sha256": "9b9389a7075e7c56b09ef797c47b7b7bfc23054f94726aaf3a0d47e28e780f5b",
+      "bytes": 14944,
+      "role": "native-cubin"
+    },
+    {
+      "path": "bundles/reduce/kernel-00-khan_native_reduce_u32_w64/kernel.ll",
+      "sha256": "c71781a13ac1981f54ec337c1d6ac5fb1d923f964ec78165e0148332e324843f",
+      "bytes": 13244,
+      "role": "debug-annotated-llvm"
+    },
+    {
+      "path": "bundles/reduce/kernel-00-khan_native_reduce_u32_w64/kernel.ptx",
+      "sha256": "6bf5969c3abb3b044e697a4276b9bd5565c3e528b437ae2ba78413ce494092e4",
+      "bytes": 14756,
+      "role": "ptx"
+    },
+    {
+      "path": "bundles/reduce/kernel-00-khan_native_reduce_u32_w64/kernel.sass",
+      "sha256": "2f210250cb418a9dcf9d93db311fae21bd2f385e76e62890506f577e169270a2",
+      "bytes": 14818,
+      "role": "nvdisasm-sass-with-line-info"
+    },
+    {
+      "path": "bundles/reduce/kernel-00-khan_native_reduce_u32_w64/khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll",
+      "sha256": "7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db",
+      "bytes": 6115,
+      "role": "sealed-virtual-file (ordinary generated LLVM, content-addressed)"
+    },
+    {
+      "path": "bundles/reduce/kernel-00-khan_native_reduce_u32_w64/line-map.json",
+      "sha256": "85016e26cae0cfc3a317040b2faf2aaf2cb4945ea080d05120b942d616322b07",
+      "bytes": 8209,
+      "role": "line-map"
+    },
+    {
+      "path": "bundles/reduce/kernel-00-khan_native_reduce_u32_w64/ptxas-report.txt",
+      "sha256": "14f21d920a2d6cfa12704340596d4556875324f855de0193b00a8dd6d4f9ba68",
+      "bytes": 353,
+      "role": "ptxas-resource-report (contains a wall-clock Compile time line)"
+    },
+    {
+      "path": "bundles/reduce/kernel-00-khan_native_reduce_u32_w64/receipt.json",
+      "sha256": "9603ba63d8eb1844da849f9724f10569de6a1255d178856c8df7dbe595d45700",
+      "bytes": 3957,
+      "role": "per-kernel-receipt"
+    },
+    {
+      "path": "bundles/reduce/kernel-00-khan_native_reduce_u32_w64/reflection.json",
+      "sha256": "19bc2d94953505bd1140a54abb5cd137099aca50d163111fd16959fccec98a99",
+      "bytes": 1170,
+      "role": "reflection"
+    },
+    {
+      "path": "bundles/reduce/khan-7b5e28341df9a26bfc53d85c143c4db9e0cc139919ad4b3adbd9d5936829ef8f.kh",
+      "sha256": "7b5e28341df9a26bfc53d85c143c4db9e0cc139919ad4b3adbd9d5936829ef8f",
+      "bytes": 179,
+      "role": "khan-source-snapshot (committed example/fixture source)"
+    },
+    {
+      "path": "bundles/reduce/program-receipt.json",
+      "sha256": "c6121a79ab172d3727fc54a815c477c7be36413149dc3210afa0bc5160447053",
+      "bytes": 2194,
+      "role": "program-receipt"
+    },
+    {
+      "path": "bundles/scan/kernel-00-khan_native_scan_u32_w64/kernel.cubin",
+      "sha256": "3b24742955818822f856224004c61420c72b1e501062ec23a4dca010f52c52e7",
+      "bytes": 19840,
+      "role": "native-cubin"
+    },
+    {
+      "path": "bundles/scan/kernel-00-khan_native_scan_u32_w64/kernel.ll",
+      "sha256": "d92ef6aa5d209ebef2b1d735a464704510f6cdd5b97d7ed3086bf264adb02144",
+      "bytes": 26280,
+      "role": "debug-annotated-llvm"
+    },
+    {
+      "path": "bundles/scan/kernel-00-khan_native_scan_u32_w64/kernel.ptx",
+      "sha256": "f6507bf8df5e819c042aa97766ee88f220e879df05165eeabf61049d038cf0ba",
+      "bytes": 24737,
+      "role": "ptx"
+    },
+    {
+      "path": "bundles/scan/kernel-00-khan_native_scan_u32_w64/kernel.sass",
+      "sha256": "2f7cbed4baa346eab8ca83d758a176c5c53319a4de77a66f3c3d6de4d2efd060",
+      "bytes": 24934,
+      "role": "nvdisasm-sass-with-line-info"
+    },
+    {
+      "path": "bundles/scan/kernel-00-khan_native_scan_u32_w64/khan-5c9f2f9ee35ce59196e6ed4735ade461f03b7f7082906aaa165c18cd40c8930e.ll",
+      "sha256": "5c9f2f9ee35ce59196e6ed4735ade461f03b7f7082906aaa165c18cd40c8930e",
+      "bytes": 11848,
+      "role": "sealed-virtual-file (ordinary generated LLVM, content-addressed)"
+    },
+    {
+      "path": "bundles/scan/kernel-00-khan_native_scan_u32_w64/line-map.json",
+      "sha256": "696ae1f2179a17bed2df9268ee8b0560ea5c6f0fb851a3c2185cba9ae9f36916",
+      "bytes": 15957,
+      "role": "line-map"
+    },
+    {
+      "path": "bundles/scan/kernel-00-khan_native_scan_u32_w64/ptxas-report.txt",
+      "sha256": "7ccb22f5e607b169c353363950d2da33a6e188817b7bade854c2891e7c01e524",
+      "bytes": 349,
+      "role": "ptxas-resource-report (contains a wall-clock Compile time line)"
+    },
+    {
+      "path": "bundles/scan/kernel-00-khan_native_scan_u32_w64/receipt.json",
+      "sha256": "6fb7950357aa13860bc1d151c37d62599d14bf3790eee62531c8f317a96ac5d1",
+      "bytes": 4197,
+      "role": "per-kernel-receipt"
+    },
+    {
+      "path": "bundles/scan/kernel-00-khan_native_scan_u32_w64/reflection.json",
+      "sha256": "1a65cec07a4d6689054b4399e6b63b436bdacd67614273329673911413b06191",
+      "bytes": 1412,
+      "role": "reflection"
+    },
+    {
+      "path": "bundles/scan/kernel-01-khan_native_scan_top_u32_w64/kernel.cubin",
+      "sha256": "61a7c66c352ca4b0de07455ccd069f7feff768ea3ccf9990e272d752481c4b59",
+      "bytes": 18616,
+      "role": "native-cubin"
+    },
+    {
+      "path": "bundles/scan/kernel-01-khan_native_scan_top_u32_w64/kernel.ll",
+      "sha256": "ef5dcbe891d4c982a0ddc54281095582a2f33112dfdfb68673dadc03fb631f59",
+      "bytes": 25324,
+      "role": "debug-annotated-llvm"
+    },
+    {
+      "path": "bundles/scan/kernel-01-khan_native_scan_top_u32_w64/kernel.ptx",
+      "sha256": "08c7f1804df34cfb393709d4894a7397bec0b9aec100cbcf8ebb21dd30df0f56",
+      "bytes": 23030,
+      "role": "ptx"
+    },
+    {
+      "path": "bundles/scan/kernel-01-khan_native_scan_top_u32_w64/kernel.sass",
+      "sha256": "9796cc996eb9b99d5986e69be37241c304026055c5a8d20494fd298aec3a68b2",
+      "bytes": 22985,
+      "role": "nvdisasm-sass-with-line-info"
+    },
+    {
+      "path": "bundles/scan/kernel-01-khan_native_scan_top_u32_w64/khan-2e50953b9c008186c7ce89ec0eda5aa231e80eb2e74ddfee052589fa8541f41b.ll",
+      "sha256": "2e50953b9c008186c7ce89ec0eda5aa231e80eb2e74ddfee052589fa8541f41b",
+      "bytes": 11388,
+      "role": "sealed-virtual-file (ordinary generated LLVM, content-addressed)"
+    },
+    {
+      "path": "bundles/scan/kernel-01-khan_native_scan_top_u32_w64/line-map.json",
+      "sha256": "3ffcfac0940e8b724ed4c283b728d379fbcb6a8d58ba465a4b6214ae9471ddf4",
+      "bytes": 15432,
+      "role": "line-map"
+    },
+    {
+      "path": "bundles/scan/kernel-01-khan_native_scan_top_u32_w64/ptxas-report.txt",
+      "sha256": "16e832c5dfe39f39e89c08d9340b8befae8ffa3cb537ddb20c33ccedc97b3edf",
+      "bytes": 357,
+      "role": "ptxas-resource-report (contains a wall-clock Compile time line)"
+    },
+    {
+      "path": "bundles/scan/kernel-01-khan_native_scan_top_u32_w64/receipt.json",
+      "sha256": "cc77f302a234713b724a0e13cd1aa373f6b8730c6deed1099bd1eeec46b15ca3",
+      "bytes": 3963,
+      "role": "per-kernel-receipt"
+    },
+    {
+      "path": "bundles/scan/kernel-01-khan_native_scan_top_u32_w64/reflection.json",
+      "sha256": "159ae4411606d6d986109dc5d771f71981b04972c10df3abdb8192bef6f3cbde",
+      "bytes": 1174,
+      "role": "reflection"
+    },
+    {
+      "path": "bundles/scan/kernel-02-khan_native_offset_u32/kernel.cubin",
+      "sha256": "fd7105941a5754c55b28ef9426db8b0362518ba294c1a9b43d7bfb5ce2b79f2f",
+      "bytes": 9840,
+      "role": "native-cubin"
+    },
+    {
+      "path": "bundles/scan/kernel-02-khan_native_offset_u32/kernel.ll",
+      "sha256": "b28a0c9fc2fe2db43d55b7390765f906433e022f9cde682eb50738b69b3bd7d8",
+      "bytes": 3633,
+      "role": "debug-annotated-llvm"
+    },
+    {
+      "path": "bundles/scan/kernel-02-khan_native_offset_u32/kernel.ptx",
+      "sha256": "684c1b48b4f675466b822881f0efce8cc8e387c2b9430be0904243d1cd27afdc",
+      "bytes": 4745,
+      "role": "ptx"
+    },
+    {
+      "path": "bundles/scan/kernel-02-khan_native_offset_u32/kernel.sass",
+      "sha256": "a0e95667fd9926cf43d632b5e3ce70e2819b72cd1bae5d3517602f59f6070529",
+      "bytes": 5381,
+      "role": "nvdisasm-sass-with-line-info"
+    },
+    {
+      "path": "bundles/scan/kernel-02-khan_native_offset_u32/khan-380bed21f8ff8d06911af27b7b092d1cbcb7998d0a0894d3e723ed420dec48cf.ll",
+      "sha256": "380bed21f8ff8d06911af27b7b092d1cbcb7998d0a0894d3e723ed420dec48cf",
+      "bytes": 1496,
+      "role": "sealed-virtual-file (ordinary generated LLVM, content-addressed)"
+    },
+    {
+      "path": "bundles/scan/kernel-02-khan_native_offset_u32/line-map.json",
+      "sha256": "df8fb9663c1358500ffb9ccf1584b222c0e5e9375014588bd2c0b07c4bb3c67c",
+      "bytes": 2684,
+      "role": "line-map"
+    },
+    {
+      "path": "bundles/scan/kernel-02-khan_native_offset_u32/ptxas-report.txt",
+      "sha256": "0bbcb5a87c43c3ee6d0e858f7217eb71fec6f228890ee8c65b710b86606d3c1a",
+      "bytes": 329,
+      "role": "ptxas-resource-report (contains a wall-clock Compile time line)"
+    },
+    {
+      "path": "bundles/scan/kernel-02-khan_native_offset_u32/receipt.json",
+      "sha256": "4ca1507ae8c6ffb710bf83993ef81f0c4234c3cdc46f06f085fd22e2a39eb466",
+      "bytes": 3951,
+      "role": "per-kernel-receipt"
+    },
+    {
+      "path": "bundles/scan/kernel-02-khan_native_offset_u32/reflection.json",
+      "sha256": "305e1e7fb89f39af5b473ec0ab01d3ba3c9ce7b84454153ac3a902bf0d37ca05",
+      "bytes": 1168,
+      "role": "reflection"
+    },
+    {
+      "path": "bundles/scan/khan-2f601c11b299a34ae4ccda7542ab161e36e9ee9e090546a2c5459a7439fa25dc.kh",
+      "sha256": "2f601c11b299a34ae4ccda7542ab161e36e9ee9e090546a2c5459a7439fa25dc",
+      "bytes": 242,
+      "role": "khan-source-snapshot (committed example/fixture source)"
+    },
+    {
+      "path": "bundles/scan/program-receipt.json",
+      "sha256": "df79ae203e18ef054ac85ccbd59982a8dea4fecd108a4d623feb0e9567c03e55",
+      "bytes": 4325,
+      "role": "program-receipt"
+    },
+    {
+      "path": "bundles/softmax/kernel-00-khan_native_softmax_f32_w256/kernel.cubin",
+      "sha256": "4b159d7bf0e5f5edb478a4732b7060206b561fa23ebe50b3394b261c40be13e0",
+      "bytes": 28392,
+      "role": "native-cubin"
+    },
+    {
+      "path": "bundles/softmax/kernel-00-khan_native_softmax_f32_w256/kernel.ll",
+      "sha256": "59c7b333871b2e889cacda6255e10caf66a6c45af16e9d194b9b7fb8cc8875ad",
+      "bytes": 34965,
+      "role": "debug-annotated-llvm"
+    },
+    {
+      "path": "bundles/softmax/kernel-00-khan_native_softmax_f32_w256/kernel.ptx",
+      "sha256": "62c7373fa57dbda459be9dfbbefad7d0c4da8fc86d67dd9be2ae0c07a02d3467",
+      "bytes": 39773,
+      "role": "ptx"
+    },
+    {
+      "path": "bundles/softmax/kernel-00-khan_native_softmax_f32_w256/kernel.sass",
+      "sha256": "051282a5dccbdd0d3db45659833736ca4dd1515329256944fdedd3a9b7c46aae",
+      "bytes": 51024,
+      "role": "nvdisasm-sass-with-line-info"
+    },
+    {
+      "path": "bundles/softmax/kernel-00-khan_native_softmax_f32_w256/khan-a71813ed078b87d3b3325917497744121e3c470eb22cca1132cbd475630a3bd8.ll",
+      "sha256": "a71813ed078b87d3b3325917497744121e3c470eb22cca1132cbd475630a3bd8",
+      "bytes": 14790,
+      "role": "sealed-virtual-file (ordinary generated LLVM, content-addressed)"
+    },
+    {
+      "path": "bundles/softmax/kernel-00-khan_native_softmax_f32_w256/line-map.json",
+      "sha256": "70e8b7596f49994264ce41057333c1dd5a2dee06b5ffc0aafb1d3818ef856a50",
+      "bytes": 21082,
+      "role": "line-map"
+    },
+    {
+      "path": "bundles/softmax/kernel-00-khan_native_softmax_f32_w256/ptxas-report.txt",
+      "sha256": "988c6fa96e368af559c64358e7647847b154d0ff1f1b13b6549b1d64656edd98",
+      "bytes": 359,
+      "role": "ptxas-resource-report (contains a wall-clock Compile time line)"
+    },
+    {
+      "path": "bundles/softmax/kernel-00-khan_native_softmax_f32_w256/receipt.json",
+      "sha256": "bc8461647644e9f9ed07457cdbcdda2c8f8ea36510c3d6472e7e322c1deb7a76",
+      "bytes": 4173,
+      "role": "per-kernel-receipt"
+    },
+    {
+      "path": "bundles/softmax/kernel-00-khan_native_softmax_f32_w256/reflection.json",
+      "sha256": "3085e88841c24a75fb5d7103a7c8f3676a1cf0863183c1d23a834e0e3fb64f0b",
+      "bytes": 1384,
+      "role": "reflection"
+    },
+    {
+      "path": "bundles/softmax/program-receipt.json",
+      "sha256": "79ec07fc5b4b9c9338720e6111c2987dbf03ca8197055360f5bb644901a84f40",
+      "bytes": 1609,
+      "role": "program-receipt"
+    },
+    {
+      "path": "bundles/tile-matmul-mma-f16/kernel-00-khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2/kernel.cubin",
+      "sha256": "990d6b4687ce105c7f321fa95614e8f09b0278ba65349d882e01d0d2c169e2a4",
+      "bytes": 57840,
+      "role": "native-cubin"
+    },
+    {
+      "path": "bundles/tile-matmul-mma-f16/kernel-00-khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2/kernel.ll",
+      "sha256": "17053b1a3c0ebe14fe63611040ec23c78048b2dfddc2aefb9f4dc6547d016122",
+      "bytes": 130784,
+      "role": "debug-annotated-llvm"
+    },
+    {
+      "path": "bundles/tile-matmul-mma-f16/kernel-00-khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2/kernel.ptx",
+      "sha256": "fe7372614638e7270f4f67a3940a98dd1e79be3c608e10b9babbe90c4ec0330a",
+      "bytes": 91843,
+      "role": "ptx"
+    },
+    {
+      "path": "bundles/tile-matmul-mma-f16/kernel-00-khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2/kernel.sass",
+      "sha256": "b5a75dd1427927e464fc293b735ac1c6493737b59c1f73854bbfd0a5b3ec7665",
+      "bytes": 102161,
+      "role": "nvdisasm-sass-with-line-info"
+    },
+    {
+      "path": "bundles/tile-matmul-mma-f16/kernel-00-khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2/khan-69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799.ll",
+      "sha256": "69bc7722522e2f7357fab900c96218e0f5eaad777b0663eccf35836854a34799",
+      "bytes": 49509,
+      "role": "sealed-virtual-file (ordinary generated LLVM, content-addressed)"
+    },
+    {
+      "path": "bundles/tile-matmul-mma-f16/kernel-00-khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2/line-map.json",
+      "sha256": "70db5a67df359ed7414ce9d025c525908bb5ca91c0d3c2ed26441a028cd13258",
+      "bytes": 90844,
+      "role": "line-map"
+    },
+    {
+      "path": "bundles/tile-matmul-mma-f16/kernel-00-khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2/ptxas-report.txt",
+      "sha256": "7792f217401bc4e98cbb27111cca256e09dbfd8d28bdc54bb984fd6d9d261f8d",
+      "bytes": 427,
+      "role": "ptxas-resource-report (contains a wall-clock Compile time line)"
+    },
+    {
+      "path": "bundles/tile-matmul-mma-f16/kernel-00-khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2/receipt.json",
+      "sha256": "0aefc534062927620cb6ed9c9f7c9a441432fce00b1a9173f03a79558856e811",
+      "bytes": 4686,
+      "role": "per-kernel-receipt"
+    },
+    {
+      "path": "bundles/tile-matmul-mma-f16/kernel-00-khan_native_tile_matmul_33588f024a07380b_mma_f16_32x32x16_w2x2/reflection.json",
+      "sha256": "304463968003220c96722d4dba65c7813f806116a92e199adb36825d1c5ccd3b",
+      "bytes": 1863,
+      "role": "reflection"
+    },
+    {
+      "path": "bundles/tile-matmul-mma-f16/khan-1958bcaac18e892a1eb954c2336b036969b5c6eabda5ee7743330c66af1f234c.kh",
+      "sha256": "1958bcaac18e892a1eb954c2336b036969b5c6eabda5ee7743330c66af1f234c",
+      "bytes": 459,
+      "role": "khan-source-snapshot (committed example/fixture source)"
+    },
+    {
+      "path": "bundles/tile-matmul-mma-f16/program-receipt.json",
+      "sha256": "c297df45e219a43879c01d0a8d51578433374e2400790d0ef9a57cd0dc3b37aa",
+      "bytes": 2022,
+      "role": "program-receipt"
+    },
+    {
+      "path": "bundles/tile-matmul-tiled-cpasync/kernel-00-khan_native_tile_matmul_33588f024a07380b_tiled_32x32x16_t2x2_cpasync2_padded/kernel.cubin",
+      "sha256": "5cce1380408a50c15cfcebe7daf85b51e32826107e5569f3e43664be16f002fd",
+      "bytes": 42528,
+      "role": "native-cubin"
+    },
+    {
+      "path": "bundles/tile-matmul-tiled-cpasync/kernel-00-khan_native_tile_matmul_33588f024a07380b_tiled_32x32x16_t2x2_cpasync2_padded/kernel.ll",
+      "sha256": "76eba633cbddf1e425674612014065c5121e0102e2c85439484853ff7f91bec6",
+      "bytes": 103669,
+      "role": "debug-annotated-llvm"
+    },
+    {
+      "path": "bundles/tile-matmul-tiled-cpasync/kernel-00-khan_native_tile_matmul_33588f024a07380b_tiled_32x32x16_t2x2_cpasync2_padded/kernel.ptx",
+      "sha256": "ce3d59679dcc3667c612b9ddb94210a1d5e143a42bb22e59f7a319e66857f704",
+      "bytes": 70519,
+      "role": "ptx"
+    },
+    {
+      "path": "bundles/tile-matmul-tiled-cpasync/kernel-00-khan_native_tile_matmul_33588f024a07380b_tiled_32x32x16_t2x2_cpasync2_padded/kernel.sass",
+      "sha256": "eace30971f17ec496ad8b2e7dca9204a8a93004b183f9c975b6f20d16e8c0ed5",
+      "bytes": 68607,
+      "role": "nvdisasm-sass-with-line-info"
+    },
+    {
+      "path": "bundles/tile-matmul-tiled-cpasync/kernel-00-khan_native_tile_matmul_33588f024a07380b_tiled_32x32x16_t2x2_cpasync2_padded/khan-b77ba629bd31b56f0819321524e2e6b2b00c6592157c56d629ac3da4eb03084c.ll",
+      "sha256": "b77ba629bd31b56f0819321524e2e6b2b00c6592157c56d629ac3da4eb03084c",
+      "bytes": 40928,
+      "role": "sealed-virtual-file (ordinary generated LLVM, content-addressed)"
+    },
+    {
+      "path": "bundles/tile-matmul-tiled-cpasync/kernel-00-khan_native_tile_matmul_33588f024a07380b_tiled_32x32x16_t2x2_cpasync2_padded/line-map.json",
+      "sha256": "bd368b0ec95047b87514e2c9481c2e6d71c5cf6a0fbf9b64cf923f84858890f0",
+      "bytes": 66416,
+      "role": "line-map"
+    },
+    {
+      "path": "bundles/tile-matmul-tiled-cpasync/kernel-00-khan_native_tile_matmul_33588f024a07380b_tiled_32x32x16_t2x2_cpasync2_padded/ptxas-report.txt",
+      "sha256": "cd1cb28083d0683031fcc17dfeed7f3413dde9ba53fd028b73457f57834d7a9a",
+      "bytes": 455,
+      "role": "ptxas-resource-report (contains a wall-clock Compile time line)"
+    },
+    {
+      "path": "bundles/tile-matmul-tiled-cpasync/kernel-00-khan_native_tile_matmul_33588f024a07380b_tiled_32x32x16_t2x2_cpasync2_padded/receipt.json",
+      "sha256": "61a50e3a8e3ccb5a1a0d1f71a42e3280fdaf9e86085a7427c75994a47318a570",
+      "bytes": 4719,
+      "role": "per-kernel-receipt"
+    },
+    {
+      "path": "bundles/tile-matmul-tiled-cpasync/kernel-00-khan_native_tile_matmul_33588f024a07380b_tiled_32x32x16_t2x2_cpasync2_padded/reflection.json",
+      "sha256": "a19bbd7ee19bea0ef6911d41dfa566c169ac3617c74320a728dae50f23c60dc6",
+      "bytes": 1882,
+      "role": "reflection"
+    },
+    {
+      "path": "bundles/tile-matmul-tiled-cpasync/khan-1958bcaac18e892a1eb954c2336b036969b5c6eabda5ee7743330c66af1f234c.kh",
+      "sha256": "1958bcaac18e892a1eb954c2336b036969b5c6eabda5ee7743330c66af1f234c",
+      "bytes": 459,
+      "role": "khan-source-snapshot (committed example/fixture source)"
+    },
+    {
+      "path": "bundles/tile-matmul-tiled-cpasync/program-receipt.json",
+      "sha256": "d4ca91935b6e5b242f2d34ee596403eb73ba57ce9fdd41d2f59950d7c6f63085",
+      "bytes": 2078,
+      "role": "program-receipt"
+    },
+    {
+      "path": "bundles/tile-matmul/kernel-00-khan_native_tile_matmul_33588f024a07380b/kernel.cubin",
+      "sha256": "be584aaea155f9d49053ba5d980efc6fd6595975c8a209f843b4cb5563e02938",
+      "bytes": 22144,
+      "role": "native-cubin"
+    },
+    {
+      "path": "bundles/tile-matmul/kernel-00-khan_native_tile_matmul_33588f024a07380b/kernel.ll",
+      "sha256": "eaa31e09c9e5849efacb170237aecfd304facd6372c3175d7509de1a552a0fde",
+      "bytes": 28193,
+      "role": "debug-annotated-llvm"
+    },
+    {
+      "path": "bundles/tile-matmul/kernel-00-khan_native_tile_matmul_33588f024a07380b/kernel.ptx",
+      "sha256": "038539831b40a0c57baabd994815530f66a47f4a37c122cd075f8e1019e1d602",
+      "bytes": 27065,
+      "role": "ptx"
+    },
+    {
+      "path": "bundles/tile-matmul/kernel-00-khan_native_tile_matmul_33588f024a07380b/kernel.sass",
+      "sha256": "898279745decf416dbd32c6d18cde8a14a84e7a24f39e2ac525bb235e3d6fa70",
+      "bytes": 27009,
+      "role": "nvdisasm-sass-with-line-info"
+    },
+    {
+      "path": "bundles/tile-matmul/kernel-00-khan_native_tile_matmul_33588f024a07380b/khan-da8620776a8e87f2c0789bed8b9c7c2b274b540bc69dea84c5d2aad394c4f993.ll",
+      "sha256": "da8620776a8e87f2c0789bed8b9c7c2b274b540bc69dea84c5d2aad394c4f993",
+      "bytes": 11147,
+      "role": "sealed-virtual-file (ordinary generated LLVM, content-addressed)"
+    },
+    {
+      "path": "bundles/tile-matmul/kernel-00-khan_native_tile_matmul_33588f024a07380b/line-map.json",
+      "sha256": "825eca9da53d934f2c7e668ff345a87a5c73bc8d2dc29c1fe3ccf563d08a0509",
+      "bytes": 18474,
+      "role": "line-map"
+    },
+    {
+      "path": "bundles/tile-matmul/kernel-00-khan_native_tile_matmul_33588f024a07380b/ptxas-report.txt",
+      "sha256": "ba0978109ff6e927936bf77a33bba2df2eda770e0d070453c6294f73267b1950",
+      "bytes": 381,
+      "role": "ptxas-resource-report (contains a wall-clock Compile time line)"
+    },
+    {
+      "path": "bundles/tile-matmul/kernel-00-khan_native_tile_matmul_33588f024a07380b/receipt.json",
+      "sha256": "210586f55f0ad7370d77accbdf0bf0163bb905b1ab2a96a4e749da85920a4a73",
+      "bytes": 4534,
+      "role": "per-kernel-receipt"
+    },
+    {
+      "path": "bundles/tile-matmul/kernel-00-khan_native_tile_matmul_33588f024a07380b/reflection.json",
+      "sha256": "c7068aa3426abd940994b8833ad51ce9ee8d6fe0944d3c846e7b6266136269c5",
+      "bytes": 1733,
+      "role": "reflection"
+    },
+    {
+      "path": "bundles/tile-matmul/khan-1958bcaac18e892a1eb954c2336b036969b5c6eabda5ee7743330c66af1f234c.kh",
+      "sha256": "1958bcaac18e892a1eb954c2336b036969b5c6eabda5ee7743330c66af1f234c",
+      "bytes": 459,
+      "role": "khan-source-snapshot (committed example/fixture source)"
+    },
+    {
+      "path": "bundles/tile-matmul/program-receipt.json",
+      "sha256": "d0f4e597808ff41cefbc694e9de83bbe3f87db45619fe4b4b622f73910be1426",
+      "bytes": 1933,
+      "role": "program-receipt"
+    },
+    {
+      "path": "bundles/transpose/kernel-00-khan_native_transpose_f32_w8/kernel.cubin",
+      "sha256": "fff6434b16e84371fbaafa8ad712007899998cd722318a88b990a07eb203595a",
+      "bytes": 13976,
+      "role": "native-cubin"
+    },
+    {
+      "path": "bundles/transpose/kernel-00-khan_native_transpose_f32_w8/kernel.ll",
+      "sha256": "ccf2cb33589278b37efbd6a46112a02989b87edc67a64b5d89e599d9a48485d0",
+      "bytes": 8756,
+      "role": "debug-annotated-llvm"
+    },
+    {
+      "path": "bundles/transpose/kernel-00-khan_native_transpose_f32_w8/kernel.ptx",
+      "sha256": "756bf2c206d437b4b8561da599823c91ebef48f13df79d84c2283c450d8072f0",
+      "bytes": 10915,
+      "role": "ptx"
+    },
+    {
+      "path": "bundles/transpose/kernel-00-khan_native_transpose_f32_w8/kernel.sass",
+      "sha256": "745a3128460c4554074a93493ede5aacb05991cf734a8a48f07bc1cd783774b7",
+      "bytes": 12202,
+      "role": "nvdisasm-sass-with-line-info"
+    },
+    {
+      "path": "bundles/transpose/kernel-00-khan_native_transpose_f32_w8/khan-0d4dc15b21cc263ed1502c584e2271cae3e4a3de24b64f2db121309c8512443f.ll",
+      "sha256": "0d4dc15b21cc263ed1502c584e2271cae3e4a3de24b64f2db121309c8512443f",
+      "bytes": 3905,
+      "role": "sealed-virtual-file (ordinary generated LLVM, content-addressed)"
+    },
+    {
+      "path": "bundles/transpose/kernel-00-khan_native_transpose_f32_w8/line-map.json",
+      "sha256": "6db46c7559b3fb625fdcf0cd4c9c853e1b4003535c3384accf02e4242ca8324f",
+      "bytes": 5708,
+      "role": "line-map"
+    },
+    {
+      "path": "bundles/transpose/kernel-00-khan_native_transpose_f32_w8/ptxas-report.txt",
+      "sha256": "53592be7f20a66826297b6d22b9a1799404a32997c3736484c4cb5cea938e6f3",
+      "bytes": 357,
+      "role": "ptxas-resource-report (contains a wall-clock Compile time line)"
+    },
+    {
+      "path": "bundles/transpose/kernel-00-khan_native_transpose_f32_w8/receipt.json",
+      "sha256": "9741c070162eb3511b23b23e03a183efb1d4bbce4a2b95dc3ebd44d59baaf6ba",
+      "bytes": 4174,
+      "role": "per-kernel-receipt"
+    },
+    {
+      "path": "bundles/transpose/kernel-00-khan_native_transpose_f32_w8/reflection.json",
+      "sha256": "8d4c98147d7f484300430d55d7c6f4ff6fa548dc276cc33c20fe383d42dcc4f1",
+      "bytes": 1385,
+      "role": "reflection"
+    },
+    {
+      "path": "bundles/transpose/khan-e5296d401e2764fe94789e26077e2c76fb9fc7fa40868de3c7505acc7bfbfeb2.kh",
+      "sha256": "e5296d401e2764fe94789e26077e2c76fb9fc7fa40868de3c7505acc7bfbfeb2",
+      "bytes": 92,
+      "role": "khan-source-snapshot (committed example/fixture source)"
+    },
+    {
+      "path": "bundles/transpose/program-receipt.json",
+      "sha256": "44be249932545e2754778efb8d252926577ca2061668d5db1e67eafbfd402f55",
+      "bytes": 1833,
+      "role": "program-receipt"
+    },
+    {
+      "path": "logs/ncu-profile-output.txt",
+      "sha256": "a99e9fabc407511f48a119dc8c21537a181ace2d390473f76d1788281d27ccb0",
+      "bytes": 1820,
+      "role": "log"
+    },
+    {
+      "path": "logs/nsys-profile-stdout.txt",
+      "sha256": "27c10d300e65c458c25822ab67dce19e1997fd8a444a67568c85193eca5ce05e",
+      "bytes": 5031,
+      "role": "log"
+    },
+    {
+      "path": "ncu-counter-denial.json",
+      "sha256": "7a1d638798c088dbdd9c0c1af3c05eda153b0b2ec5ee1881e38229af9408ea3d",
+      "bytes": 2966,
+      "role": "ncu-counter-denial-receipt"
+    },
+    {
+      "path": "nsys-launch-correlation.json",
+      "sha256": "5872fa009c46710eb1130a69a65ddbd2d909f1bcb76d128603b43434f214741f",
+      "bytes": 12688,
+      "role": "nsys-launch-record-correlation-receipt"
+    }
+  ]
+}

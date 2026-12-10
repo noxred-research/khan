@@ -1,0 +1,2271 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-webgpu-runtime-receipt",
+ "profile_id": "playwright-chromium-1254",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "the production GpuRuntime on the engine's real WebGPU device, families t03, t04, t06: limit negotiation, adapter kind, zero-limit refusal, lost observer, hooked allocator, exfiltration non-claim, lifecycle stress and implementation selection as listed in the rows; experimental (command-line WebGPU flags); no performance or cross-adapter claim",
+ "measured_at_utc": "2026-11-14T21:34:28.512Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "chromium",
+  "source": "Playwright cache chromium-1254",
+  "executable": "~/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome",
+  "version_output": "Google Chrome for Testing 158.0.8127.18",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+ },
+ "inputs": {
+  "compiler_sha256": "f60e9ae1a85911f680a86955ad467d9d3cb643c9f0b35d25e81102d702c4836e",
+  "scenarios_sha256": "3d33e2c4316fc68dabd6094d0809719cd6c0e14d8e9324b8a4ce6fe27fd1ad38",
+  "runtime_sha256": "869a689e349896f8f55df67a80a65c4a6e3edbf8f4550c960c9e3560b800d8a5",
+  "families": [
+   "t03",
+   "t04",
+   "t06"
+  ]
+ },
+ "flags": [
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--disable-extensions",
+  "--disable-sync",
+  "--disable-background-networking",
+  "--proxy-server=http://127.0.0.1:9",
+  "--proxy-bypass-list=<-loopback>;127.0.0.1",
+  "--user-data-dir=<fresh private profile>",
+  "--enable-unsafe-webgpu",
+  "--ignore-gpu-blocklist",
+  "--enable-features=Vulkan",
+  "--use-angle=vulkan",
+  "--disable-vulkan-surface",
+  "--no-sandbox"
+ ],
+ "experimental": true,
+ "display": "xvfb (headed)",
+ "page": {
+  "ran": true,
+  "adapter": {
+   "kind": "non-fallback",
+   "isFallbackAdapter": false,
+   "vendor": "nvidia",
+   "architecture": "blackwell"
+  },
+  "rows": [
+   {
+    "family": "t03-saxpy",
+    "id": "end-to-end-exact-buffers-scopes-and-limit-log",
+    "status": "passed",
+    "exact": true,
+    "buffersExact": true,
+    "created": [
+     {
+      "size": 4000,
+      "usage": 140,
+      "label": "Khan storage"
+     },
+     {
+      "size": 4000,
+      "usage": 140,
+      "label": "Khan storage"
+     },
+     {
+      "size": 16,
+      "usage": 72,
+      "label": "Khan uniform"
+     },
+     {
+      "size": 4000,
+      "usage": 9,
+      "label": "Khan readback"
+     }
+    ],
+    "pushes": 12,
+    "pops": 12,
+    "scopesBalanced": true,
+    "allocatedAfter": 8000,
+    "requestedLimits": {
+     "maxComputeWorkgroupSizeX": 64,
+     "maxComputeInvocationsPerWorkgroup": 64,
+     "maxStorageBuffersPerShaderStage": 2,
+     "maxUniformBuffersPerShaderStage": 1,
+     "maxUniformBufferBindingSize": 16
+    },
+    "requestedFeatures": [],
+    "report": {
+     "adapterKind": {
+      "kind": "non-fallback",
+      "vendor": "nvidia",
+      "architecture": "blackwell"
+     },
+     "limitProfile": "default",
+     "requestedLimits": {
+      "maxComputeWorkgroupSizeX": 64,
+      "maxComputeInvocationsPerWorkgroup": 64,
+      "maxStorageBuffersPerShaderStage": 2,
+      "maxUniformBuffersPerShaderStage": 1,
+      "maxUniformBufferBindingSize": 16
+     },
+     "grantedLimits": {
+      "maxBufferSize": 268435456,
+      "maxComputeInvocationsPerWorkgroup": 256,
+      "maxComputeWorkgroupSizeX": 256,
+      "maxComputeWorkgroupSizeY": 256,
+      "maxComputeWorkgroupSizeZ": 64,
+      "maxComputeWorkgroupStorageSize": 16384,
+      "maxComputeWorkgroupsPerDimension": 65535,
+      "maxStorageBufferBindingSize": 134217728,
+      "maxStorageBuffersPerShaderStage": 8,
+      "maxUniformBufferBindingSize": 65536,
+      "maxUniformBuffersPerShaderStage": 12
+     },
+     "selectedFeatures": [
+      "core-features-and-limits"
+     ]
+    }
+   },
+   {
+    "family": "t03-saxpy",
+    "id": "destroy-releases-every-byte",
+    "status": "passed",
+    "state": "destroyed"
+   },
+   {
+    "family": "t03-limits",
+    "id": "requested-limits-are-the-artifact-need-below-the-adapter-maximum",
+    "status": "passed",
+    "requested": {
+     "maxComputeWorkgroupSizeX": 64,
+     "maxComputeInvocationsPerWorkgroup": 64,
+     "maxStorageBuffersPerShaderStage": 2,
+     "maxUniformBuffersPerShaderStage": 1,
+     "maxUniformBufferBindingSize": 16
+    },
+    "adapter": {
+     "maxComputeWorkgroupSizeX": 1024,
+     "maxComputeInvocationsPerWorkgroup": 1024,
+     "maxStorageBuffersPerShaderStage": 16,
+     "maxUniformBuffersPerShaderStage": 12,
+     "maxUniformBufferBindingSize": 65536
+    },
+    "granted": {
+     "maxComputeWorkgroupSizeX": 256,
+     "maxComputeInvocationsPerWorkgroup": 256,
+     "maxStorageBuffersPerShaderStage": 8,
+     "maxUniformBuffersPerShaderStage": 12,
+     "maxUniformBufferBindingSize": 65536
+    }
+   },
+   {
+    "family": "t03-limits",
+    "id": "dispatch-bound-follows-granted-limit",
+    "status": "passed",
+    "perDimension": 65535,
+    "atLimit": 4194240,
+    "over": 4194241,
+    "refusal": "LIMIT_UNAVAILABLE",
+    "refusedBeforeDispatch": true,
+    "exactAtLimit": true
+   },
+   {
+    "family": "t03-adapter-kind",
+    "id": "fallback-true",
+    "status": "passed",
+    "kind": {
+     "kind": "fallback",
+     "vendor": "nvidia",
+     "architecture": "blackwell"
+    }
+   },
+   {
+    "family": "t03-adapter-kind",
+    "id": "fallback-false",
+    "status": "passed",
+    "kind": {
+     "kind": "non-fallback",
+     "vendor": "nvidia",
+     "architecture": "blackwell"
+    }
+   },
+   {
+    "family": "t03-adapter-kind",
+    "id": "withheld",
+    "status": "passed",
+    "kind": {
+     "kind": "withheld",
+     "vendor": "nvidia",
+     "architecture": "blackwell"
+    }
+   },
+   {
+    "family": "t03-adapter-kind",
+    "id": "real-adapter",
+    "status": "passed",
+    "kind": {
+     "kind": "non-fallback",
+     "vendor": "nvidia",
+     "architecture": "blackwell"
+    },
+    "requestAdapterInfoNeverCalled": true
+   },
+   {
+    "family": "t03-zero-limit",
+    "id": "maxComputeWorkgroupSizeX",
+    "status": "passed",
+    "code": "GPU_REQUIRED",
+    "details": {
+     "reason": "zero-compute-limit",
+     "stage": "adapter",
+     "limits": [
+      "maxComputeWorkgroupSizeX"
+     ]
+    },
+    "nothingCreated": true
+   },
+   {
+    "family": "t03-zero-limit",
+    "id": "maxComputeWorkgroupSizeY",
+    "status": "passed",
+    "code": "GPU_REQUIRED",
+    "details": {
+     "reason": "zero-compute-limit",
+     "stage": "adapter",
+     "limits": [
+      "maxComputeWorkgroupSizeY"
+     ]
+    },
+    "nothingCreated": true
+   },
+   {
+    "family": "t03-zero-limit",
+    "id": "maxComputeWorkgroupSizeZ",
+    "status": "passed",
+    "code": "GPU_REQUIRED",
+    "details": {
+     "reason": "zero-compute-limit",
+     "stage": "adapter",
+     "limits": [
+      "maxComputeWorkgroupSizeZ"
+     ]
+    },
+    "nothingCreated": true
+   },
+   {
+    "family": "t03-zero-limit",
+    "id": "maxComputeInvocationsPerWorkgroup",
+    "status": "passed",
+    "code": "GPU_REQUIRED",
+    "details": {
+     "reason": "zero-compute-limit",
+     "stage": "adapter",
+     "limits": [
+      "maxComputeInvocationsPerWorkgroup"
+     ]
+    },
+    "nothingCreated": true
+   },
+   {
+    "family": "t03-zero-limit",
+    "id": "maxComputeWorkgroupsPerDimension",
+    "status": "passed",
+    "code": "GPU_REQUIRED",
+    "details": {
+     "reason": "zero-compute-limit",
+     "stage": "adapter",
+     "limits": [
+      "maxComputeWorkgroupsPerDimension"
+     ]
+    },
+    "nothingCreated": true
+   },
+   {
+    "family": "t03-zero-limit",
+    "id": "maxComputeWorkgroupStorageSize",
+    "status": "passed",
+    "code": "GPU_REQUIRED",
+    "details": {
+     "reason": "zero-compute-limit",
+     "stage": "adapter",
+     "limits": [
+      "maxComputeWorkgroupStorageSize"
+     ]
+    },
+    "nothingCreated": true
+   },
+   {
+    "family": "t03-zero-limit",
+    "id": "prefer-gpu-uses-declared-cpu-implementation-gpu-required-throws",
+    "status": "passed",
+    "used": {
+     "backend": "cpu",
+     "reason": "GPU_REQUIRED"
+    },
+    "refused": "GPU_REQUIRED"
+   },
+   {
+    "family": "t03-lost",
+    "id": "device-already-lost-at-creation",
+    "status": "passed",
+    "code": "DEVICE_LOST",
+    "createBufferCallsBeforeNotice": 0,
+    "createBufferCallsAfter": 0,
+    "state": "lost",
+    "noticedAfterMs": 0
+   },
+   {
+    "family": "t03-lost",
+    "id": "lost-observer-registered-before-first-resource",
+    "status": "passed",
+    "firstLostObserved": 1,
+    "firstCreateBuffer": 5
+   },
+   {
+    "family": "t03-lost",
+    "id": "loss-after-resources-fails-closed",
+    "status": "passed",
+    "read": "DEVICE_LOST",
+    "write": "DEVICE_LOST",
+    "create": "DEVICE_LOST",
+    "handle": {
+     "role": "storage",
+     "byteLength": 16,
+     "generation": 1,
+     "state": "lost",
+     "validity": "invalid",
+     "leases": 0
+    }
+   },
+   {
+    "family": "t03-hooked-allocator",
+    "id": "copy-src-on-uniform",
+    "status": "passed",
+    "code": "USAGE_MISMATCH",
+    "physicalBufferDestroyed": true,
+    "allocated": 0
+   },
+   {
+    "family": "t03-hooked-allocator",
+    "id": "map-read-on-storage",
+    "status": "passed",
+    "code": "USAGE_MISMATCH",
+    "physicalBufferDestroyed": true,
+    "allocated": 0
+   },
+   {
+    "family": "t03-exfiltration",
+    "id": "user-kernel-copies-a-storage-buffer-out",
+    "status": "passed",
+    "words": 300,
+    "note": "documents a non-claim: a user-authored kernel with a storage binding can read and return its contents; the runtime does not claim storage confidentiality (ADR-K029)"
+   },
+   {
+    "family": "t04-saxpy",
+    "id": "normal-and-lease-blocks-host-access",
+    "status": "passed",
+    "blocked": [
+     "LEASE_CONFLICT",
+     "LEASE_CONFLICT",
+     "LEASE_CONFLICT"
+    ],
+    "inputWriteBlocked": "LEASE_CONFLICT",
+    "bytes": 8000
+   },
+   {
+    "family": "t04-saxpy",
+    "id": "ignored-job-keeps-its-lease-until-completion",
+    "status": "passed",
+    "early": "LEASE_CONFLICT",
+    "released": true,
+    "outputValid": true,
+    "outcome": "completed-exact"
+   },
+   {
+    "family": "t04-saxpy",
+    "id": "cancel-before-submit-leaves-no-valid-partial-output",
+    "status": "passed",
+    "cancelled": true,
+    "error": "CANCELLED",
+    "outputAfterCancel": "valid-unchanged",
+    "rerun": true
+   },
+   {
+    "family": "t04-saxpy",
+    "id": "cancel-after-submit-never-reports-partial-success",
+    "status": "passed",
+    "cancelAccepted": false,
+    "outcome": "completed-exact",
+    "outputValid": true
+   },
+   {
+    "family": "t04-saxpy",
+    "id": "device-loss-fails-closed-and-recovery-continues-the-generation",
+    "status": "passed",
+    "job": "DEVICE_LOST",
+    "lost": true,
+    "hostOps": [
+     "DEVICE_LOST",
+     "DEVICE_LOST"
+    ],
+    "generationBefore": 1,
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "oldHandleInRecovered": "FOREIGN_HANDLE",
+    "recoveredExact": true
+   },
+   {
+    "family": "t04-saxpy",
+    "id": "foreign-disposed-and-destroyed-handles-reject",
+    "status": "passed",
+    "foreign": "FOREIGN_HANDLE",
+    "crossRuntimeSubmit": "FOREIGN_HANDLE",
+    "disposed": "DISPOSED",
+    "destroyed": "DESTROYED",
+    "allocatedAfterDestroy": 0
+   },
+   {
+    "family": "t04-copy",
+    "id": "normal-and-lease-blocks-host-access",
+    "status": "passed",
+    "blocked": [
+     "LEASE_CONFLICT",
+     "LEASE_CONFLICT",
+     "LEASE_CONFLICT"
+    ],
+    "inputWriteBlocked": "LEASE_CONFLICT",
+    "bytes": 3108
+   },
+   {
+    "family": "t04-copy",
+    "id": "ignored-job-keeps-its-lease-until-completion",
+    "status": "passed",
+    "early": "LEASE_CONFLICT",
+    "released": true,
+    "outputValid": true,
+    "outcome": "completed-exact"
+   },
+   {
+    "family": "t04-copy",
+    "id": "cancel-before-submit-leaves-no-valid-partial-output",
+    "status": "passed",
+    "cancelled": true,
+    "error": "CANCELLED",
+    "outputAfterCancel": "valid-unchanged",
+    "rerun": true
+   },
+   {
+    "family": "t04-copy",
+    "id": "cancel-after-submit-never-reports-partial-success",
+    "status": "passed",
+    "cancelAccepted": false,
+    "outcome": "completed-exact",
+    "outputValid": true
+   },
+   {
+    "family": "t04-copy",
+    "id": "device-loss-fails-closed-and-recovery-continues-the-generation",
+    "status": "passed",
+    "job": "DEVICE_LOST",
+    "lost": true,
+    "hostOps": [
+     "DEVICE_LOST",
+     "DEVICE_LOST"
+    ],
+    "generationBefore": 1,
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "oldHandleInRecovered": "FOREIGN_HANDLE",
+    "recoveredExact": true
+   },
+   {
+    "family": "t04-copy",
+    "id": "foreign-disposed-and-destroyed-handles-reject",
+    "status": "passed",
+    "foreign": "FOREIGN_HANDLE",
+    "crossRuntimeSubmit": "FOREIGN_HANDLE",
+    "disposed": "DISPOSED",
+    "destroyed": "DESTROYED",
+    "allocatedAfterDestroy": 0
+   },
+   {
+    "family": "t04-scatter",
+    "id": "normal-and-lease-blocks-host-access",
+    "status": "passed",
+    "blocked": [
+     "LEASE_CONFLICT",
+     "LEASE_CONFLICT",
+     "LEASE_CONFLICT"
+    ],
+    "inputWriteBlocked": "LEASE_CONFLICT",
+    "bytes": 116
+   },
+   {
+    "family": "t04-scatter",
+    "id": "ignored-job-keeps-its-lease-until-completion",
+    "status": "passed",
+    "early": "LEASE_CONFLICT",
+    "released": true,
+    "outputValid": true,
+    "outcome": "completed-exact"
+   },
+   {
+    "family": "t04-scatter",
+    "id": "cancel-before-submit-leaves-no-valid-partial-output",
+    "status": "passed",
+    "cancelled": true,
+    "error": "CANCELLED",
+    "outputAfterCancel": "valid-unchanged",
+    "rerun": true
+   },
+   {
+    "family": "t04-scatter",
+    "id": "cancel-after-submit-never-reports-partial-success",
+    "status": "passed",
+    "cancelAccepted": false,
+    "outcome": "completed-exact",
+    "outputValid": true
+   },
+   {
+    "family": "t04-scatter",
+    "id": "device-loss-fails-closed-and-recovery-continues-the-generation",
+    "status": "passed",
+    "job": "DEVICE_LOST",
+    "lost": true,
+    "hostOps": [
+     "DEVICE_LOST",
+     "DEVICE_LOST"
+    ],
+    "generationBefore": 1,
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "oldHandleInRecovered": "FOREIGN_HANDLE",
+    "recoveredExact": true
+   },
+   {
+    "family": "t04-scatter",
+    "id": "foreign-disposed-and-destroyed-handles-reject",
+    "status": "passed",
+    "foreign": "FOREIGN_HANDLE",
+    "crossRuntimeSubmit": "FOREIGN_HANDLE",
+    "disposed": "DISPOSED",
+    "destroyed": "DESTROYED",
+    "allocatedAfterDestroy": 0
+   },
+   {
+    "family": "t04-scatter",
+    "id": "fault-invalidates-the-output-and-a-clean-run-recovers",
+    "status": "passed",
+    "code": "R005",
+    "outputInvalidAfterFault": true,
+    "cleanRunExact": true
+   },
+   {
+    "family": "t04-histogram",
+    "id": "normal-and-lease-blocks-host-access",
+    "status": "passed",
+    "blocked": [
+     "LEASE_CONFLICT",
+     "LEASE_CONFLICT",
+     "LEASE_CONFLICT"
+    ],
+    "inputWriteBlocked": "LEASE_CONFLICT",
+    "bytes": 148
+   },
+   {
+    "family": "t04-histogram",
+    "id": "ignored-job-keeps-its-lease-until-completion",
+    "status": "passed",
+    "early": "LEASE_CONFLICT",
+    "released": true,
+    "outputValid": true,
+    "outcome": "completed-exact"
+   },
+   {
+    "family": "t04-histogram",
+    "id": "cancel-before-submit-leaves-no-valid-partial-output",
+    "status": "passed",
+    "cancelled": true,
+    "error": "CANCELLED",
+    "outputAfterCancel": "valid-unchanged",
+    "rerun": true
+   },
+   {
+    "family": "t04-histogram",
+    "id": "cancel-after-submit-never-reports-partial-success",
+    "status": "passed",
+    "cancelAccepted": false,
+    "outcome": "completed-exact",
+    "outputValid": true
+   },
+   {
+    "family": "t04-histogram",
+    "id": "device-loss-fails-closed-and-recovery-continues-the-generation",
+    "status": "passed",
+    "job": "DEVICE_LOST",
+    "lost": true,
+    "hostOps": [
+     "DEVICE_LOST",
+     "DEVICE_LOST"
+    ],
+    "generationBefore": 1,
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "oldHandleInRecovered": "FOREIGN_HANDLE",
+    "recoveredExact": true
+   },
+   {
+    "family": "t04-histogram",
+    "id": "foreign-disposed-and-destroyed-handles-reject",
+    "status": "passed",
+    "foreign": "FOREIGN_HANDLE",
+    "crossRuntimeSubmit": "FOREIGN_HANDLE",
+    "disposed": "DISPOSED",
+    "destroyed": "DESTROYED",
+    "allocatedAfterDestroy": 0
+   },
+   {
+    "family": "t04-histogram",
+    "id": "fault-invalidates-the-output-and-a-clean-run-recovers",
+    "status": "passed",
+    "code": "HISTOGRAM_FAULT",
+    "outputInvalidAfterFault": true,
+    "cleanRunExact": true
+   },
+   {
+    "family": "t04-transpose",
+    "id": "normal-and-lease-blocks-host-access",
+    "status": "passed",
+    "blocked": [
+     "LEASE_CONFLICT",
+     "LEASE_CONFLICT",
+     "LEASE_CONFLICT"
+    ],
+    "inputWriteBlocked": "LEASE_CONFLICT",
+    "bytes": 120
+   },
+   {
+    "family": "t04-transpose",
+    "id": "ignored-job-keeps-its-lease-until-completion",
+    "status": "passed",
+    "early": "LEASE_CONFLICT",
+    "released": true,
+    "outputValid": false,
+    "outcome": "output-invalidated"
+   },
+   {
+    "family": "t04-transpose",
+    "id": "cancel-before-submit-leaves-no-valid-partial-output",
+    "status": "passed",
+    "cancelled": true,
+    "error": "CANCELLED",
+    "outputAfterCancel": "invalidated",
+    "rerun": true
+   },
+   {
+    "family": "t04-transpose",
+    "id": "cancel-after-submit-never-reports-partial-success",
+    "status": "passed",
+    "cancelAccepted": true,
+    "outcome": "CANCELLED",
+    "outputValid": false
+   },
+   {
+    "family": "t04-transpose",
+    "id": "device-loss-fails-closed-and-recovery-continues-the-generation",
+    "status": "passed",
+    "job": "DEVICE_LOST",
+    "lost": true,
+    "hostOps": [
+     "DEVICE_LOST",
+     "DEVICE_LOST"
+    ],
+    "generationBefore": 1,
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "oldHandleInRecovered": "FOREIGN_HANDLE",
+    "recoveredExact": true
+   },
+   {
+    "family": "t04-transpose",
+    "id": "foreign-disposed-and-destroyed-handles-reject",
+    "status": "passed",
+    "foreign": "FOREIGN_HANDLE",
+    "crossRuntimeSubmit": "FOREIGN_HANDLE",
+    "disposed": "DISPOSED",
+    "destroyed": "DESTROYED",
+    "allocatedAfterDestroy": 0
+   },
+   {
+    "family": "t04-matmul",
+    "id": "normal-and-lease-blocks-host-access",
+    "status": "passed",
+    "blocked": [
+     "LEASE_CONFLICT",
+     "LEASE_CONFLICT",
+     "LEASE_CONFLICT"
+    ],
+    "inputWriteBlocked": "LEASE_CONFLICT",
+    "bytes": 2772
+   },
+   {
+    "family": "t04-matmul",
+    "id": "ignored-job-keeps-its-lease-until-completion",
+    "status": "passed",
+    "early": "LEASE_CONFLICT",
+    "released": true,
+    "outputValid": false,
+    "outcome": "output-invalidated"
+   },
+   {
+    "family": "t04-matmul",
+    "id": "cancel-before-submit-leaves-no-valid-partial-output",
+    "status": "passed",
+    "cancelled": true,
+    "error": "CANCELLED",
+    "outputAfterCancel": "invalidated",
+    "rerun": true
+   },
+   {
+    "family": "t04-matmul",
+    "id": "cancel-after-submit-never-reports-partial-success",
+    "status": "passed",
+    "cancelAccepted": false,
+    "outcome": "completed-exact",
+    "outputValid": true
+   },
+   {
+    "family": "t04-matmul",
+    "id": "device-loss-fails-closed-and-recovery-continues-the-generation",
+    "status": "passed",
+    "job": "DEVICE_LOST",
+    "lost": true,
+    "hostOps": [
+     "DEVICE_LOST",
+     "DEVICE_LOST"
+    ],
+    "generationBefore": 1,
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "oldHandleInRecovered": "FOREIGN_HANDLE",
+    "recoveredExact": true
+   },
+   {
+    "family": "t04-matmul",
+    "id": "foreign-disposed-and-destroyed-handles-reject",
+    "status": "passed",
+    "foreign": "FOREIGN_HANDLE",
+    "crossRuntimeSubmit": "FOREIGN_HANDLE",
+    "disposed": "DISPOSED",
+    "destroyed": "DESTROYED",
+    "allocatedAfterDestroy": 0
+   },
+   {
+    "family": "t04-softmax",
+    "id": "normal-and-lease-blocks-host-access",
+    "status": "passed",
+    "blocked": [
+     "LEASE_CONFLICT",
+     "LEASE_CONFLICT",
+     "LEASE_CONFLICT"
+    ],
+    "inputWriteBlocked": "LEASE_CONFLICT",
+    "bytes": 6000
+   },
+   {
+    "family": "t04-softmax",
+    "id": "ignored-job-keeps-its-lease-until-completion",
+    "status": "passed",
+    "early": "LEASE_CONFLICT",
+    "released": true,
+    "outputValid": false,
+    "outcome": "output-invalidated"
+   },
+   {
+    "family": "t04-softmax",
+    "id": "cancel-before-submit-leaves-no-valid-partial-output",
+    "status": "passed",
+    "cancelled": true,
+    "error": "CANCELLED",
+    "outputAfterCancel": "invalidated",
+    "rerun": true
+   },
+   {
+    "family": "t04-softmax",
+    "id": "cancel-after-submit-never-reports-partial-success",
+    "status": "passed",
+    "cancelAccepted": true,
+    "outcome": "CANCELLED",
+    "outputValid": false
+   },
+   {
+    "family": "t04-softmax",
+    "id": "device-loss-fails-closed-and-recovery-continues-the-generation",
+    "status": "passed",
+    "job": "DEVICE_LOST",
+    "lost": true,
+    "hostOps": [
+     "DEVICE_LOST",
+     "DEVICE_LOST"
+    ],
+    "generationBefore": 1,
+    "lostGeneration": 2,
+    "recoveredGeneration": 3,
+    "oldHandleInRecovered": "FOREIGN_HANDLE",
+    "recoveredExact": true
+   },
+   {
+    "family": "t04-softmax",
+    "id": "foreign-disposed-and-destroyed-handles-reject",
+    "status": "passed",
+    "foreign": "FOREIGN_HANDLE",
+    "crossRuntimeSubmit": "FOREIGN_HANDLE",
+    "disposed": "DISPOSED",
+    "destroyed": "DESTROYED",
+    "allocatedAfterDestroy": 0
+   },
+   {
+    "family": "t04-wipe",
+    "id": "storage-wipe-clears-device-memory-and-pool-reuse-never-leaks",
+    "status": "passed",
+    "uninitialized": true,
+    "readBackBeforeWipe": true,
+    "zerosAfterWipe": true,
+    "leakedChunks": 0,
+    "handleReuses": 52,
+    "pool": {
+     "capacity": 3,
+     "leased": 0,
+     "free": 2,
+     "destroyed": 26
+    }
+   },
+   {
+    "family": "t04-adapter",
+    "id": "consumed-adapter-second-request-and-runtime-refusal",
+    "status": "passed",
+    "refused": "ADAPTER_CONSUMED",
+    "secondRequestOnConsumedRealAdapter": "rejected: OperationError",
+    "secondDeviceLostReason": null,
+    "note": "the engine behaviour is an observation; the runtime itself never calls requestDevice twice on one adapter object"
+   },
+   {
+    "family": "t06-demos",
+    "id": "forced-no-adapter",
+    "status": "passed",
+    "prefer": {
+     "backend": "cpu",
+     "reason": "ADAPTER_UNAVAILABLE",
+     "order": 3,
+     "semantic_equivalence": "caller-declared-equivalent"
+    },
+    "required": "ADAPTER_UNAVAILABLE"
+   },
+   {
+    "family": "t06-demos",
+    "id": "shader-failure-reports-diagnostics-and-never-replays",
+    "status": "passed",
+    "code": "SHADER_COMPILE_FAILED",
+    "diagnostics": [
+     {
+      "type": "error",
+      "line": 17,
+      "column": 37,
+      "message": "missing initializer for 'let' declaration"
+     }
+    ],
+    "cpuRuns": 0,
+    "dispatches": 0
+   },
+   {
+    "family": "t06-demos",
+    "id": "broken-compiler-package-diagnostics",
+    "status": "passed",
+    "code": "SHADER_COMPILE_FAILED",
+    "firstDiagnostic": {
+     "type": "error",
+     "line": 30,
+     "column": 41,
+     "message": "missing initializer for 'let' declaration"
+    },
+    "wgslLines": 31,
+    "state": "active",
+    "allocatedUnchanged": true
+   },
+   {
+    "family": "t06-demos",
+    "id": "device-loss-is-returned-never-replayed",
+    "status": "passed",
+    "lostAtStart": "DEVICE_LOST",
+    "midJob": {
+     "code": "DEVICE_LOST"
+    },
+    "hostReadAfterLoss": "DEVICE_LOST",
+    "state": "lost",
+    "cpuRuns": 0
+   },
+   {
+    "family": "t06-forged",
+    "id": "forged-environment-inputs-leave-selection-unchanged",
+    "status": "passed",
+    "baseline": {
+     "backend": "webgpu",
+     "reason": "GPU_SELECTED",
+     "order": 2
+    },
+    "tampered": {
+     "backend": "webgpu",
+     "reason": "GPU_SELECTED",
+     "order": 2
+    },
+    "forgedProbeResults": [
+     "FORGED_PROBE",
+     "FORGED_PROBE",
+     "FORGED_PROBE"
+    ],
+    "forged": [
+     "url-query",
+     "localStorage",
+     "sessionStorage",
+     "globalThis flags",
+     "navigator.userAgent",
+     "forged probe objects"
+    ]
+   },
+   {
+    "family": "t06-timings",
+    "id": "transfer-aware-cost-rows",
+    "status": "passed",
+    "note": "host-observed wall milliseconds of single runs on a shared host: the cold compute job carries the pipeline compile, the warm one does not; not a performance claim",
+    "rows": [
+     {
+      "elements": 1024,
+      "bytes": 4096,
+      "kind": "upload",
+      "status": "completed",
+      "totalMs": 1.2,
+      "compileMs": 0,
+      "completeMs": 1.1
+     },
+     {
+      "elements": 1024,
+      "bytes": 4096,
+      "kind": "upload",
+      "status": "completed",
+      "totalMs": 0,
+      "compileMs": 0,
+      "completeMs": 0
+     },
+     {
+      "elements": 1024,
+      "bytes": 4096,
+      "kind": "compute",
+      "status": "completed",
+      "totalMs": 3.5,
+      "compileMs": 0.7,
+      "completeMs": 2.6
+     },
+     {
+      "elements": 1024,
+      "bytes": 4096,
+      "kind": "compute",
+      "status": "completed",
+      "totalMs": 0.2,
+      "compileMs": 0,
+      "completeMs": 0.2
+     },
+     {
+      "elements": 1024,
+      "bytes": 4096,
+      "kind": "readback",
+      "status": "completed",
+      "totalMs": 0.4,
+      "compileMs": 0,
+      "completeMs": 0.2
+     },
+     {
+      "elements": 65536,
+      "bytes": 262144,
+      "kind": "upload",
+      "status": "completed",
+      "totalMs": 1.5,
+      "compileMs": 0,
+      "completeMs": 1.2
+     },
+     {
+      "elements": 65536,
+      "bytes": 262144,
+      "kind": "upload",
+      "status": "completed",
+      "totalMs": 0.2,
+      "compileMs": 0,
+      "completeMs": 0.1
+     },
+     {
+      "elements": 65536,
+      "bytes": 262144,
+      "kind": "compute",
+      "status": "completed",
+      "totalMs": 3.5,
+      "compileMs": 0.8,
+      "completeMs": 2.6
+     },
+     {
+      "elements": 65536,
+      "bytes": 262144,
+      "kind": "compute",
+      "status": "completed",
+      "totalMs": 2.4,
+      "compileMs": 0,
+      "completeMs": 2.3
+     },
+     {
+      "elements": 65536,
+      "bytes": 262144,
+      "kind": "readback",
+      "status": "completed",
+      "totalMs": 2.8,
+      "compileMs": 0,
+      "completeMs": 2.4
+     },
+     {
+      "elements": 1048576,
+      "bytes": 4194304,
+      "kind": "upload",
+      "status": "completed",
+      "totalMs": 2.9,
+      "compileMs": 0,
+      "completeMs": 1.9
+     },
+     {
+      "elements": 1048576,
+      "bytes": 4194304,
+      "kind": "upload",
+      "status": "completed",
+      "totalMs": 2.3,
+      "compileMs": 0,
+      "completeMs": 2
+     },
+     {
+      "elements": 1048576,
+      "bytes": 4194304,
+      "kind": "compute",
+      "status": "completed",
+      "totalMs": 4.9,
+      "compileMs": 0.8,
+      "completeMs": 3.9
+     },
+     {
+      "elements": 1048576,
+      "bytes": 4194304,
+      "kind": "compute",
+      "status": "completed",
+      "totalMs": 4.2,
+      "compileMs": 0,
+      "completeMs": 4.1
+     },
+     {
+      "elements": 1048576,
+      "bytes": 4194304,
+      "kind": "readback",
+      "status": "completed",
+      "totalMs": 4,
+      "compileMs": 0,
+      "completeMs": 2.5
+     }
+    ]
+   }
+  ],
+  "counts": {
+   "t03-saxpy": {
+    "passed": 2,
+    "failed": 0
+   },
+   "t03-limits": {
+    "passed": 2,
+    "failed": 0
+   },
+   "t03-adapter-kind": {
+    "passed": 4,
+    "failed": 0
+   },
+   "t03-zero-limit": {
+    "passed": 7,
+    "failed": 0
+   },
+   "t03-lost": {
+    "passed": 3,
+    "failed": 0
+   },
+   "t03-hooked-allocator": {
+    "passed": 2,
+    "failed": 0
+   },
+   "t03-exfiltration": {
+    "passed": 1,
+    "failed": 0
+   },
+   "t04-saxpy": {
+    "passed": 6,
+    "failed": 0
+   },
+   "t04-copy": {
+    "passed": 6,
+    "failed": 0
+   },
+   "t04-scatter": {
+    "passed": 7,
+    "failed": 0
+   },
+   "t04-histogram": {
+    "passed": 7,
+    "failed": 0
+   },
+   "t04-transpose": {
+    "passed": 6,
+    "failed": 0
+   },
+   "t04-matmul": {
+    "passed": 6,
+    "failed": 0
+   },
+   "t04-softmax": {
+    "passed": 6,
+    "failed": 0
+   },
+   "t04-wipe": {
+    "passed": 1,
+    "failed": 0
+   },
+   "t04-adapter": {
+    "passed": 1,
+    "failed": 0
+   },
+   "t06-demos": {
+    "passed": 4,
+    "failed": 0
+   },
+   "t06-forged": {
+    "passed": 1,
+    "failed": 0
+   },
+   "t06-timings": {
+    "passed": 1,
+    "failed": 0
+   }
+  }
+ },
+ "unexpected_loopback_requests": [],
+ "adapter": {
+  "kind": "non-fallback",
+  "isFallbackAdapter": false,
+  "vendor": "nvidia",
+  "architecture": "blackwell"
+ },
+ "adapter_kind": "hardware-or-driver-reported",
+ "counts": {
+  "t03-saxpy": {
+   "passed": 2,
+   "failed": 0
+  },
+  "t03-limits": {
+   "passed": 2,
+   "failed": 0
+  },
+  "t03-adapter-kind": {
+   "passed": 4,
+   "failed": 0
+  },
+  "t03-zero-limit": {
+   "passed": 7,
+   "failed": 0
+  },
+  "t03-lost": {
+   "passed": 3,
+   "failed": 0
+  },
+  "t03-hooked-allocator": {
+   "passed": 2,
+   "failed": 0
+  },
+  "t03-exfiltration": {
+   "passed": 1,
+   "failed": 0
+  },
+  "t04-saxpy": {
+   "passed": 6,
+   "failed": 0
+  },
+  "t04-copy": {
+   "passed": 6,
+   "failed": 0
+  },
+  "t04-scatter": {
+   "passed": 7,
+   "failed": 0
+  },
+  "t04-histogram": {
+   "passed": 7,
+   "failed": 0
+  },
+  "t04-transpose": {
+   "passed": 6,
+   "failed": 0
+  },
+  "t04-matmul": {
+   "passed": 6,
+   "failed": 0
+  },
+  "t04-softmax": {
+   "passed": 6,
+   "failed": 0
+  },
+  "t04-wipe": {
+   "passed": 1,
+   "failed": 0
+  },
+  "t04-adapter": {
+   "passed": 1,
+   "failed": 0
+  },
+  "t06-demos": {
+   "passed": 4,
+   "failed": 0
+  },
+  "t06-forged": {
+   "passed": 1,
+   "failed": 0
+  },
+  "t06-timings": {
+   "passed": 1,
+   "failed": 0
+  }
+ },
+ "rows": [
+  {
+   "family": "t03-saxpy",
+   "id": "end-to-end-exact-buffers-scopes-and-limit-log",
+   "status": "passed",
+   "exact": true,
+   "buffersExact": true,
+   "created": [
+    {
+     "size": 4000,
+     "usage": 140,
+     "label": "Khan storage"
+    },
+    {
+     "size": 4000,
+     "usage": 140,
+     "label": "Khan storage"
+    },
+    {
+     "size": 16,
+     "usage": 72,
+     "label": "Khan uniform"
+    },
+    {
+     "size": 4000,
+     "usage": 9,
+     "label": "Khan readback"
+    }
+   ],
+   "pushes": 12,
+   "pops": 12,
+   "scopesBalanced": true,
+   "allocatedAfter": 8000,
+   "requestedLimits": {
+    "maxComputeWorkgroupSizeX": 64,
+    "maxComputeInvocationsPerWorkgroup": 64,
+    "maxStorageBuffersPerShaderStage": 2,
+    "maxUniformBuffersPerShaderStage": 1,
+    "maxUniformBufferBindingSize": 16
+   },
+   "requestedFeatures": [],
+   "report": {
+    "adapterKind": {
+     "kind": "non-fallback",
+     "vendor": "nvidia",
+     "architecture": "blackwell"
+    },
+    "limitProfile": "default",
+    "requestedLimits": {
+     "maxComputeWorkgroupSizeX": 64,
+     "maxComputeInvocationsPerWorkgroup": 64,
+     "maxStorageBuffersPerShaderStage": 2,
+     "maxUniformBuffersPerShaderStage": 1,
+     "maxUniformBufferBindingSize": 16
+    },
+    "grantedLimits": {
+     "maxBufferSize": 268435456,
+     "maxComputeInvocationsPerWorkgroup": 256,
+     "maxComputeWorkgroupSizeX": 256,
+     "maxComputeWorkgroupSizeY": 256,
+     "maxComputeWorkgroupSizeZ": 64,
+     "maxComputeWorkgroupStorageSize": 16384,
+     "maxComputeWorkgroupsPerDimension": 65535,
+     "maxStorageBufferBindingSize": 134217728,
+     "maxStorageBuffersPerShaderStage": 8,
+     "maxUniformBufferBindingSize": 65536,
+     "maxUniformBuffersPerShaderStage": 12
+    },
+    "selectedFeatures": [
+     "core-features-and-limits"
+    ]
+   }
+  },
+  {
+   "family": "t03-saxpy",
+   "id": "destroy-releases-every-byte",
+   "status": "passed",
+   "state": "destroyed"
+  },
+  {
+   "family": "t03-limits",
+   "id": "requested-limits-are-the-artifact-need-below-the-adapter-maximum",
+   "status": "passed",
+   "requested": {
+    "maxComputeWorkgroupSizeX": 64,
+    "maxComputeInvocationsPerWorkgroup": 64,
+    "maxStorageBuffersPerShaderStage": 2,
+    "maxUniformBuffersPerShaderStage": 1,
+    "maxUniformBufferBindingSize": 16
+   },
+   "adapter": {
+    "maxComputeWorkgroupSizeX": 1024,
+    "maxComputeInvocationsPerWorkgroup": 1024,
+    "maxStorageBuffersPerShaderStage": 16,
+    "maxUniformBuffersPerShaderStage": 12,
+    "maxUniformBufferBindingSize": 65536
+   },
+   "granted": {
+    "maxComputeWorkgroupSizeX": 256,
+    "maxComputeInvocationsPerWorkgroup": 256,
+    "maxStorageBuffersPerShaderStage": 8,
+    "maxUniformBuffersPerShaderStage": 12,
+    "maxUniformBufferBindingSize": 65536
+   }
+  },
+  {
+   "family": "t03-limits",
+   "id": "dispatch-bound-follows-granted-limit",
+   "status": "passed",
+   "perDimension": 65535,
+   "atLimit": 4194240,
+   "over": 4194241,
+   "refusal": "LIMIT_UNAVAILABLE",
+   "refusedBeforeDispatch": true,
+   "exactAtLimit": true
+  },
+  {
+   "family": "t03-adapter-kind",
+   "id": "fallback-true",
+   "status": "passed",
+   "kind": {
+    "kind": "fallback",
+    "vendor": "nvidia",
+    "architecture": "blackwell"
+   }
+  },
+  {
+   "family": "t03-adapter-kind",
+   "id": "fallback-false",
+   "status": "passed",
+   "kind": {
+    "kind": "non-fallback",
+    "vendor": "nvidia",
+    "architecture": "blackwell"
+   }
+  },
+  {
+   "family": "t03-adapter-kind",
+   "id": "withheld",
+   "status": "passed",
+   "kind": {
+    "kind": "withheld",
+    "vendor": "nvidia",
+    "architecture": "blackwell"
+   }
+  },
+  {
+   "family": "t03-adapter-kind",
+   "id": "real-adapter",
+   "status": "passed",
+   "kind": {
+    "kind": "non-fallback",
+    "vendor": "nvidia",
+    "architecture": "blackwell"
+   },
+   "requestAdapterInfoNeverCalled": true
+  },
+  {
+   "family": "t03-zero-limit",
+   "id": "maxComputeWorkgroupSizeX",
+   "status": "passed",
+   "code": "GPU_REQUIRED",
+   "details": {
+    "reason": "zero-compute-limit",
+    "stage": "adapter",
+    "limits": [
+     "maxComputeWorkgroupSizeX"
+    ]
+   },
+   "nothingCreated": true
+  },
+  {
+   "family": "t03-zero-limit",
+   "id": "maxComputeWorkgroupSizeY",
+   "status": "passed",
+   "code": "GPU_REQUIRED",
+   "details": {
+    "reason": "zero-compute-limit",
+    "stage": "adapter",
+    "limits": [
+     "maxComputeWorkgroupSizeY"
+    ]
+   },
+   "nothingCreated": true
+  },
+  {
+   "family": "t03-zero-limit",
+   "id": "maxComputeWorkgroupSizeZ",
+   "status": "passed",
+   "code": "GPU_REQUIRED",
+   "details": {
+    "reason": "zero-compute-limit",
+    "stage": "adapter",
+    "limits": [
+     "maxComputeWorkgroupSizeZ"
+    ]
+   },
+   "nothingCreated": true
+  },
+  {
+   "family": "t03-zero-limit",
+   "id": "maxComputeInvocationsPerWorkgroup",
+   "status": "passed",
+   "code": "GPU_REQUIRED",
+   "details": {
+    "reason": "zero-compute-limit",
+    "stage": "adapter",
+    "limits": [
+     "maxComputeInvocationsPerWorkgroup"
+    ]
+   },
+   "nothingCreated": true
+  },
+  {
+   "family": "t03-zero-limit",
+   "id": "maxComputeWorkgroupsPerDimension",
+   "status": "passed",
+   "code": "GPU_REQUIRED",
+   "details": {
+    "reason": "zero-compute-limit",
+    "stage": "adapter",
+    "limits": [
+     "maxComputeWorkgroupsPerDimension"
+    ]
+   },
+   "nothingCreated": true
+  },
+  {
+   "family": "t03-zero-limit",
+   "id": "maxComputeWorkgroupStorageSize",
+   "status": "passed",
+   "code": "GPU_REQUIRED",
+   "details": {
+    "reason": "zero-compute-limit",
+    "stage": "adapter",
+    "limits": [
+     "maxComputeWorkgroupStorageSize"
+    ]
+   },
+   "nothingCreated": true
+  },
+  {
+   "family": "t03-zero-limit",
+   "id": "prefer-gpu-uses-declared-cpu-implementation-gpu-required-throws",
+   "status": "passed",
+   "used": {
+    "backend": "cpu",
+    "reason": "GPU_REQUIRED"
+   },
+   "refused": "GPU_REQUIRED"
+  },
+  {
+   "family": "t03-lost",
+   "id": "device-already-lost-at-creation",
+   "status": "passed",
+   "code": "DEVICE_LOST",
+   "createBufferCallsBeforeNotice": 0,
+   "createBufferCallsAfter": 0,
+   "state": "lost",
+   "noticedAfterMs": 0
+  },
+  {
+   "family": "t03-lost",
+   "id": "lost-observer-registered-before-first-resource",
+   "status": "passed",
+   "firstLostObserved": 1,
+   "firstCreateBuffer": 5
+  },
+  {
+   "family": "t03-lost",
+   "id": "loss-after-resources-fails-closed",
+   "status": "passed",
+   "read": "DEVICE_LOST",
+   "write": "DEVICE_LOST",
+   "create": "DEVICE_LOST",
+   "handle": {
+    "role": "storage",
+    "byteLength": 16,
+    "generation": 1,
+    "state": "lost",
+    "validity": "invalid",
+    "leases": 0
+   }
+  },
+  {
+   "family": "t03-hooked-allocator",
+   "id": "copy-src-on-uniform",
+   "status": "passed",
+   "code": "USAGE_MISMATCH",
+   "physicalBufferDestroyed": true,
+   "allocated": 0
+  },
+  {
+   "family": "t03-hooked-allocator",
+   "id": "map-read-on-storage",
+   "status": "passed",
+   "code": "USAGE_MISMATCH",
+   "physicalBufferDestroyed": true,
+   "allocated": 0
+  },
+  {
+   "family": "t03-exfiltration",
+   "id": "user-kernel-copies-a-storage-buffer-out",
+   "status": "passed",
+   "words": 300,
+   "note": "documents a non-claim: a user-authored kernel with a storage binding can read and return its contents; the runtime does not claim storage confidentiality (ADR-K029)"
+  },
+  {
+   "family": "t04-saxpy",
+   "id": "normal-and-lease-blocks-host-access",
+   "status": "passed",
+   "blocked": [
+    "LEASE_CONFLICT",
+    "LEASE_CONFLICT",
+    "LEASE_CONFLICT"
+   ],
+   "inputWriteBlocked": "LEASE_CONFLICT",
+   "bytes": 8000
+  },
+  {
+   "family": "t04-saxpy",
+   "id": "ignored-job-keeps-its-lease-until-completion",
+   "status": "passed",
+   "early": "LEASE_CONFLICT",
+   "released": true,
+   "outputValid": true,
+   "outcome": "completed-exact"
+  },
+  {
+   "family": "t04-saxpy",
+   "id": "cancel-before-submit-leaves-no-valid-partial-output",
+   "status": "passed",
+   "cancelled": true,
+   "error": "CANCELLED",
+   "outputAfterCancel": "valid-unchanged",
+   "rerun": true
+  },
+  {
+   "family": "t04-saxpy",
+   "id": "cancel-after-submit-never-reports-partial-success",
+   "status": "passed",
+   "cancelAccepted": false,
+   "outcome": "completed-exact",
+   "outputValid": true
+  },
+  {
+   "family": "t04-saxpy",
+   "id": "device-loss-fails-closed-and-recovery-continues-the-generation",
+   "status": "passed",
+   "job": "DEVICE_LOST",
+   "lost": true,
+   "hostOps": [
+    "DEVICE_LOST",
+    "DEVICE_LOST"
+   ],
+   "generationBefore": 1,
+   "lostGeneration": 2,
+   "recoveredGeneration": 3,
+   "oldHandleInRecovered": "FOREIGN_HANDLE",
+   "recoveredExact": true
+  },
+  {
+   "family": "t04-saxpy",
+   "id": "foreign-disposed-and-destroyed-handles-reject",
+   "status": "passed",
+   "foreign": "FOREIGN_HANDLE",
+   "crossRuntimeSubmit": "FOREIGN_HANDLE",
+   "disposed": "DISPOSED",
+   "destroyed": "DESTROYED",
+   "allocatedAfterDestroy": 0
+  },
+  {
+   "family": "t04-copy",
+   "id": "normal-and-lease-blocks-host-access",
+   "status": "passed",
+   "blocked": [
+    "LEASE_CONFLICT",
+    "LEASE_CONFLICT",
+    "LEASE_CONFLICT"
+   ],
+   "inputWriteBlocked": "LEASE_CONFLICT",
+   "bytes": 3108
+  },
+  {
+   "family": "t04-copy",
+   "id": "ignored-job-keeps-its-lease-until-completion",
+   "status": "passed",
+   "early": "LEASE_CONFLICT",
+   "released": true,
+   "outputValid": true,
+   "outcome": "completed-exact"
+  },
+  {
+   "family": "t04-copy",
+   "id": "cancel-before-submit-leaves-no-valid-partial-output",
+   "status": "passed",
+   "cancelled": true,
+   "error": "CANCELLED",
+   "outputAfterCancel": "valid-unchanged",
+   "rerun": true
+  },
+  {
+   "family": "t04-copy",
+   "id": "cancel-after-submit-never-reports-partial-success",
+   "status": "passed",
+   "cancelAccepted": false,
+   "outcome": "completed-exact",
+   "outputValid": true
+  },
+  {
+   "family": "t04-copy",
+   "id": "device-loss-fails-closed-and-recovery-continues-the-generation",
+   "status": "passed",
+   "job": "DEVICE_LOST",
+   "lost": true,
+   "hostOps": [
+    "DEVICE_LOST",
+    "DEVICE_LOST"
+   ],
+   "generationBefore": 1,
+   "lostGeneration": 2,
+   "recoveredGeneration": 3,
+   "oldHandleInRecovered": "FOREIGN_HANDLE",
+   "recoveredExact": true
+  },
+  {
+   "family": "t04-copy",
+   "id": "foreign-disposed-and-destroyed-handles-reject",
+   "status": "passed",
+   "foreign": "FOREIGN_HANDLE",
+   "crossRuntimeSubmit": "FOREIGN_HANDLE",
+   "disposed": "DISPOSED",
+   "destroyed": "DESTROYED",
+   "allocatedAfterDestroy": 0
+  },
+  {
+   "family": "t04-scatter",
+   "id": "normal-and-lease-blocks-host-access",
+   "status": "passed",
+   "blocked": [
+    "LEASE_CONFLICT",
+    "LEASE_CONFLICT",
+    "LEASE_CONFLICT"
+   ],
+   "inputWriteBlocked": "LEASE_CONFLICT",
+   "bytes": 116
+  },
+  {
+   "family": "t04-scatter",
+   "id": "ignored-job-keeps-its-lease-until-completion",
+   "status": "passed",
+   "early": "LEASE_CONFLICT",
+   "released": true,
+   "outputValid": true,
+   "outcome": "completed-exact"
+  },
+  {
+   "family": "t04-scatter",
+   "id": "cancel-before-submit-leaves-no-valid-partial-output",
+   "status": "passed",
+   "cancelled": true,
+   "error": "CANCELLED",
+   "outputAfterCancel": "valid-unchanged",
+   "rerun": true
+  },
+  {
+   "family": "t04-scatter",
+   "id": "cancel-after-submit-never-reports-partial-success",
+   "status": "passed",
+   "cancelAccepted": false,
+   "outcome": "completed-exact",
+   "outputValid": true
+  },
+  {
+   "family": "t04-scatter",
+   "id": "device-loss-fails-closed-and-recovery-continues-the-generation",
+   "status": "passed",
+   "job": "DEVICE_LOST",
+   "lost": true,
+   "hostOps": [
+    "DEVICE_LOST",
+    "DEVICE_LOST"
+   ],
+   "generationBefore": 1,
+   "lostGeneration": 2,
+   "recoveredGeneration": 3,
+   "oldHandleInRecovered": "FOREIGN_HANDLE",
+   "recoveredExact": true
+  },
+  {
+   "family": "t04-scatter",
+   "id": "foreign-disposed-and-destroyed-handles-reject",
+   "status": "passed",
+   "foreign": "FOREIGN_HANDLE",
+   "crossRuntimeSubmit": "FOREIGN_HANDLE",
+   "disposed": "DISPOSED",
+   "destroyed": "DESTROYED",
+   "allocatedAfterDestroy": 0
+  },
+  {
+   "family": "t04-scatter",
+   "id": "fault-invalidates-the-output-and-a-clean-run-recovers",
+   "status": "passed",
+   "code": "R005",
+   "outputInvalidAfterFault": true,
+   "cleanRunExact": true
+  },
+  {
+   "family": "t04-histogram",
+   "id": "normal-and-lease-blocks-host-access",
+   "status": "passed",
+   "blocked": [
+    "LEASE_CONFLICT",
+    "LEASE_CONFLICT",
+    "LEASE_CONFLICT"
+   ],
+   "inputWriteBlocked": "LEASE_CONFLICT",
+   "bytes": 148
+  },
+  {
+   "family": "t04-histogram",
+   "id": "ignored-job-keeps-its-lease-until-completion",
+   "status": "passed",
+   "early": "LEASE_CONFLICT",
+   "released": true,
+   "outputValid": true,
+   "outcome": "completed-exact"
+  },
+  {
+   "family": "t04-histogram",
+   "id": "cancel-before-submit-leaves-no-valid-partial-output",
+   "status": "passed",
+   "cancelled": true,
+   "error": "CANCELLED",
+   "outputAfterCancel": "valid-unchanged",
+   "rerun": true
+  },
+  {
+   "family": "t04-histogram",
+   "id": "cancel-after-submit-never-reports-partial-success",
+   "status": "passed",
+   "cancelAccepted": false,
+   "outcome": "completed-exact",
+   "outputValid": true
+  },
+  {
+   "family": "t04-histogram",
+   "id": "device-loss-fails-closed-and-recovery-continues-the-generation",
+   "status": "passed",
+   "job": "DEVICE_LOST",
+   "lost": true,
+   "hostOps": [
+    "DEVICE_LOST",
+    "DEVICE_LOST"
+   ],
+   "generationBefore": 1,
+   "lostGeneration": 2,
+   "recoveredGeneration": 3,
+   "oldHandleInRecovered": "FOREIGN_HANDLE",
+   "recoveredExact": true
+  },
+  {
+   "family": "t04-histogram",
+   "id": "foreign-disposed-and-destroyed-handles-reject",
+   "status": "passed",
+   "foreign": "FOREIGN_HANDLE",
+   "crossRuntimeSubmit": "FOREIGN_HANDLE",
+   "disposed": "DISPOSED",
+   "destroyed": "DESTROYED",
+   "allocatedAfterDestroy": 0
+  },
+  {
+   "family": "t04-histogram",
+   "id": "fault-invalidates-the-output-and-a-clean-run-recovers",
+   "status": "passed",
+   "code": "HISTOGRAM_FAULT",
+   "outputInvalidAfterFault": true,
+   "cleanRunExact": true
+  },
+  {
+   "family": "t04-transpose",
+   "id": "normal-and-lease-blocks-host-access",
+   "status": "passed",
+   "blocked": [
+    "LEASE_CONFLICT",
+    "LEASE_CONFLICT",
+    "LEASE_CONFLICT"
+   ],
+   "inputWriteBlocked": "LEASE_CONFLICT",
+   "bytes": 120
+  },
+  {
+   "family": "t04-transpose",
+   "id": "ignored-job-keeps-its-lease-until-completion",
+   "status": "passed",
+   "early": "LEASE_CONFLICT",
+   "released": true,
+   "outputValid": false,
+   "outcome": "output-invalidated"
+  },
+  {
+   "family": "t04-transpose",
+   "id": "cancel-before-submit-leaves-no-valid-partial-output",
+   "status": "passed",
+   "cancelled": true,
+   "error": "CANCELLED",
+   "outputAfterCancel": "invalidated",
+   "rerun": true
+  },
+  {
+   "family": "t04-transpose",
+   "id": "cancel-after-submit-never-reports-partial-success",
+   "status": "passed",
+   "cancelAccepted": true,
+   "outcome": "CANCELLED",
+   "outputValid": false
+  },
+  {
+   "family": "t04-transpose",
+   "id": "device-loss-fails-closed-and-recovery-continues-the-generation",
+   "status": "passed",
+   "job": "DEVICE_LOST",
+   "lost": true,
+   "hostOps": [
+    "DEVICE_LOST",
+    "DEVICE_LOST"
+   ],
+   "generationBefore": 1,
+   "lostGeneration": 2,
+   "recoveredGeneration": 3,
+   "oldHandleInRecovered": "FOREIGN_HANDLE",
+   "recoveredExact": true
+  },
+  {
+   "family": "t04-transpose",
+   "id": "foreign-disposed-and-destroyed-handles-reject",
+   "status": "passed",
+   "foreign": "FOREIGN_HANDLE",
+   "crossRuntimeSubmit": "FOREIGN_HANDLE",
+   "disposed": "DISPOSED",
+   "destroyed": "DESTROYED",
+   "allocatedAfterDestroy": 0
+  },
+  {
+   "family": "t04-matmul",
+   "id": "normal-and-lease-blocks-host-access",
+   "status": "passed",
+   "blocked": [
+    "LEASE_CONFLICT",
+    "LEASE_CONFLICT",
+    "LEASE_CONFLICT"
+   ],
+   "inputWriteBlocked": "LEASE_CONFLICT",
+   "bytes": 2772
+  },
+  {
+   "family": "t04-matmul",
+   "id": "ignored-job-keeps-its-lease-until-completion",
+   "status": "passed",
+   "early": "LEASE_CONFLICT",
+   "released": true,
+   "outputValid": false,
+   "outcome": "output-invalidated"
+  },
+  {
+   "family": "t04-matmul",
+   "id": "cancel-before-submit-leaves-no-valid-partial-output",
+   "status": "passed",
+   "cancelled": true,
+   "error": "CANCELLED",
+   "outputAfterCancel": "invalidated",
+   "rerun": true
+  },
+  {
+   "family": "t04-matmul",
+   "id": "cancel-after-submit-never-reports-partial-success",
+   "status": "passed",
+   "cancelAccepted": false,
+   "outcome": "completed-exact",
+   "outputValid": true
+  },
+  {
+   "family": "t04-matmul",
+   "id": "device-loss-fails-closed-and-recovery-continues-the-generation",
+   "status": "passed",
+   "job": "DEVICE_LOST",
+   "lost": true,
+   "hostOps": [
+    "DEVICE_LOST",
+    "DEVICE_LOST"
+   ],
+   "generationBefore": 1,
+   "lostGeneration": 2,
+   "recoveredGeneration": 3,
+   "oldHandleInRecovered": "FOREIGN_HANDLE",
+   "recoveredExact": true
+  },
+  {
+   "family": "t04-matmul",
+   "id": "foreign-disposed-and-destroyed-handles-reject",
+   "status": "passed",
+   "foreign": "FOREIGN_HANDLE",
+   "crossRuntimeSubmit": "FOREIGN_HANDLE",
+   "disposed": "DISPOSED",
+   "destroyed": "DESTROYED",
+   "allocatedAfterDestroy": 0
+  },
+  {
+   "family": "t04-softmax",
+   "id": "normal-and-lease-blocks-host-access",
+   "status": "passed",
+   "blocked": [
+    "LEASE_CONFLICT",
+    "LEASE_CONFLICT",
+    "LEASE_CONFLICT"
+   ],
+   "inputWriteBlocked": "LEASE_CONFLICT",
+   "bytes": 6000
+  },
+  {
+   "family": "t04-softmax",
+   "id": "ignored-job-keeps-its-lease-until-completion",
+   "status": "passed",
+   "early": "LEASE_CONFLICT",
+   "released": true,
+   "outputValid": false,
+   "outcome": "output-invalidated"
+  },
+  {
+   "family": "t04-softmax",
+   "id": "cancel-before-submit-leaves-no-valid-partial-output",
+   "status": "passed",
+   "cancelled": true,
+   "error": "CANCELLED",
+   "outputAfterCancel": "invalidated",
+   "rerun": true
+  },
+  {
+   "family": "t04-softmax",
+   "id": "cancel-after-submit-never-reports-partial-success",
+   "status": "passed",
+   "cancelAccepted": true,
+   "outcome": "CANCELLED",
+   "outputValid": false
+  },
+  {
+   "family": "t04-softmax",
+   "id": "device-loss-fails-closed-and-recovery-continues-the-generation",
+   "status": "passed",
+   "job": "DEVICE_LOST",
+   "lost": true,
+   "hostOps": [
+    "DEVICE_LOST",
+    "DEVICE_LOST"
+   ],
+   "generationBefore": 1,
+   "lostGeneration": 2,
+   "recoveredGeneration": 3,
+   "oldHandleInRecovered": "FOREIGN_HANDLE",
+   "recoveredExact": true
+  },
+  {
+   "family": "t04-softmax",
+   "id": "foreign-disposed-and-destroyed-handles-reject",
+   "status": "passed",
+   "foreign": "FOREIGN_HANDLE",
+   "crossRuntimeSubmit": "FOREIGN_HANDLE",
+   "disposed": "DISPOSED",
+   "destroyed": "DESTROYED",
+   "allocatedAfterDestroy": 0
+  },
+  {
+   "family": "t04-wipe",
+   "id": "storage-wipe-clears-device-memory-and-pool-reuse-never-leaks",
+   "status": "passed",
+   "uninitialized": true,
+   "readBackBeforeWipe": true,
+   "zerosAfterWipe": true,
+   "leakedChunks": 0,
+   "handleReuses": 52,
+   "pool": {
+    "capacity": 3,
+    "leased": 0,
+    "free": 2,
+    "destroyed": 26
+   }
+  },
+  {
+   "family": "t04-adapter",
+   "id": "consumed-adapter-second-request-and-runtime-refusal",
+   "status": "passed",
+   "refused": "ADAPTER_CONSUMED",
+   "secondRequestOnConsumedRealAdapter": "rejected: OperationError",
+   "secondDeviceLostReason": null,
+   "note": "the engine behaviour is an observation; the runtime itself never calls requestDevice twice on one adapter object"
+  },
+  {
+   "family": "t06-demos",
+   "id": "forced-no-adapter",
+   "status": "passed",
+   "prefer": {
+    "backend": "cpu",
+    "reason": "ADAPTER_UNAVAILABLE",
+    "order": 3,
+    "semantic_equivalence": "caller-declared-equivalent"
+   },
+   "required": "ADAPTER_UNAVAILABLE"
+  },
+  {
+   "family": "t06-demos",
+   "id": "shader-failure-reports-diagnostics-and-never-replays",
+   "status": "passed",
+   "code": "SHADER_COMPILE_FAILED",
+   "diagnostics": [
+    {
+     "type": "error",
+     "line": 17,
+     "column": 37,
+     "message": "missing initializer for 'let' declaration"
+    }
+   ],
+   "cpuRuns": 0,
+   "dispatches": 0
+  },
+  {
+   "family": "t06-demos",
+   "id": "broken-compiler-package-diagnostics",
+   "status": "passed",
+   "code": "SHADER_COMPILE_FAILED",
+   "firstDiagnostic": {
+    "type": "error",
+    "line": 30,
+    "column": 41,
+    "message": "missing initializer for 'let' declaration"
+   },
+   "wgslLines": 31,
+   "state": "active",
+   "allocatedUnchanged": true
+  },
+  {
+   "family": "t06-demos",
+   "id": "device-loss-is-returned-never-replayed",
+   "status": "passed",
+   "lostAtStart": "DEVICE_LOST",
+   "midJob": {
+    "code": "DEVICE_LOST"
+   },
+   "hostReadAfterLoss": "DEVICE_LOST",
+   "state": "lost",
+   "cpuRuns": 0
+  },
+  {
+   "family": "t06-forged",
+   "id": "forged-environment-inputs-leave-selection-unchanged",
+   "status": "passed",
+   "baseline": {
+    "backend": "webgpu",
+    "reason": "GPU_SELECTED",
+    "order": 2
+   },
+   "tampered": {
+    "backend": "webgpu",
+    "reason": "GPU_SELECTED",
+    "order": 2
+   },
+   "forgedProbeResults": [
+    "FORGED_PROBE",
+    "FORGED_PROBE",
+    "FORGED_PROBE"
+   ],
+   "forged": [
+    "url-query",
+    "localStorage",
+    "sessionStorage",
+    "globalThis flags",
+    "navigator.userAgent",
+    "forged probe objects"
+   ]
+  },
+  {
+   "family": "t06-timings",
+   "id": "transfer-aware-cost-rows",
+   "status": "passed",
+   "note": "host-observed wall milliseconds of single runs on a shared host: the cold compute job carries the pipeline compile, the warm one does not; not a performance claim",
+   "rows": [
+    {
+     "elements": 1024,
+     "bytes": 4096,
+     "kind": "upload",
+     "status": "completed",
+     "totalMs": 1.2,
+     "compileMs": 0,
+     "completeMs": 1.1
+    },
+    {
+     "elements": 1024,
+     "bytes": 4096,
+     "kind": "upload",
+     "status": "completed",
+     "totalMs": 0,
+     "compileMs": 0,
+     "completeMs": 0
+    },
+    {
+     "elements": 1024,
+     "bytes": 4096,
+     "kind": "compute",
+     "status": "completed",
+     "totalMs": 3.5,
+     "compileMs": 0.7,
+     "completeMs": 2.6
+    },
+    {
+     "elements": 1024,
+     "bytes": 4096,
+     "kind": "compute",
+     "status": "completed",
+     "totalMs": 0.2,
+     "compileMs": 0,
+     "completeMs": 0.2
+    },
+    {
+     "elements": 1024,
+     "bytes": 4096,
+     "kind": "readback",
+     "status": "completed",
+     "totalMs": 0.4,
+     "compileMs": 0,
+     "completeMs": 0.2
+    },
+    {
+     "elements": 65536,
+     "bytes": 262144,
+     "kind": "upload",
+     "status": "completed",
+     "totalMs": 1.5,
+     "compileMs": 0,
+     "completeMs": 1.2
+    },
+    {
+     "elements": 65536,
+     "bytes": 262144,
+     "kind": "upload",
+     "status": "completed",
+     "totalMs": 0.2,
+     "compileMs": 0,
+     "completeMs": 0.1
+    },
+    {
+     "elements": 65536,
+     "bytes": 262144,
+     "kind": "compute",
+     "status": "completed",
+     "totalMs": 3.5,
+     "compileMs": 0.8,
+     "completeMs": 2.6
+    },
+    {
+     "elements": 65536,
+     "bytes": 262144,
+     "kind": "compute",
+     "status": "completed",
+     "totalMs": 2.4,
+     "compileMs": 0,
+     "completeMs": 2.3
+    },
+    {
+     "elements": 65536,
+     "bytes": 262144,
+     "kind": "readback",
+     "status": "completed",
+     "totalMs": 2.8,
+     "compileMs": 0,
+     "completeMs": 2.4
+    },
+    {
+     "elements": 1048576,
+     "bytes": 4194304,
+     "kind": "upload",
+     "status": "completed",
+     "totalMs": 2.9,
+     "compileMs": 0,
+     "completeMs": 1.9
+    },
+    {
+     "elements": 1048576,
+     "bytes": 4194304,
+     "kind": "upload",
+     "status": "completed",
+     "totalMs": 2.3,
+     "compileMs": 0,
+     "completeMs": 2
+    },
+    {
+     "elements": 1048576,
+     "bytes": 4194304,
+     "kind": "compute",
+     "status": "completed",
+     "totalMs": 4.9,
+     "compileMs": 0.8,
+     "completeMs": 3.9
+    },
+    {
+     "elements": 1048576,
+     "bytes": 4194304,
+     "kind": "compute",
+     "status": "completed",
+     "totalMs": 4.2,
+     "compileMs": 0,
+     "completeMs": 4.1
+    },
+    {
+     "elements": 1048576,
+     "bytes": 4194304,
+     "kind": "readback",
+     "status": "completed",
+     "totalMs": 4,
+     "compileMs": 0,
+     "completeMs": 2.5
+    }
+   ]
+  }
+ ],
+ "failures": [],
+ "status": "observed-all-passed"
+}

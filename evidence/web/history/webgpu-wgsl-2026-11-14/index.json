@@ -1,0 +1,120 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-webgpu-wgsl-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "note": "Local observations. Chromium-family runs used command-line WebGPU flags and are experimental; no environment here is a support-ledger qualified state.",
+ "compiler_sha256": "4b3250a9c192de950e821e25d21f043285be4538b78f0462e9ecc2a3c19feeb2",
+ "scenarios_sha256": "4c92baa749880993890d39414fa3fded9a848e5f1d954b9484b722c8e4d79aa4",
+ "receipts": [
+  {
+   "file": "playwright-chromium-1254.json",
+   "profile_id": "playwright-chromium-1254",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome for Testing 158.0.8127.18",
+   "adapter_kind": "hardware-or-driver-reported",
+   "experimental": true
+  },
+  {
+   "file": "playwright-firefox-1572.json",
+   "profile_id": "playwright-firefox-1572",
+   "status": "adapter-unavailable",
+   "engine": "Mozilla Firefox 159.0",
+   "adapter_kind": "unavailable",
+   "experimental": false
+  },
+  {
+   "file": "playwright-webkit-2370.json",
+   "profile_id": "playwright-webkit-2370",
+   "status": "unmeasured",
+   "engine": "Playwright cache webkit-2370 (WebKitGTK MiniBrowser)",
+   "adapter_kind": null,
+   "experimental": false
+  },
+  {
+   "file": "system-chrome-sw-adapter.json",
+   "profile_id": "system-chrome-sw-adapter",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome 157.0.8103.78",
+   "adapter_kind": "sw-adapter",
+   "experimental": true
+  },
+  {
+   "file": "system-chrome.json",
+   "profile_id": "system-chrome",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome 157.0.8103.78",
+   "adapter_kind": "hardware-or-driver-reported",
+   "experimental": true
+  },
+  {
+   "file": "system-edge.json",
+   "profile_id": "system-edge",
+   "status": "observed-all-passed",
+   "engine": "Microsoft Edge 157.0.4341.46",
+   "adapter_kind": "hardware-or-driver-reported",
+   "experimental": true
+  },
+  {
+   "file": "system-epiphany.json",
+   "profile_id": "system-epiphany",
+   "status": "adapter-unavailable",
+   "engine": "Web 50.6",
+   "adapter_kind": "unavailable",
+   "experimental": false
+  },
+  {
+   "file": "system-firefox.json",
+   "profile_id": "system-firefox",
+   "status": "adapter-unavailable",
+   "engine": "Mozilla Firefox 160.0",
+   "adapter_kind": "unavailable",
+   "experimental": false
+  }
+ ],
+ "unmeasured_gates": [
+  {
+   "id": "playwright-webkit-2370",
+   "kind": "installed-but-not-runnable",
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "missing_shared_libraries": [
+    "libicudata.so.74",
+    "libicui18n.so.74",
+    "libicuuc.so.74",
+    "libjpeg.so.8"
+   ]
+  },
+  {
+   "id": "safari-ios-android-windows-macos-hosts",
+   "reason": "no such host or device was run"
+  },
+  {
+   "id": "non-nvidia-adapters",
+   "reason": "only the adapter(s) of this host were observed; AMD, Intel, Apple and mobile adapters were not run"
+  },
+  {
+   "id": "webgpu-in-firefox-and-webkitgtk",
+   "reason": "the installed Firefox and WebKitGTK builds expose no navigator.gpu here; they record the typed refusal only"
+  },
+  {
+   "id": "software-adapters-other-than-swiftshader",
+   "reason": "only a SwiftShader software adapter (system Chrome, explicitly requested) was run; Mesa lavapipe/llvmpipe and WARP were not"
+  },
+  {
+   "id": "performance-and-timing",
+   "reason": "no GPU timing, throughput or contention-cost measurement; timings in rows are wall-clock milliseconds of one submission on a shared host and are not a claim"
+  },
+  {
+   "id": "wgsl-bit-exactness-across-adapters",
+   "reason": "integer modulo-2^32 results were compared on each adapter run here; no cross-adapter equivalence or float behaviour is claimed"
+  },
+  {
+   "id": "device-loss-and-memory-pressure",
+   "reason": "no device loss, out-of-memory or quota condition was induced on a real device"
+  },
+  {
+   "id": "amdgpu-atomics",
+   "reason": "the atomic WGSL lowering was not compared with an AMDGPU lowering (still a typed E0503 refusal)"
+  }
+ ]
+}

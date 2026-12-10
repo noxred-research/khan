@@ -1,0 +1,691 @@
+{
+ "schema_version": 1,
+ "kind": "khan-environment-profile-bundle-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "spec": {
+  "path": "evidence/profiles/profile-spec-v1.json",
+  "sha256": "c65a95e95bbed10ce12730152dd55389d48c77478f952362d5ef438f8885a449"
+ },
+ "bundle_binary": {
+  "schema_version": 1,
+  "kind": "khan-clean-checkout-binary",
+  "commit": "ad66df1596c544f2b326810cff378d8c627309b2",
+  "source_date_epoch": 1796899624,
+  "source": "git archive <commit>, locked crates vendored offline, cargo build --release --locked --offline --bin khan --bin khan-macro-worker",
+  "khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce",
+  "khan_bytes": 35316968,
+  "khan_macro_worker_sha256": "4eea070cfa3c163fe7b5ea8b561891a03be0d84d2f5684a5bceff7857f69258f",
+  "khan_path": "/var/tmp/khan-pb/a/target/release/khan",
+  "tools": {
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+  },
+  "reproduction": {
+   "second_build_path_length_differs": true,
+   "second_build_differs_in": {
+    "TZ": [
+     "UTC",
+     "Asia/Tokyo"
+    ],
+    "LANG": [
+     "C",
+     "en_US.UTF-8"
+    ],
+    "USER": [
+     "builder-a",
+     "builder-bundle-b"
+    ],
+    "CARGO_BUILD_JOBS": [
+     "8",
+     "3"
+    ]
+   },
+   "second_build_in_user_namespace_as_uid": 0,
+   "identical_bytes": {
+    "khan": true,
+    "khan-macro-worker": true
+   },
+   "second_build_khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce"
+  }
+ },
+ "profiles": [
+  {
+   "id": "x86_64-linux-glibc-native-cpu",
+   "file": "x86_64-linux-glibc-native-cpu.json",
+   "sha256": "44ef50ddb817922abdeae524e508920064f895dc108e3d0a86c6f7b179df4edd",
+   "support_state": "experimental",
+   "summary": {
+    "abi": {
+     "rows": 1,
+     "statuses": {
+      "observed-passed": 1
+     },
+     "bound_to_bundle_binary": 1
+    },
+    "runtime": {
+     "rows": 4,
+     "statuses": {
+      "observed-passed": 3,
+      "observed-recorded": 1
+     },
+     "bound_to_bundle_binary": 3
+    },
+    "safety": {
+     "rows": 1,
+     "statuses": {
+      "observed-passed": 1
+     },
+     "bound_to_bundle_binary": 1
+    },
+    "performance": {
+     "rows": 2,
+     "statuses": {
+      "observed-failures": 2
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  },
+  {
+   "id": "nvidia-rtx5080-sm120-linux-cuda",
+   "file": "nvidia-rtx5080-sm120-linux-cuda.json",
+   "sha256": "f0ee59a224d6a733147fc99bb33f8f40e47d8a5d57356c5bcf0c1a897da0cf73",
+   "support_state": "experimental",
+   "summary": {
+    "abi": {
+     "rows": 2,
+     "statuses": {
+      "observed-passed": 2
+     },
+     "bound_to_bundle_binary": 2
+    },
+    "runtime": {
+     "rows": 2,
+     "statuses": {
+      "observed-recorded": 2
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "safety": {
+     "rows": 2,
+     "statuses": {
+      "observed-passed": 1,
+      "observed-recorded": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "performance": {
+     "rows": 1,
+     "statuses": {
+      "observed-recorded": 1
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  },
+  {
+   "id": "system-chrome-linux-x86_64",
+   "file": "system-chrome-linux-x86_64.json",
+   "sha256": "27ad6675b16a793702e57c3eb8ba9f31141bebcab791adaa5dec214fccffc4ea",
+   "support_state": "experimental",
+   "summary": {
+    "abi": {
+     "rows": 2,
+     "statuses": {
+      "observed-passed": 2
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "runtime": {
+     "rows": 8,
+     "statuses": {
+      "observed-passed": 7,
+      "observed-recorded": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "safety": {
+     "rows": 2,
+     "statuses": {
+      "observed-passed": 1,
+      "observed-failures": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "performance": {
+     "rows": 2,
+     "statuses": {
+      "observed-failures": 1,
+      "observed-recorded": 1
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  },
+  {
+   "id": "system-edge-linux-x86_64",
+   "file": "system-edge-linux-x86_64.json",
+   "sha256": "dd2753fb48e65428db53ccd5f1ada5d526b68a4a49bc1dd5ef00f4d10087962f",
+   "support_state": "experimental",
+   "summary": {
+    "abi": {
+     "rows": 2,
+     "statuses": {
+      "observed-passed": 2
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "runtime": {
+     "rows": 8,
+     "statuses": {
+      "observed-passed": 7,
+      "observed-recorded": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "safety": {
+     "rows": 2,
+     "statuses": {
+      "observed-passed": 1,
+      "observed-failures": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "performance": {
+     "rows": 1,
+     "statuses": {
+      "observed-failures": 1
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  },
+  {
+   "id": "playwright-chromium-1255-linux-x86_64",
+   "file": "playwright-chromium-1255-linux-x86_64.json",
+   "sha256": "0d05b2f453f41cabf2791c7bd5699bbd102d3cec123e36ba9538c49b44558749",
+   "support_state": "experimental",
+   "summary": {
+    "abi": {
+     "rows": 2,
+     "statuses": {
+      "observed-passed": 1,
+      "unmeasured": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "runtime": {
+     "rows": 8,
+     "statuses": {
+      "observed-passed": 4,
+      "unmeasured": 4
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "safety": {
+     "rows": 2,
+     "statuses": {
+      "observed-passed": 1,
+      "observed-failures": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "performance": {
+     "rows": 1,
+     "statuses": {
+      "observed-failures": 1
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  },
+  {
+   "id": "system-firefox-linux-x86_64",
+   "file": "system-firefox-linux-x86_64.json",
+   "sha256": "0648ee4bfcdac4d20ff22110786745f40e670c88d89f6cfb7a86336064877a8d",
+   "support_state": "experimental",
+   "summary": {
+    "abi": {
+     "rows": 2,
+     "statuses": {
+      "observed-passed": 2
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "runtime": {
+     "rows": 8,
+     "statuses": {
+      "observed-passed": 3,
+      "observed-recorded": 1,
+      "unmeasured": 3,
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "safety": {
+     "rows": 2,
+     "statuses": {
+      "observed-passed": 1,
+      "observed-failures": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "performance": {
+     "rows": 1,
+     "statuses": {
+      "observed-failures": 1
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  },
+  {
+   "id": "playwright-firefox-1572-linux-x86_64",
+   "file": "playwright-firefox-1572-linux-x86_64.json",
+   "sha256": "334d582c09b4cfa62018f346b42d43068204328424e07e60119b23e88c12a7b1",
+   "support_state": "experimental",
+   "summary": {
+    "abi": {
+     "rows": 2,
+     "statuses": {
+      "observed-passed": 2
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "runtime": {
+     "rows": 8,
+     "statuses": {
+      "observed-passed": 3,
+      "observed-recorded": 1,
+      "unmeasured": 3,
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "safety": {
+     "rows": 2,
+     "statuses": {
+      "observed-passed": 1,
+      "observed-failures": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "performance": {
+     "rows": 1,
+     "statuses": {
+      "observed-failures": 1
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  },
+  {
+   "id": "system-epiphany-linux-x86_64",
+   "file": "system-epiphany-linux-x86_64.json",
+   "sha256": "8d04e5ed4bcabd5ca2c4fc598b737bc641b59c1dabf04dc80f62a8cfe41ca1d8",
+   "support_state": "experimental",
+   "summary": {
+    "abi": {
+     "rows": 2,
+     "statuses": {
+      "observed-passed": 2
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "runtime": {
+     "rows": 8,
+     "statuses": {
+      "observed-passed": 3,
+      "observed-recorded": 1,
+      "unmeasured": 3,
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "safety": {
+     "rows": 2,
+     "statuses": {
+      "observed-passed": 1,
+      "observed-failures": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "performance": {
+     "rows": 1,
+     "statuses": {
+      "observed-failures": 1
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  },
+  {
+   "id": "playwright-webkit-2388-linux-x86_64",
+   "file": "playwright-webkit-2388-linux-x86_64.json",
+   "sha256": "604f5ea7fb1e1237a744bf415b54cf2269a27309ffe8f3c45efe7b80c816d3d3",
+   "support_state": "unsupported",
+   "summary": {
+    "abi": {
+     "rows": 2,
+     "statuses": {
+      "unmeasured": 1,
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "runtime": {
+     "rows": 8,
+     "statuses": {
+      "unmeasured": 4,
+      "unsupported": 4
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "safety": {
+     "rows": 2,
+     "statuses": {
+      "unsupported": 2
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "performance": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  },
+  {
+   "id": "system-chrome-swiftshader-linux-x86_64",
+   "file": "system-chrome-swiftshader-linux-x86_64.json",
+   "sha256": "ce2be71b38a1a91a975e25f0032301e9e5b8729029d5f9752db3d17c4a4319fb",
+   "support_state": "experimental",
+   "summary": {
+    "abi": {
+     "rows": 1,
+     "statuses": {
+      "unmeasured": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "runtime": {
+     "rows": 4,
+     "statuses": {
+      "observed-passed": 3,
+      "observed-recorded": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "safety": {
+     "rows": 1,
+     "statuses": {
+      "unmeasured": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "performance": {
+     "rows": 1,
+     "statuses": {
+      "unmeasured": 1
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  },
+  {
+   "id": "aarch64-linux-native-cpu",
+   "file": "aarch64-linux-native-cpu.json",
+   "sha256": "3f56fecdeb9a3c3a7f20346250c0bf65f11715ae8c9e851c4d4a9d42afa1f540",
+   "support_state": "unsupported",
+   "summary": {
+    "abi": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "runtime": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "safety": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "performance": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  },
+  {
+   "id": "amd-gfx-hip-rocm-linux",
+   "file": "amd-gfx-hip-rocm-linux.json",
+   "sha256": "a75622c3163aa716cada3d1f9c188f69e33d0ca0c3085f05fb78ff891ccdc546",
+   "support_state": "unsupported",
+   "summary": {
+    "abi": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "runtime": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "safety": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "performance": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  },
+  {
+   "id": "safari-webkit-macos",
+   "file": "safari-webkit-macos.json",
+   "sha256": "469a4bd8b74fb1b2664a79a102f34a4f79c05e2244c8d9d26980f18a3eaf1d36",
+   "support_state": "unsupported",
+   "summary": {
+    "abi": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "runtime": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "safety": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "performance": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  },
+  {
+   "id": "safari-ios",
+   "file": "safari-ios.json",
+   "sha256": "0c4c22443cfe6ecda90aacf4c3b75ac11673c1c8283a5afdb2984b91f3ac439d",
+   "support_state": "unsupported",
+   "summary": {
+    "abi": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "runtime": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "safety": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "performance": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  },
+  {
+   "id": "chrome-android",
+   "file": "chrome-android.json",
+   "sha256": "62b127791a84659247a2758274d44f29e85b8d1ace67ae605ce7e9c55d5ae0ba",
+   "support_state": "unsupported",
+   "summary": {
+    "abi": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "runtime": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "safety": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "performance": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  },
+  {
+   "id": "windows-x86_64-native-and-browsers",
+   "file": "windows-x86_64-native-and-browsers.json",
+   "sha256": "adff10f0bde5c6b6744d46cbbd46db2b9b2c86951ec5c79e978438b6bd5c5f6d",
+   "support_state": "unsupported",
+   "summary": {
+    "abi": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "runtime": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "safety": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "performance": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  },
+  {
+   "id": "macos-native",
+   "file": "macos-native.json",
+   "sha256": "482fce70361a084689ea3a32d46c543f51f016812487e21f7dd3d92f732b3013",
+   "support_state": "unsupported",
+   "summary": {
+    "abi": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "runtime": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "safety": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    },
+    "performance": {
+     "rows": 1,
+     "statuses": {
+      "unsupported": 1
+     },
+     "bound_to_bundle_binary": 0
+    }
+   }
+  }
+ ]
+}

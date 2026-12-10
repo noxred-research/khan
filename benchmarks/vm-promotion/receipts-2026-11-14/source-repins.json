@@ -1,0 +1,21 @@
+{
+ "schema_version": 1,
+ "kind": "khan-vm-promotion-source-repins",
+ "protocol": "protocol.json",
+ "protocol_sha256": "d5839b7ef42520c6ea921c115a4d7d9dd2aa9ee1eb753c741981a90e4195fd4c",
+ "note": "The preregistered protocol and every raw receipt are unchanged and nothing was re-measured. A harness file whose digest differs from the preregistration is accepted only when listed here with its exact preregistered and current digests.",
+ "repins": [
+  {
+   "name": "corpus_generator",
+   "path": "khan/vm/examples/promotion_corpus.rs",
+   "preregistered_sha256": "510ae9d210deb4cf4bc0e7e08431c5d0b806774c08a067aff022193c65fc958f",
+   "current_sha256": "368a9848c74df6c27f8ab7861432c1fc08df86ab00107aed195f79631e1d053e",
+   "change": "cargo fmt (rustfmt) layout only: whitespace and trailing commas",
+   "proof": {
+    "token_stream_equal_modulo_whitespace_and_trailing_commas": true,
+    "regenerated_artifacts_identical_to_retained": true,
+    "method": "cargo run --features source --example promotion_corpus before and after cargo fmt; 19 generated files byte-identical to each other and to the retained artifacts directory"
+   }
+  }
+ ]
+}

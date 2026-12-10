@@ -1,0 +1,78 @@
+{
+  "schema": "khan-quickjs-native-scalar-v1",
+  "claim_class": "private-unqualified-implementation",
+  "engine": {
+    "name": "Bellard QuickJS",
+    "version": "2026-06-04",
+    "bc_version": 5,
+    "source_url": "https://bellard.org/quickjs/quickjs-2026-06-04.tar.xz",
+    "archive": "quickjs-2026-06-04.tar.xz",
+    "sha256": "b376e839b322978313d929fd20663b11ba58b75df5a46c126dd19ea2fa70ad2a",
+    "license": "MIT",
+    "license_input": "LICENSE.quickjs",
+    "bytecode_ingestion": "not-exposed-source-only",
+    "linked_core": ["quickjs.c", "dtoa.c", "libregexp.c", "libunicode.c", "cutils.c"],
+    "excluded_hosts": ["quickjs-libc.c", "qjs.c", "qjsc.c"],
+    "bytecode_version_pin": {
+      "source_constant": "quickjs.c BC_VERSION",
+      "host_constant": "KQ_PINNED_BC_VERSION in host.c",
+      "enforced_by": ["build.py check_engine_pin: engine source, this manifest and host.c must agree", "kq_create: refuses an engine whose JS_WriteObject leading version byte differs"],
+      "host_deserialization": "none; kq_eval_source rejects non-UTF-8/NUL input and only calls JS_Eval on source"
+    }
+  },
+  "profile": {
+    "context": "JS_NewContextRaw + base objects + eval + JSON + Promise; Math.random defined as undefined; no quickjs-libc",
+    "unrestricted_reference": "JS_NewContext with every intrinsic and no quickjs-libc, linked from the same pinned objects",
+    "removed_global_names": ["ArrayBuffer", "Atomics", "BigInt64Array", "BigUint64Array", "DataView", "Date", "FinalizationRegistry", "Float16Array", "Float32Array", "Float64Array", "Int16Array", "Int32Array", "Int8Array", "Map", "Proxy", "RegExp", "Set", "SharedArrayBuffer", "Uint16Array", "Uint32Array", "Uint8Array", "Uint8ClampedArray", "WeakMap", "WeakRef", "WeakSet"],
+    "removed_builtin_members": {"String.prototype": ["localeCompare", "normalize"]},
+    "added_global_names": ["khan"],
+    "neutralized_members": ["Math.random"],
+    "retained_source_evaluation": ["eval", "Function constructor"],
+    "measured_by": "khan/quickjs/evidence.py bare-engine-negative section"
+  },
+  "bridge": {
+    "version": "khan-quickjs-native-scalar-v1",
+    "route": "generated-direct-C-calls",
+    "compiler_api": "khan build --emit c-header|c-llvm --export function=C_symbol",
+    "export_namespace": "api_ followed by an ASCII letter and ASCII letters/digits/underscores; public definitions exactly match selected exports",
+    "language_profile": "Legacy",
+    "inputs": "i32 exact Number; i64 exact BigInt; f32/f64 finite Number; bool Boolean",
+    "outputs": "scalar, undefined or copied scalar tuple Array",
+    "output_properties": "owned writable/configurable/enumerable data properties; never inherited setters",
+    "text": "strict Unicode-scalar UTF-8; embedded NUL permitted in labels and completions; lone surrogates rejected",
+    "native_traps": "process-terminal-existing-Khan-runtime-diagnostic",
+    "native_called_import_allowlist": ["khan_fail", "llvm.trunc.f32", "llvm.trunc.f64", "llvm.fabs.f64"],
+    "resources": "host-owned copied UTF-8 labels and i64 arrays; not native Khan resource ABI",
+    "handles": "instance-bound generation tokens; explicit idempotent disposal; not secret credentials",
+    "async": "Promise-backed owned-array native map; queued job rechecks generation before reading",
+    "shutdown": "cancel, discard queued jobs, free all host resources, destroy context/runtime; no JavaScript finalizers"
+  },
+  "authorities": {
+    "granted": ["explicit-selected-native-scalar-functions", "bounded-owned-array-storage", "bounded-Promise-jobs"],
+    "denied": ["filesystem", "network", "process", "wall-clock", "timers", "randomness", "module-loading", "WebAssembly", "WebGPU"],
+    "bare_engine": "same core initialization without khan global"
+  },
+  "limits": {
+    "engine_heap_bytes": 33554432,
+    "engine_stack_bytes": 524288,
+    "source_bytes": 1048576,
+    "copied_result_bytes": 1048576,
+    "callback_count_per_evaluation": 4096,
+    "pending_jobs_executed_per_evaluation": 4096,
+    "host_resources": 32,
+    "host_owned_i64_elements_total": 4096,
+    "host_owned_utf8_label_bytes_total": 65536,
+    "callback_reentrancy_depth": 8,
+    "unhandled_rejections": 64,
+    "evaluation_wall_ms": 2000,
+    "native_callback_wall_ms": 250,
+    "process_address_space_bytes": 536870912,
+    "native_process_stack_bytes": 8388608,
+    "process_cpu_seconds": 30,
+    "watchdog_terminal_exit": 124,
+    "watchdog_failure_exit": 125
+  },
+  "cancellation": "sticky atomic host cancellation; engine interrupt checks; native callback cannot preempt safely and hard OS watchdog terminates dedicated process",
+  "operating_contract": "POSIX dedicated process, single active host evaluation, single engine thread; kq_cancel may run from another thread; SIGALRM/ITIMER_REAL and process rlimits reserved",
+  "non_claims": ["browser compatibility", "native GPU execution", "Wasm runtime", "security sandbox", "confidentiality", "ADR acceptance", "profile qualification", "publication approval"]
+}

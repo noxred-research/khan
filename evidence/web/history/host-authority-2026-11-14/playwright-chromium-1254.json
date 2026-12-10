@@ -1,0 +1,390 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-host-authority-receipt",
+ "profile_id": "playwright-chromium-1254",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "approved-import host authorities (default-deny, async fetch state machine, Worker/main-realm bridge, adapter-kind and coarse-adapter-info separation, WASI/component mismatch diagnostics) on one local engine; the adapter scenario reads only isFallbackAdapter/vendor/architecture from the engine WebGPU entry point and is a host-provider measurement, not GPU support, adapter qualification or a performance claim",
+ "measured_at_utc": "2026-11-14T01:09:55.140Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.3-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "chromium",
+  "source": "Playwright cache chromium-1254",
+  "executable": "~/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome",
+  "version_output": "Google Chrome for Testing 158.0.8127.18",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+ },
+ "corpus": {
+  "corpus_json_sha256": "1121bdebe6534b88cf3d2384d4901ff2a05aad6bb4ff686ae92f59de4b0091d1",
+  "compiler": {
+   "binary": "khan",
+   "sha256": "5e849326f911f46e9b0ac31e5d7bd6cbccf7aba6131a580bc8e3427e1ad14c34"
+  },
+  "host_fixtures": {
+   "fetch": "e3f20d45aa81fd98fc65e496561e41be12f7d990bb60914457a1cb552080a774",
+   "dom": "79da23971295fe501433a6bc10144ff4a92b428e023470db266faba475ac7d2b",
+   "adapter-info": "0dedabe91d73b43a82a5084b866aa47c866d44582c33f1c2aabc0a49abd3a7fe",
+   "adapter-compute-and-kind": "ece3a7cd4d031678485a20b4bcce5356d5be9b6f88939f7294a672d31d522d26",
+   "cpu-only": "7db1485b992ec487e268867069e457aab7f0db88ce25872dc0059ecd1fdad731",
+   "forbidden-device": "134fed6adbbda467a8074212919351e49dc2534f6ffeef33b75918da07c71123",
+   "wasi": "2304cd242a97cf1b2dbd5bdacf45c3b16f625cb50a1d8c2f7715a2d52538fc18"
+  },
+  "fixture_note": "clang-built C modules driving the import contract; not Khan compiler output"
+ },
+ "passes": {
+  "plain": {
+   "flags": [
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-sync",
+    "--disable-background-networking",
+    "--proxy-server=http://127.0.0.1:9",
+    "--proxy-bypass-list=<-loopback>;127.0.0.1",
+    "--user-data-dir=/tmp/khan-cpu-handoff-Le9smL"
+   ],
+   "unexpected_loopback_requests": [],
+   "status": "observed-all-passed",
+   "cross_origin_isolated": false,
+   "secure_context": true,
+   "counts": {
+    "passed": 14,
+    "failed": 0,
+    "cells": 14
+   },
+   "scenarios": [
+    {
+     "id": "fetch-same-origin-async-state-machine",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "ok:9:slow body"
+      ],
+      "waits": 1,
+      "ticks_while_pending": 32
+     }
+    },
+    {
+     "id": "fetch-ungranted-origin-denied-before-network",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "denied:-1"
+      ]
+     }
+    },
+    {
+     "id": "fetch-granted-cors-origin",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "ok:10:hello cors"
+      ]
+     }
+    },
+    {
+     "id": "fetch-granted-origin-without-cors-headers-fails-closed",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "failed:2:-10"
+      ],
+      "note": "granted by the manifest but unreadable: the browser enforces CORS on top of the allowlist"
+     }
+    },
+    {
+     "id": "fetch-redirect-to-ungranted-origin-not-followed",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "failed:2:-10"
+      ]
+     }
+    },
+    {
+     "id": "fetch-cancel",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "cancelled:3"
+      ]
+     }
+    },
+    {
+     "id": "worker-bridge-dom-text-only-declared-slot",
+     "status": "passed",
+     "detail": {
+      "writes": [
+       [
+        "khan-output",
+        "hi <b>x</b>"
+       ]
+      ],
+      "lines": [
+       "dom:0,-1"
+      ],
+      "element_text": "hi <b>x</b>",
+      "element_children": 0,
+      "imports": [
+       "console_write",
+       "dom_set_text"
+      ]
+     }
+    },
+    {
+     "id": "worker-bridge-fetch-in-worker",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "ok:10:hello main",
+       "denied:-1"
+      ]
+     }
+    },
+    {
+     "id": "compute-only-manifest-cannot-read-adapter-kind",
+     "status": "passed",
+     "detail": {
+      "codes": [
+       "H002",
+       "H003"
+      ]
+     }
+    },
+    {
+     "id": "cpu-only-manifest-rejects-adapter-authorities",
+     "status": "passed",
+     "detail": {
+      "code": "M010"
+     }
+    },
+    {
+     "id": "forbidden-device-import-refused",
+     "status": "passed",
+     "detail": {
+      "code": "H001"
+     }
+    },
+    {
+     "id": "component-and-wasi-mismatch-diagnostics",
+     "status": "passed",
+     "detail": {
+      "wasi": "C002",
+      "component": "C001",
+      "profile": "C003"
+     }
+    },
+    {
+     "id": "adapter-authorities-with-real-provider",
+     "status": "passed",
+     "detail": {
+      "navigator_gpu": "present",
+      "adapter_returned": false,
+      "adapter_kind": "unreported",
+      "vendor": "",
+      "architecture": "",
+      "module_output": "kind=2 vendor= arch="
+     }
+    },
+    {
+     "id": "jspi-probe-informational",
+     "status": "passed",
+     "detail": {
+      "webassembly_suspending": "function",
+      "webassembly_promising": "function",
+      "note": "recorded only; every scenario above ran on the explicit step state machine and none depends on JSPI"
+     }
+    }
+   ],
+   "side_origin_requests": {
+    "denied": 0,
+    "cors": 1,
+    "nocors": 1
+   },
+   "ungranted_origin_requests": 0,
+   "failures": []
+  },
+  "isolated": {
+   "flags": [
+    "--headless=new",
+    "--disable-gpu",
+    "--no-first-run",
+    "--no-default-browser-check",
+    "--disable-extensions",
+    "--disable-sync",
+    "--disable-background-networking",
+    "--proxy-server=http://127.0.0.1:9",
+    "--proxy-bypass-list=<-loopback>;127.0.0.1",
+    "--user-data-dir=/tmp/khan-cpu-handoff-ECrtvd"
+   ],
+   "unexpected_loopback_requests": [],
+   "status": "observed-all-passed",
+   "cross_origin_isolated": true,
+   "secure_context": true,
+   "counts": {
+    "passed": 14,
+    "failed": 0,
+    "cells": 14
+   },
+   "scenarios": [
+    {
+     "id": "fetch-same-origin-async-state-machine",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "ok:9:slow body"
+      ],
+      "waits": 1,
+      "ticks_while_pending": 31
+     }
+    },
+    {
+     "id": "fetch-ungranted-origin-denied-before-network",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "denied:-1"
+      ]
+     }
+    },
+    {
+     "id": "fetch-granted-cors-origin",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "ok:10:hello cors"
+      ]
+     }
+    },
+    {
+     "id": "fetch-granted-origin-without-cors-headers-fails-closed",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "failed:2:-10"
+      ],
+      "note": "granted by the manifest but unreadable: the browser enforces CORS on top of the allowlist"
+     }
+    },
+    {
+     "id": "fetch-redirect-to-ungranted-origin-not-followed",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "failed:2:-10"
+      ]
+     }
+    },
+    {
+     "id": "fetch-cancel",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "cancelled:3"
+      ]
+     }
+    },
+    {
+     "id": "worker-bridge-dom-text-only-declared-slot",
+     "status": "passed",
+     "detail": {
+      "writes": [
+       [
+        "khan-output",
+        "hi <b>x</b>"
+       ]
+      ],
+      "lines": [
+       "dom:0,-1"
+      ],
+      "element_text": "hi <b>x</b>",
+      "element_children": 0,
+      "imports": [
+       "console_write",
+       "dom_set_text"
+      ]
+     }
+    },
+    {
+     "id": "worker-bridge-fetch-in-worker",
+     "status": "passed",
+     "detail": {
+      "lines": [
+       "ok:10:hello main",
+       "denied:-1"
+      ]
+     }
+    },
+    {
+     "id": "compute-only-manifest-cannot-read-adapter-kind",
+     "status": "passed",
+     "detail": {
+      "codes": [
+       "H002",
+       "H003"
+      ]
+     }
+    },
+    {
+     "id": "cpu-only-manifest-rejects-adapter-authorities",
+     "status": "passed",
+     "detail": {
+      "code": "M010"
+     }
+    },
+    {
+     "id": "forbidden-device-import-refused",
+     "status": "passed",
+     "detail": {
+      "code": "H001"
+     }
+    },
+    {
+     "id": "component-and-wasi-mismatch-diagnostics",
+     "status": "passed",
+     "detail": {
+      "wasi": "C002",
+      "component": "C001",
+      "profile": "C003"
+     }
+    },
+    {
+     "id": "adapter-authorities-with-real-provider",
+     "status": "passed",
+     "detail": {
+      "navigator_gpu": "present",
+      "adapter_returned": false,
+      "adapter_kind": "unreported",
+      "vendor": "",
+      "architecture": "",
+      "module_output": "kind=2 vendor= arch="
+     }
+    },
+    {
+     "id": "jspi-probe-informational",
+     "status": "passed",
+     "detail": {
+      "webassembly_suspending": "function",
+      "webassembly_promising": "function",
+      "note": "recorded only; every scenario above ran on the explicit step state machine and none depends on JSPI"
+     }
+    }
+   ],
+   "side_origin_requests": {
+    "denied": 0,
+    "cors": 1,
+    "nocors": 1
+   },
+   "ungranted_origin_requests": 0,
+   "failures": []
+  }
+ },
+ "status": "observed-all-passed"
+}

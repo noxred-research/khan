@@ -1,0 +1,1441 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-webgpu-wgsl-receipt",
+ "profile_id": "system-edge",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "WGSL targets executed on the engine's WebGPU adapter: elementwise gpu.atomic.add kernels (Proposed elementwise-atomic-add-0) loaded through a web-dist gpu section, and the whole-tensor u32 histogram package, each compared with an independent CPU reference over collision distributions, extents and faults; a run that needs a command-line flag is experimental; no performance or cross-adapter claim",
+ "measured_at_utc": "2026-12-10T09:53:35.941Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.7-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "chromium",
+  "source": "system package (Microsoft Edge for Linux)",
+  "executable": "/usr/bin/microsoft-edge",
+  "version_output": "Microsoft Edge 158.0.4370.61",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+ },
+ "inputs": {
+  "compiler_sha256": "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1",
+  "dist_manifest_sha256": "62d074709d987b0d485b814fc5007d2e30b4f1aff3eb8097fe1945c8689aeb11",
+  "scenarios_sha256": "4c92baa749880993890d39414fa3fded9a848e5f1d954b9484b722c8e4d79aa4",
+  "histogram_packages": [
+   {
+    "id": "all-on-one-b1-n0",
+    "length": 0,
+    "bins": 1,
+    "sha256": "ae3872bfe615b6f64b1d29f8c6be3aa2d5dadd0a3f01535ee31fb353f43133ca"
+   },
+   {
+    "id": "all-on-one-b2-n1",
+    "length": 1,
+    "bins": 2,
+    "sha256": "69ff70163aab2990d8034732de68a5303e2daa5cdc81905685da41eb9d7c0ceb"
+   },
+   {
+    "id": "all-on-one-b7-n63",
+    "length": 63,
+    "bins": 7,
+    "sha256": "e32ffe0c12499ab05e0fad604763179b84f629c1ef41585bf7a9265c50103a0f"
+   },
+   {
+    "id": "all-on-one-b64-n64",
+    "length": 64,
+    "bins": 64,
+    "sha256": "045d277f27d35b7f5bf4762bdc35cc3f3285f40c868f65fc72ef78b9092e015a"
+   },
+   {
+    "id": "all-on-one-b251-n65",
+    "length": 65,
+    "bins": 251,
+    "sha256": "72072e5cb763ab8c6a9367490e906093f1c09cdd23291b0df8a6d2ecf697ef26"
+   },
+   {
+    "id": "all-on-one-b1024-n1000",
+    "length": 1000,
+    "bins": 1024,
+    "sha256": "fc3dadf24886b2d36b3de25a7160235f9ef0897f1c61cc77f88b91d6555f9cff"
+   },
+   {
+    "id": "two-hot-b1-n4099",
+    "length": 4099,
+    "bins": 1,
+    "sha256": "9d24f86926ab77d5f2d509c0e98beeac258f15ed7e63ca74e30a816c664c9de9"
+   },
+   {
+    "id": "two-hot-b2-n65537",
+    "length": 65537,
+    "bins": 2,
+    "sha256": "031c3c402fb115766e31f5f78f825eaa137a342795cb91442b113b38860bed75"
+   },
+   {
+    "id": "two-hot-b7-n1000003",
+    "length": 1000003,
+    "bins": 7,
+    "sha256": "d1eae491a2a6215da3291d8c7fb2e6a98ee4ba60e9e13dbee86d56b23ebd9240"
+   },
+   {
+    "id": "two-hot-b64-n0",
+    "length": 0,
+    "bins": 64,
+    "sha256": "008767df654571b3fabd127393912e1ae3b4bec83a4cedd3ccc5001cf65519ad"
+   },
+   {
+    "id": "two-hot-b251-n1",
+    "length": 1,
+    "bins": 251,
+    "sha256": "58c71e1a986e97990e448c1900b9e7565b8c614393c6c44b1e9e996a09bcd4fb"
+   },
+   {
+    "id": "two-hot-b1024-n63",
+    "length": 63,
+    "bins": 1024,
+    "sha256": "c397a1f8f6b9422e94fa8e8567718c5e23ceb0905381f2ece79dbd630a60f3ed"
+   },
+   {
+    "id": "skewed-b1-n64",
+    "length": 64,
+    "bins": 1,
+    "sha256": "261a33c4d020ef115b5102d62598ba8cd6f68efd0f680ec74bf0debf87863320"
+   },
+   {
+    "id": "skewed-b2-n65",
+    "length": 65,
+    "bins": 2,
+    "sha256": "994c539d4a817091f9b230d1ae9316e5d756b00e86de264b3af3b0aa0e814e5e"
+   },
+   {
+    "id": "skewed-b7-n1000",
+    "length": 1000,
+    "bins": 7,
+    "sha256": "565cbc7a72195d4cd19a7797adb4966c65ea462af0ddb5e6d007b2bee2c740c8"
+   },
+   {
+    "id": "skewed-b64-n4099",
+    "length": 4099,
+    "bins": 64,
+    "sha256": "a81df799f5389e0b4c7fb491f58c0b0dc4ed4ba8c46a75621c1108b729f549b6"
+   },
+   {
+    "id": "skewed-b251-n65537",
+    "length": 65537,
+    "bins": 251,
+    "sha256": "8d97e78c367f672009a6a639870dcb3b3a6587e470cfea64012382ebbf1cd4cd"
+   },
+   {
+    "id": "skewed-b1024-n1000003",
+    "length": 1000003,
+    "bins": 1024,
+    "sha256": "17d68dd17dffeea5be7bcd7763f9c59b00aa1f908e2c8cc132248130d9429ab4"
+   },
+   {
+    "id": "uniform-b1-n0",
+    "length": 0,
+    "bins": 1,
+    "sha256": "ae3872bfe615b6f64b1d29f8c6be3aa2d5dadd0a3f01535ee31fb353f43133ca"
+   },
+   {
+    "id": "uniform-b2-n1",
+    "length": 1,
+    "bins": 2,
+    "sha256": "69ff70163aab2990d8034732de68a5303e2daa5cdc81905685da41eb9d7c0ceb"
+   },
+   {
+    "id": "uniform-b7-n63",
+    "length": 63,
+    "bins": 7,
+    "sha256": "e32ffe0c12499ab05e0fad604763179b84f629c1ef41585bf7a9265c50103a0f"
+   },
+   {
+    "id": "uniform-b64-n64",
+    "length": 64,
+    "bins": 64,
+    "sha256": "045d277f27d35b7f5bf4762bdc35cc3f3285f40c868f65fc72ef78b9092e015a"
+   },
+   {
+    "id": "uniform-b251-n65",
+    "length": 65,
+    "bins": 251,
+    "sha256": "72072e5cb763ab8c6a9367490e906093f1c09cdd23291b0df8a6d2ecf697ef26"
+   },
+   {
+    "id": "uniform-b1024-n1000",
+    "length": 1000,
+    "bins": 1024,
+    "sha256": "fc3dadf24886b2d36b3de25a7160235f9ef0897f1c61cc77f88b91d6555f9cff"
+   },
+   {
+    "id": "round-robin-b1-n4099",
+    "length": 4099,
+    "bins": 1,
+    "sha256": "9d24f86926ab77d5f2d509c0e98beeac258f15ed7e63ca74e30a816c664c9de9"
+   },
+   {
+    "id": "round-robin-b2-n65537",
+    "length": 65537,
+    "bins": 2,
+    "sha256": "031c3c402fb115766e31f5f78f825eaa137a342795cb91442b113b38860bed75"
+   },
+   {
+    "id": "round-robin-b7-n1000003",
+    "length": 1000003,
+    "bins": 7,
+    "sha256": "d1eae491a2a6215da3291d8c7fb2e6a98ee4ba60e9e13dbee86d56b23ebd9240"
+   },
+   {
+    "id": "round-robin-b64-n0",
+    "length": 0,
+    "bins": 64,
+    "sha256": "008767df654571b3fabd127393912e1ae3b4bec83a4cedd3ccc5001cf65519ad"
+   },
+   {
+    "id": "round-robin-b251-n1",
+    "length": 1,
+    "bins": 251,
+    "sha256": "58c71e1a986e97990e448c1900b9e7565b8c614393c6c44b1e9e996a09bcd4fb"
+   },
+   {
+    "id": "round-robin-b1024-n63",
+    "length": 63,
+    "bins": 1024,
+    "sha256": "c397a1f8f6b9422e94fa8e8567718c5e23ceb0905381f2ece79dbd630a60f3ed"
+   },
+   {
+    "id": "all-on-one-b7-n1048573",
+    "length": 1048573,
+    "bins": 7,
+    "sha256": "1f4e71e73f1a7864a7bfa1576513f6294c0578a6e2801cef0dd6a863827e511a"
+   },
+   {
+    "id": "two-hot-b7-n1048573",
+    "length": 1048573,
+    "bins": 7,
+    "sha256": "1f4e71e73f1a7864a7bfa1576513f6294c0578a6e2801cef0dd6a863827e511a"
+   },
+   {
+    "id": "skewed-b7-n1048573",
+    "length": 1048573,
+    "bins": 7,
+    "sha256": "1f4e71e73f1a7864a7bfa1576513f6294c0578a6e2801cef0dd6a863827e511a"
+   },
+   {
+    "id": "uniform-b7-n1048573",
+    "length": 1048573,
+    "bins": 7,
+    "sha256": "1f4e71e73f1a7864a7bfa1576513f6294c0578a6e2801cef0dd6a863827e511a"
+   },
+   {
+    "id": "round-robin-b7-n1048573",
+    "length": 1048573,
+    "bins": 7,
+    "sha256": "1f4e71e73f1a7864a7bfa1576513f6294c0578a6e2801cef0dd6a863827e511a"
+   },
+   {
+    "id": "fault-first",
+    "length": 1000,
+    "bins": 64,
+    "sha256": "6e401b6420a833c02384e47e1cbd65229b688565ae8fa1197c862619e40bc08b"
+   },
+   {
+    "id": "fault-last-u32max",
+    "length": 1000,
+    "bins": 64,
+    "sha256": "6e401b6420a833c02384e47e1cbd65229b688565ae8fa1197c862619e40bc08b"
+   },
+   {
+    "id": "fault-three-failing",
+    "length": 1048573,
+    "bins": 251,
+    "sha256": "f2eb9985d885e5cb93ef5e329981ee17991cc5c0fd2a40829141d538ebc2b310"
+   },
+   {
+    "id": "fault-zero-bins",
+    "length": 5,
+    "bins": 0,
+    "sha256": "c987e49ad18b993b854d2e053588593c2593728de7ce31c2c3b5e814b6779a5d"
+   },
+   {
+    "id": "empty-empty",
+    "length": 0,
+    "bins": 0,
+    "sha256": "8a7595c5173ab71ea5417e8646a91df1e290bd524689fd2061597247e1ac25f5"
+   },
+   {
+    "id": "no-indices",
+    "length": 0,
+    "bins": 5,
+    "sha256": "27cb800e14bd846768d01810c2dae9bfc874b08856a16d8bba2232611e3d172f"
+   }
+  ]
+ },
+ "flags": [
+  "--no-first-run",
+  "--no-default-browser-check",
+  "--disable-extensions",
+  "--disable-sync",
+  "--disable-background-networking",
+  "--proxy-server=http://127.0.0.1:9",
+  "--proxy-bypass-list=<-loopback>;127.0.0.1",
+  "--user-data-dir=<fresh private profile>",
+  "--enable-unsafe-webgpu",
+  "--ignore-gpu-blocklist",
+  "--enable-features=Vulkan",
+  "--use-angle=vulkan",
+  "--disable-vulkan-surface",
+  "--no-sandbox"
+ ],
+ "experimental": true,
+ "display": "xvfb (headed)",
+ "adapter": {
+  "available": true,
+  "isFallbackAdapter": false,
+  "vendor": "nvidia",
+  "architecture": "blackwell",
+  "features": [
+   "atomic-vec2u-min-max",
+   "bgra8unorm-storage",
+   "chromium-experimental-multi-draw-indirect",
+   "chromium-experimental-sampling-resource-table",
+   "chromium-experimental-subgroup-matrix",
+   "chromium-experimental-timestamp-query-inside-passes",
+   "clip-distances",
+   "core-features-and-limits",
+   "depth-clip-control",
+   "depth32float-stencil8",
+   "dual-source-blending",
+   "float32-blendable",
+   "float32-filterable",
+   "indirect-first-instance",
+   "primitive-index",
+   "rg11b10ufloat-renderable",
+   "shader-f16",
+   "subgroup-size-control",
+   "subgroups",
+   "texture-component-swizzle",
+   "texture-compression-bc",
+   "texture-compression-bc-sliced-3d",
+   "texture-compression-unaligned",
+   "texture-formats-tier1",
+   "texture-formats-tier2",
+   "timestamp-query"
+  ],
+  "limits": {
+   "maxStorageBufferBindingSize": 2147483644,
+   "maxBufferSize": 4294967292,
+   "maxComputeWorkgroupsPerDimension": 65535,
+   "maxComputeInvocationsPerWorkgroup": 1024,
+   "maxStorageBuffersPerShaderStage": 16,
+   "maxComputeWorkgroupSizeX": 1024
+  }
+ },
+ "adapter_kind": "hardware-or-driver-reported",
+ "typed_refusals": [
+  {
+   "id": "feature-shader-f16",
+   "status": "skipped",
+   "observed": "the adapter has this feature; refusal not applicable",
+   "expected": []
+  },
+  {
+   "id": "feature-subgroups",
+   "status": "skipped",
+   "observed": "the adapter has this feature; refusal not applicable",
+   "expected": []
+  },
+  {
+   "id": "feature-khan-absent-feature-refused",
+   "status": "passed",
+   "observed": "FEATURE_UNAVAILABLE",
+   "expected": [
+    "FEATURE_UNAVAILABLE"
+   ]
+  },
+  {
+   "id": "limits-impossible-refused",
+   "status": "passed",
+   "observed": "INVALID_SIZE",
+   "expected": [
+    "INVALID_LIMIT",
+    "INVALID_SIZE"
+   ]
+  }
+ ],
+ "counts": {
+  "dist": {
+   "passed": 1,
+   "failed": 0
+  },
+  "atomic": {
+   "passed": 55,
+   "failed": 0
+  },
+  "atomic-fault": {
+   "passed": 19,
+   "failed": 0
+  },
+  "canary": {
+   "passed": 2,
+   "failed": 0
+  },
+  "histogram": {
+   "passed": 37,
+   "failed": 0
+  },
+  "histogram-fault": {
+   "passed": 4,
+   "failed": 0
+  }
+ },
+ "rows": [
+  {
+   "family": "dist",
+   "id": "gpu-section-kernels-load",
+   "status": "passed",
+   "kernels": [
+    "atomic_histogram",
+    "atomic_scatter_add_u32",
+    "atomic_scatter_add_i32",
+    "vector_add_u32"
+   ]
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/all-on-one-b1-n0",
+   "status": "passed",
+   "length": 0,
+   "bins": 1,
+   "ms": 1.600000023841858
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/all-on-one-b2-n1",
+   "status": "passed",
+   "length": 1,
+   "bins": 2,
+   "distribution": "all-on-one",
+   "ms": 38
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/all-on-one-b7-n63",
+   "status": "passed",
+   "length": 63,
+   "bins": 7,
+   "distribution": "all-on-one",
+   "ms": 3.4000000059604645
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/all-on-one-b64-n64",
+   "status": "passed",
+   "length": 64,
+   "bins": 64,
+   "distribution": "all-on-one",
+   "ms": 1.699999988079071
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/all-on-one-b251-n65",
+   "status": "passed",
+   "length": 65,
+   "bins": 251,
+   "distribution": "all-on-one",
+   "ms": 2.4000000059604645
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/all-on-one-b1024-n1000",
+   "status": "passed",
+   "length": 1000,
+   "bins": 1024,
+   "distribution": "all-on-one",
+   "ms": 2.5999999940395355
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/two-hot-b1-n4099",
+   "status": "passed",
+   "length": 4099,
+   "bins": 1,
+   "distribution": "two-hot",
+   "ms": 2.7000000178813934
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/two-hot-b2-n65537",
+   "status": "passed",
+   "length": 65537,
+   "bins": 2,
+   "distribution": "two-hot",
+   "ms": 2.5
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/two-hot-b7-n1000003",
+   "status": "passed",
+   "length": 1000003,
+   "bins": 7,
+   "distribution": "two-hot",
+   "ms": 3.5
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/two-hot-b64-n0",
+   "status": "passed",
+   "length": 0,
+   "bins": 64,
+   "ms": 0.09999999403953552
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/two-hot-b251-n1",
+   "status": "passed",
+   "length": 1,
+   "bins": 251,
+   "distribution": "two-hot",
+   "ms": 1.0999999940395355
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/two-hot-b1024-n63",
+   "status": "passed",
+   "length": 63,
+   "bins": 1024,
+   "distribution": "two-hot",
+   "ms": 0.7999999821186066
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/skewed-b1-n64",
+   "status": "passed",
+   "length": 64,
+   "bins": 1,
+   "distribution": "skewed",
+   "ms": 0.7999999821186066
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/skewed-b2-n65",
+   "status": "passed",
+   "length": 65,
+   "bins": 2,
+   "distribution": "skewed",
+   "ms": 2.9000000059604645
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/skewed-b7-n1000",
+   "status": "passed",
+   "length": 1000,
+   "bins": 7,
+   "distribution": "skewed",
+   "ms": 1.100000023841858
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/skewed-b64-n4099",
+   "status": "passed",
+   "length": 4099,
+   "bins": 64,
+   "distribution": "skewed",
+   "ms": 0.699999988079071
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/skewed-b251-n65537",
+   "status": "passed",
+   "length": 65537,
+   "bins": 251,
+   "distribution": "skewed",
+   "ms": 3.4000000059604645
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/skewed-b1024-n1000003",
+   "status": "passed",
+   "length": 1000003,
+   "bins": 1024,
+   "distribution": "skewed",
+   "ms": 3.7000000178813934
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/uniform-b1-n0",
+   "status": "passed",
+   "length": 0,
+   "bins": 1,
+   "ms": 0.19999998807907104
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/uniform-b2-n1",
+   "status": "passed",
+   "length": 1,
+   "bins": 2,
+   "distribution": "uniform",
+   "ms": 1.2999999821186066
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/uniform-b7-n63",
+   "status": "passed",
+   "length": 63,
+   "bins": 7,
+   "distribution": "uniform",
+   "ms": 0.7999999821186066
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/uniform-b64-n64",
+   "status": "passed",
+   "length": 64,
+   "bins": 64,
+   "distribution": "uniform",
+   "ms": 1
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/uniform-b251-n65",
+   "status": "passed",
+   "length": 65,
+   "bins": 251,
+   "distribution": "uniform",
+   "ms": 0.699999988079071
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/uniform-b1024-n1000",
+   "status": "passed",
+   "length": 1000,
+   "bins": 1024,
+   "distribution": "uniform",
+   "ms": 0.5999999940395355
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/round-robin-b1-n4099",
+   "status": "passed",
+   "length": 4099,
+   "bins": 1,
+   "distribution": "round-robin",
+   "ms": 0.9000000059604645
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/round-robin-b2-n65537",
+   "status": "passed",
+   "length": 65537,
+   "bins": 2,
+   "distribution": "round-robin",
+   "ms": 2.7999999821186066
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/round-robin-b7-n1000003",
+   "status": "passed",
+   "length": 1000003,
+   "bins": 7,
+   "distribution": "round-robin",
+   "ms": 3.300000011920929
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/round-robin-b64-n0",
+   "status": "passed",
+   "length": 0,
+   "bins": 64,
+   "ms": 0.10000002384185791
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/round-robin-b251-n1",
+   "status": "passed",
+   "length": 1,
+   "bins": 251,
+   "distribution": "round-robin",
+   "ms": 1
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/round-robin-b1024-n63",
+   "status": "passed",
+   "length": 63,
+   "bins": 1024,
+   "distribution": "round-robin",
+   "ms": 0.9000000059604645
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/all-on-one-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "all-on-one",
+   "ms": 3.2999999821186066
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/two-hot-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "two-hot",
+   "ms": 5.199999988079071
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/skewed-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "skewed",
+   "ms": 4.4000000059604645
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/uniform-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "uniform",
+   "ms": 5.5999999940395355
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_histogram/round-robin-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "round-robin",
+   "ms": 4.199999988079071
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_histogram/fault/first-lane",
+   "status": "passed",
+   "wantLane": 0,
+   "gotCode": "R005",
+   "gotLane": 0,
+   "outputsInvalidAfterFault": true,
+   "hostResolved": false
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_histogram/fault/first-lane/followup",
+   "status": "passed"
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_histogram/fault/last-lane-u32max",
+   "status": "passed",
+   "wantLane": 999,
+   "gotCode": "R005",
+   "gotLane": 999,
+   "outputsInvalidAfterFault": true,
+   "hostResolved": false
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_histogram/fault/last-lane-u32max/followup",
+   "status": "passed"
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_histogram/fault/three-failing-minimum",
+   "status": "passed",
+   "wantLane": 524287,
+   "gotCode": "R005",
+   "gotLane": 524287,
+   "outputsInvalidAfterFault": true,
+   "hostResolved": false
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_histogram/fault/three-failing-minimum/followup",
+   "status": "passed"
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_histogram/fault/empty-destination",
+   "status": "passed",
+   "wantLane": 0,
+   "gotCode": "R005",
+   "gotLane": 0,
+   "outputsInvalidAfterFault": true,
+   "hostResolved": true
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_u32/all-on-one-b64-n65537",
+   "status": "passed",
+   "length": 65537,
+   "bins": 64,
+   "distribution": "all-on-one",
+   "ms": 18.69999998807907
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_u32/all-on-one-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "all-on-one",
+   "ms": 3.5
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_u32/two-hot-b64-n65537",
+   "status": "passed",
+   "length": 65537,
+   "bins": 64,
+   "distribution": "two-hot",
+   "ms": 7.9000000059604645
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_u32/two-hot-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "two-hot",
+   "ms": 3.699999988079071
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_u32/skewed-b64-n65537",
+   "status": "passed",
+   "length": 65537,
+   "bins": 64,
+   "distribution": "skewed",
+   "ms": 5.300000011920929
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_u32/skewed-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "skewed",
+   "ms": 3
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_u32/uniform-b64-n65537",
+   "status": "passed",
+   "length": 65537,
+   "bins": 64,
+   "distribution": "uniform",
+   "ms": 4.699999988079071
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_u32/uniform-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "uniform",
+   "ms": 3
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_u32/round-robin-b64-n65537",
+   "status": "passed",
+   "length": 65537,
+   "bins": 64,
+   "distribution": "round-robin",
+   "ms": 3.7999999821186066
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_u32/round-robin-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "round-robin",
+   "ms": 3.5999999940395355
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_scatter_add_u32/fault/first-lane",
+   "status": "passed",
+   "wantLane": 0,
+   "gotCode": "R005",
+   "gotLane": 0,
+   "outputsInvalidAfterFault": true,
+   "hostResolved": false
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_scatter_add_u32/fault/first-lane/followup",
+   "status": "passed"
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_scatter_add_u32/fault/last-lane-u32max",
+   "status": "passed",
+   "wantLane": 999,
+   "gotCode": "R005",
+   "gotLane": 999,
+   "outputsInvalidAfterFault": true,
+   "hostResolved": false
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_scatter_add_u32/fault/last-lane-u32max/followup",
+   "status": "passed"
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_scatter_add_u32/fault/three-failing-minimum",
+   "status": "passed",
+   "wantLane": 524287,
+   "gotCode": "R005",
+   "gotLane": 524287,
+   "outputsInvalidAfterFault": true,
+   "hostResolved": false
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_scatter_add_u32/fault/three-failing-minimum/followup",
+   "status": "passed"
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_i32/all-on-one-b64-n65537",
+   "status": "passed",
+   "length": 65537,
+   "bins": 64,
+   "distribution": "all-on-one",
+   "ms": 21.099999994039536
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_i32/all-on-one-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "all-on-one",
+   "ms": 3.5
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_i32/two-hot-b64-n65537",
+   "status": "passed",
+   "length": 65537,
+   "bins": 64,
+   "distribution": "two-hot",
+   "ms": 6.4000000059604645
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_i32/two-hot-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "two-hot",
+   "ms": 3.0999999940395355
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_i32/skewed-b64-n65537",
+   "status": "passed",
+   "length": 65537,
+   "bins": 64,
+   "distribution": "skewed",
+   "ms": 4.299999982118607
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_i32/skewed-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "skewed",
+   "ms": 3.5999999940395355
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_i32/uniform-b64-n65537",
+   "status": "passed",
+   "length": 65537,
+   "bins": 64,
+   "distribution": "uniform",
+   "ms": 5.0999999940395355
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_i32/uniform-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "uniform",
+   "ms": 3.2000000178813934
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_i32/round-robin-b64-n65537",
+   "status": "passed",
+   "length": 65537,
+   "bins": 64,
+   "distribution": "round-robin",
+   "ms": 3.199999988079071
+  },
+  {
+   "family": "atomic",
+   "id": "atomic_scatter_add_i32/round-robin-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "round-robin",
+   "ms": 3.2999999821186066
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_scatter_add_i32/fault/first-lane",
+   "status": "passed",
+   "wantLane": 0,
+   "gotCode": "R005",
+   "gotLane": 0,
+   "outputsInvalidAfterFault": true,
+   "hostResolved": false
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_scatter_add_i32/fault/first-lane/followup",
+   "status": "passed"
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_scatter_add_i32/fault/last-lane-u32max",
+   "status": "passed",
+   "wantLane": 999,
+   "gotCode": "R005",
+   "gotLane": 999,
+   "outputsInvalidAfterFault": true,
+   "hostResolved": false
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_scatter_add_i32/fault/last-lane-u32max/followup",
+   "status": "passed"
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_scatter_add_i32/fault/three-failing-minimum",
+   "status": "passed",
+   "wantLane": 524287,
+   "gotCode": "R005",
+   "gotLane": 524287,
+   "outputsInvalidAfterFault": true,
+   "hostResolved": false
+  },
+  {
+   "family": "atomic-fault",
+   "id": "atomic_scatter_add_i32/fault/three-failing-minimum/followup",
+   "status": "passed"
+  },
+  {
+   "family": "canary",
+   "id": "dropped-lane-detected",
+   "status": "passed",
+   "diff": {
+    "index": 2,
+    "got": 577,
+    "want": 578
+   }
+  },
+  {
+   "family": "canary",
+   "id": "tampered-reference-detected",
+   "status": "passed"
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/all-on-one-b1-n0",
+   "status": "passed",
+   "length": 0,
+   "bins": 1,
+   "distribution": "all-on-one",
+   "ms": 1.800000011920929
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/all-on-one-b2-n1",
+   "status": "passed",
+   "length": 1,
+   "bins": 2,
+   "distribution": "all-on-one",
+   "ms": 16.099999994039536
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/all-on-one-b7-n63",
+   "status": "passed",
+   "length": 63,
+   "bins": 7,
+   "distribution": "all-on-one",
+   "ms": 2.9000000059604645
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/all-on-one-b64-n64",
+   "status": "passed",
+   "length": 64,
+   "bins": 64,
+   "distribution": "all-on-one",
+   "ms": 1.9000000059604645
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/all-on-one-b251-n65",
+   "status": "passed",
+   "length": 65,
+   "bins": 251,
+   "distribution": "all-on-one",
+   "ms": 1.4000000059604645
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/all-on-one-b1024-n1000",
+   "status": "passed",
+   "length": 1000,
+   "bins": 1024,
+   "distribution": "all-on-one",
+   "ms": 1.5999999940395355
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/two-hot-b1-n4099",
+   "status": "passed",
+   "length": 4099,
+   "bins": 1,
+   "distribution": "two-hot",
+   "ms": 1.4000000059604645
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/two-hot-b2-n65537",
+   "status": "passed",
+   "length": 65537,
+   "bins": 2,
+   "distribution": "two-hot",
+   "ms": 4
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/two-hot-b7-n1000003",
+   "status": "passed",
+   "length": 1000003,
+   "bins": 7,
+   "distribution": "two-hot",
+   "ms": 4.300000011920929
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/two-hot-b64-n0",
+   "status": "passed",
+   "length": 0,
+   "bins": 64,
+   "distribution": "two-hot",
+   "ms": 2.2999999821186066
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/two-hot-b251-n1",
+   "status": "passed",
+   "length": 1,
+   "bins": 251,
+   "distribution": "two-hot",
+   "ms": 2.4000000059604645
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/two-hot-b1024-n63",
+   "status": "passed",
+   "length": 63,
+   "bins": 1024,
+   "distribution": "two-hot",
+   "ms": 1.5999999940395355
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/skewed-b1-n64",
+   "status": "passed",
+   "length": 64,
+   "bins": 1,
+   "distribution": "skewed",
+   "ms": 1.7999999821186066
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/skewed-b2-n65",
+   "status": "passed",
+   "length": 65,
+   "bins": 2,
+   "distribution": "skewed",
+   "ms": 1.699999988079071
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/skewed-b7-n1000",
+   "status": "passed",
+   "length": 1000,
+   "bins": 7,
+   "distribution": "skewed",
+   "ms": 1.2000000178813934
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/skewed-b64-n4099",
+   "status": "passed",
+   "length": 4099,
+   "bins": 64,
+   "distribution": "skewed",
+   "ms": 1.4000000059604645
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/skewed-b251-n65537",
+   "status": "passed",
+   "length": 65537,
+   "bins": 251,
+   "distribution": "skewed",
+   "ms": 3.600000023841858
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/skewed-b1024-n1000003",
+   "status": "passed",
+   "length": 1000003,
+   "bins": 1024,
+   "distribution": "skewed",
+   "ms": 6.9000000059604645
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/uniform-b1-n0",
+   "status": "passed",
+   "length": 0,
+   "bins": 1,
+   "distribution": "uniform",
+   "ms": 8.599999994039536
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/uniform-b2-n1",
+   "status": "passed",
+   "length": 1,
+   "bins": 2,
+   "distribution": "uniform",
+   "ms": 2.5999999940395355
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/uniform-b7-n63",
+   "status": "passed",
+   "length": 63,
+   "bins": 7,
+   "distribution": "uniform",
+   "ms": 1
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/uniform-b64-n64",
+   "status": "passed",
+   "length": 64,
+   "bins": 64,
+   "distribution": "uniform",
+   "ms": 1
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/uniform-b251-n65",
+   "status": "passed",
+   "length": 65,
+   "bins": 251,
+   "distribution": "uniform",
+   "ms": 0.5999999940395355
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/uniform-b1024-n1000",
+   "status": "passed",
+   "length": 1000,
+   "bins": 1024,
+   "distribution": "uniform",
+   "ms": 0.9000000059604645
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/round-robin-b1-n4099",
+   "status": "passed",
+   "length": 4099,
+   "bins": 1,
+   "distribution": "round-robin",
+   "ms": 0.800000011920929
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/round-robin-b2-n65537",
+   "status": "passed",
+   "length": 65537,
+   "bins": 2,
+   "distribution": "round-robin",
+   "ms": 1.9000000059604645
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/round-robin-b7-n1000003",
+   "status": "passed",
+   "length": 1000003,
+   "bins": 7,
+   "distribution": "round-robin",
+   "ms": 3.5999999940395355
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/round-robin-b64-n0",
+   "status": "passed",
+   "length": 0,
+   "bins": 64,
+   "distribution": "round-robin",
+   "ms": 2.5
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/round-robin-b251-n1",
+   "status": "passed",
+   "length": 1,
+   "bins": 251,
+   "distribution": "round-robin",
+   "ms": 0.9000000059604645
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/round-robin-b1024-n63",
+   "status": "passed",
+   "length": 63,
+   "bins": 1024,
+   "distribution": "round-robin",
+   "ms": 1
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/all-on-one-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "all-on-one",
+   "ms": 4.299999982118607
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/two-hot-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "two-hot",
+   "ms": 9.100000023841858
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/skewed-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "skewed",
+   "ms": 3.899999976158142
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/uniform-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "uniform",
+   "ms": 4.9000000059604645
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/round-robin-b7-n1048573",
+   "status": "passed",
+   "length": 1048573,
+   "bins": 7,
+   "distribution": "round-robin",
+   "ms": 3.9000000059604645
+  },
+  {
+   "family": "histogram-fault",
+   "id": "tensor.histogram/fault-first",
+   "status": "passed",
+   "wantFault": 0,
+   "gotCode": "HISTOGRAM_FAULT",
+   "gotIndex": 0,
+   "hostResolved": false,
+   "outputsInvalidAfterFault": true,
+   "length": 1000,
+   "bins": 64
+  },
+  {
+   "family": "histogram-fault",
+   "id": "tensor.histogram/fault-last-u32max",
+   "status": "passed",
+   "wantFault": 999,
+   "gotCode": "HISTOGRAM_FAULT",
+   "gotIndex": 999,
+   "hostResolved": false,
+   "outputsInvalidAfterFault": true,
+   "length": 1000,
+   "bins": 64
+  },
+  {
+   "family": "histogram-fault",
+   "id": "tensor.histogram/fault-three-failing",
+   "status": "passed",
+   "wantFault": 524287,
+   "gotCode": "HISTOGRAM_FAULT",
+   "gotIndex": 524287,
+   "hostResolved": false,
+   "outputsInvalidAfterFault": true,
+   "length": 1048573,
+   "bins": 251
+  },
+  {
+   "family": "histogram-fault",
+   "id": "tensor.histogram/fault-zero-bins",
+   "status": "passed",
+   "wantFault": 0,
+   "gotCode": "HISTOGRAM_FAULT",
+   "gotIndex": 0,
+   "hostResolved": true,
+   "outputsInvalidAfterFault": true,
+   "length": 5,
+   "bins": 0
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/empty-empty",
+   "status": "passed",
+   "length": 0,
+   "bins": 0,
+   "distribution": "uniform",
+   "ms": 0
+  },
+  {
+   "family": "histogram",
+   "id": "tensor.histogram/no-indices",
+   "status": "passed",
+   "length": 0,
+   "bins": 5,
+   "distribution": "uniform",
+   "ms": 2
+  }
+ ],
+ "failures": [],
+ "unexpected_loopback_requests": [],
+ "status": "observed-all-passed"
+}

@@ -1,0 +1,13 @@
+{
+ "schema_version": 1,
+ "kind": "khan-vm-resource-budgets",
+ "note": "Declared BEFORE the recorded run (P012-T02, P013-T05). Local execution-ticket budgets for the CPU VM running in real module Workers on one shared, noisy Linux host; not product-approved release budgets. A miss is retained as over-budget; thresholds are never changed after a recorded run (a change is a new budgets-v2 file). Thresholds are round numbers chosen from the VM module's own declared limits (linear-memory ceiling and the contract's fuel bound), not from any measurement.",
+ "scope": "common32-wasm-v1 pinned artifact, native-CPU corpus, module Workers, loopback http; process-group PSS and CPU time read from /proc around each stage",
+ "protocol": "warm-up: one Worker session runs the first corpus case and is disposed. Then the cycle stage creates one Worker session per corpus case in turn (run, every recorded refill, dispose), repeated until 60 sessions have run. Stage markers are fetched from the origin, which samples the browser process group at each marker. After the cycles the page idles 3 s.",
+ "budgets": [
+  {"id": "vm.pss_growth_after_cycles_kb", "metric": "Summed process-tree PSS (kB) after the 60 Worker cycles and a 3 s idle minus summed PSS after the warm-up", "domain": "process-tree-pss", "unit": "kB", "statistic": "value", "direction": "max", "threshold": 131072, "rationale": "128 MiB: well above sixty sessions' worth of the VM's declared linear-memory ceiling if every Worker leaked, so only a real leak or retained Worker heaps exceed it."},
+  {"id": "vm.cpu_ms_per_session", "metric": "Browser process-group CPU time (utime + stime, ms) during the cycle stage divided by the 60 sessions", "domain": "wall-clock", "unit": "ms", "statistic": "value", "direction": "max", "threshold": 400, "rationale": "Each corpus session is bounded by the contract's fuel; 400 ms of CPU per session leaves room for Worker start and a noisy shared host while still failing a spin."},
+  {"id": "vm.workers_alive_after_cycles", "metric": "Worker objects constructed by the page and not terminated when the cycle stage ends", "domain": "worker-count", "unit": "workers", "statistic": "value", "direction": "max", "threshold": 0, "rationale": "Every session is disposed; a surviving Worker is a leak."},
+  {"id": "vm.sessions_matching_native", "metric": "Sessions (of 60) whose every observation equals the native CPU session recorded in the corpus", "domain": "wall-clock", "unit": "sessions", "statistic": "value", "direction": "min", "threshold": 60, "rationale": "Resource accounting is meaningless if the VM computed something else."}
+ ]
+}

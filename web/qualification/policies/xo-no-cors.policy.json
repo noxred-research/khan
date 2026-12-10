@@ -1,0 +1,32 @@
+{
+ "description": "Dist served from a second loopback origin without CORS: the manifest fetch and the module import fail.",
+ "expect": {
+  "doc.load": "n/a:loader-import-refused",
+  "doc.loader_import": "refused:TypeError",
+  "doc.manifest_fetch": "refused:TypeError",
+  "doc.no_cors_fetch": "opaque",
+  "worker.add": [
+   "failed:*",
+   "n/a:document-load-refused"
+  ],
+  "worker.load": "refused:*"
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "x-content-type-options": "nosniff"
+  },
+  "other_origin_assets": {
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "xo-no-cors",
+ "role": "compute-document-no-csp",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "other",
+  "media_types": {}
+ }
+}

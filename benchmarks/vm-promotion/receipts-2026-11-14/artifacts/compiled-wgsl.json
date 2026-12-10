@@ -1,0 +1,65 @@
+{
+  "abi": "elementwise-wgsl-0",
+  "wgsl": "square-sum-kernel.wgsl",
+  "reflection": "square-sum-kernel.reflect.json",
+  "wgsl_sha256": "ea5be58480402531c109ee786df1d8acc2c8e17310de7ae274b2e31bfee5c254",
+  "reflection_sha256": "6dad83992f39a8e442ea5c2ff8f78f6fc0bbca742c38ecd5e2cd8ea82404bc5c",
+  "source_sha256": "3a8014e5347e907cc7713dca0c5b1dc19cc7b4acd949e595a6cfa1e3be03c3ec",
+  "unsupported": {
+    "gcd-sum": "gcd-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while; gcd-sum-kernel-remainder.kh: E0503: unsupported GPU word/call/collective: %",
+    "triangular-sum": "triangular-sum-kernel-loop.kh: E0503: unsupported GPU word/call/collective: while"
+  },
+  "unsupported_attempts": [
+    {
+      "workload": "gcd-sum",
+      "source": "gcd-sum-kernel-loop.kh",
+      "source_sha256": "6bcf3c10f878a6d5775e02f5cf5c945372cc1e497c2219cd23d8ae18ba25b766",
+      "command": [
+        "/tmp/khan-tgt-VmPromotion/debug/khan",
+        "build",
+        "khan/benchmarks/vm-promotion/cases/unsupported/gcd-sum-kernel-loop.kh",
+        "--target",
+        "webgpu-wgsl",
+        "-o",
+        "/tmp/vmp-art2/gcd-sum-kernel-loop.kh.wgsl"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "khan/benchmarks/vm-promotion/cases/unsupported/gcd-sum-kernel-loop.kh:5:5: E0503: unsupported GPU word/call/collective: while\n"
+    },
+    {
+      "workload": "gcd-sum",
+      "source": "gcd-sum-kernel-remainder.kh",
+      "source_sha256": "5ec7073d5b087b43f6f79952c50e21831ff08ac4b1f9afb2c57783a449225562",
+      "command": [
+        "/tmp/khan-tgt-VmPromotion/debug/khan",
+        "build",
+        "khan/benchmarks/vm-promotion/cases/unsupported/gcd-sum-kernel-remainder.kh",
+        "--target",
+        "webgpu-wgsl",
+        "-o",
+        "/tmp/vmp-art2/gcd-sum-kernel-remainder.kh.wgsl"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "khan/benchmarks/vm-promotion/cases/unsupported/gcd-sum-kernel-remainder.kh:4:35: E0503: unsupported GPU word/call/collective: %\n"
+    },
+    {
+      "workload": "triangular-sum",
+      "source": "triangular-sum-kernel-loop.kh",
+      "source_sha256": "328806744bb305e4e841ab7fc383670049e935e58e841beafd059d3023d12665",
+      "command": [
+        "/tmp/khan-tgt-VmPromotion/debug/khan",
+        "build",
+        "khan/benchmarks/vm-promotion/cases/unsupported/triangular-sum-kernel-loop.kh",
+        "--target",
+        "webgpu-wgsl",
+        "-o",
+        "/tmp/vmp-art2/triangular-sum-kernel-loop.kh.wgsl"
+      ],
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "khan/benchmarks/vm-promotion/cases/unsupported/triangular-sum-kernel-loop.kh:4:15: E0503: unsupported GPU word/call/collective: while\n"
+    }
+  ]
+}

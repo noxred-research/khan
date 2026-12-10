@@ -1,0 +1,16 @@
+# Secret-scan configuration (https://github.com/gitleaks/gitleaks). Run:
+#   gitleaks git . --log-opts="--all" --config .gitleaks.toml --redact
+#   gitleaks dir . --config .gitleaks.toml --redact
+title = "khan"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Reviewed values only"
+regexTarget = "line"
+regexes = [
+  # Evidence indexes record SHA-256 digests next to the name of the file they pin; file names such as
+  # `secret-module.js` or `OwnerLoansTokenMutant.lean` make the generic-api-key rule treat the digest as a secret.
+  '''"[^"\n]*\.(?:js|txt|lean|bin|toml)"\s*:\s*"[a-f0-9]{64}"''',
+]

@@ -1,0 +1,26 @@
+# Third-party notices (private candidate)
+
+Declared SPDX expressions from `khan/dependencies/rust-inventory-v2.json` for the locked Cargo crates.
+License texts are NOT yet bundled; this file is an inventory, not legal clearance. LLVM, MLIR, CUDA and ROCm components are not redistributed by this release.
+
+- block-buffer 0.12.1: MIT OR Apache-2.0 (sha256 d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa)
+- cfg-if 1.0.5: MIT OR Apache-2.0 (sha256 4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600)
+- const-oid 0.10.2: Apache-2.0 OR MIT (sha256 a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c)
+- cpufeatures 0.3.1: MIT OR Apache-2.0 (sha256 5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566)
+- crypto-common 0.2.2: MIT OR Apache-2.0 (sha256 ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453)
+- digest 0.11.3: MIT OR Apache-2.0 (sha256 f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2)
+- hybrid-array 0.4.15: MIT OR Apache-2.0 (sha256 27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17)
+- itoa 1.0.18: MIT OR Apache-2.0 (sha256 8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682)
+- libc 0.2.190: MIT OR Apache-2.0 (sha256 ce5d3ddc6d3fa000eb1536d85e147bfe31aacaba692ed6a876f95cb7c855be78)
+- memchr 2.8.3: Unlicense OR MIT (sha256 cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98)
+- proc-macro2 1.0.107: MIT OR Apache-2.0 (sha256 985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9)
+- quote 1.0.47: MIT OR Apache-2.0 (sha256 1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001)
+- serde 1.0.229: MIT OR Apache-2.0 (sha256 4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba)
+- serde_core 1.0.229: MIT OR Apache-2.0 (sha256 67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48)
+- serde_derive 1.0.229: MIT OR Apache-2.0 (sha256 e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348)
+- serde_json 1.0.151: MIT OR Apache-2.0 (sha256 c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14)
+- sha2 0.11.0: MIT OR Apache-2.0 (sha256 446ba717509524cb3f22f17ecc096f10f4822d76ab5c0b9822c5f9c284e825f4)
+- syn 3.0.6: MIT OR Apache-2.0 (sha256 8593e8e72159ed2257d083c7a454a85cbf854f37a0966d8d483aff8c8a3ebcee)
+- typenum 1.20.1: MIT OR Apache-2.0 (sha256 b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20)
+- unicode-ident 1.0.26: (MIT OR Apache-2.0) AND Unicode-3.0 (sha256 d245f478577f809a851594d02313b640fb437e0bb33866753cff937863096954)
+- zmij 1.0.23: MIT (sha256 29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b)

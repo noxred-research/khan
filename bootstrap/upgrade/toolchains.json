@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "kind": "khan-bootstrap-toolchain-registry",
+  "note": "Identity records only. Prefixes are operator-supplied private paths and are not recorded here; identity is the digest of every listed file plus the exact version report. Registering a candidate does not select or approve it.",
+  "toolchains": {
+    "llvm-23.1.7-source-x86_64": {
+      "role": "baseline",
+      "llvm_version": "23.1.7",
+      "upstream_tag": "llvmorg-23.1.7",
+      "version_report": "LLVM version 23.1.7",
+      "provenance": {
+        "kind": "upstream-source-build",
+        "source": "llvmorg-23.1.7 source archive pinned in pins.json upstream (tag and archive GnuPG signatures verified locally: upgrade/receipts/2026-12-10/upstream-signature.json)",
+        "configuration": "Release; LLVM_ENABLE_PROJECTS=clang;lld;mlir;lldb; LLVM_TARGETS_TO_BUILD=X86;AArch64;NVPTX;AMDGPU;WebAssembly; shared libLLVM/libMLIR/libMLIR-C (LLVM_BUILD_LLVM_DYLIB, LLVM_LINK_LLVM_DYLIB, MLIR_BUILD_MLIR_C_DYLIB); RTTI on; assertions off; tests, benchmarks, examples, docs and Python bindings disabled; lldb without Python/Lua/libedit/curses/lzma/libxml2",
+        "stage_zero": "Fedora clang 22.1.8",
+        "reference": "docs/spec/mlir.md LLVM 23.1.7 source-built SDK"
+      },
+      "tools": {
+        "mlir-opt": {
+          "path": "bin/mlir-opt",
+          "sha256": "9dc82ae237b5ef34501ab3a2e665b3ec2391f124f9367760953c00dd20fd0fad"
+        },
+        "mlir-translate": {
+          "path": "bin/mlir-translate",
+          "sha256": "d664b8debc003671e215893b8fe0a99cf5fc0bb8552de5ae79562c9cfeb68969"
+        }
+      },
+      "libraries": [
+        {
+          "path": "lib/libMLIR.so.23.1",
+          "sha256": "167b51fb2b19eea69c9c744b023a12e07923e8045f8d904eb1782d5b9566fc15"
+        },
+        {
+          "path": "lib/libLLVM.so.23.1",
+          "sha256": "e793fae57b07f99bd707c62c2f18375ae7c63e5812411612615c778b894e26d7"
+        }
+      ],
+      "library_dirs": [
+        "lib"
+      ],
+      "external_libraries": [],
+      "sdk_manifest": {
+        "path": "bootstrap/upgrade/sdk-manifests/llvm-23.1.7-source-x86_64.json",
+        "sha256": "ec0eb2354d581ffbc45139cb030d66c342b3c01a5bff6f54bae22383cf5154f1",
+        "files": 4730,
+        "symlinks": 20,
+        "directories": 482,
+        "verify": "python3 bootstrap/sdk_manifest.py verify --prefix <sdk> --manifest <path> --sha256 <sha256>"
+      }
+    },
+    "llvm-22.1.8-source-x86_64": {
+      "role": "candidate",
+      "llvm_version": "22.1.8",
+      "upstream_tag": "llvmorg-22.1.8",
+      "version_report": "LLVM version 22.1.8",
+      "provenance": {
+        "kind": "upstream-source-build",
+        "source": "llvmorg-22.1.8 source archive pinned in pins.json upstream",
+        "configuration": "Release; LLVM_ENABLE_PROJECTS=mlir; LLVM_TARGETS_TO_BUILD=X86;NVPTX;AMDGPU; shared libLLVM/libMLIR/libMLIR-C; RTTI on; tests, benchmarks, examples and Python bindings disabled",
+        "stage_zero": "Fedora clang 22.1.8",
+        "reference": "khan/docs/spec/mlir.md Source-built three-arm comparison",
+        "relation_to_pin": "the previous pin (llvmorg-22.1.8, baseline of the 2026-11-14 records), kept as a candidate so the suite can compare the previous release against the 23.1.7 golden"
+      },
+      "tools": {
+        "mlir-opt": {
+          "path": "bin/mlir-opt",
+          "sha256": "1a658896ef5b1577b1f854c7b8096f6c9f2bc5d076cebc3ffccf97ff998adb59"
+        },
+        "mlir-translate": {
+          "path": "bin/mlir-translate",
+          "sha256": "d7c69ec0149824b650386d00790558b9b9329ee3734707e97e0715748d48de49"
+        }
+      },
+      "libraries": [
+        {
+          "path": "lib/libMLIR.so.22.1",
+          "sha256": "1862b3ff74936392c62bdf7e3e5d306cab9e85e68a0eeb82f202e5bea885cfb3"
+        },
+        {
+          "path": "lib/libLLVM.so.22.1",
+          "sha256": "33fb7d6202dd3bf531456d325975190e8ac49fbdbb83b7c57b1ac3e6d3f18bfb"
+        }
+      ],
+      "library_dirs": [
+        "lib"
+      ],
+      "external_libraries": []
+    }
+  }
+}

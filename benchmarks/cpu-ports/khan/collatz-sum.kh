@@ -1,0 +1,15 @@
+# Sum of Collatz stopping-time step counts over a range of start values, i64 arithmetic.
+# Trip counts are data dependent, so no optimizer can replace the loops with a closed form.
+fn steps(start i64) -> i64 {
+    0 start
+    while { dup 1 != } {
+        dup 2 % 0 == if { 2 / } else { 3 * 1 + }
+        swap 1 + swap
+    }
+    drop
+}
+fn main() {
+    0 1
+    while { dup 600000 <= } { dup steps rot + swap 1 + }
+    drop println
+}

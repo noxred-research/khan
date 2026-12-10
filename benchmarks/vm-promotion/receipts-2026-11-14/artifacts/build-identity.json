@@ -1,0 +1,128 @@
+{
+  "commands": [
+    [
+      "cargo",
+      "run",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "/data/buildspace/workspace/khan-language/khan/vm/Cargo.toml",
+      "--features",
+      "source",
+      "--example",
+      "promotion_corpus",
+      "--",
+      "/tmp/vmp-art2"
+    ],
+    [
+      "cargo",
+      "rustc",
+      "--manifest-path",
+      "/data/buildspace/workspace/khan-language/khan/vm/Cargo.toml",
+      "--locked",
+      "--offline",
+      "--release",
+      "--lib",
+      "--no-default-features",
+      "--features",
+      "wasm-host",
+      "--target",
+      "wasm32-unknown-unknown",
+      "--target-dir",
+      "/tmp/vmp-wasm-tgt",
+      "--",
+      "-C",
+      "panic=abort",
+      "-C",
+      "link-arg=--max-memory=67108864",
+      "-C",
+      "link-arg=--stack-first",
+      "-C",
+      "link-arg=-zstack-size=1048576"
+    ],
+    [
+      "/tmp/khan-tgt-VmPromotion/debug/khan",
+      "build",
+      "/data/buildspace/workspace/khan-language/khan/benchmarks/vm-promotion/cases/square-sum-serial.kh",
+      "--target",
+      "wasm32-web",
+      "-o",
+      "/tmp/vmp-art2/compiled-square-sum.wasm"
+    ],
+    [
+      "/tmp/khan-tgt-VmPromotion/debug/khan",
+      "build",
+      "/data/buildspace/workspace/khan-language/khan/benchmarks/vm-promotion/cases/gcd-sum-serial.kh",
+      "--target",
+      "wasm32-web",
+      "-o",
+      "/tmp/vmp-art2/compiled-gcd-sum.wasm"
+    ],
+    [
+      "/tmp/khan-tgt-VmPromotion/debug/khan",
+      "build",
+      "/data/buildspace/workspace/khan-language/khan/benchmarks/vm-promotion/cases/triangular-sum-serial.kh",
+      "--target",
+      "wasm32-web",
+      "-o",
+      "/tmp/vmp-art2/compiled-triangular-sum.wasm"
+    ],
+    [
+      "/tmp/khan-tgt-VmPromotion/debug/khan",
+      "build",
+      "/data/buildspace/workspace/khan-language/khan/benchmarks/vm-promotion/cases/square-sum-kernel.kh",
+      "--target",
+      "webgpu-wgsl",
+      "--workgroup-size",
+      "64",
+      "-o",
+      "/tmp/vmp-art2/square-sum-kernel.wgsl"
+    ]
+  ],
+  "khan_cli": {
+    "path": "/tmp/khan-tgt-VmPromotion/debug/khan",
+    "sha256": "5b547106295cd943f794e1540a37c9378317dcdc0074e902a22411a4329bb0e9"
+  },
+  "git": {
+    "head": "dff2667efcdef749f758e6f25b2e2d471ad79b5a",
+    "status": [
+      " M khan/src/lib.rs",
+      " M khan/src/main.rs",
+      " M khan/src/ownership.rs",
+      " M khan/src/package_cli.rs",
+      " M khan/vm/Cargo.toml",
+      " M khan/web/wasm-binary.mjs",
+      " M khan/web/wasm-runtime.mjs",
+      "?? khan/benchmarks/vm-promotion/",
+      "?? khan/src/wasm_features.rs",
+      "?? khan/tests/wasm_features.rs",
+      "?? khan/tools/vm_promotion.py",
+      "?? khan/vm/examples/promotion_corpus.rs",
+      "?? khan/vm/web/promotion-browser.html",
+      "?? khan/vm/web/promotion-chrome.mjs",
+      "?? khan/vm/web/promotion-node.mjs",
+      "?? khan/vm/web/promotion-runner.mjs",
+      "?? khan/web/wasm-features.mjs",
+      "?? khan/web/wasm-opcodes.json"
+    ]
+  },
+  "rustc": {
+    "command": [
+      "rustc",
+      "--version",
+      "--verbose"
+    ],
+    "output": "rustc 1.97.1 (8bab26f4f 2026-07-14)\nbinary: rustc\ncommit-hash: 8bab26f4f68e0e26f0bb7960be334d5b520ea452\ncommit-date: 2026-07-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.97.1\nLLVM version: 22.1.6",
+    "returncode": 0
+  },
+  "cargo": {
+    "command": [
+      "cargo",
+      "--version"
+    ],
+    "output": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "returncode": 0
+  },
+  "python": "3.14.10 (main, Oct 26 2026, 00:00:00) [GCC 16.2.1 20260819 (Red Hat 16.2.1-2)]",
+  "platform": "Linux-7.3.3-200.fc44.x86_64-x86_64-with-glibc2.43"
+}

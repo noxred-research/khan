@@ -1,0 +1,31 @@
+{
+ "description": "Landing origin that loads no Wasm: script-src self without wasm-unsafe-eval; compilation and eval are refused.",
+ "expect": {
+  "doc.eval": "refused:EvalError",
+  "doc.raw_compile": "refused:CompileError",
+  "violation.refused_has_event": "true"
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self'; worker-src 'none'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "landing-no-wasm",
+ "lint": {
+  "document": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "landing"
+  }
+ },
+ "role": "landing",
+ "scenario": "landing",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {}
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-offline-update-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "note": "Local observations of offline update/rollback/mixed-version scenarios on one headless-or-xvfb Linux host over synthetic loopback http. No environment here is a support-ledger qualified state.",
+ "compiler_sha256": "cdbc67f12f89b69914b8a1a1838c7d1223c7cf1f62f1ff5e6ce3265629834472",
+ "dists": {
+  "a": {
+   "build_id": "9df2dceced664938d708d8c1208a96519cae7ac5622861e6a7d058a148a9a50b",
+   "manifest_sha256": "7655cd1b568a6a66211a23fcba67defbd5836c042791e031da9c436b53eaf9e3"
+  },
+  "b": {
+   "build_id": "decdec6bb2868d0fba778892e20ae88088aec228cb84b981195c188a8fbe79ca",
+   "manifest_sha256": "c51927194ff47d50855b0689a144dfec26e63b35eab270d65c6da9b96dfaf056"
+  },
+  "c": {
+   "build_id": "6dafce1aac75dfc954dc822b81fe5b20b46668ebcaf79d76e9cc7663912f49b9",
+   "manifest_sha256": "0eddedccc8b5b5b157c0f4ea50bc858e9089a4e993d86ba7a43080168c21439d"
+  }
+ },
+ "required_scenarios": [
+  "register-and-stage-release-a",
+  "offline-reload-release-a-zero-release-requests",
+  "update-to-release-b-with-open-a-document",
+  "rollback-to-release-a",
+  "mixed-version-refused-at-offline-layer",
+  "two-documents-spanning-update-coherent",
+  "corrupt-and-partial-updates-keep-active-release",
+  "bounded-retention-eviction-and-busy",
+  "private-or-access-approval-refuses-registration",
+  "service-worker-script-update-keeps-stale-control-coherent",
+  "wasm-bytes-under-base-paths-refused-at-offline-staging",
+  "mixed-version-refused-at-loader-layer"
+ ],
+ "receipts": [
+  {
+   "file": "playwright-chromium-1254.json",
+   "profile_id": "playwright-chromium-1254",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome for Testing 158.0.8127.18"
+  },
+  {
+   "file": "playwright-firefox-1572.json",
+   "profile_id": "playwright-firefox-1572",
+   "status": "observed-all-passed",
+   "engine": "Mozilla Firefox 159.0"
+  },
+  {
+   "file": "playwright-webkit-2370.json",
+   "profile_id": "playwright-webkit-2370",
+   "status": "unmeasured",
+   "engine": "Playwright cache webkit-2370 (WebKitGTK MiniBrowser)"
+  },
+  {
+   "file": "system-chrome.json",
+   "profile_id": "system-chrome",
+   "status": "observed-all-passed",
+   "engine": "Google Chrome 157.0.8103.78"
+  },
+  {
+   "file": "system-edge.json",
+   "profile_id": "system-edge",
+   "status": "observed-all-passed",
+   "engine": "Microsoft Edge 157.0.4341.46"
+  },
+  {
+   "file": "system-epiphany.json",
+   "profile_id": "system-epiphany",
+   "status": "observed-all-passed",
+   "engine": "Web 50.6"
+  },
+  {
+   "file": "system-firefox.json",
+   "profile_id": "system-firefox",
+   "status": "observed-all-passed",
+   "engine": "Mozilla Firefox 160.0"
+  }
+ ],
+ "unmeasured_gates": [
+  {
+   "id": "playwright-webkit-2370",
+   "kind": "installed-but-not-runnable",
+   "reason": "launch failure: {\"exit\":127,\"signal\":null}",
+   "missing_shared_libraries": [
+    "libicudata.so.74",
+    "libicui18n.so.74",
+    "libicuuc.so.74",
+    "libjpeg.so.8"
+   ]
+  },
+  {
+   "id": "quota-denial",
+   "reason": "no storage quota was exhausted in any engine; QuotaExceededError handling is covered only by the Node test with a synthetic denying CacheStorage"
+  },
+  {
+   "id": "os-level-multi-tab",
+   "reason": "documents were same-origin iframes of one control page in one browsing context group; no separate OS-level tabs or windows were driven"
+  },
+  {
+   "id": "persistent-storage-eviction-under-pressure",
+   "reason": "no browser-initiated CacheStorage eviction, storage-pressure or clear-site-data event was induced; only the explicit bounded retention policy was exercised"
+  },
+  {
+   "id": "safari-macos",
+   "reason": "no macOS host; Safari was not run, and WebKitGTK builds are not Safari"
+  },
+  {
+   "id": "safari-ios-and-other-ios-browsers",
+   "reason": "no iOS device or simulator; every iOS browser uses WebKit and was not run"
+  },
+  {
+   "id": "chrome-android",
+   "reason": "no Android device or emulator was driven"
+  },
+  {
+   "id": "mobile-firefox-and-other-mobile-browsers",
+   "reason": "no mobile device was driven"
+  },
+  {
+   "id": "windows-hosts",
+   "reason": "no Windows host; Chrome, Edge and Firefox on Windows were not run"
+  },
+  {
+   "id": "macos-hosts-chrome-firefox-edge",
+   "reason": "no macOS host"
+  },
+  {
+   "id": "older-and-beta-channels",
+   "reason": "only the single installed build of each channel was run; no minimum-version claim follows"
+  },
+  {
+   "id": "production-access-protected-origin",
+   "reason": "no production origin behind a Cloudflare Access or other authenticating gateway was exercised; the Access-protected cases are synthetic cf-access-* headers and approval flags"
+  },
+  {
+   "id": "https-origin",
+   "reason": "only http://127.0.0.1 (a secure context by exception) was served; no HTTPS origin, certificate or CDN/HTTP-cache layering was exercised"
+  },
+  {
+   "id": "real-deployment-headers-and-cdn",
+   "reason": "only the fixture server headers were used; no production CSP, cache-control, compression or CDN behaviour was measured"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "kind": "khan-web-bench-oracle",
+ "method": "Python integers/struct; CPU results are exact i32 values, GPU results are (sum, index-weighted sum) of output bit patterns mod 2^32",
+ "schema_version": 1,
+ "workloads": {
+  "collatz-sum": {
+   "expected": 59542,
+   "expected_half": 26143,
+   "kind": "cpu",
+   "n": 1000,
+   "n_half": 500
+  },
+  "gcd-sum": {
+   "expected": 3816,
+   "expected_half": 1496,
+   "kind": "cpu",
+   "n": 1000,
+   "n_half": 500
+  },
+  "saxpy-relu-f32@4194240": {
+   "expected": "4115980288:2316414976",
+   "kernel": "saxpy-relu-f32",
+   "kind": "gpu",
+   "n": 4194240
+  },
+  "saxpy-relu-f32@65536": {
+   "expected": "1946021888:2984964096",
+   "kernel": "saxpy-relu-f32",
+   "kind": "gpu",
+   "n": 65536
+  },
+  "square-sum": {
+   "expected": 333833500,
+   "expected_half": 41791750,
+   "kind": "cpu",
+   "n": 1000,
+   "n_half": 500
+  },
+  "vector-add-f32@4194240": {
+   "expected": "4068163584:786808832",
+   "kernel": "vector-add-f32",
+   "kind": "gpu",
+   "n": 4194240
+  },
+  "vector-add-f32@65536": {
+   "expected": "3684335616:989642752",
+   "kernel": "vector-add-f32",
+   "kind": "gpu",
+   "n": 65536
+  },
+  "vector-add-u32@4194240": {
+   "expected": "1283241536:2028608544",
+   "kernel": "vector-add-u32",
+   "kind": "gpu",
+   "n": 4194240
+  },
+  "vector-add-u32@65536": {
+   "expected": "1126629376:1466925056",
+   "kernel": "vector-add-u32",
+   "kind": "gpu",
+   "n": 65536
+  }
+ }
+}

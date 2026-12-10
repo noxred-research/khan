@@ -1,0 +1,14 @@
+# Proposed structured-workgroup-0: the workgroup id is the same for every invocation of a
+# workgroup, so a barrier under `gpu.workgroup.id` conditions is legal (workgroup-uniform).
+# Only workgroup 0 mirrors its tile and multiplies it by 3 in a second phase; the others copy x.
+kernel tile_phase_first(in x Buffer<u32>, inout y Buffer<u32>) {
+    workgroup tile u32
+    tile gpu.local.index x gpu.index gpu.load gpu.workgroup.store
+    gpu.workgroup.barrier
+    gpu.workgroup.id 0u32 == if {
+        tile gpu.workgroup.size 1u32 gpu.sub.wrap gpu.local.index gpu.sub.wrap gpu.workgroup.load let mirrored
+        gpu.workgroup.barrier
+        tile gpu.local.index mirrored 3u32 gpu.mul.wrap gpu.workgroup.store
+    }
+    y gpu.index tile gpu.local.index gpu.workgroup.load gpu.store
+}

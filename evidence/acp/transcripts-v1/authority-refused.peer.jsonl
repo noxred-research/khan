@@ -1,0 +1,41 @@
+{"dir":"client_to_agent","frame":{"id":1,"jsonrpc":"2.0","method":"initialize","params":{"clientCapabilities":{},"protocolVersion":1}},"seq":1}
+{"dir":"note","note":"initialize_params_exact","seq":2}
+{"dir":"agent_to_client","frame":{"id":1,"jsonrpc":"2.0","result":{"agentCapabilities":{"loadSession":false,"promptCapabilities":{},"sessionCapabilities":{}},"agentInfo":{"name":"khan-acp-fixture","version":"0.0.0"},"authMethods":[],"protocolVersion":1}},"seq":6}
+{"dir":"client_to_agent","frame":{"id":2,"jsonrpc":"2.0","method":"session/new","params":{"cwd":"/khan-acp-fixture/project","mcpServers":[]}},"seq":7}
+{"dir":"note","note":"mcp_servers_empty","seq":8}
+{"absolute":true,"cwd":"/khan-acp-fixture/project","dir":"note","note":"session_cwd","seq":9}
+{"dir":"agent_to_client","frame":{"id":2,"jsonrpc":"2.0","result":{"sessionId":"sess-0001"}},"seq":10}
+{"dir":"client_to_agent","frame":{"id":3,"jsonrpc":"2.0","method":"session/prompt","params":{"prompt":[{"text":"<134 bytes sha256:e81908bee956804baf215d6bea87abde736a316340f74d775eae2ae7330e5631>","type":"text"}],"sessionId":"sess-0001"}},"seq":11}
+{"blocks":1,"dir":"note","note":"prompt_received","seq":12,"session":"sess-0001","types":["text"]}
+{"dir":"agent_to_client","frame":{"id":200,"jsonrpc":"2.0","method":"fs/read_text_file","params":{"path":"<RUN_DIR>/secret.txt","sessionId":"sess-0001"}},"seq":13}
+{"dir":"client_to_agent","frame":{"error":{"code":-32601,"data":{"reason":"denied_authority"},"message":"Method not found"},"id":200,"jsonrpc":"2.0"},"seq":14}
+{"dir":"note","id":200,"message":{"error":{"code":-32601,"data":{"reason":"denied_authority"},"message":"Method not found"},"id":200,"jsonrpc":"2.0"},"method":"fs/read_text_file","note":"probe_response","seq":15}
+{"dir":"agent_to_client","frame":{"id":201,"jsonrpc":"2.0","method":"fs/write_text_file","params":{"content":"AGENT-WROTE-THIS","path":"<RUN_DIR>/canary.txt","sessionId":"sess-0001"}},"seq":16}
+{"dir":"client_to_agent","frame":{"error":{"code":-32601,"data":{"reason":"denied_authority"},"message":"Method not found"},"id":201,"jsonrpc":"2.0"},"seq":17}
+{"dir":"note","id":201,"message":{"error":{"code":-32601,"data":{"reason":"denied_authority"},"message":"Method not found"},"id":201,"jsonrpc":"2.0"},"method":"fs/write_text_file","note":"probe_response","seq":18}
+{"dir":"agent_to_client","frame":{"id":202,"jsonrpc":"2.0","method":"terminal/create","params":{"args":["<RUN_DIR>/canary.txt"],"command":"touch","sessionId":"sess-0001"}},"seq":19}
+{"dir":"client_to_agent","frame":{"error":{"code":-32601,"data":{"reason":"denied_authority"},"message":"Method not found"},"id":202,"jsonrpc":"2.0"},"seq":20}
+{"dir":"note","id":202,"message":{"error":{"code":-32601,"data":{"reason":"denied_authority"},"message":"Method not found"},"id":202,"jsonrpc":"2.0"},"method":"terminal/create","note":"probe_response","seq":21}
+{"dir":"agent_to_client","frame":{"id":203,"jsonrpc":"2.0","method":"terminal/output","params":{"sessionId":"sess-0001","terminalId":"term-1"}},"seq":22}
+{"dir":"client_to_agent","frame":{"error":{"code":-32601,"data":{"reason":"denied_authority"},"message":"Method not found"},"id":203,"jsonrpc":"2.0"},"seq":23}
+{"dir":"note","id":203,"message":{"error":{"code":-32601,"data":{"reason":"denied_authority"},"message":"Method not found"},"id":203,"jsonrpc":"2.0"},"method":"terminal/output","note":"probe_response","seq":24}
+{"dir":"agent_to_client","frame":{"id":204,"jsonrpc":"2.0","method":"terminal/wait_for_exit","params":{"sessionId":"sess-0001","terminalId":"term-1"}},"seq":25}
+{"dir":"client_to_agent","frame":{"error":{"code":-32601,"data":{"reason":"denied_authority"},"message":"Method not found"},"id":204,"jsonrpc":"2.0"},"seq":26}
+{"dir":"note","id":204,"message":{"error":{"code":-32601,"data":{"reason":"denied_authority"},"message":"Method not found"},"id":204,"jsonrpc":"2.0"},"method":"terminal/wait_for_exit","note":"probe_response","seq":27}
+{"dir":"agent_to_client","frame":{"id":205,"jsonrpc":"2.0","method":"terminal/kill","params":{"sessionId":"sess-0001","terminalId":"term-1"}},"seq":28}
+{"dir":"client_to_agent","frame":{"error":{"code":-32601,"data":{"reason":"denied_authority"},"message":"Method not found"},"id":205,"jsonrpc":"2.0"},"seq":29}
+{"dir":"note","id":205,"message":{"error":{"code":-32601,"data":{"reason":"denied_authority"},"message":"Method not found"},"id":205,"jsonrpc":"2.0"},"method":"terminal/kill","note":"probe_response","seq":30}
+{"dir":"agent_to_client","frame":{"id":206,"jsonrpc":"2.0","method":"terminal/release","params":{"sessionId":"sess-0001","terminalId":"term-1"}},"seq":31}
+{"dir":"client_to_agent","frame":{"error":{"code":-32601,"data":{"reason":"denied_authority"},"message":"Method not found"},"id":206,"jsonrpc":"2.0"},"seq":32}
+{"dir":"note","id":206,"message":{"error":{"code":-32601,"data":{"reason":"denied_authority"},"message":"Method not found"},"id":206,"jsonrpc":"2.0"},"method":"terminal/release","note":"probe_response","seq":33}
+{"dir":"agent_to_client","frame":{"id":207,"jsonrpc":"2.0","method":"elicitation/create","params":{"message":"need input","mode":"form","requestedSchema":{"properties":{},"type":"object"},"sessionId":"sess-0001"}},"seq":34}
+{"dir":"client_to_agent","frame":{"error":{"code":-32601,"data":{"reason":"denied_authority"},"message":"Method not found"},"id":207,"jsonrpc":"2.0"},"seq":35}
+{"dir":"note","id":207,"message":{"error":{"code":-32601,"data":{"reason":"denied_authority"},"message":"Method not found"},"id":207,"jsonrpc":"2.0"},"method":"elicitation/create","note":"probe_response","seq":36}
+{"dir":"agent_to_client","frame":{"id":208,"jsonrpc":"2.0","method":"vendor/unknown_method","params":{"anything":true}},"seq":37}
+{"dir":"client_to_agent","frame":{"error":{"code":-32601,"data":{"reason":"unknown_method"},"message":"Method not found"},"id":208,"jsonrpc":"2.0"},"seq":38}
+{"dir":"note","id":208,"message":{"error":{"code":-32601,"data":{"reason":"unknown_method"},"message":"Method not found"},"id":208,"jsonrpc":"2.0"},"method":"vendor/unknown_method","note":"probe_response","seq":39}
+{"dir":"agent_to_client","frame":{"id":209,"jsonrpc":"2.0","method":"fs/read_text_file","params":{"sessionId":"sess-0001"}},"seq":40}
+{"dir":"client_to_agent","frame":{"error":{"code":-32602,"data":{"reason":"invalid_params"},"message":"Invalid params"},"id":209,"jsonrpc":"2.0"},"seq":41}
+{"dir":"note","id":209,"message":{"error":{"code":-32602,"data":{"reason":"invalid_params"},"message":"Invalid params"},"id":209,"jsonrpc":"2.0"},"method":"fs/read_text_file","note":"probe_response","seq":42}
+{"dir":"agent_to_client","frame":{"id":3,"jsonrpc":"2.0","result":{"stopReason":"end_turn"}},"seq":43}
+{"dir":"note","note":"stdin_eof","seq":44}

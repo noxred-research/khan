@@ -1,0 +1,7 @@
+# K014-AC03 early-return fixture: no return, break, continue or discard word exists, so no
+# invocation can skip a barrier by leaving early. Expected: E0503 naming `return`.
+kernel bar(in x Buffer<u32>, inout y Buffer<u32>) {
+    gpu.active if { return }
+    gpu.workgroup.barrier
+    y gpu.index x gpu.index gpu.load gpu.store
+}

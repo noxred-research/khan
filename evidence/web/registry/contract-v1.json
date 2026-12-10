@@ -1,0 +1,1269 @@
+{
+  "schema_version": 1,
+  "kind": "khan-browser-evidence-contract",
+  "note": "Reviewed, frozen input to the browser evidence matrix importer. Row denominators were derived once from the current system-chrome receipts and are required, exactly, of every measured receipt. Changing any entry needs review and a regenerated matrix; the importer never rewrites receipts.",
+  "families": [
+    {
+      "id": "cpu-handoff",
+      "directory": "evidence/web/cpu-handoff",
+      "index_kind": "khan-browser-cpu-handoff-index",
+      "receipt_kind": "khan-browser-cpu-handoff-receipt",
+      "extractor": "cpu",
+      "environment_class": "real-browser-sw",
+      "artifacts": {
+        "compiler_sha256": {
+          "receipt": "corpus.compiler.sha256",
+          "trigger": "compiler",
+          "index": "compiler_sha256"
+        },
+        "source_corpus_sha256": {
+          "receipt": "corpus.source_corpus.sha256",
+          "trigger": "corpus-or-policy",
+          "index": "source_corpus_sha256",
+          "file": "conformance/lexical-wasm-v1.json"
+        },
+        "corpus_json_sha256": {
+          "receipt": "corpus.corpus_json_sha256",
+          "trigger": "corpus-or-policy"
+        },
+        "feature_bundles": {
+          "receipt": "corpus.feature_bundles",
+          "trigger": "abi-package"
+        },
+        "artifact_sha256": {
+          "receipt": "corpus.artifact_sha256",
+          "trigger": "abi-package"
+        }
+      },
+      "observation": {
+        "lexical-case": [
+          [
+            "observed_stdout_direct"
+          ],
+          [
+            "observed_error_direct"
+          ]
+        ],
+        "mutant": [
+          [
+            "loader",
+            "engine_validates_mutant"
+          ]
+        ],
+        "selection": [
+          [
+            "real_selection",
+            "selected_by_probes",
+            "engine_admission"
+          ]
+        ]
+      },
+      "canary": {
+        "profile": "system-chrome",
+        "rows": "passes.plain.cases",
+        "status_key": "direct",
+        "pass": "passed",
+        "fail": "failed",
+        "skip": "skipped",
+        "erase": [
+          "observed_stdout_direct",
+          "observed_error_direct"
+        ]
+      },
+      "required_rows": [
+        "isolated/lexical/active-bytes-decode-trap-prefix/direct",
+        "isolated/lexical/active-bytes-decode-trap-prefix/worker",
+        "isolated/lexical/active-sum-view-trap-prefix/direct",
+        "isolated/lexical/active-sum-view-trap-prefix/worker",
+        "isolated/lexical/branch-within-nested-view/direct",
+        "isolated/lexical/branch-within-nested-view/worker",
+        "isolated/lexical/explicit-copy-exact-ceilings/direct",
+        "isolated/lexical/explicit-copy-exact-ceilings/worker",
+        "isolated/lexical/explicit-copy-owner-ceiling/direct",
+        "isolated/lexical/explicit-copy-owner-ceiling/worker",
+        "isolated/lexical/explicit-copy-payload-ceiling/direct",
+        "isolated/lexical/explicit-copy-payload-ceiling/worker",
+        "isolated/lexical/finite-loop-native-work-fuel/direct",
+        "isolated/lexical/finite-loop-native-work-fuel/worker",
+        "isolated/lexical/generic-copy-prefix-view/direct",
+        "isolated/lexical/generic-copy-prefix-view/worker",
+        "isolated/lexical/generic-record-nested-active-sums/direct",
+        "isolated/lexical/generic-record-nested-active-sums/worker",
+        "isolated/lexical/instruction-free-loop-terminator-fuel/direct",
+        "isolated/lexical/instruction-free-loop-terminator-fuel/worker",
+        "isolated/lexical/legacy-combined-native-route-stays-closed/direct",
+        "isolated/lexical/legacy-combined-native-route-stays-closed/worker",
+        "isolated/lexical/legacy-view-native-route-stays-closed/direct",
+        "isolated/lexical/legacy-view-native-route-stays-closed/worker",
+        "isolated/lexical/loop-changing-active-sum/direct",
+        "isolated/lexical/loop-changing-active-sum/worker",
+        "isolated/lexical/negative-byte-range-rejection/direct",
+        "isolated/lexical/negative-byte-range-rejection/worker",
+        "isolated/lexical/nested-bytes-relative-extent/direct",
+        "isolated/lexical/nested-bytes-relative-extent/worker",
+        "isolated/lexical/nested-view-control-ceiling/direct",
+        "isolated/lexical/nested-view-control-ceiling/worker",
+        "isolated/lexical/nul-and-empty-text-extents/direct",
+        "isolated/lexical/nul-and-empty-text-extents/worker",
+        "isolated/lexical/returned-active-sum-owner-reuse/direct",
+        "isolated/lexical/returned-active-sum-owner-reuse/worker",
+        "isolated/lexical/sequential-view-control-reuse/direct",
+        "isolated/lexical/sequential-view-control-reuse/worker",
+        "isolated/lexical/unicode-one-owner-no-copy/direct",
+        "isolated/lexical/unicode-one-owner-no-copy/worker",
+        "isolated/lexical/utf8-interior-boundary-rejection/direct",
+        "isolated/lexical/utf8-interior-boundary-rejection/worker",
+        "isolated/lexical/zero-native-owner-ceiling/direct",
+        "isolated/lexical/zero-native-owner-ceiling/worker",
+        "isolated/lexical/zero-native-payload-ceiling/direct",
+        "isolated/lexical/zero-native-payload-ceiling/worker",
+        "isolated/lexical/zero-native-work-before-output/direct",
+        "isolated/lexical/zero-native-work-before-output/worker",
+        "isolated/mutant/atomic-opcode",
+        "isolated/mutant/shared-memory-flag",
+        "isolated/mutant/simd-opcode",
+        "isolated/selection/add/forced-scalar",
+        "isolated/selection/add/real",
+        "isolated/selection/buffers/forced-scalar",
+        "isolated/selection/buffers/real",
+        "plain/lexical/active-bytes-decode-trap-prefix/direct",
+        "plain/lexical/active-bytes-decode-trap-prefix/worker",
+        "plain/lexical/active-sum-view-trap-prefix/direct",
+        "plain/lexical/active-sum-view-trap-prefix/worker",
+        "plain/lexical/branch-within-nested-view/direct",
+        "plain/lexical/branch-within-nested-view/worker",
+        "plain/lexical/explicit-copy-exact-ceilings/direct",
+        "plain/lexical/explicit-copy-exact-ceilings/worker",
+        "plain/lexical/explicit-copy-owner-ceiling/direct",
+        "plain/lexical/explicit-copy-owner-ceiling/worker",
+        "plain/lexical/explicit-copy-payload-ceiling/direct",
+        "plain/lexical/explicit-copy-payload-ceiling/worker",
+        "plain/lexical/finite-loop-native-work-fuel/direct",
+        "plain/lexical/finite-loop-native-work-fuel/worker",
+        "plain/lexical/generic-copy-prefix-view/direct",
+        "plain/lexical/generic-copy-prefix-view/worker",
+        "plain/lexical/generic-record-nested-active-sums/direct",
+        "plain/lexical/generic-record-nested-active-sums/worker",
+        "plain/lexical/instruction-free-loop-terminator-fuel/direct",
+        "plain/lexical/instruction-free-loop-terminator-fuel/worker",
+        "plain/lexical/legacy-combined-native-route-stays-closed/direct",
+        "plain/lexical/legacy-combined-native-route-stays-closed/worker",
+        "plain/lexical/legacy-view-native-route-stays-closed/direct",
+        "plain/lexical/legacy-view-native-route-stays-closed/worker",
+        "plain/lexical/loop-changing-active-sum/direct",
+        "plain/lexical/loop-changing-active-sum/worker",
+        "plain/lexical/negative-byte-range-rejection/direct",
+        "plain/lexical/negative-byte-range-rejection/worker",
+        "plain/lexical/nested-bytes-relative-extent/direct",
+        "plain/lexical/nested-bytes-relative-extent/worker",
+        "plain/lexical/nested-view-control-ceiling/direct",
+        "plain/lexical/nested-view-control-ceiling/worker",
+        "plain/lexical/nul-and-empty-text-extents/direct",
+        "plain/lexical/nul-and-empty-text-extents/worker",
+        "plain/lexical/returned-active-sum-owner-reuse/direct",
+        "plain/lexical/returned-active-sum-owner-reuse/worker",
+        "plain/lexical/sequential-view-control-reuse/direct",
+        "plain/lexical/sequential-view-control-reuse/worker",
+        "plain/lexical/unicode-one-owner-no-copy/direct",
+        "plain/lexical/unicode-one-owner-no-copy/worker",
+        "plain/lexical/utf8-interior-boundary-rejection/direct",
+        "plain/lexical/utf8-interior-boundary-rejection/worker",
+        "plain/lexical/zero-native-owner-ceiling/direct",
+        "plain/lexical/zero-native-owner-ceiling/worker",
+        "plain/lexical/zero-native-payload-ceiling/direct",
+        "plain/lexical/zero-native-payload-ceiling/worker",
+        "plain/lexical/zero-native-work-before-output/direct",
+        "plain/lexical/zero-native-work-before-output/worker",
+        "plain/mutant/atomic-opcode",
+        "plain/mutant/shared-memory-flag",
+        "plain/mutant/simd-opcode",
+        "plain/selection/add/forced-scalar",
+        "plain/selection/add/real",
+        "plain/selection/buffers/forced-scalar",
+        "plain/selection/buffers/real"
+      ]
+    },
+    {
+      "id": "host-authority",
+      "directory": "evidence/web/host-authority",
+      "index_kind": "khan-browser-host-authority-index",
+      "receipt_kind": "khan-browser-host-authority-receipt",
+      "extractor": "scenarios",
+      "environment_class": "real-browser-sw",
+      "artifacts": {
+        "compiler_sha256": {
+          "receipt": "corpus.compiler.sha256",
+          "trigger": "compiler",
+          "index": "compiler_sha256"
+        },
+        "corpus_json_sha256": {
+          "receipt": "corpus.corpus_json_sha256",
+          "trigger": "corpus-or-policy"
+        },
+        "host_fixtures": {
+          "receipt": "corpus.host_fixtures",
+          "trigger": "corpus-or-policy"
+        }
+      },
+      "observation": {
+        "scenario": [
+          [
+            "detail"
+          ]
+        ]
+      },
+      "canary": {
+        "profile": "system-chrome",
+        "rows": "passes.plain.scenarios",
+        "status_key": "status",
+        "pass": "passed",
+        "fail": "failed",
+        "skip": "skipped",
+        "erase": [
+          "detail"
+        ]
+      },
+      "required_rows": [
+        "isolated/adapter-authorities-with-real-provider",
+        "isolated/component-and-wasi-mismatch-diagnostics",
+        "isolated/compute-only-manifest-cannot-read-adapter-kind",
+        "isolated/cpu-only-manifest-rejects-adapter-authorities",
+        "isolated/fetch-cancel",
+        "isolated/fetch-granted-cors-origin",
+        "isolated/fetch-granted-origin-without-cors-headers-fails-closed",
+        "isolated/fetch-redirect-to-ungranted-origin-not-followed",
+        "isolated/fetch-same-origin-async-state-machine",
+        "isolated/fetch-ungranted-origin-denied-before-network",
+        "isolated/forbidden-device-import-refused",
+        "isolated/jspi-probe-informational",
+        "isolated/worker-bridge-dom-text-only-declared-slot",
+        "isolated/worker-bridge-fetch-in-worker",
+        "plain/adapter-authorities-with-real-provider",
+        "plain/component-and-wasi-mismatch-diagnostics",
+        "plain/compute-only-manifest-cannot-read-adapter-kind",
+        "plain/cpu-only-manifest-rejects-adapter-authorities",
+        "plain/fetch-cancel",
+        "plain/fetch-granted-cors-origin",
+        "plain/fetch-granted-origin-without-cors-headers-fails-closed",
+        "plain/fetch-redirect-to-ungranted-origin-not-followed",
+        "plain/fetch-same-origin-async-state-machine",
+        "plain/fetch-ungranted-origin-denied-before-network",
+        "plain/forbidden-device-import-refused",
+        "plain/jspi-probe-informational",
+        "plain/worker-bridge-dom-text-only-declared-slot",
+        "plain/worker-bridge-fetch-in-worker"
+      ]
+    },
+    {
+      "id": "web-dist",
+      "directory": "evidence/web/web-dist",
+      "index_kind": "khan-browser-web-dist-index",
+      "receipt_kind": "khan-browser-web-dist-receipt",
+      "extractor": "scenarios",
+      "environment_class": "real-browser-sw",
+      "artifacts": {
+        "compiler_sha256": {
+          "receipt": "corpus.compiler.sha256",
+          "trigger": "compiler",
+          "index": "compiler_sha256"
+        },
+        "corpus_json_sha256": {
+          "receipt": "corpus.corpus_json_sha256",
+          "trigger": "corpus-or-policy"
+        },
+        "web_dist": {
+          "receipt": "corpus.web_dist",
+          "trigger": "abi-package"
+        }
+      },
+      "observation": {
+        "scenario": [
+          [
+            "detail"
+          ]
+        ]
+      },
+      "canary": {
+        "profile": "system-chrome",
+        "rows": "passes.plain.scenarios",
+        "status_key": "status",
+        "pass": "passed",
+        "fail": "failed",
+        "skip": "skipped",
+        "erase": [
+          "detail"
+        ]
+      },
+      "required_rows": [
+        "isolated/base-url-without-trailing-slash-refused",
+        "isolated/debug-profile-refused-in-release-loader",
+        "isolated/every-listed-asset-is-served-and-verifies",
+        "isolated/forced-scalar-fetches-only-the-baseline",
+        "isolated/incompatible-loader-abi-refused",
+        "isolated/load-from-plain-base",
+        "isolated/load-from-relocated-base",
+        "isolated/tampered-module-refused-before-use",
+        "isolated/worker-file-resolved-through-the-manifest",
+        "plain/base-url-without-trailing-slash-refused",
+        "plain/debug-profile-refused-in-release-loader",
+        "plain/every-listed-asset-is-served-and-verifies",
+        "plain/forced-scalar-fetches-only-the-baseline",
+        "plain/incompatible-loader-abi-refused",
+        "plain/load-from-plain-base",
+        "plain/load-from-relocated-base",
+        "plain/tampered-module-refused-before-use",
+        "plain/worker-file-resolved-through-the-manifest"
+      ]
+    },
+    {
+      "id": "bundlers",
+      "directory": "evidence/web/bundlers",
+      "index_kind": "khan-browser-web-bundler-index",
+      "receipt_kind": "khan-browser-web-bundler-receipt",
+      "extractor": "bundlers",
+      "environment_class": "real-browser-sw",
+      "artifacts": {
+        "compiler_sha256": {
+          "receipt": "inputs.compiler_sha256",
+          "trigger": "compiler",
+          "index": "compiler_sha256"
+        },
+        "dist_manifest_sha256": {
+          "receipt": "inputs.dist.manifest_sha256",
+          "trigger": "abi-package"
+        },
+        "dist_build_id": {
+          "receipt": "inputs.dist.build_id",
+          "trigger": "abi-package"
+        },
+        "package_lock_sha256": {
+          "receipt": "toolchain.package_lock_sha256",
+          "trigger": "toolchain-pins",
+          "index": "package_lock_sha256"
+        },
+        "installed_bundlers": {
+          "receipt": "toolchain.installed",
+          "trigger": "toolchain-pins"
+        },
+        "node_version": {
+          "receipt": "toolchain.node",
+          "trigger": "toolchain-pins"
+        }
+      },
+      "observation": {
+        "scenario": [
+          [
+            "detail"
+          ]
+        ]
+      },
+      "canary": {
+        "profile": "system-chrome",
+        "rows": "passes.plain.bundlers.esbuild.scenarios",
+        "status_key": "status",
+        "pass": "passed",
+        "fail": "failed",
+        "skip": "skipped",
+        "erase": [
+          "detail"
+        ]
+      },
+      "required_rows": [
+        "isolated/esbuild/bundle/canary-control-adjacent-layout-resolves",
+        "isolated/esbuild/bundle/canary-import-meta-url-adjacency-fails-after-relocation",
+        "isolated/esbuild/bundled/base-url-without-trailing-slash-refused",
+        "isolated/esbuild/bundled/debug-profile-refused-in-release-loader",
+        "isolated/esbuild/bundled/deleted-listed-file-refused",
+        "isolated/esbuild/bundled/deleted-selected-module-load-fails",
+        "isolated/esbuild/bundled/every-listed-asset-is-served-and-verifies",
+        "isolated/esbuild/bundled/extra-unlisted-file-refused",
+        "isolated/esbuild/bundled/forced-scalar-fetches-only-the-baseline",
+        "isolated/esbuild/bundled/incompatible-loader-abi-refused",
+        "isolated/esbuild/bundled/load-from-relocated-base",
+        "isolated/esbuild/bundled/manifest-hash-mismatch-refused",
+        "isolated/esbuild/bundled/tampered-listed-file-fails-verification",
+        "isolated/esbuild/bundled/tampered-module-refused",
+        "isolated/esbuild/bundled/worker-run-from-relocated-dir",
+        "isolated/esbuild/bundled/wrong-mime-on-wasm-refused",
+        "isolated/esbuild/external/base-url-without-trailing-slash-refused",
+        "isolated/esbuild/external/debug-profile-refused-in-release-loader",
+        "isolated/esbuild/external/deleted-listed-file-refused",
+        "isolated/esbuild/external/deleted-selected-module-load-fails",
+        "isolated/esbuild/external/every-listed-asset-is-served-and-verifies",
+        "isolated/esbuild/external/extra-unlisted-file-refused",
+        "isolated/esbuild/external/forced-scalar-fetches-only-the-baseline",
+        "isolated/esbuild/external/incompatible-loader-abi-refused",
+        "isolated/esbuild/external/load-from-relocated-base",
+        "isolated/esbuild/external/manifest-hash-mismatch-refused",
+        "isolated/esbuild/external/tampered-listed-file-fails-verification",
+        "isolated/esbuild/external/tampered-module-refused",
+        "isolated/esbuild/external/worker-run-from-relocated-dir",
+        "isolated/esbuild/external/wrong-mime-on-wasm-refused",
+        "isolated/vite/bundle/canary-control-adjacent-layout-resolves",
+        "isolated/vite/bundle/canary-import-meta-url-adjacency-fails-after-relocation",
+        "isolated/vite/bundled/base-url-without-trailing-slash-refused",
+        "isolated/vite/bundled/debug-profile-refused-in-release-loader",
+        "isolated/vite/bundled/deleted-listed-file-refused",
+        "isolated/vite/bundled/deleted-selected-module-load-fails",
+        "isolated/vite/bundled/every-listed-asset-is-served-and-verifies",
+        "isolated/vite/bundled/extra-unlisted-file-refused",
+        "isolated/vite/bundled/forced-scalar-fetches-only-the-baseline",
+        "isolated/vite/bundled/incompatible-loader-abi-refused",
+        "isolated/vite/bundled/load-from-relocated-base",
+        "isolated/vite/bundled/manifest-hash-mismatch-refused",
+        "isolated/vite/bundled/tampered-listed-file-fails-verification",
+        "isolated/vite/bundled/tampered-module-refused",
+        "isolated/vite/bundled/worker-run-from-relocated-dir",
+        "isolated/vite/bundled/wrong-mime-on-wasm-refused",
+        "isolated/vite/external/base-url-without-trailing-slash-refused",
+        "isolated/vite/external/debug-profile-refused-in-release-loader",
+        "isolated/vite/external/deleted-listed-file-refused",
+        "isolated/vite/external/deleted-selected-module-load-fails",
+        "isolated/vite/external/every-listed-asset-is-served-and-verifies",
+        "isolated/vite/external/extra-unlisted-file-refused",
+        "isolated/vite/external/forced-scalar-fetches-only-the-baseline",
+        "isolated/vite/external/incompatible-loader-abi-refused",
+        "isolated/vite/external/load-from-relocated-base",
+        "isolated/vite/external/manifest-hash-mismatch-refused",
+        "isolated/vite/external/tampered-listed-file-fails-verification",
+        "isolated/vite/external/tampered-module-refused",
+        "isolated/vite/external/worker-run-from-relocated-dir",
+        "isolated/vite/external/wrong-mime-on-wasm-refused",
+        "isolated/webpack/bundle/canary-control-adjacent-layout-resolves",
+        "isolated/webpack/bundle/canary-import-meta-url-adjacency-fails-after-relocation",
+        "isolated/webpack/bundled/base-url-without-trailing-slash-refused",
+        "isolated/webpack/bundled/debug-profile-refused-in-release-loader",
+        "isolated/webpack/bundled/deleted-listed-file-refused",
+        "isolated/webpack/bundled/deleted-selected-module-load-fails",
+        "isolated/webpack/bundled/every-listed-asset-is-served-and-verifies",
+        "isolated/webpack/bundled/extra-unlisted-file-refused",
+        "isolated/webpack/bundled/forced-scalar-fetches-only-the-baseline",
+        "isolated/webpack/bundled/incompatible-loader-abi-refused",
+        "isolated/webpack/bundled/load-from-relocated-base",
+        "isolated/webpack/bundled/manifest-hash-mismatch-refused",
+        "isolated/webpack/bundled/tampered-listed-file-fails-verification",
+        "isolated/webpack/bundled/tampered-module-refused",
+        "isolated/webpack/bundled/worker-run-from-relocated-dir",
+        "isolated/webpack/bundled/wrong-mime-on-wasm-refused",
+        "isolated/webpack/external/base-url-without-trailing-slash-refused",
+        "isolated/webpack/external/debug-profile-refused-in-release-loader",
+        "isolated/webpack/external/deleted-listed-file-refused",
+        "isolated/webpack/external/deleted-selected-module-load-fails",
+        "isolated/webpack/external/every-listed-asset-is-served-and-verifies",
+        "isolated/webpack/external/extra-unlisted-file-refused",
+        "isolated/webpack/external/forced-scalar-fetches-only-the-baseline",
+        "isolated/webpack/external/incompatible-loader-abi-refused",
+        "isolated/webpack/external/load-from-relocated-base",
+        "isolated/webpack/external/manifest-hash-mismatch-refused",
+        "isolated/webpack/external/tampered-listed-file-fails-verification",
+        "isolated/webpack/external/tampered-module-refused",
+        "isolated/webpack/external/worker-run-from-relocated-dir",
+        "isolated/webpack/external/wrong-mime-on-wasm-refused",
+        "plain/esbuild/bundle/canary-control-adjacent-layout-resolves",
+        "plain/esbuild/bundle/canary-import-meta-url-adjacency-fails-after-relocation",
+        "plain/esbuild/bundled/base-url-without-trailing-slash-refused",
+        "plain/esbuild/bundled/debug-profile-refused-in-release-loader",
+        "plain/esbuild/bundled/deleted-listed-file-refused",
+        "plain/esbuild/bundled/deleted-selected-module-load-fails",
+        "plain/esbuild/bundled/every-listed-asset-is-served-and-verifies",
+        "plain/esbuild/bundled/extra-unlisted-file-refused",
+        "plain/esbuild/bundled/forced-scalar-fetches-only-the-baseline",
+        "plain/esbuild/bundled/incompatible-loader-abi-refused",
+        "plain/esbuild/bundled/load-from-relocated-base",
+        "plain/esbuild/bundled/manifest-hash-mismatch-refused",
+        "plain/esbuild/bundled/tampered-listed-file-fails-verification",
+        "plain/esbuild/bundled/tampered-module-refused",
+        "plain/esbuild/bundled/worker-run-from-relocated-dir",
+        "plain/esbuild/bundled/wrong-mime-on-wasm-refused",
+        "plain/esbuild/external/base-url-without-trailing-slash-refused",
+        "plain/esbuild/external/debug-profile-refused-in-release-loader",
+        "plain/esbuild/external/deleted-listed-file-refused",
+        "plain/esbuild/external/deleted-selected-module-load-fails",
+        "plain/esbuild/external/every-listed-asset-is-served-and-verifies",
+        "plain/esbuild/external/extra-unlisted-file-refused",
+        "plain/esbuild/external/forced-scalar-fetches-only-the-baseline",
+        "plain/esbuild/external/incompatible-loader-abi-refused",
+        "plain/esbuild/external/load-from-relocated-base",
+        "plain/esbuild/external/manifest-hash-mismatch-refused",
+        "plain/esbuild/external/tampered-listed-file-fails-verification",
+        "plain/esbuild/external/tampered-module-refused",
+        "plain/esbuild/external/worker-run-from-relocated-dir",
+        "plain/esbuild/external/wrong-mime-on-wasm-refused",
+        "plain/vite/bundle/canary-control-adjacent-layout-resolves",
+        "plain/vite/bundle/canary-import-meta-url-adjacency-fails-after-relocation",
+        "plain/vite/bundled/base-url-without-trailing-slash-refused",
+        "plain/vite/bundled/debug-profile-refused-in-release-loader",
+        "plain/vite/bundled/deleted-listed-file-refused",
+        "plain/vite/bundled/deleted-selected-module-load-fails",
+        "plain/vite/bundled/every-listed-asset-is-served-and-verifies",
+        "plain/vite/bundled/extra-unlisted-file-refused",
+        "plain/vite/bundled/forced-scalar-fetches-only-the-baseline",
+        "plain/vite/bundled/incompatible-loader-abi-refused",
+        "plain/vite/bundled/load-from-relocated-base",
+        "plain/vite/bundled/manifest-hash-mismatch-refused",
+        "plain/vite/bundled/tampered-listed-file-fails-verification",
+        "plain/vite/bundled/tampered-module-refused",
+        "plain/vite/bundled/worker-run-from-relocated-dir",
+        "plain/vite/bundled/wrong-mime-on-wasm-refused",
+        "plain/vite/external/base-url-without-trailing-slash-refused",
+        "plain/vite/external/debug-profile-refused-in-release-loader",
+        "plain/vite/external/deleted-listed-file-refused",
+        "plain/vite/external/deleted-selected-module-load-fails",
+        "plain/vite/external/every-listed-asset-is-served-and-verifies",
+        "plain/vite/external/extra-unlisted-file-refused",
+        "plain/vite/external/forced-scalar-fetches-only-the-baseline",
+        "plain/vite/external/incompatible-loader-abi-refused",
+        "plain/vite/external/load-from-relocated-base",
+        "plain/vite/external/manifest-hash-mismatch-refused",
+        "plain/vite/external/tampered-listed-file-fails-verification",
+        "plain/vite/external/tampered-module-refused",
+        "plain/vite/external/worker-run-from-relocated-dir",
+        "plain/vite/external/wrong-mime-on-wasm-refused",
+        "plain/webpack/bundle/canary-control-adjacent-layout-resolves",
+        "plain/webpack/bundle/canary-import-meta-url-adjacency-fails-after-relocation",
+        "plain/webpack/bundled/base-url-without-trailing-slash-refused",
+        "plain/webpack/bundled/debug-profile-refused-in-release-loader",
+        "plain/webpack/bundled/deleted-listed-file-refused",
+        "plain/webpack/bundled/deleted-selected-module-load-fails",
+        "plain/webpack/bundled/every-listed-asset-is-served-and-verifies",
+        "plain/webpack/bundled/extra-unlisted-file-refused",
+        "plain/webpack/bundled/forced-scalar-fetches-only-the-baseline",
+        "plain/webpack/bundled/incompatible-loader-abi-refused",
+        "plain/webpack/bundled/load-from-relocated-base",
+        "plain/webpack/bundled/manifest-hash-mismatch-refused",
+        "plain/webpack/bundled/tampered-listed-file-fails-verification",
+        "plain/webpack/bundled/tampered-module-refused",
+        "plain/webpack/bundled/worker-run-from-relocated-dir",
+        "plain/webpack/bundled/wrong-mime-on-wasm-refused",
+        "plain/webpack/external/base-url-without-trailing-slash-refused",
+        "plain/webpack/external/debug-profile-refused-in-release-loader",
+        "plain/webpack/external/deleted-listed-file-refused",
+        "plain/webpack/external/deleted-selected-module-load-fails",
+        "plain/webpack/external/every-listed-asset-is-served-and-verifies",
+        "plain/webpack/external/extra-unlisted-file-refused",
+        "plain/webpack/external/forced-scalar-fetches-only-the-baseline",
+        "plain/webpack/external/incompatible-loader-abi-refused",
+        "plain/webpack/external/load-from-relocated-base",
+        "plain/webpack/external/manifest-hash-mismatch-refused",
+        "plain/webpack/external/tampered-listed-file-fails-verification",
+        "plain/webpack/external/tampered-module-refused",
+        "plain/webpack/external/worker-run-from-relocated-dir",
+        "plain/webpack/external/wrong-mime-on-wasm-refused"
+      ]
+    },
+    {
+      "id": "offline-update",
+      "directory": "evidence/web/offline-update",
+      "index_kind": "khan-browser-offline-update-index",
+      "receipt_kind": "khan-browser-offline-update-receipt",
+      "extractor": "offline",
+      "environment_class": "real-browser-sw",
+      "artifacts": {
+        "compiler_sha256": {
+          "receipt": "inputs.compiler_sha256",
+          "trigger": "compiler",
+          "index": "compiler_sha256"
+        },
+        "dists": {
+          "receipt": "inputs.dists",
+          "trigger": "abi-package"
+        },
+        "releases": {
+          "receipt": "inputs.releases",
+          "trigger": "abi-package"
+        },
+        "dist_a_manifest_sha256": {
+          "receipt": "inputs.dists.a.manifest_sha256",
+          "trigger": "abi-package",
+          "index": "dists.a.manifest_sha256"
+        },
+        "dist_a_build_id": {
+          "receipt": "inputs.dists.a.build_id",
+          "trigger": "abi-package",
+          "index": "dists.a.build_id"
+        },
+        "dist_b_manifest_sha256": {
+          "receipt": "inputs.dists.b.manifest_sha256",
+          "trigger": "abi-package",
+          "index": "dists.b.manifest_sha256"
+        },
+        "dist_b_build_id": {
+          "receipt": "inputs.dists.b.build_id",
+          "trigger": "abi-package",
+          "index": "dists.b.build_id"
+        },
+        "dist_c_manifest_sha256": {
+          "receipt": "inputs.dists.c.manifest_sha256",
+          "trigger": "abi-package",
+          "index": "dists.c.manifest_sha256"
+        },
+        "dist_c_build_id": {
+          "receipt": "inputs.dists.c.build_id",
+          "trigger": "abi-package",
+          "index": "dists.c.build_id"
+        }
+      },
+      "observation": {
+        "scenario": [
+          [
+            "checks"
+          ]
+        ]
+      },
+      "canary": {
+        "profile": "system-chrome",
+        "rows": "passes.headless.scenarios",
+        "status_key": "status",
+        "pass": "passed",
+        "fail": "failed",
+        "skip": "skipped",
+        "erase": [
+          "checks"
+        ]
+      },
+      "required_rows": [
+        "run/bounded-retention-eviction-and-busy",
+        "run/corrupt-and-partial-updates-keep-active-release",
+        "run/mixed-version-refused-at-loader-layer",
+        "run/mixed-version-refused-at-offline-layer",
+        "run/offline-reload-release-a-zero-release-requests",
+        "run/private-or-access-approval-refuses-registration",
+        "run/register-and-stage-release-a",
+        "run/rollback-to-release-a",
+        "run/service-worker-script-update-keeps-stale-control-coherent",
+        "run/two-documents-spanning-update-coherent",
+        "run/update-to-release-b-with-open-a-document",
+        "run/wasm-bytes-under-base-paths-refused-at-offline-staging"
+      ]
+    },
+    {
+      "id": "policy",
+      "directory": "evidence/web/policy",
+      "index_kind": "khan-browser-web-policy-index",
+      "receipt_kind": "khan-browser-web-policy-receipt",
+      "extractor": "policy",
+      "environment_class": "real-browser-sw",
+      "artifacts": {
+        "compiler_sha256": {
+          "receipt": "inputs.compiler_sha256",
+          "trigger": "compiler",
+          "index": "compiler_sha256"
+        },
+        "dist_manifest_sha256": {
+          "receipt": "inputs.dist.manifest_sha256",
+          "trigger": "abi-package",
+          "index": "dist.manifest_sha256"
+        },
+        "dist_build_id": {
+          "receipt": "inputs.dist.build_id",
+          "trigger": "abi-package",
+          "index": "dist.build_id"
+        },
+        "policies_sha256": {
+          "receipt": "inputs.policies_sha256_file_sha256",
+          "trigger": "corpus-or-policy",
+          "index": "policies_sha256_file_sha256"
+        }
+      },
+      "observation": {
+        "variant": [
+          [
+            "observed",
+            "expected"
+          ]
+        ]
+      },
+      "canary": {
+        "profile": "system-chrome",
+        "rows": "variants",
+        "status_key": "status",
+        "pass": "pass",
+        "fail": "observed-divergence",
+        "skip": "no-report",
+        "erase": [
+          "observed"
+        ]
+      },
+      "required_rows": [
+        "csp-document-compiles-worker-lacks",
+        "csp-document-lacks-wasm-unsafe-eval",
+        "csp-enforced-report-to",
+        "csp-enforced-report-uri",
+        "csp-landing-document-worker-compiles",
+        "csp-nonce-strict-dynamic",
+        "csp-nonce-without-strict-dynamic",
+        "csp-report-only-grants-wasm-enforced-lacks",
+        "csp-report-only-lacks-wasm",
+        "csp-report-only-only-no-enforced",
+        "csp-report-only-worker-src-none",
+        "csp-report-only-worker-src-none-report-uri",
+        "csp-strict-compute-document",
+        "csp-two-enforced-headers-intersection",
+        "csp-unsafe-eval-only",
+        "csp-unsafe-eval-with-wasm-unsafe-eval",
+        "csp-worker-src-missing-child-src-none",
+        "csp-worker-src-missing-script-src-self",
+        "csp-worker-src-none",
+        "embed-frame-ancestors-missing-other-origin-parent",
+        "embed-frame-ancestors-missing-same-origin-parent",
+        "embed-frame-ancestors-none-other-origin-parent",
+        "embed-frame-ancestors-none-same-origin-parent",
+        "embed-frame-ancestors-self-other-origin-parent",
+        "embed-frame-ancestors-self-same-origin-parent",
+        "isolated-worker-response-lacks-coep",
+        "isolation-coep-require-corp-only",
+        "isolation-coop-coep-credentialless",
+        "isolation-coop-coep-require-corp",
+        "isolation-coop-same-origin-only",
+        "isolation-none",
+        "isolation-permissions-policy-cross-origin-isolated-none",
+        "landing-no-wasm",
+        "landing-with-wasm-unsafe-eval",
+        "mime-loader-text-plain",
+        "mime-manifest-text-plain",
+        "mime-module-text-plain",
+        "mime-wasm-missing",
+        "mime-wasm-octet-stream",
+        "mime-wasm-parameters",
+        "mime-wasm-text-plain",
+        "mime-worker-text-plain",
+        "tt-policy-khan-worker",
+        "tt-policy-name-forbidden",
+        "tt-required-no-policy",
+        "tt-wildcard-policy-names",
+        "xo-coep-corp-cross-origin-no-cors",
+        "xo-coep-cors-no-corp",
+        "xo-coep-no-cors-no-corp",
+        "xo-cors-ok",
+        "xo-csp-script-src-self-only",
+        "xo-no-cors"
+      ]
+    },
+    {
+      "id": "budgets",
+      "directory": "evidence/web/budgets",
+      "index_kind": "khan-browser-budget-index",
+      "receipt_kind": "khan-browser-budget-receipt",
+      "extractor": "budgets",
+      "environment_class": "real-browser-sw",
+      "sidecar": {
+        "suffix": ".samples.json",
+        "kind": "khan-browser-budget-samples"
+      },
+      "artifacts": {
+        "compiler_sha256": {
+          "receipt": "inputs.compiler_sha256",
+          "trigger": "compiler",
+          "index": "compiler_sha256"
+        },
+        "budgets_sha256": {
+          "receipt": "inputs.budgets_sha256",
+          "trigger": "corpus-or-policy",
+          "index": "budgets_sha256",
+          "file": "web/qualification/budgets-v1.json"
+        },
+        "dists": {
+          "receipt": "inputs.dists",
+          "trigger": "abi-package"
+        }
+      },
+      "observation": {
+        "budget": [
+          [
+            "observed",
+            "threshold",
+            "n"
+          ]
+        ]
+      },
+      "canary": {
+        "profile": "system-chrome",
+        "rows": "passes.plain.rows",
+        "status_key": "verdict",
+        "pass": "within-budget",
+        "fail": "over-budget",
+        "skip": "unmeasured",
+        "erase": [
+          "observed"
+        ]
+      },
+      "required_rows": [
+        "hidden_tab/hidden.load_ms",
+        "hidden_tab/hidden.worker_job_completed",
+        "hidden_tab/hidden.worker_spin_slowdown_ratio",
+        "isolated/compile.mvp.warm_ms",
+        "isolated/compile.simd128.warm_ms",
+        "isolated/compile.threads.warm_ms",
+        "isolated/instantiate.mvp.warm_ms",
+        "isolated/instantiate.simd128.warm_ms",
+        "isolated/instantiate.threads.warm_ms",
+        "isolated/memory.js_heap_used_after_work_bytes",
+        "isolated/memory.process_tree_pss_delta_kb",
+        "isolated/memory.ua_specific_bytes",
+        "isolated/memory.wasm_declared_max_bytes",
+        "isolated/memory.wasm_observed_bytes",
+        "isolated/payload.all_files_br_bytes",
+        "isolated/payload.first_view_br_bytes",
+        "isolated/payload.first_view_requests",
+        "isolated/start.fresh_browser_ms",
+        "isolated/start.fresh_document_ms",
+        "isolated/start.warm_load_ms",
+        "isolated/ui.loading_max_gap_ms",
+        "isolated/ui.main_spin_control_blocking_ms",
+        "isolated/ui.worker_spin_max_gap_ms",
+        "isolated/workers.end_to_end_p95_ms",
+        "isolated/workers.first_message_p95_ms",
+        "isolated/workers.max_live",
+        "offline/offline.executed",
+        "offline/offline.network_requests",
+        "offline/offline.stage_ms",
+        "offline/offline.staged_bytes",
+        "offline/offline.start_p95_ms",
+        "plain/compile.mvp.warm_ms",
+        "plain/compile.simd128.warm_ms",
+        "plain/compile.threads.warm_ms",
+        "plain/instantiate.mvp.warm_ms",
+        "plain/instantiate.simd128.warm_ms",
+        "plain/instantiate.threads.warm_ms",
+        "plain/memory.js_heap_used_after_work_bytes",
+        "plain/memory.process_tree_pss_delta_kb",
+        "plain/memory.ua_specific_bytes",
+        "plain/memory.wasm_declared_max_bytes",
+        "plain/memory.wasm_observed_bytes",
+        "plain/payload.all_files_br_bytes",
+        "plain/payload.first_view_br_bytes",
+        "plain/payload.first_view_requests",
+        "plain/start.fresh_browser_ms",
+        "plain/start.fresh_document_ms",
+        "plain/start.warm_load_ms",
+        "plain/ui.loading_max_gap_ms",
+        "plain/ui.main_spin_control_blocking_ms",
+        "plain/ui.worker_spin_max_gap_ms",
+        "plain/workers.end_to_end_p95_ms",
+        "plain/workers.first_message_p95_ms",
+        "plain/workers.max_live"
+      ]
+    },
+    {
+      "id": "webgpu-wgsl",
+      "directory": "evidence/web/webgpu-wgsl",
+      "index_kind": "khan-browser-webgpu-wgsl-index",
+      "receipt_kind": "khan-browser-webgpu-wgsl-receipt",
+      "extractor": "webgpu",
+      "environment_class": "adapter-derived",
+      "bare_row_suffixes": [
+        "/followup",
+        "tampered-reference-detected"
+      ],
+      "artifacts": {
+        "compiler_sha256": {
+          "receipt": "inputs.compiler_sha256",
+          "trigger": "compiler",
+          "index": "compiler_sha256"
+        },
+        "dist_manifest_sha256": {
+          "receipt": "inputs.dist_manifest_sha256",
+          "trigger": "abi-package"
+        },
+        "scenarios_sha256": {
+          "receipt": "inputs.scenarios_sha256",
+          "trigger": "corpus-or-policy",
+          "index": "scenarios_sha256"
+        },
+        "histogram_packages": {
+          "receipt": "inputs.histogram_packages",
+          "trigger": "abi-package"
+        }
+      },
+      "observation": {
+        "dist": [
+          [
+            "kernels"
+          ]
+        ],
+        "atomic": [
+          [
+            "length",
+            "bins",
+            "ms"
+          ]
+        ],
+        "atomic-fault": [
+          [
+            "wantLane",
+            "gotCode",
+            "gotLane"
+          ]
+        ],
+        "canary": [
+          [
+            "diff"
+          ]
+        ],
+        "histogram": [
+          [
+            "length",
+            "bins",
+            "distribution",
+            "ms"
+          ]
+        ],
+        "histogram-fault": [
+          [
+            "wantFault",
+            "gotCode",
+            "gotIndex"
+          ]
+        ],
+        "bare": [
+          []
+        ]
+      },
+      "canary": {
+        "profile": "system-chrome",
+        "software_profile": "system-chrome-sw-adapter",
+        "rows": "rows",
+        "status_key": "status",
+        "pass": "passed",
+        "fail": "failed",
+        "skip": "skipped",
+        "erase": [
+          "length"
+        ]
+      },
+      "required_rows": [
+        "atomic-fault/atomic_histogram/fault/empty-destination",
+        "atomic-fault/atomic_histogram/fault/first-lane",
+        "atomic-fault/atomic_histogram/fault/first-lane/followup",
+        "atomic-fault/atomic_histogram/fault/last-lane-u32max",
+        "atomic-fault/atomic_histogram/fault/last-lane-u32max/followup",
+        "atomic-fault/atomic_histogram/fault/three-failing-minimum",
+        "atomic-fault/atomic_histogram/fault/three-failing-minimum/followup",
+        "atomic-fault/atomic_scatter_add_i32/fault/first-lane",
+        "atomic-fault/atomic_scatter_add_i32/fault/first-lane/followup",
+        "atomic-fault/atomic_scatter_add_i32/fault/last-lane-u32max",
+        "atomic-fault/atomic_scatter_add_i32/fault/last-lane-u32max/followup",
+        "atomic-fault/atomic_scatter_add_i32/fault/three-failing-minimum",
+        "atomic-fault/atomic_scatter_add_i32/fault/three-failing-minimum/followup",
+        "atomic-fault/atomic_scatter_add_u32/fault/first-lane",
+        "atomic-fault/atomic_scatter_add_u32/fault/first-lane/followup",
+        "atomic-fault/atomic_scatter_add_u32/fault/last-lane-u32max",
+        "atomic-fault/atomic_scatter_add_u32/fault/last-lane-u32max/followup",
+        "atomic-fault/atomic_scatter_add_u32/fault/three-failing-minimum",
+        "atomic-fault/atomic_scatter_add_u32/fault/three-failing-minimum/followup",
+        "atomic/atomic_histogram/all-on-one-b1-n0",
+        "atomic/atomic_histogram/all-on-one-b1024-n1000",
+        "atomic/atomic_histogram/all-on-one-b2-n1",
+        "atomic/atomic_histogram/all-on-one-b251-n65",
+        "atomic/atomic_histogram/all-on-one-b64-n64",
+        "atomic/atomic_histogram/all-on-one-b7-n1048573",
+        "atomic/atomic_histogram/all-on-one-b7-n63",
+        "atomic/atomic_histogram/round-robin-b1-n4099",
+        "atomic/atomic_histogram/round-robin-b1024-n63",
+        "atomic/atomic_histogram/round-robin-b2-n65537",
+        "atomic/atomic_histogram/round-robin-b251-n1",
+        "atomic/atomic_histogram/round-robin-b64-n0",
+        "atomic/atomic_histogram/round-robin-b7-n1000003",
+        "atomic/atomic_histogram/round-robin-b7-n1048573",
+        "atomic/atomic_histogram/skewed-b1-n64",
+        "atomic/atomic_histogram/skewed-b1024-n1000003",
+        "atomic/atomic_histogram/skewed-b2-n65",
+        "atomic/atomic_histogram/skewed-b251-n65537",
+        "atomic/atomic_histogram/skewed-b64-n4099",
+        "atomic/atomic_histogram/skewed-b7-n1000",
+        "atomic/atomic_histogram/skewed-b7-n1048573",
+        "atomic/atomic_histogram/two-hot-b1-n4099",
+        "atomic/atomic_histogram/two-hot-b1024-n63",
+        "atomic/atomic_histogram/two-hot-b2-n65537",
+        "atomic/atomic_histogram/two-hot-b251-n1",
+        "atomic/atomic_histogram/two-hot-b64-n0",
+        "atomic/atomic_histogram/two-hot-b7-n1000003",
+        "atomic/atomic_histogram/two-hot-b7-n1048573",
+        "atomic/atomic_histogram/uniform-b1-n0",
+        "atomic/atomic_histogram/uniform-b1024-n1000",
+        "atomic/atomic_histogram/uniform-b2-n1",
+        "atomic/atomic_histogram/uniform-b251-n65",
+        "atomic/atomic_histogram/uniform-b64-n64",
+        "atomic/atomic_histogram/uniform-b7-n1048573",
+        "atomic/atomic_histogram/uniform-b7-n63",
+        "atomic/atomic_scatter_add_i32/all-on-one-b64-n65537",
+        "atomic/atomic_scatter_add_i32/all-on-one-b7-n1048573",
+        "atomic/atomic_scatter_add_i32/round-robin-b64-n65537",
+        "atomic/atomic_scatter_add_i32/round-robin-b7-n1048573",
+        "atomic/atomic_scatter_add_i32/skewed-b64-n65537",
+        "atomic/atomic_scatter_add_i32/skewed-b7-n1048573",
+        "atomic/atomic_scatter_add_i32/two-hot-b64-n65537",
+        "atomic/atomic_scatter_add_i32/two-hot-b7-n1048573",
+        "atomic/atomic_scatter_add_i32/uniform-b64-n65537",
+        "atomic/atomic_scatter_add_i32/uniform-b7-n1048573",
+        "atomic/atomic_scatter_add_u32/all-on-one-b64-n65537",
+        "atomic/atomic_scatter_add_u32/all-on-one-b7-n1048573",
+        "atomic/atomic_scatter_add_u32/round-robin-b64-n65537",
+        "atomic/atomic_scatter_add_u32/round-robin-b7-n1048573",
+        "atomic/atomic_scatter_add_u32/skewed-b64-n65537",
+        "atomic/atomic_scatter_add_u32/skewed-b7-n1048573",
+        "atomic/atomic_scatter_add_u32/two-hot-b64-n65537",
+        "atomic/atomic_scatter_add_u32/two-hot-b7-n1048573",
+        "atomic/atomic_scatter_add_u32/uniform-b64-n65537",
+        "atomic/atomic_scatter_add_u32/uniform-b7-n1048573",
+        "canary/dropped-lane-detected",
+        "canary/tampered-reference-detected",
+        "dist/gpu-section-kernels-load",
+        "histogram-fault/tensor.histogram/fault-first",
+        "histogram-fault/tensor.histogram/fault-last-u32max",
+        "histogram-fault/tensor.histogram/fault-three-failing",
+        "histogram-fault/tensor.histogram/fault-zero-bins",
+        "histogram/tensor.histogram/all-on-one-b1-n0",
+        "histogram/tensor.histogram/all-on-one-b1024-n1000",
+        "histogram/tensor.histogram/all-on-one-b2-n1",
+        "histogram/tensor.histogram/all-on-one-b251-n65",
+        "histogram/tensor.histogram/all-on-one-b64-n64",
+        "histogram/tensor.histogram/all-on-one-b7-n1048573",
+        "histogram/tensor.histogram/all-on-one-b7-n63",
+        "histogram/tensor.histogram/empty-empty",
+        "histogram/tensor.histogram/no-indices",
+        "histogram/tensor.histogram/round-robin-b1-n4099",
+        "histogram/tensor.histogram/round-robin-b1024-n63",
+        "histogram/tensor.histogram/round-robin-b2-n65537",
+        "histogram/tensor.histogram/round-robin-b251-n1",
+        "histogram/tensor.histogram/round-robin-b64-n0",
+        "histogram/tensor.histogram/round-robin-b7-n1000003",
+        "histogram/tensor.histogram/round-robin-b7-n1048573",
+        "histogram/tensor.histogram/skewed-b1-n64",
+        "histogram/tensor.histogram/skewed-b1024-n1000003",
+        "histogram/tensor.histogram/skewed-b2-n65",
+        "histogram/tensor.histogram/skewed-b251-n65537",
+        "histogram/tensor.histogram/skewed-b64-n4099",
+        "histogram/tensor.histogram/skewed-b7-n1000",
+        "histogram/tensor.histogram/skewed-b7-n1048573",
+        "histogram/tensor.histogram/two-hot-b1-n4099",
+        "histogram/tensor.histogram/two-hot-b1024-n63",
+        "histogram/tensor.histogram/two-hot-b2-n65537",
+        "histogram/tensor.histogram/two-hot-b251-n1",
+        "histogram/tensor.histogram/two-hot-b64-n0",
+        "histogram/tensor.histogram/two-hot-b7-n1000003",
+        "histogram/tensor.histogram/two-hot-b7-n1048573",
+        "histogram/tensor.histogram/uniform-b1-n0",
+        "histogram/tensor.histogram/uniform-b1024-n1000",
+        "histogram/tensor.histogram/uniform-b2-n1",
+        "histogram/tensor.histogram/uniform-b251-n65",
+        "histogram/tensor.histogram/uniform-b64-n64",
+        "histogram/tensor.histogram/uniform-b7-n1048573",
+        "histogram/tensor.histogram/uniform-b7-n63"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "id": "KSEC-browser-cpu-001",
+      "family": "cpu-handoff",
+      "environment_class": "real-browser-sw",
+      "criterion_id": "K019-AC01",
+      "source": "web/qualification/run-browsers.mjs",
+      "selector": "khan-browser-cpu-handoff-receipt",
+      "entry_point": "instantiatePackage",
+      "oracle_class": "golden-diagnostic"
+    },
+    {
+      "id": "KSEC-browser-authority-001",
+      "family": "host-authority",
+      "environment_class": "real-browser-sw",
+      "criterion_id": "K021-AC01",
+      "source": "web/qualification/run-browsers.mjs",
+      "selector": "khan-browser-host-authority-receipt",
+      "entry_point": "instantiateHostPackage",
+      "oracle_class": "golden-diagnostic"
+    },
+    {
+      "id": "KSEC-browser-dist-001",
+      "family": "web-dist",
+      "environment_class": "real-browser-sw",
+      "criterion_id": "K028-AC01",
+      "source": "web/qualification/run-browsers.mjs",
+      "selector": "khan-browser-web-dist-receipt",
+      "entry_point": "validateWebManifest+verifyWebAssets",
+      "oracle_class": "malformed-artifact-rejection"
+    },
+    {
+      "id": "KSEC-browser-bundler-001",
+      "family": "bundlers",
+      "environment_class": "real-browser-sw",
+      "criterion_id": "K028-AC01",
+      "source": "web/qualification/bundlers/receipts.mjs",
+      "selector": "khan-browser-web-bundler-receipt",
+      "entry_point": "validateWebManifest+verifyWebAssets",
+      "oracle_class": "malformed-artifact-rejection"
+    },
+    {
+      "id": "KSEC-browser-offline-001",
+      "family": "offline-update",
+      "environment_class": "real-browser-sw",
+      "criterion_id": "K028-AC02",
+      "source": "web/qualification/run-offline.mjs",
+      "selector": "khan-browser-offline-update-receipt",
+      "entry_point": "registerOfflineRelease",
+      "oracle_class": "state-machine-model"
+    },
+    {
+      "id": "KSEC-browser-policy-001",
+      "family": "policy",
+      "environment_class": "real-browser-sw",
+      "criterion_id": "K028-AC04",
+      "source": "web/qualification/run-policy.mjs",
+      "selector": "khan-browser-web-policy-receipt",
+      "entry_point": "dist loader import and createWorkerScheduler through a served web-dist",
+      "oracle_class": "golden-diagnostic"
+    },
+    {
+      "id": "KPERF-002",
+      "family": "budgets",
+      "environment_class": "real-browser-sw",
+      "criterion_id": "K025-AC04",
+      "source": "web/qualification/run-measure.mjs",
+      "selector": "khan-browser-budget-receipt",
+      "entry_point": "dist loader and registerOfflineRelease timed on real web-dists",
+      "oracle_class": "independent-output-and-timing"
+    },
+    {
+      "id": "KSEC-browser-wgsl-001",
+      "family": "webgpu-wgsl",
+      "environment_class": "real-browser-hw",
+      "criterion_id": "K008-AC01",
+      "source": "web/qualification/run-webgpu.mjs",
+      "selector": "khan-browser-webgpu-wgsl-receipt",
+      "entry_point": "GpuRuntime, loadHistogramPackage, loadKernelPackage",
+      "oracle_class": "independent-cpu-algorithm"
+    },
+    {
+      "id": "KSEC-browser-wgsl-002",
+      "family": "webgpu-wgsl",
+      "environment_class": "real-browser-sw",
+      "criterion_id": "K008-AC01",
+      "source": "web/qualification/run-webgpu.mjs",
+      "selector": "khan-browser-webgpu-wgsl-receipt",
+      "entry_point": "GpuRuntime, loadHistogramPackage, loadKernelPackage",
+      "oracle_class": "independent-cpu-algorithm"
+    },
+    {
+      "id": "KSEC-evidence-004",
+      "family": null,
+      "environment_class": "host-native",
+      "criterion_id": "K026-AC03",
+      "source": "tools/test_browser_matrix.py",
+      "selector": "test_matrix_records_exact_identities_and_never_qualifies",
+      "entry_point": "browser_matrix.build_browser_matrix",
+      "oracle_class": "claim-contract"
+    },
+    {
+      "id": "KSEC-evidence-005",
+      "family": null,
+      "environment_class": "host-native",
+      "criterion_id": "K029-AC06",
+      "source": "tools/test_browser_matrix.py",
+      "selector": "test_vacuous_zero_skipped_and_failing_executions_are_refused_or_retained",
+      "entry_point": "browser_matrix.import_browser_receipt",
+      "oracle_class": "accounting-contract"
+    },
+    {
+      "id": "KSEC-evidence-006",
+      "family": null,
+      "environment_class": "host-native",
+      "criterion_id": "K029-AC05",
+      "source": "tools/test_browser_matrix.py",
+      "selector": "test_every_family_kills_its_seeded_mutants_through_the_importer",
+      "entry_point": "browser_matrix.import_browser_receipt",
+      "oracle_class": "seeded-record-mutation"
+    }
+  ],
+  "environment_basis": {
+    "real-browser-hw": "WebGPU receipt whose engine reported a non-fallback adapter with vendor and architecture outside the software-adapter list; engine-reported, not independently authenticated.",
+    "real-browser-sw": "WebGPU receipt with an explicit software adapter (fallback flag or software architecture); also every CPU/Wasm/package family, which ran with no hardware GPU claim and never satisfies a criterion naming real-browser-hw."
+  },
+  "required_unmeasured": [
+    "safari-macos",
+    "safari-ios-and-other-ios-browsers",
+    "chrome-android",
+    "mobile-firefox-and-other-mobile-browsers",
+    "windows-hosts",
+    "macos-hosts-chrome-firefox-edge",
+    "older-and-beta-channels"
+  ],
+  "triggers": [
+    {
+      "id": "compiler",
+      "description": "A different compiler binary digest in any family receipt invalidates every family for the profile.",
+      "owner_role": "compiler owner (P002/P009); re-run all families on every listed profile",
+      "owner_assigned": false
+    },
+    {
+      "id": "abi-package",
+      "description": "A different web-dist manifest, build id, offline release, feature bundle or kernel package digest.",
+      "owner_role": "web package/ABI owner (P009/P011); re-run the affected families on every listed profile",
+      "owner_assigned": false
+    },
+    {
+      "id": "corpus-or-policy",
+      "description": "A different corpus, fixture, policy, scenario set or declared-budget file digest.",
+      "owner_role": "browser qualification owner (P013-T06); re-run the affected families on every listed profile",
+      "owner_assigned": false
+    },
+    {
+      "id": "toolchain-pins",
+      "description": "A different bundler package lock, installed bundler version or Node version.",
+      "owner_role": "browser qualification owner (P013-T06); re-run the bundler family",
+      "owner_assigned": false
+    },
+    {
+      "id": "browser-build",
+      "description": "Any change of the exact browser build string.",
+      "owner_role": "browser qualification owner (P013-T06); re-run all families on the changed profile",
+      "owner_assigned": false
+    },
+    {
+      "id": "browser-major",
+      "description": "A new browser major version.",
+      "owner_role": "browser qualification owner (P013-T06); re-run all families on the changed profile",
+      "owner_assigned": false
+    },
+    {
+      "id": "device-profile",
+      "description": "A different host OS, architecture or reported WebGPU adapter vendor, architecture or fallback state.",
+      "owner_role": "browser qualification owner (P013-T06); re-run all families on the changed profile",
+      "owner_assigned": false
+    },
+    {
+      "id": "launch-flags",
+      "description": "A different normalized browser launch flag list (profile directory and proxy port are normalized).",
+      "owner_role": "browser qualification owner (P013-T06); re-run the affected families on the profile",
+      "owner_assigned": false
+    },
+    {
+      "id": "profile-set",
+      "description": "A profile is added to or removed from the evidence set.",
+      "owner_role": "browser qualification owner (P013-T06); decide whether the matrix freeze changes",
+      "owner_assigned": false
+    }
+  ],
+  "historical_views": [
+    {
+      "path": "evidence/web/environments-v1.json",
+      "role": "historical Chrome-155 loopback observations; kept unmodified apart from a pointer to this matrix and superseded for current browser evidence"
+    },
+    {
+      "path": "evidence/web/offline-browser/offline-browser-evidence.json",
+      "role": "historical single-browser offline run; not consumed by any family contract"
+    },
+    {
+      "path": "evidence/web/doctor-policy-run.json",
+      "role": "historical single-browser doctor policy run; not consumed by any family contract"
+    }
+  ],
+  "limitations": [
+    "Receipts are runner-authored summaries on one Linux host (Fedora 44): raw browser transcripts, launcher command lines and compiler binaries are not retained, so identities are as reported, not authenticated.",
+    "Every profile remains experimental-unqualified or unsupported; Safari, iOS and other mobile browsers, Windows and macOS hosts and older or beta channels are explicit unmeasured gates.",
+    "CPU/Wasm and package families ran with no hardware GPU claim; their real-browser-sw class records that absence, not a measured software adapter.",
+    "Strict native/Wasm bit comparison (K019-AC04) is not observed: the CPU corpus compares browser output with the independently authored corpus oracle only.",
+    "Budget results are declared and measured by the measuring lane, not product-approved; over-budget rows are retained and block a budgets-met claim.",
+    "WebGPU hardware class is engine-reported (vendor/architecture, non-fallback); WebGPU in the Chromium family needed command-line flags, so those runs stay experimental."
+  ]
+}

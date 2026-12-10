@@ -1,0 +1,97 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-discard-index",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "receipts": [
+  {
+   "file": "system-chrome.json",
+   "profile_id": "system-chrome",
+   "status": "unmeasured",
+   "counts": {
+    "scenarios": 2,
+    "passed": 0,
+    "failed": 0,
+    "unmeasured": 2,
+    "checks": 0,
+    "checks_passed": 0
+   },
+   "reason": "pass failed: the probe extension service worker never appeared (the browser did not load the extension)"
+  },
+  {
+   "file": "system-edge.json",
+   "profile_id": "system-edge",
+   "status": "observed-all-passed",
+   "counts": {
+    "scenarios": 2,
+    "passed": 2,
+    "failed": 0,
+    "unmeasured": 0,
+    "checks": 21,
+    "checks_passed": 21
+   }
+  },
+  {
+   "file": "system-firefox.json",
+   "profile_id": "system-firefox",
+   "status": "observed-all-passed",
+   "counts": {
+    "scenarios": 3,
+    "passed": 3,
+    "failed": 0,
+    "unmeasured": 0,
+    "checks": 25,
+    "checks_passed": 25
+   }
+  },
+  {
+   "file": "playwright-chromium-1254.json",
+   "profile_id": "playwright-chromium-1254",
+   "status": "observed-all-passed",
+   "counts": {
+    "scenarios": 2,
+    "passed": 2,
+    "failed": 0,
+    "unmeasured": 0,
+    "checks": 21,
+    "checks_passed": 21
+   }
+  },
+  {
+   "file": "playwright-firefox-1572.json",
+   "profile_id": "playwright-firefox-1572",
+   "status": "unmeasured",
+   "counts": {
+    "scenarios": 3,
+    "passed": 0,
+    "failed": 0,
+    "unmeasured": 3,
+    "checks": 0,
+    "checks_passed": 0
+   },
+   "reason": "pass failed: browsingContext.create timed out after 90 s"
+  }
+ ],
+ "unmeasured_gates": [
+  {
+   "id": "discard-by-memory-pressure-heuristics",
+   "reason": "The discard is requested through chrome.tabs.discard; Chromium's own automatic discard policy under memory pressure was not induced."
+  },
+  {
+   "id": "firefox-page-freeze",
+   "reason": "Firefox has no page-freeze concept to drive (no freeze/resume events, no WebDriver BiDi or Marionette command); freeze stays unmeasured there."
+  },
+  {
+   "id": "webkit-discard",
+   "reason": "No remote-control protocol is wired for WebKitGTK/Epiphany in this runner."
+  },
+  {
+   "id": "firefox-automatic-unload",
+   "reason": "The discard is requested explicitly through the chrome scope; Firefox's own unload-on-low-memory policy was not induced."
+  },
+  {
+   "id": "branded-chrome-and-edge",
+   "reason": "Branded Chrome and Edge builds ignore --load-extension, so the discard API cannot be reached; recorded per engine when observed."
+  }
+ ]
+}

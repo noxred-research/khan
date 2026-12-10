@@ -1,0 +1,41 @@
+{
+ "description": "Cross-origin dist with CORS but a strict document CSP (script-src and connect-src self): CSP, not CORS, blocks the fetch, the import and the Worker.",
+ "expect": {
+  "doc.load": "n/a:loader-import-refused",
+  "doc.loader_import": "refused:TypeError",
+  "doc.manifest_fetch": "refused:TypeError",
+  "violation.refused_has_event": "true",
+  "worker.add": [
+   "failed:*",
+   "n/a:document-load-refused"
+  ],
+  "worker.load": "refused:*"
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+   "x-content-type-options": "nosniff"
+  },
+  "other_origin_assets": {
+   "access-control-allow-origin": "*",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "xo-csp-script-src-self-only",
+ "lint": {
+  "document": {
+   "expect_codes": [],
+   "expect_ok": true,
+   "role": "compute-document"
+  }
+ },
+ "role": "compute-document",
+ "scenario": "compute",
+ "serving": {
+  "dist_origin": "other",
+  "media_types": {}
+ }
+}

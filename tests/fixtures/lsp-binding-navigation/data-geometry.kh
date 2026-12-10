@@ -1,0 +1,9 @@
+module geometry;
+pub record Point {pub x i64,y i64}
+pub record Pair {pub left Buffer<i64>, right Buffer<i64>}
+pub record Box generic [T] where [T Copy] { pub value T }
+pub word box generic [T] where [T Copy] [T -- Box[T]] effects [] { record.new Box[T] }
+pub fn point()->Point effects [] {2 3 record.new Point}
+pub fn sum(p Point)->i64 effects [] {p field.get Point x p field.get Point y +}
+pub fn make() -> Pair effects [allocation trap] {1 buffer.new 2 buffer.new record.new Pair}
+pub fn length(in b Buffer<i64>) -> i64 effects [] {b buffer.len}

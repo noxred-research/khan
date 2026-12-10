@@ -1,0 +1,6 @@
+# A condition computed from loaded data varies per invocation. Expected: E0521 naming
+# gpu.load as the source, through the `!=` comparison.
+kernel bar(in x Buffer<u32>, inout y Buffer<u32>) {
+    x gpu.index gpu.load 0u32 != if { gpu.workgroup.barrier }
+    y gpu.index x gpu.index gpu.load gpu.store
+}

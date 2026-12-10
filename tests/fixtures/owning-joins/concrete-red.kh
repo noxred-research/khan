@@ -1,0 +1,1 @@
+record Box generic [T] where [T Copy] {b Buffer<i64>,value T} fn select(v i64)->Box[i64] effects [allocation trap] {true if {1 buffer.new v record.new Box[i64]} else {2 buffer.new v record.new Box[i64]}} fn main() effects [allocation trap host-io] {41 select field.get Box[i64] value println}

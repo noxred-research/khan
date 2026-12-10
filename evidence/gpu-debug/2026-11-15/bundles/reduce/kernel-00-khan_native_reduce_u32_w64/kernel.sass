@@ -1,0 +1,217 @@
+	.target	sm_120
+
+	.elftype	@"ET_EXEC"
+
+
+//--------------------- .text.khan_native_reduce_u32_w64 --------------------------
+	.section	.text.khan_native_reduce_u32_w64,"ax",@progbits
+	.align	128
+        .global         khan_native_reduce_u32_w64
+        .type           khan_native_reduce_u32_w64,@function
+        .size           khan_native_reduce_u32_w64,(.L_x_5 - khan_native_reduce_u32_w64)
+        .other          khan_native_reduce_u32_w64,@"STO_CUDA_ENTRY STV_DEFAULT"
+khan_native_reduce_u32_w64:
+.text.khan_native_reduce_u32_w64:
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 1
+        /*0000*/                   LDC R1, c[0x0][0x37c] ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 13
+        /*0010*/                   S2R R2, SR_CTAID.X ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 14
+        /*0020*/                   LDCU UR4, c[0x0][0x3a0] ;
+        /*0030*/                   HFMA2 R5, -RZ, RZ, 0, 0 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 21
+        /*0040*/                   BSSY.RECONVERGENT B0, `(.L_x_0) ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 12
+        /*0050*/                   S2R R4, SR_TID.X ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 14
+        /*0060*/                   UMOV UR5, URZ ;
+        /*0070*/                   LDCU.64 UR6, c[0x0][0x358] ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 21
+        /*0080*/                   HFMA2 R0, -RZ, RZ, 0, 0 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 17
+        /*0090*/                   IMAD.WIDE.U32 R6, R2, 0x40, R4 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 20
+        /*00a0*/                   ISETP.GE.U64.AND P0, PT, R6, UR4, PT ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 21
+        /*00b0*/               @P0 BRA `(.L_x_1) ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 23
+        /*00c0*/                   LDCU.64 UR4, c[0x0][0x388] ;
+        /*00d0*/                   ISETP.GE.U64.AND P0, PT, R6, UR4, PT ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 24
+        /*00e0*/              @!P0 BRA `(.L_x_2) ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 26
+        /*00f0*/                   S2R R7, SR_LANEID ;
+        /*0100*/                   REDUX.MIN UR5, R6 ;
+        /*0110*/                   VOTEU.ANY UR4, UPT, PT ;
+        /*0120*/                   LDC.64 R8, c[0x0][0x3a8] ;
+        /*0130*/                   UFLO.U32 UR4, UR4 ;
+        /*0140*/                   ISETP.EQ.U32.AND P0, PT, R7, UR4, PT ;
+        /*0150*/                   MOV R7, UR5 ;
+        /*0160*/               @P0 REDG.E.MIN.STRONG.GPU desc[UR6][R8.64], R7 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 27
+        /*0170*/                   BRA `(.L_x_1) ;
+.L_x_2:
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 29
+        /*0180*/                   LDCU.64 UR4, c[0x0][0x380] ;
+        /*0190*/                   LEA R8, P0, R6, UR4, 0x2 ;
+        /*01a0*/                   LEA.HI.X R9, R6, UR5, R7, 0x2, P0 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 30
+        /*01b0*/                   LDG.E R0, desc[UR6][R8.64] ;
+.L_x_1:
+        /*01c0*/                   BSYNC.RECONVERGENT B0 ;
+.L_x_0:
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 34
+        /*01d0*/                   S2R R8, SR_CgaCtaId ;
+        /*01e0*/                   MOV R5, 0x400 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 37
+        /*01f0*/                   IMAD.SHL.U32 R6, R4.reuse, 0x2, RZ ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 51
+        /*0200*/                   IMAD.SHL.U32 R10, R4, 0x4, RZ ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 38
+        /*0210*/                   ISETP.GT.U32.AND P1, PT, R6, 0x3f, PT ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 52
+        /*0220*/                   ISETP.GT.U32.AND P0, PT, R10, 0x3f, PT ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 34
+        /*0230*/                   LEA R7, R8, R5, 0x18 ;
+        /*0240*/                   IMAD R5, R4, 0x4, R7 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 38
+        /*0250*/                   IMAD R9, R4.reuse, 0x4, R5 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 35
+        /*0260*/                   STS [R5], R0 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 36
+        /*0270*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 65
+        /*0280*/                   IMAD.SHL.U32 R0, R4, 0x8, RZ ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 44
+        /*0290*/              @!P1 LDS R8, [R9] ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 45
+        /*02a0*/              @!P1 LDS R11, [R9+0x4] ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 46
+        /*02b0*/              @!P1 IADD3 R8, PT, PT, R8, R11, RZ ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 52
+        /*02c0*/                   IMAD R11, R6, 0x4, R9 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 47
+        /*02d0*/              @!P1 STS [R9], R8 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 50
+        /*02e0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 66
+        /*02f0*/                   ISETP.GT.U32.AND P1, PT, R0, 0x3f, PT ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 79
+        /*0300*/                   IMAD.SHL.U32 R8, R4, 0x10, RZ ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 58
+        /*0310*/              @!P0 LDS R6, [R11] ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 59
+        /*0320*/              @!P0 LDS R5, [R11+0x8] ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 60
+        /*0330*/              @!P0 IADD3 R6, PT, PT, R6, R5, RZ ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 66
+        /*0340*/                   IMAD R5, R10, 0x4, R11 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 61
+        /*0350*/              @!P0 STS [R11], R6 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 64
+        /*0360*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 80
+        /*0370*/                   ISETP.GT.U32.AND P0, PT, R8, 0x3f, PT ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 93
+        /*0380*/                   IMAD.SHL.U32 R6, R4, 0x20, RZ ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 72
+        /*0390*/              @!P1 LDS R10, [R5] ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 73
+        /*03a0*/              @!P1 LDS R9, [R5+0x10] ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 74
+        /*03b0*/              @!P1 IADD3 R10, PT, PT, R10, R9, RZ ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 80
+        /*03c0*/                   IMAD R9, R0, 0x4, R5 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 75
+        /*03d0*/              @!P1 STS [R5], R10 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 78
+        /*03e0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 94
+        /*03f0*/                   ISETP.GT.U32.AND P1, PT, R6, 0x3f, PT ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 107
+        /*0400*/                   IMAD.SHL.U32 R10, R4, 0x40, RZ ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 86
+        /*0410*/              @!P0 LDS R0, [R9] ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 87
+        /*0420*/              @!P0 LDS R11, [R9+0x20] ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 88
+        /*0430*/              @!P0 IADD3 R0, PT, PT, R0, R11, RZ ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 94
+        /*0440*/                   IMAD R11, R8, 0x4, R9 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 89
+        /*0450*/              @!P0 STS [R9], R0 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 92
+        /*0460*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 108
+        /*0470*/                   ISETP.GT.U32.AND P0, PT, R10, 0x3f, PT ;
+        /*0480*/              @!P0 IMAD R6, R6, 0x4, R11 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 100
+        /*0490*/              @!P1 LDS R8, [R11] ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 101
+        /*04a0*/              @!P1 LDS R5, [R11+0x40] ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 102
+        /*04b0*/              @!P1 IADD3 R8, PT, PT, R8, R5, RZ ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 103
+        /*04c0*/              @!P1 STS [R11], R8 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 106
+        /*04d0*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 121
+        /*04e0*/                   ISETP.NE.U32.AND P1, PT, R4, RZ, PT ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 114
+        /*04f0*/              @!P0 LDS R5, [R6] ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 115
+        /*0500*/              @!P0 LDS R0, [R6+0x80] ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 116
+        /*0510*/              @!P0 IADD3 R5, PT, PT, R5, R0, RZ ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 117
+        /*0520*/              @!P0 STS [R6], R5 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 120
+        /*0530*/                   BAR.SYNC.DEFER_BLOCKING 0x0 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 122
+        /*0540*/               @P1 EXIT ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 124
+        /*0550*/                   LDCU.64 UR4, c[0x0][0x398] ;
+        /*0560*/                   HFMA2 R3, -RZ, RZ, 0, 0 ;
+        /*0570*/                   ISETP.GE.U64.AND P0, PT, R2, UR4, PT ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 125
+        /*0580*/              @!P0 BRA `(.L_x_3) ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 127
+        /*0590*/                   LDC.64 R4, c[0x0][0x3a8] ;
+        /*05a0*/                   REDG.E.MIN.STRONG.GPU desc[UR6][R4.64], R2 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 128
+        /*05b0*/                   EXIT ;
+.L_x_3:
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 131
+        /*05c0*/                   LDS R7, [R7] ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 132
+        /*05d0*/                   LDC.64 R4, c[0x0][0x390] ;
+        /*05e0*/                   LEA R4, P0, R2, R4, 0x2 ;
+        /*05f0*/                   LEA.HI.X R5, R2, R5, RZ, 0x2, P0 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 133
+        /*0600*/                   STG.E desc[UR6][R4.64], R7 ;
+	//## File "./khan-7f05847084980e15cd5d7fdc0405496857f51eb8e43e7cf1be5652916161b2db.ll", line 136
+        /*0610*/                   EXIT ;
+.L_x_4:
+        /*0620*/                   BRA `(.L_x_4);
+        /*0630*/                   NOP;
+        /*0640*/                   NOP;
+        /*0650*/                   NOP;
+        /*0660*/                   NOP;
+        /*0670*/                   NOP;
+        /*0680*/                   NOP;
+        /*0690*/                   NOP;
+        /*06a0*/                   NOP;
+        /*06b0*/                   NOP;
+        /*06c0*/                   NOP;
+        /*06d0*/                   NOP;
+        /*06e0*/                   NOP;
+        /*06f0*/                   NOP;
+.L_x_5:
+
+
+//--------------------- SYMBOLS --------------------------
+
+	.type		.nv.reservedSmem.offset0,@object
+	.size		.nv.reservedSmem.offset0,0x4
+	.type		.nv.reservedSmem.cap,@object
+	.size		.nv.reservedSmem.cap,0x4

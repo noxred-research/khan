@@ -1,0 +1,280 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-web-dist-receipt",
+ "profile_id": "playwright-firefox-1572",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "web-dist loading (khan.web.json validation, manifest-resolved assets from a plain and a relocated base URL, size/digest verification before use, tampered/incompatible/debug dists refused, Worker file resolved through the manifest) on one local engine; no GPU, adapter or performance measurement",
+ "measured_at_utc": "2026-12-10T09:32:10.087Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.7-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "gecko",
+  "source": "Playwright cache firefox-1572",
+  "executable": "~/.cache/ms-playwright/firefox-1572/firefox/firefox",
+  "version_output": "Mozilla Firefox 159.0",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0"
+ },
+ "corpus": {
+  "corpus_json_sha256": "0de058a132b41c6c3f27c216c88aa3c68c88ec1c0467150825ff78d966819146",
+  "compiler": {
+   "binary": "khan",
+   "sha256": "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1"
+  },
+  "web_dist": "b06b0c6ecb95d700f295ad23541bbeb718069fe61f639a5f75e149bdb43dcecb",
+  "note": "web-dist built by the production CLI from a scalar add program"
+ },
+ "passes": {
+  "plain": {
+   "flags": [
+    "--headless",
+    "--no-remote",
+    "--profile",
+    "/tmp/khan-qual-TSbSYp"
+   ],
+   "unexpected_loopback_requests": [],
+   "status": "observed-all-passed",
+   "cross_origin_isolated": false,
+   "secure_context": true,
+   "counts": {
+    "passed": 9,
+    "failed": 0,
+    "cells": 9
+   },
+   "scenarios": [
+    {
+     "id": "load-from-plain-base",
+     "status": "passed",
+     "detail": {
+      "selected": "simd128",
+      "requested": [
+       "khan.web.json",
+       "wasm/add.simd128.5c092fe0dc5b.wasm"
+      ],
+      "sum": "42",
+      "build_id": "86f036162fe8",
+      "isolated": false
+     }
+    },
+    {
+     "id": "load-from-relocated-base",
+     "status": "passed",
+     "detail": {
+      "requested": [
+       "khan.web.json",
+       "wasm/add.simd128.5c092fe0dc5b.wasm"
+      ],
+      "selected": "simd128"
+     }
+    },
+    {
+     "id": "forced-scalar-fetches-only-the-baseline",
+     "status": "passed",
+     "detail": {
+      "requested": [
+       "khan.web.json",
+       "wasm/add.mvp.de55bd2cc308.wasm"
+      ],
+      "rejected": [
+       {
+        "feature_set": "threads",
+        "missing": [
+         "atomics",
+         "bulk-memory",
+         "cross-origin-isolated",
+         "shared-memory"
+        ]
+       },
+       {
+        "feature_set": "simd128",
+        "missing": [
+         "simd128"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "worker-file-resolved-through-the-manifest",
+     "status": "passed",
+     "detail": {
+      "status": "success",
+      "output": "42\n",
+      "worker_url_path": "/relocated/a/b/c/workers/scalar-worker.838c51222e0c.mjs"
+     }
+    },
+    {
+     "id": "every-listed-asset-is-served-and-verifies",
+     "status": "passed",
+     "detail": {
+      "files": 28,
+      "modules": 3
+     }
+    },
+    {
+     "id": "tampered-module-refused-before-use",
+     "status": "passed",
+     "detail": {
+      "code": "V004"
+     }
+    },
+    {
+     "id": "incompatible-loader-abi-refused",
+     "status": "passed",
+     "detail": {
+      "code": "M015"
+     }
+    },
+    {
+     "id": "debug-profile-refused-in-release-loader",
+     "status": "passed",
+     "detail": {
+      "code": "M012"
+     }
+    },
+    {
+     "id": "base-url-without-trailing-slash-refused",
+     "status": "passed",
+     "detail": {
+      "code": "V009"
+     }
+    }
+   ],
+   "side_origin_requests": {
+    "denied": 0,
+    "cors": 0,
+    "nocors": 0
+   },
+   "ungranted_origin_requests": 0,
+   "failures": []
+  },
+  "isolated": {
+   "flags": [
+    "--headless",
+    "--no-remote",
+    "--profile",
+    "/tmp/khan-qual-KTHed3"
+   ],
+   "unexpected_loopback_requests": [],
+   "status": "observed-all-passed",
+   "cross_origin_isolated": true,
+   "secure_context": true,
+   "counts": {
+    "passed": 9,
+    "failed": 0,
+    "cells": 9
+   },
+   "scenarios": [
+    {
+     "id": "load-from-plain-base",
+     "status": "passed",
+     "detail": {
+      "selected": "threads",
+      "requested": [
+       "khan.web.json",
+       "wasm/add.threads.0a834c31196f.wasm"
+      ],
+      "sum": "42",
+      "build_id": "86f036162fe8",
+      "isolated": true
+     }
+    },
+    {
+     "id": "load-from-relocated-base",
+     "status": "passed",
+     "detail": {
+      "requested": [
+       "khan.web.json",
+       "wasm/add.threads.0a834c31196f.wasm"
+      ],
+      "selected": "threads"
+     }
+    },
+    {
+     "id": "forced-scalar-fetches-only-the-baseline",
+     "status": "passed",
+     "detail": {
+      "requested": [
+       "khan.web.json",
+       "wasm/add.mvp.de55bd2cc308.wasm"
+      ],
+      "rejected": [
+       {
+        "feature_set": "threads",
+        "missing": [
+         "atomics",
+         "bulk-memory",
+         "cross-origin-isolated",
+         "shared-memory"
+        ]
+       },
+       {
+        "feature_set": "simd128",
+        "missing": [
+         "simd128"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "id": "worker-file-resolved-through-the-manifest",
+     "status": "passed",
+     "detail": {
+      "status": "success",
+      "output": "42\n",
+      "worker_url_path": "/relocated/a/b/c/workers/scalar-worker.838c51222e0c.mjs"
+     }
+    },
+    {
+     "id": "every-listed-asset-is-served-and-verifies",
+     "status": "passed",
+     "detail": {
+      "files": 28,
+      "modules": 3
+     }
+    },
+    {
+     "id": "tampered-module-refused-before-use",
+     "status": "passed",
+     "detail": {
+      "code": "V004"
+     }
+    },
+    {
+     "id": "incompatible-loader-abi-refused",
+     "status": "passed",
+     "detail": {
+      "code": "M015"
+     }
+    },
+    {
+     "id": "debug-profile-refused-in-release-loader",
+     "status": "passed",
+     "detail": {
+      "code": "M012"
+     }
+    },
+    {
+     "id": "base-url-without-trailing-slash-refused",
+     "status": "passed",
+     "detail": {
+      "code": "V009"
+     }
+    }
+   ],
+   "side_origin_requests": {
+    "denied": 0,
+    "cors": 0,
+    "nocors": 0
+   },
+   "ungranted_origin_requests": 0,
+   "failures": []
+  }
+ },
+ "status": "observed-all-passed"
+}

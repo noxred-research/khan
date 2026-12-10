@@ -1,0 +1,304 @@
+{
+ "schema_version": 1,
+ "kind": "khan-browser-webgpu-wgsl-receipt",
+ "profile_id": "playwright-firefox-1572",
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "scope": "WGSL targets executed on the engine's WebGPU adapter: elementwise gpu.atomic.add kernels (Proposed elementwise-atomic-add-0) loaded through a web-dist gpu section, and the whole-tensor u32 histogram package, each compared with an independent CPU reference over collision distributions, extents and faults; a run that needs a command-line flag is experimental; no performance or cross-adapter claim",
+ "measured_at_utc": "2026-12-10T09:53:54.610Z",
+ "host": {
+  "os": "Fedora Linux 44 (i3)",
+  "kernel": "7.3.7-200.fc44.x86_64",
+  "arch": "x64",
+  "display": "headless"
+ },
+ "engine": {
+  "family": "gecko",
+  "source": "Playwright cache firefox-1572",
+  "executable": "~/.cache/ms-playwright/firefox-1572/firefox/firefox",
+  "version_output": "Mozilla Firefox 159.0",
+  "user_agent": "Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0"
+ },
+ "inputs": {
+  "compiler_sha256": "80f17fe15b8a2ec85848e3f32be48f8605ce89dd3bac71d039f186ffb49f78f1",
+  "dist_manifest_sha256": "62d074709d987b0d485b814fc5007d2e30b4f1aff3eb8097fe1945c8689aeb11",
+  "scenarios_sha256": "4c92baa749880993890d39414fa3fded9a848e5f1d954b9484b722c8e4d79aa4",
+  "histogram_packages": [
+   {
+    "id": "all-on-one-b1-n0",
+    "length": 0,
+    "bins": 1,
+    "sha256": "ae3872bfe615b6f64b1d29f8c6be3aa2d5dadd0a3f01535ee31fb353f43133ca"
+   },
+   {
+    "id": "all-on-one-b2-n1",
+    "length": 1,
+    "bins": 2,
+    "sha256": "69ff70163aab2990d8034732de68a5303e2daa5cdc81905685da41eb9d7c0ceb"
+   },
+   {
+    "id": "all-on-one-b7-n63",
+    "length": 63,
+    "bins": 7,
+    "sha256": "e32ffe0c12499ab05e0fad604763179b84f629c1ef41585bf7a9265c50103a0f"
+   },
+   {
+    "id": "all-on-one-b64-n64",
+    "length": 64,
+    "bins": 64,
+    "sha256": "045d277f27d35b7f5bf4762bdc35cc3f3285f40c868f65fc72ef78b9092e015a"
+   },
+   {
+    "id": "all-on-one-b251-n65",
+    "length": 65,
+    "bins": 251,
+    "sha256": "72072e5cb763ab8c6a9367490e906093f1c09cdd23291b0df8a6d2ecf697ef26"
+   },
+   {
+    "id": "all-on-one-b1024-n1000",
+    "length": 1000,
+    "bins": 1024,
+    "sha256": "fc3dadf24886b2d36b3de25a7160235f9ef0897f1c61cc77f88b91d6555f9cff"
+   },
+   {
+    "id": "two-hot-b1-n4099",
+    "length": 4099,
+    "bins": 1,
+    "sha256": "9d24f86926ab77d5f2d509c0e98beeac258f15ed7e63ca74e30a816c664c9de9"
+   },
+   {
+    "id": "two-hot-b2-n65537",
+    "length": 65537,
+    "bins": 2,
+    "sha256": "031c3c402fb115766e31f5f78f825eaa137a342795cb91442b113b38860bed75"
+   },
+   {
+    "id": "two-hot-b7-n1000003",
+    "length": 1000003,
+    "bins": 7,
+    "sha256": "d1eae491a2a6215da3291d8c7fb2e6a98ee4ba60e9e13dbee86d56b23ebd9240"
+   },
+   {
+    "id": "two-hot-b64-n0",
+    "length": 0,
+    "bins": 64,
+    "sha256": "008767df654571b3fabd127393912e1ae3b4bec83a4cedd3ccc5001cf65519ad"
+   },
+   {
+    "id": "two-hot-b251-n1",
+    "length": 1,
+    "bins": 251,
+    "sha256": "58c71e1a986e97990e448c1900b9e7565b8c614393c6c44b1e9e996a09bcd4fb"
+   },
+   {
+    "id": "two-hot-b1024-n63",
+    "length": 63,
+    "bins": 1024,
+    "sha256": "c397a1f8f6b9422e94fa8e8567718c5e23ceb0905381f2ece79dbd630a60f3ed"
+   },
+   {
+    "id": "skewed-b1-n64",
+    "length": 64,
+    "bins": 1,
+    "sha256": "261a33c4d020ef115b5102d62598ba8cd6f68efd0f680ec74bf0debf87863320"
+   },
+   {
+    "id": "skewed-b2-n65",
+    "length": 65,
+    "bins": 2,
+    "sha256": "994c539d4a817091f9b230d1ae9316e5d756b00e86de264b3af3b0aa0e814e5e"
+   },
+   {
+    "id": "skewed-b7-n1000",
+    "length": 1000,
+    "bins": 7,
+    "sha256": "565cbc7a72195d4cd19a7797adb4966c65ea462af0ddb5e6d007b2bee2c740c8"
+   },
+   {
+    "id": "skewed-b64-n4099",
+    "length": 4099,
+    "bins": 64,
+    "sha256": "a81df799f5389e0b4c7fb491f58c0b0dc4ed4ba8c46a75621c1108b729f549b6"
+   },
+   {
+    "id": "skewed-b251-n65537",
+    "length": 65537,
+    "bins": 251,
+    "sha256": "8d97e78c367f672009a6a639870dcb3b3a6587e470cfea64012382ebbf1cd4cd"
+   },
+   {
+    "id": "skewed-b1024-n1000003",
+    "length": 1000003,
+    "bins": 1024,
+    "sha256": "17d68dd17dffeea5be7bcd7763f9c59b00aa1f908e2c8cc132248130d9429ab4"
+   },
+   {
+    "id": "uniform-b1-n0",
+    "length": 0,
+    "bins": 1,
+    "sha256": "ae3872bfe615b6f64b1d29f8c6be3aa2d5dadd0a3f01535ee31fb353f43133ca"
+   },
+   {
+    "id": "uniform-b2-n1",
+    "length": 1,
+    "bins": 2,
+    "sha256": "69ff70163aab2990d8034732de68a5303e2daa5cdc81905685da41eb9d7c0ceb"
+   },
+   {
+    "id": "uniform-b7-n63",
+    "length": 63,
+    "bins": 7,
+    "sha256": "e32ffe0c12499ab05e0fad604763179b84f629c1ef41585bf7a9265c50103a0f"
+   },
+   {
+    "id": "uniform-b64-n64",
+    "length": 64,
+    "bins": 64,
+    "sha256": "045d277f27d35b7f5bf4762bdc35cc3f3285f40c868f65fc72ef78b9092e015a"
+   },
+   {
+    "id": "uniform-b251-n65",
+    "length": 65,
+    "bins": 251,
+    "sha256": "72072e5cb763ab8c6a9367490e906093f1c09cdd23291b0df8a6d2ecf697ef26"
+   },
+   {
+    "id": "uniform-b1024-n1000",
+    "length": 1000,
+    "bins": 1024,
+    "sha256": "fc3dadf24886b2d36b3de25a7160235f9ef0897f1c61cc77f88b91d6555f9cff"
+   },
+   {
+    "id": "round-robin-b1-n4099",
+    "length": 4099,
+    "bins": 1,
+    "sha256": "9d24f86926ab77d5f2d509c0e98beeac258f15ed7e63ca74e30a816c664c9de9"
+   },
+   {
+    "id": "round-robin-b2-n65537",
+    "length": 65537,
+    "bins": 2,
+    "sha256": "031c3c402fb115766e31f5f78f825eaa137a342795cb91442b113b38860bed75"
+   },
+   {
+    "id": "round-robin-b7-n1000003",
+    "length": 1000003,
+    "bins": 7,
+    "sha256": "d1eae491a2a6215da3291d8c7fb2e6a98ee4ba60e9e13dbee86d56b23ebd9240"
+   },
+   {
+    "id": "round-robin-b64-n0",
+    "length": 0,
+    "bins": 64,
+    "sha256": "008767df654571b3fabd127393912e1ae3b4bec83a4cedd3ccc5001cf65519ad"
+   },
+   {
+    "id": "round-robin-b251-n1",
+    "length": 1,
+    "bins": 251,
+    "sha256": "58c71e1a986e97990e448c1900b9e7565b8c614393c6c44b1e9e996a09bcd4fb"
+   },
+   {
+    "id": "round-robin-b1024-n63",
+    "length": 63,
+    "bins": 1024,
+    "sha256": "c397a1f8f6b9422e94fa8e8567718c5e23ceb0905381f2ece79dbd630a60f3ed"
+   },
+   {
+    "id": "all-on-one-b7-n1048573",
+    "length": 1048573,
+    "bins": 7,
+    "sha256": "1f4e71e73f1a7864a7bfa1576513f6294c0578a6e2801cef0dd6a863827e511a"
+   },
+   {
+    "id": "two-hot-b7-n1048573",
+    "length": 1048573,
+    "bins": 7,
+    "sha256": "1f4e71e73f1a7864a7bfa1576513f6294c0578a6e2801cef0dd6a863827e511a"
+   },
+   {
+    "id": "skewed-b7-n1048573",
+    "length": 1048573,
+    "bins": 7,
+    "sha256": "1f4e71e73f1a7864a7bfa1576513f6294c0578a6e2801cef0dd6a863827e511a"
+   },
+   {
+    "id": "uniform-b7-n1048573",
+    "length": 1048573,
+    "bins": 7,
+    "sha256": "1f4e71e73f1a7864a7bfa1576513f6294c0578a6e2801cef0dd6a863827e511a"
+   },
+   {
+    "id": "round-robin-b7-n1048573",
+    "length": 1048573,
+    "bins": 7,
+    "sha256": "1f4e71e73f1a7864a7bfa1576513f6294c0578a6e2801cef0dd6a863827e511a"
+   },
+   {
+    "id": "fault-first",
+    "length": 1000,
+    "bins": 64,
+    "sha256": "6e401b6420a833c02384e47e1cbd65229b688565ae8fa1197c862619e40bc08b"
+   },
+   {
+    "id": "fault-last-u32max",
+    "length": 1000,
+    "bins": 64,
+    "sha256": "6e401b6420a833c02384e47e1cbd65229b688565ae8fa1197c862619e40bc08b"
+   },
+   {
+    "id": "fault-three-failing",
+    "length": 1048573,
+    "bins": 251,
+    "sha256": "f2eb9985d885e5cb93ef5e329981ee17991cc5c0fd2a40829141d538ebc2b310"
+   },
+   {
+    "id": "fault-zero-bins",
+    "length": 5,
+    "bins": 0,
+    "sha256": "c987e49ad18b993b854d2e053588593c2593728de7ce31c2c3b5e814b6779a5d"
+   },
+   {
+    "id": "empty-empty",
+    "length": 0,
+    "bins": 0,
+    "sha256": "8a7595c5173ab71ea5417e8646a91df1e290bd524689fd2061597247e1ac25f5"
+   },
+   {
+    "id": "no-indices",
+    "length": 0,
+    "bins": 5,
+    "sha256": "27cb800e14bd846768d01810c2dae9bfc874b08856a16d8bba2232611e3d172f"
+   }
+  ]
+ },
+ "flags": [
+  "--headless",
+  "--no-remote",
+  "--profile",
+  "/tmp/khan-qual-vAkzRY"
+ ],
+ "experimental": false,
+ "display": "headless",
+ "adapter": {
+  "available": false,
+  "reason": "navigator.gpu is undefined"
+ },
+ "adapter_kind": "unavailable",
+ "typed_refusals": [
+  {
+   "id": "no-adapter-typed-refusal",
+   "status": "passed",
+   "observed": "GPU_UNAVAILABLE",
+   "expected": [
+    "GPU_UNAVAILABLE",
+    "ADAPTER_UNAVAILABLE"
+   ]
+  }
+ ],
+ "counts": {},
+ "rows": [],
+ "failures": [],
+ "unexpected_loopback_requests": [],
+ "status": "adapter-unavailable"
+}

@@ -1,0 +1,32 @@
+{
+ "description": "Child document with frame-ancestors (absent) embedded by a other-origin parent page; the child posts a handshake to the parent (timeout means blocked).",
+ "expect": {
+  "frame.loaded": "loaded"
+ },
+ "headers": {
+  "assets": {
+   "x-content-type-options": "nosniff"
+  },
+  "document": {
+   "content-security-policy": "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'",
+   "x-content-type-options": "nosniff"
+  }
+ },
+ "id": "embed-frame-ancestors-missing-other-origin-parent",
+ "lint": {
+  "document": {
+   "expect_codes": [
+    "CSP_FRAME_ANCESTORS_MISSING"
+   ],
+   "expect_ok": false,
+   "role": "compute-document"
+  }
+ },
+ "role": "compute-document",
+ "scenario": "embed",
+ "serving": {
+  "dist_origin": "same",
+  "media_types": {},
+  "parent_origin": "other"
+ }
+}

@@ -1,0 +1,634 @@
+{
+ "kind": "khan-web-bench-cpu-manifest",
+ "modules": {
+  "assemblyscript|collatz-sum": {
+   "build": {
+    "command": "asc -O3 --runtime stub --noAssert",
+    "source": {
+     "path": "cpu/as/collatz-sum.ts",
+     "sha256": "daab8b553ec964aa00cb7440b9ffbfb741b0e17ad7460f66e97b38dbb2dba575"
+    }
+   },
+   "bytes": 136,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "run:function",
+    "memory:memory"
+   ],
+   "file": "cpu-assemblyscript-collatz-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    5,
+    7,
+    10
+   ],
+   "sha256": "ab49d40c11cd79b55698ab845725851b74388d5409796609bd591c868bb618c2",
+   "target_features": null
+  },
+  "assemblyscript|gcd-sum": {
+   "build": {
+    "command": "asc -O3 --runtime stub --noAssert",
+    "source": {
+     "path": "cpu/as/gcd-sum.ts",
+     "sha256": "1c21089f1a787618cfb52396dbbd37c4e466212ab8248bd70a09479aee02439f"
+    }
+   },
+   "bytes": 115,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "run:function",
+    "memory:memory"
+   ],
+   "file": "cpu-assemblyscript-gcd-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    5,
+    7,
+    10
+   ],
+   "sha256": "9a08408d2d5393eb36d03c53ea28a7330b5e37e4a67f755ce4b8975ec8f2fc94",
+   "target_features": null
+  },
+  "assemblyscript|square-sum": {
+   "build": {
+    "command": "asc -O3 --runtime stub --noAssert",
+    "source": {
+     "path": "cpu/as/square-sum.ts",
+     "sha256": "cd6a864b30cbb1ff9ee8034c8912c872b010b7188ecd3c23f9fb3cf94b59707b"
+    }
+   },
+   "bytes": 87,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "run:function",
+    "memory:memory"
+   ],
+   "file": "cpu-assemblyscript-square-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    5,
+    7,
+    10
+   ],
+   "sha256": "6e5a27795deff07687e970ac069f48e03f7e713970d6839da4b4ed5292eb9fcc",
+   "target_features": null
+  },
+  "c-emscripten|collatz-sum": {
+   "build": {
+    "command": "emcc -O3 -sSTANDALONE_WASM=1 --no-entry -sEXPORTED_FUNCTIONS=_run",
+    "source": {
+     "path": "cpu/c/collatz-sum.c",
+     "sha256": "7b0b7079d004383df2cb84c6ee92898aaa1cd128baa4574f96a4e94814f7dff8"
+    }
+   },
+   "bytes": 304,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function",
+    "_initialize:function",
+    "__indirect_function_table:table",
+    "_emscripten_stack_restore:function",
+    "emscripten_stack_get_current:function"
+   ],
+   "file": "cpu-c-emscripten-collatz-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10
+   ],
+   "sha256": "e385b87245f5c29cf10b62a27a0f250cbcdcbf156bbe260d409cdd9e1202cecc",
+   "target_features": null
+  },
+  "c-emscripten|gcd-sum": {
+   "build": {
+    "command": "emcc -O3 -sSTANDALONE_WASM=1 --no-entry -sEXPORTED_FUNCTIONS=_run",
+    "source": {
+     "path": "cpu/c/gcd-sum.c",
+     "sha256": "b083236b8022773490532a02f6de3db096b7b7cdfc2427ca105f9751330f5236"
+    }
+   },
+   "bytes": 378,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function",
+    "_initialize:function",
+    "__indirect_function_table:table",
+    "_emscripten_stack_restore:function",
+    "emscripten_stack_get_current:function"
+   ],
+   "file": "cpu-c-emscripten-gcd-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10
+   ],
+   "sha256": "6bfbe2daa0f950d3d74adb0eadfca91f450cb34cc1a79a4e4fa3449e2c5ebcef",
+   "target_features": null
+  },
+  "c-emscripten|square-sum": {
+   "build": {
+    "command": "emcc -O3 -sSTANDALONE_WASM=1 --no-entry -sEXPORTED_FUNCTIONS=_run",
+    "source": {
+     "path": "cpu/c/square-sum.c",
+     "sha256": "ab762820aa8bec1043f54de52e2afaab1d97326067a27fa1ee6ef88333434764"
+    }
+   },
+   "bytes": 274,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function",
+    "_initialize:function",
+    "__indirect_function_table:table",
+    "_emscripten_stack_restore:function",
+    "emscripten_stack_get_current:function"
+   ],
+   "file": "cpu-c-emscripten-square-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10
+   ],
+   "sha256": "241c2353f4b1067087289198eb43fa7072a2cbbb37b400ec128fbb9d51981bb0",
+   "target_features": null
+  },
+  "khan-wasm-opt|collatz-sum": {
+   "build": {
+    "command": "khan build --target wasm32-web; wasm-opt -O3",
+    "post": "wasm-opt -O3 (default feature set)",
+    "source": {
+     "path": "cpu/khan/collatz-sum.kh",
+     "sha256": "47b4f6f3ad21734ced33d9518c5d21814c5275d42c8966c30b61698aa3a12ce1"
+    }
+   },
+   "bytes": 803,
+   "custom_sections": [
+    "khan.abi"
+   ],
+   "export": "khan_6d61696e",
+   "exports": [
+    "memory:memory",
+    "__wasm_call_ctors:function",
+    "khan_636f6c6c61747a:function",
+    "khan_6d61696e:function",
+    "__dso_handle:global",
+    "__data_end:global",
+    "__stack_low:global",
+    "__stack_high:global",
+    "__global_base:global",
+    "__heap_base:global",
+    "__heap_end:global",
+    "__memory_base:global",
+    "__table_base:global",
+    "__wasm_first_page_end:global"
+   ],
+   "file": "cpu-khan-wasm-opt-collatz-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    0,
+    1,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "sha256": "0b80941e286e760a24b6acfa75b264d8b8c26de848573564dc107e47399372c1",
+   "target_features": null
+  },
+  "khan-wasm-opt|gcd-sum": {
+   "build": {
+    "command": "khan build --target wasm32-web; wasm-opt -O3",
+    "post": "wasm-opt -O3 (default feature set)",
+    "source": {
+     "path": "cpu/khan/gcd-sum.kh",
+     "sha256": "f93a7806b7247642a25dee4dea7c56ab6dee8ee2bcecb343b44d413a0cb570fa"
+    }
+   },
+   "bytes": 661,
+   "custom_sections": [
+    "khan.abi"
+   ],
+   "export": "khan_6d61696e",
+   "exports": [
+    "memory:memory",
+    "__wasm_call_ctors:function",
+    "khan_6d61696e:function",
+    "__dso_handle:global",
+    "__data_end:global",
+    "__stack_low:global",
+    "__stack_high:global",
+    "__global_base:global",
+    "__heap_base:global",
+    "__heap_end:global",
+    "__memory_base:global",
+    "__table_base:global",
+    "__wasm_first_page_end:global"
+   ],
+   "file": "cpu-khan-wasm-opt-gcd-sum.wasm",
+   "imports": [
+    "env.khan_fail:function"
+   ],
+   "section_ids": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "sha256": "ec0b072143111c100f928da964f51d7fd68774e9359f048ba2696819ee147206",
+   "target_features": null
+  },
+  "khan-wasm-opt|square-sum": {
+   "build": {
+    "command": "khan build --target wasm32-web; wasm-opt -O3",
+    "post": "wasm-opt -O3 (default feature set)",
+    "source": {
+     "path": "cpu/khan/square-sum.kh",
+     "sha256": "b3a134d066d89c0d4a8011b90f65118223454380298754de704ae05bc687efe8"
+    }
+   },
+   "bytes": 585,
+   "custom_sections": [
+    "khan.abi"
+   ],
+   "export": "khan_6d61696e",
+   "exports": [
+    "memory:memory",
+    "__wasm_call_ctors:function",
+    "khan_6d61696e:function",
+    "__dso_handle:global",
+    "__data_end:global",
+    "__stack_low:global",
+    "__stack_high:global",
+    "__global_base:global",
+    "__heap_base:global",
+    "__heap_end:global",
+    "__memory_base:global",
+    "__table_base:global",
+    "__wasm_first_page_end:global"
+   ],
+   "file": "cpu-khan-wasm-opt-square-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    0,
+    1,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "sha256": "531d876a380f8fd7f0c342c6b7ca511fb0026f150b00026ad98eafd5f91c950e",
+   "target_features": null
+  },
+  "khan|collatz-sum": {
+   "build": {
+    "command": "khan build --target wasm32-web",
+    "post": "none",
+    "source": {
+     "path": "cpu/khan/collatz-sum.kh",
+     "sha256": "47b4f6f3ad21734ced33d9518c5d21814c5275d42c8966c30b61698aa3a12ce1"
+    }
+   },
+   "bytes": 931,
+   "custom_sections": [
+    "khan.abi",
+    "name"
+   ],
+   "export": "khan_6d61696e",
+   "exports": [
+    "memory:memory",
+    "__wasm_call_ctors:function",
+    "khan_636f6c6c61747a:function",
+    "khan_6d61696e:function",
+    "__dso_handle:global",
+    "__data_end:global",
+    "__stack_low:global",
+    "__stack_high:global",
+    "__global_base:global",
+    "__heap_base:global",
+    "__heap_end:global",
+    "__memory_base:global",
+    "__table_base:global",
+    "__wasm_first_page_end:global"
+   ],
+   "file": "cpu-khan-collatz-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    0,
+    1,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "sha256": "c1f369fbf37e86bd0df4c23d4d149228574ef9ba9a80d25ff225db27b93e4413",
+   "target_features": null
+  },
+  "khan|gcd-sum": {
+   "build": {
+    "command": "khan build --target wasm32-web",
+    "post": "none",
+    "source": {
+     "path": "cpu/khan/gcd-sum.kh",
+     "sha256": "f93a7806b7247642a25dee4dea7c56ab6dee8ee2bcecb343b44d413a0cb570fa"
+    }
+   },
+   "bytes": 773,
+   "custom_sections": [
+    "khan.abi",
+    "name"
+   ],
+   "export": "khan_6d61696e",
+   "exports": [
+    "memory:memory",
+    "__wasm_call_ctors:function",
+    "khan_6d61696e:function",
+    "__dso_handle:global",
+    "__data_end:global",
+    "__stack_low:global",
+    "__stack_high:global",
+    "__global_base:global",
+    "__heap_base:global",
+    "__heap_end:global",
+    "__memory_base:global",
+    "__table_base:global",
+    "__wasm_first_page_end:global"
+   ],
+   "file": "cpu-khan-gcd-sum.wasm",
+   "imports": [
+    "env.khan_fail:function"
+   ],
+   "section_ids": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "sha256": "431cc69c2f306f038cce41f51e49ae734b556bf343c49c577d3fd4df5d6a57e7",
+   "target_features": null
+  },
+  "khan|square-sum": {
+   "build": {
+    "command": "khan build --target wasm32-web",
+    "post": "none",
+    "source": {
+     "path": "cpu/khan/square-sum.kh",
+     "sha256": "b3a134d066d89c0d4a8011b90f65118223454380298754de704ae05bc687efe8"
+    }
+   },
+   "bytes": 676,
+   "custom_sections": [
+    "khan.abi",
+    "name"
+   ],
+   "export": "khan_6d61696e",
+   "exports": [
+    "memory:memory",
+    "__wasm_call_ctors:function",
+    "khan_6d61696e:function",
+    "__dso_handle:global",
+    "__data_end:global",
+    "__stack_low:global",
+    "__stack_high:global",
+    "__global_base:global",
+    "__heap_base:global",
+    "__heap_end:global",
+    "__memory_base:global",
+    "__table_base:global",
+    "__wasm_first_page_end:global"
+   ],
+   "file": "cpu-khan-square-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    0,
+    1,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "sha256": "980b538f5440150b769c2815cb83f8f0e1dfed3c2f35bf091e18093b34f3dc2e",
+   "target_features": null
+  },
+  "rust-checked|collatz-sum": {
+   "build": {
+    "command": "rustc --edition 2024 --target wasm32-unknown-unknown --crate-type cdylib -C opt-level=3 -C panic=abort -C overflow-checks=on -C strip=symbols -C codegen-units=1",
+    "source": {
+     "path": "cpu/rust/collatz-sum.rs",
+     "sha256": "17afdf67af205a9dabd3dda922b8a8ae7591a85afe7a84f92c48eaff2781dbe4"
+    }
+   },
+   "bytes": 679,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function"
+   ],
+   "file": "cpu-rust-checked-collatz-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11
+   ],
+   "sha256": "bfbdc7eab612df51cfb20fb799702ca0a03c689b2817e37f3225775d5da57cea",
+   "target_features": null
+  },
+  "rust-checked|gcd-sum": {
+   "build": {
+    "command": "rustc --edition 2024 --target wasm32-unknown-unknown --crate-type cdylib -C opt-level=3 -C panic=abort -C overflow-checks=on -C strip=symbols -C codegen-units=1",
+    "source": {
+     "path": "cpu/rust/gcd-sum.rs",
+     "sha256": "c08dd6f6c4cdeb858525b1587343b7464e437482d37e113a7e1c505af4b306df"
+    }
+   },
+   "bytes": 469,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function"
+   ],
+   "file": "cpu-rust-checked-gcd-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11
+   ],
+   "sha256": "8cfaf5014c230b94ae156dbed30e910deae6b4e04508f513b63fde299880cdd1",
+   "target_features": null
+  },
+  "rust-checked|square-sum": {
+   "build": {
+    "command": "rustc --edition 2024 --target wasm32-unknown-unknown --crate-type cdylib -C opt-level=3 -C panic=abort -C overflow-checks=on -C strip=symbols -C codegen-units=1",
+    "source": {
+     "path": "cpu/rust/square-sum.rs",
+     "sha256": "1b1b51662f1b111257d33edd61b7d12eef9fdb3d2d4c360cfcc2d6fef32c26dc"
+    }
+   },
+   "bytes": 572,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function"
+   ],
+   "file": "cpu-rust-checked-square-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11
+   ],
+   "sha256": "4571864053b8c535fdae15e7478996b5290ca76fc4f81245b8d5611587f87155",
+   "target_features": null
+  },
+  "rust-wrapping|collatz-sum": {
+   "build": {
+    "command": "rustc --edition 2024 --target wasm32-unknown-unknown --crate-type cdylib -C opt-level=3 -C panic=abort -C overflow-checks=off -C strip=symbols -C codegen-units=1",
+    "source": {
+     "path": "cpu/rust/collatz-sum.rs",
+     "sha256": "17afdf67af205a9dabd3dda922b8a8ae7591a85afe7a84f92c48eaff2781dbe4"
+    }
+   },
+   "bytes": 162,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function"
+   ],
+   "file": "cpu-rust-wrapping-collatz-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "sha256": "0696b2966b8b37775be79fbb4bdfb99612b967439ef50f3ecbc7c49db79ff059",
+   "target_features": null
+  },
+  "rust-wrapping|gcd-sum": {
+   "build": {
+    "command": "rustc --edition 2024 --target wasm32-unknown-unknown --crate-type cdylib -C opt-level=3 -C panic=abort -C overflow-checks=off -C strip=symbols -C codegen-units=1",
+    "source": {
+     "path": "cpu/rust/gcd-sum.rs",
+     "sha256": "c08dd6f6c4cdeb858525b1587343b7464e437482d37e113a7e1c505af4b306df"
+    }
+   },
+   "bytes": 457,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function"
+   ],
+   "file": "cpu-rust-wrapping-gcd-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11
+   ],
+   "sha256": "65890a7d8799863ff3c9101f911c29f0bd908062dae11593897b799fd0e68e0d",
+   "target_features": null
+  },
+  "rust-wrapping|square-sum": {
+   "build": {
+    "command": "rustc --edition 2024 --target wasm32-unknown-unknown --crate-type cdylib -C opt-level=3 -C panic=abort -C overflow-checks=off -C strip=symbols -C codegen-units=1",
+    "source": {
+     "path": "cpu/rust/square-sum.rs",
+     "sha256": "1b1b51662f1b111257d33edd61b7d12eef9fdb3d2d4c360cfcc2d6fef32c26dc"
+    }
+   },
+   "bytes": 107,
+   "custom_sections": [],
+   "export": "run",
+   "exports": [
+    "memory:memory",
+    "run:function"
+   ],
+   "file": "cpu-rust-wrapping-square-sum.wasm",
+   "imports": [],
+   "section_ids": [
+    1,
+    3,
+    5,
+    6,
+    7,
+    10
+   ],
+   "sha256": "a81bbbbd605db4128819245249c385069ab5706bc5d61e78fc917793cd5e99b0",
+   "target_features": null
+  }
+ },
+ "schema_version": 1
+}

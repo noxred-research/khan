@@ -1,0 +1,194 @@
+{
+ "schema_version": 1,
+ "kind": "khan-environment-profile-bundle",
+ "profile": {
+  "id": "amd-gfx-hip-rocm-linux",
+  "class": "unavailable",
+  "support_state": "unsupported",
+  "description": "AMD GPUs (gfx900, gfx90a, gfx942, gfx1030, gfx1100, gfx1201) with HIP/ROCm, Linux"
+ },
+ "bundle_binary": {
+  "schema_version": 1,
+  "kind": "khan-clean-checkout-binary",
+  "commit": "ad66df1596c544f2b326810cff378d8c627309b2",
+  "source_date_epoch": 1796899624,
+  "source": "git archive <commit>, locked crates vendored offline, cargo build --release --locked --offline --bin khan --bin khan-macro-worker",
+  "khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce",
+  "khan_bytes": 35316968,
+  "khan_macro_worker_sha256": "4eea070cfa3c163fe7b5ea8b561891a03be0d84d2f5684a5bceff7857f69258f",
+  "khan_path": "/var/tmp/khan-pb/a/target/release/khan",
+  "tools": {
+   "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+   "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+  },
+  "reproduction": {
+   "second_build_path_length_differs": true,
+   "second_build_differs_in": {
+    "TZ": [
+     "UTC",
+     "Asia/Tokyo"
+    ],
+    "LANG": [
+     "C",
+     "en_US.UTF-8"
+    ],
+    "USER": [
+     "builder-a",
+     "builder-bundle-b"
+    ],
+    "CARGO_BUILD_JOBS": [
+     "8",
+     "3"
+    ]
+   },
+   "second_build_in_user_namespace_as_uid": 0,
+   "identical_bytes": {
+    "khan": true,
+    "khan-macro-worker": true
+   },
+   "second_build_khan_sha256": "de17ee52d7e4b9706d169de2c6850c43507fd71a20fce184634e20d6d7ef8dce"
+  }
+ },
+ "qualification": "not-qualified",
+ "publication_authorized": false,
+ "rows": [
+  {
+   "id": "abi.unavailable",
+   "dimension": "abi",
+   "title": "abi evidence for amd-gfx-hip-rocm-linux",
+   "status": "unsupported",
+   "counts": null,
+   "reason": "No AMD GPU device is present (no /dev/kfd, display adapter is NVIDIA); compile, ELF/HSA metadata and ISA inspection only, no load, launch or result check.",
+   "sources": [
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/host-capabilities.json",
+     "sha256": "e933b480ccc580c0e0a679fd6cb8e083f1d1a7131d098e979b74c6342d028ff9"
+    },
+    {
+     "path": "docs/policy/support-tiers.md",
+     "sha256": "094c09c8ad1bd6009f9c69b7b1cd72d0d113d3125e56c10262f7f6788dff41db"
+    },
+    {
+     "path": "evidence/amd-ports/environment-2026-11-14.json",
+     "sha256": "ee449b1a0bf15238448e525c076e0921fd59f291ba90ade602bc0c013ecdaf7f"
+    }
+   ],
+   "identity": {},
+   "binding": "not-applicable",
+   "binding_note": null,
+   "environment_class": null,
+   "scope": null
+  },
+  {
+   "id": "runtime.unavailable",
+   "dimension": "runtime",
+   "title": "runtime evidence for amd-gfx-hip-rocm-linux",
+   "status": "unsupported",
+   "counts": null,
+   "reason": "No AMD GPU device is present (no /dev/kfd, display adapter is NVIDIA); compile, ELF/HSA metadata and ISA inspection only, no load, launch or result check.",
+   "sources": [
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/host-capabilities.json",
+     "sha256": "e933b480ccc580c0e0a679fd6cb8e083f1d1a7131d098e979b74c6342d028ff9"
+    },
+    {
+     "path": "docs/policy/support-tiers.md",
+     "sha256": "094c09c8ad1bd6009f9c69b7b1cd72d0d113d3125e56c10262f7f6788dff41db"
+    },
+    {
+     "path": "evidence/amd-ports/environment-2026-11-14.json",
+     "sha256": "ee449b1a0bf15238448e525c076e0921fd59f291ba90ade602bc0c013ecdaf7f"
+    }
+   ],
+   "identity": {},
+   "binding": "not-applicable",
+   "binding_note": null,
+   "environment_class": null,
+   "scope": null
+  },
+  {
+   "id": "safety.unavailable",
+   "dimension": "safety",
+   "title": "safety evidence for amd-gfx-hip-rocm-linux",
+   "status": "unsupported",
+   "counts": null,
+   "reason": "No AMD GPU device is present (no /dev/kfd, display adapter is NVIDIA); compile, ELF/HSA metadata and ISA inspection only, no load, launch or result check.",
+   "sources": [
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/host-capabilities.json",
+     "sha256": "e933b480ccc580c0e0a679fd6cb8e083f1d1a7131d098e979b74c6342d028ff9"
+    },
+    {
+     "path": "docs/policy/support-tiers.md",
+     "sha256": "094c09c8ad1bd6009f9c69b7b1cd72d0d113d3125e56c10262f7f6788dff41db"
+    },
+    {
+     "path": "evidence/amd-ports/environment-2026-11-14.json",
+     "sha256": "ee449b1a0bf15238448e525c076e0921fd59f291ba90ade602bc0c013ecdaf7f"
+    }
+   ],
+   "identity": {},
+   "binding": "not-applicable",
+   "binding_note": null,
+   "environment_class": null,
+   "scope": null
+  },
+  {
+   "id": "performance.unavailable",
+   "dimension": "performance",
+   "title": "performance evidence for amd-gfx-hip-rocm-linux",
+   "status": "unsupported",
+   "counts": null,
+   "reason": "No AMD GPU device is present (no /dev/kfd, display adapter is NVIDIA); compile, ELF/HSA metadata and ISA inspection only, no load, launch or result check.",
+   "sources": [
+    {
+     "path": "evidence/profiles/fresh-2026-12-10/host-capabilities.json",
+     "sha256": "e933b480ccc580c0e0a679fd6cb8e083f1d1a7131d098e979b74c6342d028ff9"
+    },
+    {
+     "path": "docs/policy/support-tiers.md",
+     "sha256": "094c09c8ad1bd6009f9c69b7b1cd72d0d113d3125e56c10262f7f6788dff41db"
+    },
+    {
+     "path": "evidence/amd-ports/environment-2026-11-14.json",
+     "sha256": "ee449b1a0bf15238448e525c076e0921fd59f291ba90ade602bc0c013ecdaf7f"
+    }
+   ],
+   "identity": {},
+   "binding": "not-applicable",
+   "binding_note": null,
+   "environment_class": null,
+   "scope": null
+  }
+ ],
+ "summary": {
+  "abi": {
+   "rows": 1,
+   "statuses": {
+    "unsupported": 1
+   },
+   "bound_to_bundle_binary": 0
+  },
+  "runtime": {
+   "rows": 1,
+   "statuses": {
+    "unsupported": 1
+   },
+   "bound_to_bundle_binary": 0
+  },
+  "safety": {
+   "rows": 1,
+   "statuses": {
+    "unsupported": 1
+   },
+   "bound_to_bundle_binary": 0
+  },
+  "performance": {
+   "rows": 1,
+   "statuses": {
+    "unsupported": 1
+   },
+   "bound_to_bundle_binary": 0
+  }
+ }
+}
