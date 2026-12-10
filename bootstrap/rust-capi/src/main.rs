@@ -22,8 +22,6 @@ use std::sync::atomic::{AtomicPtr, Ordering};
 
 const MAX_BYTES: usize = 64 * 1024 * 1024;
 const PIPELINE: &str = "builtin.module(convert-math-to-llvm,convert-arith-to-llvm,convert-cf-to-llvm,convert-func-to-llvm,reconcile-unrealized-casts)";
-const GPU_PIPELINE: &str =
-    "builtin.module(gpu-module-to-binary{format=binary toolkit=/usr/local/cuda})";
 const GPU_INPUT: &str = r#"module {
   gpu.module @bootstrap_gpu [#nvvm.target<O = 2, triple = "nvptx64-nvidia-cuda", chip = "sm_80", features = "+ptx70">] {
     llvm.func @bootstrap_kernel() attributes {nvvm.kernel} {
@@ -870,13 +868,29 @@ fn probe_irdl(output: &Path) -> Result<(), String> {
     .map_err(|e| format!("write probe result: {e}"))
 }
 
-fn probe_gpu(output: &Path) -> Result<(), String> {
+fn probe_gpu(output: &Path, toolkit: &Path) -> Result<(), String> {
+    // The toolkit is the pinned CUDA installation the runner verified; it is spliced into the
+    // pipeline text, so only plain absolute paths are accepted.
+    let toolkit = toolkit
+        .to_str()
+        .filter(|text| {
+            text.starts_with('/')
+                && text
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b"/._+-".contains(&b))
+        })
+        .ok_or("GPU toolkit must be a plain absolute path ([A-Za-z0-9/._+-])")?;
+    if !Path::new(toolkit).join("bin/ptxas").is_file() {
+        return Err(format!("GPU toolkit {toolkit} has no bin/ptxas"));
+    }
     let context = Context::new()?;
     let module = Module::parse(&context, GPU_INPUT.as_bytes())?;
     // No C API in this SDK exposes registerNVVMTargetInterfaceExternalModels.
     // Attempt the actual serializer anyway: absent target-interface support
     // must be an observed pass/verification failure, never a fabricated binary.
-    let manager = PassManager::pipeline(&context, GPU_PIPELINE)?;
+    let pipeline =
+        format!("builtin.module(gpu-module-to-binary{{format=binary toolkit={toolkit}}})");
+    let manager = PassManager::pipeline(&context, &pipeline)?;
     manager.run(&module)?;
     module.verify()?;
     let mut operation = unsafe { mlirBlockGetFirstOperation(mlirModuleGetBody(module.raw)) };
@@ -918,8 +932,12 @@ fn probe_gpu(output: &Path) -> Result<(), String> {
     }
     context.check_diagnostics()?;
     write_new(output, bytes)?;
-    writeln!(std::io::stdout(), "gpu: native ELF cubin; {} bytes; sm_80/+ptx70/nvptx64-nvidia-cuda; toolkit=/usr/local/cuda", bytes.len())
-        .map_err(|e| format!("write probe result: {e}"))
+    writeln!(
+        std::io::stdout(),
+        "gpu: native ELF cubin; {} bytes; sm_80/+ptx70/nvptx64-nvidia-cuda; toolkit={toolkit}",
+        bytes.len()
+    )
+    .map_err(|e| format!("write probe result: {e}"))
 }
 
 fn run() -> Result<(), String> {
@@ -927,9 +945,9 @@ fn run() -> Result<(), String> {
     match args.as_slice() {
         [mode, output] if mode == "--probe-external-pass" => probe_external(Path::new(output)),
         [mode, output] if mode == "--probe-irdl" => probe_irdl(Path::new(output)),
-        [mode, output] if mode == "--probe-gpu" => probe_gpu(Path::new(output)),
+        [mode, output, toolkit] if mode == "--probe-gpu" => probe_gpu(Path::new(output), Path::new(toolkit)),
         [input, output] if !input.to_string_lossy().starts_with("--") => translate(Path::new(input), Path::new(output)),
-        _ => Err("usage: bootstrap-rust INPUT.mlir OUTPUT.ll | --probe-external-pass OUTPUT.mlir | --probe-irdl OUTPUT.mlir | --probe-gpu OUTPUT.cubin".into()),
+        _ => Err("usage: bootstrap-rust INPUT.mlir OUTPUT.ll | --probe-external-pass OUTPUT.mlir | --probe-irdl OUTPUT.mlir | --probe-gpu OUTPUT.cubin CUDA_TOOLKIT".into()),
     }
 }
 

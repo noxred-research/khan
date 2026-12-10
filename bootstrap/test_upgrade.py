@@ -208,7 +208,8 @@ class PinRecords(unittest.TestCase):
         self.assertEqual({row["toolchain"] for row in review["compatibility"]},
                          {BASELINE, PREVIOUS})
         for row in review["compatibility"]:
-            path = upgrade.KHAN.parent / row["receipt"]
+            # Review records name receipts as `khan/...`; resolve them from this checkout, whatever its name.
+            path = upgrade.KHAN / row["receipt"].removeprefix("khan/")
             self.assertEqual(upgrade.sha_file(path), row["receipt_sha256"], row["receipt"])
             receipt = json.loads(path.read_text())
             self.assertEqual(receipt["status"], row["receipt_status"])
