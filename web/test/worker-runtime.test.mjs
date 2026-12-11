@@ -94,8 +94,14 @@ test('bounded queue permits queued cancellation without spawning it', async t =>
 
 test('parent event loop stays responsive while real Wasm spins and timeout terminates it', async t => {
   const scheduler = createWorkerScheduler({timeoutMs: 600}); t.after(() => scheduler.dispose());
-  let started; const start = new Promise(resolve => {started = resolve;});
-  const spinning = scheduler.submit({...spinningInput(), output: started}); await start;
+  // A loaded host can expire the spinner before its Worker prints; only a started spinner tests a responsive parent.
+  let spinning;
+  for (let attempt = 1; ; attempt++) {
+    let started; const start = new Promise(resolve => {started = resolve;});
+    spinning = scheduler.submit({...spinningInput(), output: () => started(true)});
+    if (await Promise.race([start, spinning.result.then(() => false)])) break;
+    assert.ok(attempt < 20, 'no spinner started before its 600 ms deadline in 20 attempts');
+  }
   let ticks = 0; const timer = setInterval(() => ticks++, 10); t.after(() => clearInterval(timer));
   const outcome = await spinning.result;
   assert.equal(outcome.status, 'timed_out'); assert.ok(ticks >= 2);
@@ -263,9 +269,18 @@ test('callback disposal terminates every real active worker and awaits cleanup o
 
 test('discarding a public handle retains its real worker until deadline cleanup', async t => {
   const scheduler = createWorkerScheduler({timeoutMs: 150, maxQueue: 1}); t.after(() => scheduler.dispose());
-  let started; const start = new Promise(resolve => {started = resolve;}); let output = '';
-  scheduler.submit({...spinningInput(), output(text) {output += text; started();}});
-  await start; assert.equal(scheduler.snapshot().active, 1);
+  // The 150 ms deadline counts from submission, so on a loaded host a spinner can expire before its Worker prints.
+  // Only a spinner that started before its deadline exercises the discarded-handle path; an expired one is resubmitted.
+  let output = '';
+  for (let attempt = 1; ; attempt++) {
+    let started; const start = new Promise(resolve => {started = resolve;});
+    scheduler.submit({...spinningInput(), output(text) {output += text; started(true);}});
+    const expired = (async () => {while (scheduler.snapshot().active) await delay(5); return false;})();
+    if (await Promise.race([start, expired])) break;
+    assert.equal(output, '');
+    assert.ok(attempt < 20, 'no spinner started before its 150 ms deadline in 20 attempts');
+  }
+  assert.equal(scheduler.snapshot().active, 1);
   const successor = scheduler.submit({...await inputs(), name: 'square', args: [11n], timeoutMs: 2000, output() {}});
   assert.equal((await successor.result).value, 121n); assert.equal(output, '1\n');
   assert.equal(scheduler.snapshot().active, 0); assert.equal(scheduler.snapshot().queued, 0);

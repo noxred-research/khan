@@ -524,7 +524,7 @@ fn node_tests(file: &str, names: &[&str]) {
     command
         .current_dir(ROOT)
         .env("KHAN_WASM_TEST_CLI", KHAN)
-        .args(["--test", "--test-reporter=tap"]);
+        .args(["--test", "--test-reporter=tap", "--test-timeout=600000"]);
     let pattern = names
         .iter()
         .map(|name| {

@@ -148,7 +148,7 @@ fn emitted_lexical_wasm_runs_direct_and_worker_and_binds_exact_contract() {
         assert_eq!(manifest["abi_version"], "lexical-octets-wasm-v1");
     }
     let result = Command::new("node")
-        .args(["--test", "--test-isolation=none"])
+        .args(["--test", "--test-isolation=none", "--test-timeout=600000"])
         .arg(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("web/test/lexical-wasm.test.mjs"))
         .env("KHAN_LEXICAL_WASM_DIR", &directory.0)
         .output()

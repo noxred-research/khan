@@ -3223,7 +3223,12 @@ fn node_suite(files: &[&str], required: &[&str]) {
     for file in files {
         let output = Command::new("node")
             .current_dir(&web)
-            .args(["--test", "--test-isolation=none", "--test-reporter=tap"])
+            .args([
+                "--test",
+                "--test-isolation=none",
+                "--test-reporter=tap",
+                "--test-timeout=600000",
+            ])
             .arg(format!("test/{file}"))
             .output()
             .expect("node must be on PATH to run web/test");
