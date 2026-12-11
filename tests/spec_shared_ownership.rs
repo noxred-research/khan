@@ -1632,6 +1632,7 @@ fn consumer_run(mode: &str) -> BTreeSet<String> {
     let result = Command::new("node")
         .args([
             "--test",
+            "--test-timeout=600000",
             "--test-isolation=none",
             "--test-reporter=tap",
             &format!("--test-name-pattern={pattern}"),

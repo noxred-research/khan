@@ -853,7 +853,7 @@ fn node_tests(file: &str, names: &[&str]) {
         .join("|");
     let output = Command::new("node")
         .current_dir(ROOT)
-        .args(["--test", "--test-reporter=tap"])
+        .args(["--test", "--test-reporter=tap", "--test-timeout=600000"])
         .arg(format!("--test-name-pattern={pattern}"))
         .arg(file)
         .output()
